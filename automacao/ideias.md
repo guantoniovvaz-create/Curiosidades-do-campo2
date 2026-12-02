@@ -1,7 +1,7 @@
-# Ideias de episódios — "Curiosidades do campo" com Seu Zé e Sr. Geraldo
+# Ideias de episódios — "Curiosidades do campo" com Seu Zé e Doutor Gustavo
 
-Formato fixo: Seu Zé dá de cara com um problema/mistério na fazenda, fica bravo ou assustado, corre até o Sr. Geraldo,
-que explica com calma o fato científico por trás. Fecha com pergunta pros comentários + "Siga para mais curiosidades do campo."
+Formato fixo: Seu Zé dá de cara com um problema/mistério na fazenda, fica bravo ou assustado, corre até o Doutor
+Gustavo (engenheiro agrônomo que ajuda na fazenda), que explica com calma o fato científico/agronômico por trás. Fecha com pergunta pros comentários + "Siga para mais curiosidades do campo."
 
 Cada ideia abaixo é só o ponto de partida: a rotina CONFERE o fato em fonte confiável (artigo, Embrapa, universidade,
 livro de referência) antes de escrever o roteiro, e descarta a ideia se não achar fonte. Marque [x] quando publicar.
@@ -31,3 +31,10 @@ A rotina pode acrescentar ideias novas no fim (sempre do mesmo universo: roça, 
 - [ ] O carrapato espera na ponta do capim com as patas abertas, esperando um bicho passar
 - [ ] As formigas lava-pés constroem jangadas vivas quando a terra alaga
 - [ ] Café: o grão é a semente de uma fruta vermelha (a cereja do café)
+- [ ] Rotação de culturas: plantar sempre a mesma coisa cansa a terra e chama praga
+- [ ] Controle biológico: vespinhas e joaninhas que trabalham de graça contra as pragas
+- [ ] Plantio direto: a palhada que protege o solo como um cobertor
+- [ ] Calcário no solo: por que o agrônomo manda "corrigir a acidez" antes de plantar
+- [ ] Enxertia: como uma laranjeira pode dar frutos de outra variedade
+- [ ] A soja no Cerrado: como a pesquisa brasileira fez a soja crescer onde antes não crescia
+- [ ] Polinização: sem abelha, quanto cai a produção de café, maçã e melão

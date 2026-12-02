@@ -52,11 +52,16 @@ const Inner: React.FC = () => {
   useFrame((_, dt) => { if (nopost) gl.render(scene, camera); else composer.render(dt); }, 1);
   const cam = camera as THREE.PerspectiveCamera;
   world.update(f, cam, scene);
+  // a câmera muda o plano near por plano (macro = 0,02 m): a lente precisa do near/far deste quadro para medir a
+  // profundidade; o postprocessing só copia isso quando o EffectPass é criado, então atualizamos todo quadro.
+  for (const p of composer.passes) if (p instanceof EffectPass) (p.fullscreenMaterial as unknown as { copyCameraSettings: (c: THREE.Camera) => void }).copyCameraSettings(cam);
   noInkFallback(world.root);
   cam.getWorldDirection(fwd);
   const fp = focusAt(f, world, cam.position);
-  fx.lens.focus = Math.max(0.05, fp.sub(cam.position).dot(fwd));
-  fx.lens.cInf = blurAt(f);
+  const fd = Math.max(0.05, fp.sub(cam.position).dot(fwd));
+  fx.lens.focus = fd;
+  if ((getInputProps() as { dbg?: boolean }).dbg) console.warn(`DBG f=${f.toFixed(1)} shot=${shotAt(f).id} focus=${fd.toFixed(3)} cam=${cam.position.toArray().map((v) => v.toFixed(2))} fwd=${fwd.toArray().map((v) => v.toFixed(2))}`);
+  fx.lens.cInf = blurAt(f) * ((getInputProps() as { blurK?: number }).blurK ?? 1); // blurK: teste de nitidez
   const L = shotAt(f).light;
   gradeFor(fx.grade, L === "golden" ? "golden" : "day");
   return <primitive object={world.root} dispose={null} />;

@@ -12,7 +12,7 @@ EXTRA = {"01": 0.15, "03": 0.1, "08": 0.25, "13": 0.15, "16": 0.15, "18": 0.3, "
 buf = np.zeros(int(SR * 90), np.float32)
 for i in sorted(asr):
     w = wave.open(f"audio/lines/{i}.48k.wav"); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
-    sp = 1.155 if who[i] == "G" else 1.1  # Geraldo (voz grave) um pouco mais acelerado
+    sp = 1.1  # todas as vozes com o mesmo andamento
     W = [[a_, b_/sp, c_/sp] for a_,b_,c_ in asr[i]["words"]]
     a = max(0, W[0][1] - 0.06); b = min(len(x) / SR, W[-1][2] + 0.14)
     seg = x[int(a * SR):int(b * SR)].copy()

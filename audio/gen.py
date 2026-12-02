@@ -1,5 +1,5 @@
 import json, subprocess, sys, os
-V = {"N": "0ba1afd27db44eb2b4cb27fd331b93aa", "Z": "bafaf0466e80493f90b67c45ce8bbafc", "G": "3e877844aac04951bdb08c435d02ac26"}
+V = {"N": "0ba1afd27db44eb2b4cb27fd331b93aa", "Z": "bafaf0466e80493f90b67c45ce8bbafc", "G": "d0a1020822f64d07905bd4f4cb37fba9"}
 only = set(sys.argv[1:])
 for line in open("audio/lines.tsv", encoding="utf-8"):
     i, who, text = line.rstrip("\n").split("\t")

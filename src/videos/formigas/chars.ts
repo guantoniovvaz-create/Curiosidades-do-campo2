@@ -84,7 +84,7 @@ export const faceTex = (expr: Face, mustache: boolean, blink: number, mouth = 0)
 };
 
 export type Hat = "none" | "panama" | "cap" | "top" | "bowler" | "bun" | "hair" | "curly";
-export type Look = { shirt: string; skin?: string; hat?: Hat; hatCol?: string; hair?: string; mustache?: boolean; tie?: string; skirt?: boolean; scale?: number; pants?: string; collar?: boolean };
+export type Look = { shirt: string; skin?: string; hat?: Hat; hatCol?: string; hair?: string; mustache?: boolean; tie?: string; skirt?: boolean; scale?: number; pants?: string; collar?: boolean; glasses?: boolean };
 
 const LIMB = "#241726";
 // corpo de feijão: mais largo embaixo, ombro arredondado
@@ -170,23 +170,34 @@ export class Char {
     const face = new THREE.Mesh(G.face, this.faceMat);
     face.position.set(0, -0.015, 0.286); face.layers.set(NOINK); face.renderOrder = 2;
     this.head.add(face);
+    if (look.glasses) {
+      // óculos de armação fina na frente dos olhos (olhos do rosto em x = ±0,067, y ≈ 0,01)
+      const fm = toon("#2b2b33");
+      for (const sx of [-1, 1]) {
+        // rente ao rosto e virado acompanhando a curva da cabeça (não "sai" da silhueta de lado)
+        const ring = add(new THREE.Mesh(new THREE.TorusGeometry(0.056, 0.008, 8, 28), fm), this.head); ring.position.set(sx * 0.068, 0.012, 0.289); ring.rotation.y = sx * 0.24; ring.scale.set(1, 0.85, 1);
+      }
+      const bridge = add(new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.026, 6), fm), this.head); bridge.rotation.z = Math.PI / 2; bridge.position.set(0, 0.025, 0.294);
+    }
     const hair = look.hair ?? "#3a2418";
     const hc = look.hatCol ?? "#2a2730";
     const cap = (col: string, theta: number, tilt = -0.2, from = 0) => { const m = add(new THREE.Mesh(new THREE.SphereGeometry(0.31, 40, 20, 0, Math.PI * 2, from, theta - from), toon(col)), this.head); m.position.y = 0.04; m.rotation.x = tilt; m.receiveShadow = false; return m; };
     if (look.hat && look.hat !== "none") {
-      // quase todo mundo tem cabelo por baixo: só a faixa que aparece abaixo da aba (dos lados e atrás),
-      // para o cabelo não atravessar o chapéu
-      if (look.hat !== "cap") cap(hair, Math.PI * 0.42, -0.28, Math.PI * 0.3);
+      // quase todo mundo tem cabelo por baixo: uma calota inteira, rente à cabeça, cuja parte de cima fica escondida
+      // dentro da copa (que é mais larga que a cabeça na altura da aba). Só aparece a linha do cabelo sob a aba,
+      // sem "risca" nem fresta entre o cabelo e o chapéu.
+      { const h = cap(hair, Math.PI * 0.42, -0.28); h.scale.setScalar(0.975); h.position.y = 0.0; }
     }
     switch (look.hat) {
       case "panama": {
-        const crown = add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.235, 0.2, 32), toon(hc)), this.hat);
-        crown.position.y = 0.09;
-        const band = add(new THREE.Mesh(new THREE.CylinderGeometry(0.238, 0.24, 0.06, 32), toon("#2b2330")), this.hat);
+        // copa mais larga que a cabeça na altura da aba, e o chapéu assentado (sem fresta embaixo da aba)
+        const crown = add(new THREE.Mesh(new THREE.CylinderGeometry(0.215, 0.252, 0.22, 32), toon(hc)), this.hat);
+        crown.position.y = 0.1;
+        const band = add(new THREE.Mesh(new THREE.CylinderGeometry(0.254, 0.256, 0.06, 32), toon("#2b2330")), this.hat);
         band.position.y = 0.03;
         const brim = add(new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.028, 40), toon(hc)), this.hat);
         brim.rotation.x = 0.1;
-        this.hat.position.y = 0.24;
+        this.hat.position.y = 0.19;
         break;
       }
       case "top": {
@@ -203,9 +214,11 @@ export class Char {
         break;
       }
       case "cap": {
-        cap(hc, Math.PI * 0.44, -0.1);
-        const visor = add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 32, 1, false, -Math.PI / 2, Math.PI), toon("#1d1a22")), this.head);
-        visor.position.set(0, 0.11, 0.2); visor.scale.set(1, 1, 0.9);
+        // boné: copa um pouco maior que a cabeça (cobre o cabelo em cima), aba da mesma cor e botão no topo
+        const cp = cap(hc, Math.PI * 0.4, -0.12); cp.scale.setScalar(1.03);
+        const visor = add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.025, 32, 1, false, -Math.PI / 2, Math.PI), toon(hc)), this.head);
+        visor.position.set(0, 0.155, 0.22); visor.scale.set(1, 1, 1.0); visor.rotation.x = 0.12;
+        const btn = add(new THREE.Mesh(new THREE.SphereGeometry(0.025, 10, 8), toon(hc)), this.head); btn.position.set(0, 0.355, -0.02);
         break;
       }
       case "bun": {

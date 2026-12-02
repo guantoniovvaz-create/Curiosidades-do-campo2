@@ -1,8 +1,15 @@
-# Curiosidades do campo — shorts 3D do Seu Zé e do Sr. Geraldo
+# Curiosidades do campo — shorts 3D do Seu Zé e do Doutor Gustavo
 
 Projeto Remotion + three.js que faz shorts verticais (1080x1920, 30 fps, ~55–70 s) no estilo da skill
 `desenho-animado` (está em `.claude/skills/desenho-animado`, use o estilo **3D**). O episódio de referência, com tudo
 que já foi acertado com o dono do canal, é `src/videos/formigas/` + `audio/` + `SCRIPT.md`.
+
+## Personagens
+- **Seu Zé**: dono da fazenda, chapéu de palha, bigode, camisa laranja, jeito caipira. É quem encontra o problema ou
+  o mistério e fica bravo/assustado/curioso.
+- **Doutor Gustavo**: engenheiro agrônomo de 30–45 anos que ajuda o Seu Zé na fazenda. Boné verde, polo cáqui, sem
+  bigode e sem óculos (`this.ger` em `scene.ts`). Explica com calma e conta curiosidades do mundo agrícola. O narrador
+  e o Zé o chamam de "Doutor Gustavo". (O episódio 01 ainda foi feito com o antigo "Sr. Geraldo", que saiu do canal.)
 
 ## Rotina diária automática (quando a tarefa agendada pedir "faça o episódio de hoje")
 
@@ -20,21 +27,27 @@ Nunca publique público direto, nunca poste em outra conta/plataforma além das 
    confirmar, marque a ideia com `[descartada: motivo]` e pegue a próxima. Pode acrescentar ideias novas no fim.
 3. **Roteiro** (português do Brasil, ~18–21 falas, 55–70 s de fala):
    - Mesmo formato do episódio 01: N narra a situação → Seu Zé encontra o problema e fica bravo/assustado → corre até
-     o Sr. Geraldo → Geraldo explica com calma, passo a passo, com 1–2 frases "uau" → Zé fica pensativo →
+     o Doutor Gustavo → Gustavo explica com calma, passo a passo, com 1–2 frases "uau" → Zé fica pensativo →
      pergunta pros comentários → "Siga para mais curiosidades do campo."
    - Só fatos verdadeiros; nada de número inventado. Escreva `episodios/<slug>/SCRIPT.md` com fatos + fontes + falas
-     e `episodios/<slug>/lines.tsv` (id, speaker N/Z/G, texto). Tags `(excited)` no máximo em 2 falas.
+     e `episodios/<slug>/lines.tsv` (id, speaker N/Z/G — G = Doutor Gustavo, texto). Tags `(excited)` no máximo em 2 falas.
 4. **Vozes** (Fish Audio, `audio/gen.py` / `audio/asr.py` / `audio/assemble.py`; credencial já injetada pelo proxy):
    - N narrador `0ba1afd27db44eb2b4cb27fd331b93aa`, Z Seu Zé (caipira) `bafaf0466e80493f90b67c45ce8bbafc`,
-     G Sr. Geraldo (grave, com presença) `3e877844aac04951bdb08c435d02ac26`. Não troque as vozes.
-   - Velocidade: atempo 1.1 (N, Z) e 1.155 (G), resample 48 kHz mono; cada fala normalizada a -18 LUFS.
+     G Doutor Gustavo (calma e profissional, escolhida pelo dono) `d0a1020822f64d07905bd4f4cb37fba9`. Não troque as vozes.
+   - Velocidade: atempo 1.1 em todas, resample 48 kHz mono; cada fala normalizada a -18 LUFS.
    - Confira a transcrição de cada fala contra o roteiro; regenere a fala que sair errada.
-   - Episódio novo começa sem warp: `audio/warp.json` deve ser identidade (o warp foi só um remendo do episódio 01).
+   - Episódio novo começa sem warp: não use `audio/warp.json`/`newToOld` (foi só um remendo do episódio 01); a linha do tempo da animação é a da voz.
 5. **Animação**: copie `src/videos/formigas` para `src/videos/<slug>` e adapte (mesmos bonecos `Char` do Zé e do
-   Geraldo, mesma fazenda; crie os cenários/bichos do tema). Registre a composição em `src/Root.tsx`.
+   Doutor Gustavo, mesma fazenda; crie os cenários/bichos do tema). Registre a composição em `src/Root.tsx`.
    Regras que o dono pediu e que valem para todo episódio:
    - Close de bicho pequeno: foco cravado no bicho (veja `antSubject`/`focusAt`) e desfoque baixo (`blurAt` 2–6).
-   - Rosto nunca recebe sombra do chapéu/cabelo (`head.receiveShadow = false`, cabelo só abaixo da aba).
+   - Rosto nunca recebe sombra do chapéu/cabelo (`head.receiveShadow = false`); chapéu assentado na cabeça, cabelo em
+     calota inteira escondida na copa (sem fresta nem "risca" entre cabelo e chapéu).
+   - Lente: mantenha a linha que copia near/far da câmera para os `EffectPass` a cada quadro (`Formigas.tsx`).
+     Sem ela, todo plano com câmera macro (near 0,02) sai inteiro desfocado.
+   - Cenários no padrão aprovado: grama com manchas (`grassTex2`), nuvens, serra ao longe, campo de capim e flores
+     (`meadow`, sempre deixando livres os caminhos dos personagens e dos bichos e a frente das câmeras), moitas, árvores
+     cheias; subsolo com raízes e pedras. Confira em quadros de teste que nada tampa o assunto do plano.
    - Sem legendas nem texto desenhado; rostos de 3/4 para a câmera; nada de copiar personagem de outra obra.
    - Revise com quadros de teste (`scripts/bridge-stills.mjs`, GL=swangle) antes do render completo.
 6. **Som**: adapte `audio/build.py` (trilha de baião original + efeitos sintetizados; música -26 LUFS com duck de

@@ -124,7 +124,77 @@ const tree = (x: number, z: number, s = 1, col = "#4f9a3c") => {
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * s, 0.26 * s, 2 * s, 8), toon("#6b4a32")); trunk.position.y = s; trunk.castShadow = true;
   const crown = new THREE.Mesh(new THREE.SphereGeometry(1.5 * s, 16, 12), toon(col)); crown.position.y = 2.8 * s; crown.castShadow = true;
   const c2 = new THREE.Mesh(new THREE.SphereGeometry(1.05 * s, 14, 10), toon(col)); c2.position.set(0.9 * s, 2.3 * s, 0.3 * s); c2.castShadow = true;
-  g.add(trunk, crown, c2); g.position.set(x, 0, z);
+  // copa mais cheia: bolas extras em tom mais escuro embaixo e mais claro em cima
+  const dark = "#" + new THREE.Color(col).multiplyScalar(0.78).getHexString(), light = "#" + new THREE.Color(col).lerp(new THREE.Color("#d8f08a"), 0.25).getHexString();
+  const c3 = new THREE.Mesh(new THREE.SphereGeometry(1.0 * s, 14, 10), toon(dark)); c3.position.set(-0.85 * s, 2.25 * s, -0.25 * s); c3.castShadow = true;
+  const c4 = new THREE.Mesh(new THREE.SphereGeometry(0.85 * s, 14, 10), toon(light)); c4.position.set(0.25 * s, 3.7 * s, 0.35 * s); c4.castShadow = true;
+  const br = new THREE.Mesh(new THREE.CylinderGeometry(0.05 * s, 0.09 * s, 0.9 * s, 6), toon("#6b4a32")); br.position.set(0.35 * s, 1.75 * s, 0); br.rotation.z = -0.7;
+  g.add(trunk, crown, c2, c3, c4, br); g.position.set(x, 0, z);
+  return g;
+};
+/** grama com manchas de tons diferentes e folhinhas soltas em posições aleatórias (sem padrão repetido) */
+const grassTex2 = (base: string, patchD: string, patchL: string, bladeD: string, bladeL: string, seed = 0, rep = 30) => canvasTex(1024, 1024, (g) => {
+  g.fillStyle = base; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 80; i++) {
+    const x = rnd(i + seed) * 1024, y = rnd(i + 300 + seed) * 1024, r = 50 + rnd(i + 600 + seed) * 150;
+    for (const [dx, dy] of [[0, 0], [1024, 0], [-1024, 0], [0, 1024], [0, -1024]]) {
+      const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r);
+      gr.addColorStop(0, i % 2 ? patchD : patchL); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x + dx - r, y + dy - r, 2 * r, 2 * r);
+    }
+  }
+  g.lineCap = "round";
+  for (let i = 0; i < 3200; i++) {
+    const x = rnd(i * 3 + 1 + seed) * 1024, y = rnd(i * 3 + 2 + seed) * 1024, l = 5 + rnd(i * 3 + 3 + seed) * 12, a = (rnd(i + 77 + seed) - 0.5) * 1.0;
+    g.strokeStyle = i % 3 === 0 ? bladeD : bladeL; g.lineWidth = 1.4 + rnd(i + 5) * 1.6;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.sin(a) * l, y - Math.cos(a) * l); g.stroke();
+  }
+}, [rep, rep]);
+/** nuvem fofa de desenho: bolas brancas com base achatada */
+const cloudM = new THREE.MeshToonMaterial({ color: "#ffffff", gradientMap: GRADM, fog: false });
+const cloud = (x: number, y: number, z: number, s: number, seed: number) => {
+  const g = new THREE.Group(), n = 5 + Math.floor(rnd(seed) * 3);
+  for (let k = 0; k < n; k++) {
+    const r = (0.55 + rnd(seed + k) * 0.55) * s * (1 - Math.abs(k - (n - 1) / 2) / n);
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), cloudM);
+    m.position.set((k - (n - 1) / 2) * 0.62 * s, rnd(seed + k + 19) * 0.25 * s + r * 0.3, (rnd(seed + k + 29) - 0.5) * 0.5 * s); g.add(m);
+  }
+  const base = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 10), cloudM); base.scale.set(n * 0.36 * s, 0.3 * s, 0.6 * s); g.add(base);
+  g.position.set(x, y, z); g.lookAt(0, y, 0); return g;
+};
+/** serra ao longe (a névoa deixa azulada) */
+const range = (cx: number, cz: number, R: number, a0: number, a1: number, n: number, col: string, seed: number) => {
+  const g = new THREE.Group();
+  for (let i = 0; i < n; i++) {
+    const a = a0 + (a1 - a0) * (i + rnd(seed + i) * 0.6) / n, h = 22 + rnd(seed + i + 40) * 34, r = 26 + rnd(seed + i + 80) * 30;
+    const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7, 1), toon(col)); m.rotation.y = rnd(seed + i + 9) * 3;
+    m.position.set(cx + Math.cos(a) * R, h / 2 - 2, cz + Math.sin(a) * R); g.add(m);
+  }
+  return g;
+};
+/** moita: bolas verdes em dois tons */
+const bush = (x: number, z: number, s: number, seed: number) => {
+  const g = new THREE.Group();
+  for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry((0.32 + rnd(seed + k) * 0.18) * s, 14, 10), toon(k % 2 ? "#3f8a35" : "#56a344")); m.position.set((k - 1.5) * 0.3 * s, (0.22 + rnd(seed + k + 5) * 0.12) * s, (rnd(seed + k + 7) - 0.5) * 0.3 * s); m.castShadow = true; g.add(m); }
+  g.position.set(x, 0, z); return g;
+};
+/** campo de tufos de capim e florzinhas (instanciado), fora das áreas onde a ação acontece */
+const meadow = (n: number, x0: number, x1: number, z0: number, z1: number, free: (x: number, z: number) => boolean, seed: number, cols: string[], flowers = true) => {
+  const g = new THREE.Group(), blade = new THREE.ConeGeometry(0.022, 0.17, 4); blade.translate(0, 0.085, 0);
+  const pts: [number, number, number][] = [];
+  for (let i = 0; pts.length < n && i < n * 6; i++) { const x = x0 + rnd(seed + i * 2) * (x1 - x0), z = z0 + rnd(seed + i * 2 + 1) * (z1 - z0); if (free(x, z)) pts.push([x, z, 0.7 + rnd(seed + i + 9) * 0.8]); }
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), ps = new THREE.Vector3();
+  cols.forEach((col, ci) => {
+    const im = new THREE.InstancedMesh(blade, toon(col), pts.length * 2); let k = 0;
+    pts.forEach(([x, z, s], i) => { for (let b = 0; b < 2; b++) { const j = ci * 2 + b; e.set((rnd(i + j * 13) - 0.5) * 0.9, rnd(i + j * 7) * 6.28, (rnd(i + j * 5) - 0.5) * 0.9); q.setFromEuler(e); sc.set(s, s * (0.8 + rnd(i + j) * 0.6), s); ps.set(x + (rnd(i + j * 3) - 0.5) * 0.06, 0, z + (rnd(i + j * 11) - 0.5) * 0.06); m4.compose(ps, q, sc); im.setMatrixAt(k++, m4); } });
+    im.receiveShadow = true; g.add(im);
+  });
+  if (flowers) {
+    const petal = new THREE.SphereGeometry(0.03, 10, 8), fc = ["#ffffff", "#ffd23f", "#f48fb1", "#c39bff", "#ffffff"];
+    const fl = pts.filter((_, i) => rnd(seed + i * 5 + 3) < 0.28);
+    const im = new THREE.InstancedMesh(petal, toon("#ffffff"), fl.length); const c = new THREE.Color();
+    fl.forEach(([x, z, s], i) => { m4.compose(ps.set(x, 0.14 * s, z), q.identity(), sc.set(1, 0.7, 1)); im.setMatrixAt(i, m4); im.setColorAt(i, c.set(fc[i % fc.length])); });
+    g.add(im);
+  }
   return g;
 };
 const hill = (x: number, z: number, r: number, h: number, col: string) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), toon(col)); m.scale.set(r, h, r); m.position.set(x, 0, z); m.receiveShadow = true; return m; };
@@ -179,7 +249,7 @@ export class FarmWorld {
   farmer!: Ant; cleaner!: Ant; dirty!: THREE.Group; soldier!: Ant; others: Ant[] = [];
   queen!: Ant; alates: Ant[] = []; pellet!: THREE.Mesh; queen2!: Ant; pellet2!: THREE.Mesh; sprout!: THREE.Object3D;
   sparks: THREE.Sprite[] = []; farmerSurface!: Ant;
-  smoke: THREE.Mesh[] = [];
+  smoke: THREE.Mesh[] = []; clouds!: THREE.Group;
   B = { cx: 0.9, cy: -1.75, rx: 1.2, ry: 0.62 }; // câmara do jardim de fungo
 
   constructor() {
@@ -204,16 +274,30 @@ export class FarmWorld {
       s.layers.set(NOINK); s.visible = false; this.sparks.push(s); R.add(s);
     }
     this.ze = new Char({ shirt: "#d0553c", skin: "#e2a877", hat: "panama", hatCol: "#ecd08a", hair: "#3a2a20", mustache: true, collar: true });
-    this.ger = new Char({ shirt: "#4a7fb0", skin: "#a8714a", hat: "panama", hatCol: "#7a4a2a", hair: "#a9a49b", collar: true, scale: 1.03 });
+    // Doutor Gustavo: engenheiro agrônomo (30–45 anos), boné, polo cáqui e jeans
+    this.ger = new Char({ shirt: "#dcc088", skin: "#c58a5c", hat: "cap", hatCol: "#2f6b45", hair: "#2b1d14", collar: true, pants: "#3b4f73", scale: 1.04 });
     this.buildFarm(); this.buildAntFarm(); this.buildAncient();
   }
 
   // ================================================================= FAZENDA
   buildFarm() {
     const R = this.farm;
-    R.add(mesh(new THREE.PlaneGeometry(500, 500).rotateX(-Math.PI / 2), texToon(grassTex("#73b44c", "rgba(40,110,40,.35)", "rgba(200,230,120,.35)")), V(0, 0, -60)));
+    R.add(mesh(new THREE.PlaneGeometry(500, 500).rotateX(-Math.PI / 2), texToon(grassTex2("#74b44d", "rgba(50,120,45,.28)", "rgba(170,215,95,.30)", "rgba(45,110,40,.5)", "rgba(175,220,110,.55)", 0, 30)), V(0, 0, -60)));
+    // céu com nuvens, serra ao longe, moitas e o campo de capim e flores
+    this.clouds = new THREE.Group();
+    for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + rnd(i) * 0.3, r = 170 + rnd(i + 3) * 120; this.clouds.add(cloud(Math.cos(a) * r, 55 + rnd(i + 7) * 55, Math.sin(a) * r, 9 + rnd(i + 11) * 8, i * 17)); }
+    R.add(this.clouds);
+    R.add(range(0, 0, 230, -Math.PI * 1.05, Math.PI * 0.05, 14, "#6f9fb0", 400), range(0, 0, 260, Math.PI * 0.1, Math.PI * 0.9, 9, "#7aa8b4", 500));
+    for (const [x, z, s] of [[7.7, -1.5, 1], [11.8, 8.8, 1.1], [-5.6, -3.2, 1.2], [-9.6, -2.8, 1], [10.2, -3.5, 1.3], [-6.5, 6.5, 1.1], [3.2, -5.5, 1], [-12, 4, 1.2], [15.5, 6.0, 1.1]] as [number, number, number][]) R.add(bush(x, z, s, x * 7 + z));
+    const segD = (x: number, z: number, ax: number, az: number, bx: number, bz: number) => { const vx = bx - ax, vz = bz - az, u = Math.max(0, Math.min(1, ((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz))); return Math.hypot(x - ax - u * vx, z - az - u * vz); };
+    const free = (x: number, z: number) => !(
+      (Math.abs(x) < 2.0 && Math.abs(z) < 1.75) || (x > -1.5 && x < 8.4 && z > 2.55 && z < 4.25) || segD(x, z, -1.6, 1.2, -4.6, 3.6) < 0.95 ||
+      Math.hypot(x + 4.5, z - 3.5) < 0.9 || Math.hypot(x + 2.95, z - 1.25) < 0.7 || Math.hypot(x + 2.1, z - 1.0) < 0.7 || Math.hypot(x - 0.25, z - 2.9) < 0.9 || Math.hypot(x + 2.5, z - 3.0) < 1.3 ||
+      Math.hypot(x + 7.5, z + 5) < 3.6 || Math.hypot(x - 13, z - 1.5) < 4.8 || Math.hypot(x - 11, z - 6.6) < 1.6 || Math.abs(x - 8) < 0.3);
+    R.add(meadow(750, -14, 17, -10, 10, free, 11, ["#62ac48", "#79bd55", "#559e40"]));
     // caminho de terra da horta até a cerca do Geraldo
     R.add(mesh(new THREE.PlaneGeometry(9.5, 1.3).rotateX(-Math.PI / 2), toon("#c9a46a"), V(3.4, 0.004, 3.4), { noink: true }));
+    for (let i = 0; i < 46; i++) { const x = -1.2 + rnd(i + 900) * 9.4, side = i % 2 ? 1 : -1; R.add(mesh(new THREE.SphereGeometry(0.035 + rnd(i + 950) * 0.04, 8, 6), toon(i % 3 ? "#b9a58a" : "#9c8a72"), V(x, 0.012, 3.4 + side * (0.62 + rnd(i + 990) * 0.12)))); }
     // canteiros
     const wood = toon("#a8743f");
     for (const z of [-1.1, 0, 1.1]) {
@@ -314,6 +398,28 @@ export class FarmWorld {
       for (let k = 0; k < 9; k++) { g.fillStyle = k % 2 ? "rgba(70,40,20,.18)" : "rgba(190,140,90,.16)"; g.beginPath(); g.moveTo(0, k * 90 + 30); for (let x = 0; x <= W * PPM; x += 40) g.lineTo(x, k * 90 + 30 + Math.sin(x * 0.01 + k) * 14); g.lineTo(W * PPM, k * 90 + 80); g.lineTo(0, k * 90 + 80); g.fill(); }
       g.fillStyle = "#5e3a20"; g.fillRect(0, 0, W * PPM, 26);
       for (let i = 0; i < 700; i++) { g.fillStyle = ["#a57a55", "#6e4a2e", "#b8926a", "#5a3a22"][i % 4]; g.beginPath(); g.ellipse(rnd(i) * W * PPM, rnd(i + 999) * H * PPM, 3 + rnd(i + 5) * 9, 2 + rnd(i + 6) * 6, rnd(i + 7) * 3, 0, Math.PI * 2); g.fill(); }
+      // pedras incrustadas (com contorno e brilho)
+      for (let i = 0; i < 46; i++) {
+        const x = rnd(i + 1300) * W * PPM, y = 60 + rnd(i + 1400) * (H * PPM - 80), rx = 10 + rnd(i + 1500) * 20, ry = 7 + rnd(i + 1600) * 12, a = rnd(i + 1700) * 3;
+        g.fillStyle = ["#9b8a74", "#7f6f5c", "#b1a089"][i % 3]; g.strokeStyle = "#3e2a1a"; g.lineWidth = 3;
+        g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = "rgba(255,245,225,.35)"; g.beginPath(); g.ellipse(x - rx * 0.3, y - ry * 0.35, rx * 0.35, ry * 0.25, a, 0, Math.PI * 2); g.fill();
+      }
+      // raízes descendo da superfície (claras, afinando e ramificando)
+      const root = (x: number, y: number, w: number, ang: number, depth: number, sd: number) => {
+        let cx = x, cy = y, a = ang;
+        for (let k = 0; k < 7 && w > 0.6; k++) {
+          const nx = cx + Math.sin(a) * 18, ny = cy + Math.cos(a) * 18;
+          g.strokeStyle = "#3e2a1a"; g.lineWidth = w + 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(nx, ny); g.stroke();
+          g.strokeStyle = "#d8b58a"; g.lineWidth = w; g.beginPath(); g.moveTo(cx, cy); g.lineTo(nx, ny); g.stroke();
+          if (depth < 1 && rnd(sd + k) < 0.25) root(nx, ny, w * 0.6, a + (rnd(sd + k + 1) < 0.5 ? -0.7 : 0.7), depth + 1, sd * 3 + k);
+          cx = nx; cy = ny; a += (rnd(sd + k + 2) - 0.5) * 0.6; w *= 0.86;
+        }
+      };
+      g.lineCap = "round";
+      for (let i = 0; i < 7; i++) root(rnd(i + 1800) * W * PPM, 20, 4 + rnd(i + 1850) * 3, (rnd(i + 1900) - 0.5) * 0.6, 0, i * 31 + 7);
+      // escurece com a profundidade
+      const dg = g.createLinearGradient(0, 0, 0, H * PPM); dg.addColorStop(0, "rgba(30,15,5,0)"); dg.addColorStop(1, "rgba(30,15,5,.28)"); g.fillStyle = dg; g.fillRect(0, 0, W * PPM, H * PPM);
       g.strokeStyle = "rgba(60,36,18,.7)"; g.lineWidth = 4;
       for (let i = 0; i < 24; i++) { let x = rnd(i + 3) * W * PPM, y = 0; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 8; k++) { x += (rnd(i * 9 + k) - 0.5) * 40; y += 14 + rnd(i + k) * 14; g.lineTo(x, y); } g.stroke(); }
       // recorta câmaras (fundo reto no chão) e túneis
@@ -333,7 +439,11 @@ export class FarmWorld {
     for (const s of [-1, 1]) R.add(mesh(new THREE.PlaneGeometry(10, H), toon("#7a4e2e"), V(PX + s * (W / 2 + 5), -H / 2, 0)));
     R.add(mesh(box(W + 0.2, 0.1, 0.14), toon("#5aa83a"), V(PX, -0.03, 0.0), { cast: true }));
     // câmaras: meia-casca atrás do corte + chão reto
-    const inside = new THREE.MeshToonMaterial({ color: "#c08f60", gradientMap: GRADM, side: THREE.DoubleSide });
+    const insideT = canvasTex(256, 256, (g) => {
+      g.fillStyle = "#c39465"; g.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 900; i++) { g.fillStyle = ["rgba(120,80,45,.25)", "rgba(230,190,140,.3)", "rgba(90,60,35,.2)"][i % 3]; g.beginPath(); g.arc(rnd(i + 2100) * 256, rnd(i + 2200) * 256, 0.8 + rnd(i + 2300) * 1.6, 0, Math.PI * 2); g.fill(); }
+    }, [6, 3]);
+    const inside = new THREE.MeshToonMaterial({ map: insideT, gradientMap: GRADM, side: THREE.DoubleSide });
     const floorM = texToon(soilTex.clone());
     for (const c of Object.values(ch)) {
       const back = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20, Math.PI, Math.PI), inside); back.scale.set(c.rx, c.ry, 0.5); back.position.set(PX + c.cx, c.cy, 0); back.receiveShadow = true; R.add(back);
@@ -341,7 +451,8 @@ export class FarmWorld {
       const fl = new THREE.Mesh(new THREE.CircleGeometry(1, 40, 0, Math.PI).rotateX(-Math.PI / 2), floorM); fl.scale.set(c.rx * 0.67, 1, 0.34); fl.position.set(PX + c.cx, yF, 0.001); fl.receiveShadow = true; R.add(fl);
     }
     // superfície atrás do corte
-    R.add(mesh(new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), texToon(grassTex("#73b44c", "rgba(40,110,40,.35)", "rgba(200,230,120,.35)")), V(PX, 0, -40)));
+    R.add(mesh(new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), texToon(grassTex2("#74b44d", "rgba(50,120,45,.28)", "rgba(170,215,95,.30)", "rgba(45,110,40,.5)", "rgba(175,220,110,.55)", 0, 6)), V(PX, 0, -40)));
+    for (let i = 0; i < 6; i++) R.add(cloud(PX - 120 + i * 50, 45 + rnd(i + 70) * 25, -160 - rnd(i + 71) * 60, 10 + rnd(i + 72) * 6, i * 23 + 5));
     const mound = mesh(new THREE.CylinderGeometry(0.06, 0.55, 0.2, 28), toon("#a06c42"), V(PX - 0.7, 0.1, -0.5), { cast: true }); R.add(mound);
     for (const [x, z, s] of [[-6, -9, 1.3], [5, -12, 1.5], [-2, -20, 1.4], [9, -6, 1.2]] as [number, number, number][]) R.add(tree(PX + x, z, s));
     for (const [x, z, r, h] of [[-40, -90, 50, 14], [30, -100, 60, 18]] as [number, number, number, number][]) R.add(hill(PX + x, z, r, h, "#69a947"));
@@ -400,7 +511,16 @@ export class FarmWorld {
   // ================================================================= FLORESTA ANTIGA
   buildAncient() {
     const R = this.ancient;
-    R.add(mesh(new THREE.PlaneGeometry(500, 500).rotateX(-Math.PI / 2), texToon(grassTex("#4f8f3a", "rgba(20,70,20,.4)", "rgba(150,200,90,.3)")), V(P2, 0, -100)));
+    R.add(mesh(new THREE.PlaneGeometry(500, 500).rotateX(-Math.PI / 2), texToon(grassTex2("#4f8f3a", "rgba(30,80,30,.32)", "rgba(120,90,50,.22)", "rgba(25,75,25,.55)", "rgba(140,195,90,.45)", 5, 30)), V(P2, 0, -100)));
+    // cavalinhas gigantes (caules em gomos com anéis escuros)
+    for (let i = 0; i < 26; i++) {
+      const g = new THREE.Group(), hgt = 1.2 + rnd(i + 3000) * 2.2, seg = 6;
+      for (let k = 0; k < seg; k++) { g.add(mesh(new THREE.CylinderGeometry(0.06, 0.07, hgt / seg * 0.92, 10), toon(k % 2 ? "#5fa043" : "#6cad4c"), V(0, (k + 0.5) * hgt / seg, 0), { cast: true })); g.add(mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.03, 10), toon("#2f5a28"), V(0, (k + 1) * hgt / seg, 0))); }
+      g.position.set(P2 - 9 + rnd(i + 3100) * 20, 0, -2.5 - rnd(i + 3200) * 14); g.rotation.z = (rnd(i + 3300) - 0.5) * 0.15; R.add(g);
+    }
+    R.add(meadow(500, P2 - 8, P2 + 10, -8, 5, (x, z) => Math.hypot(x - P2 - 1.2, z - 0.8) > 1.6, 33, ["#3f8a3a", "#5a9e3f"], false));
+    R.add(range(P2, -60, 220, -Math.PI * 0.95, -Math.PI * 0.05, 12, "#6a8f8a", 600));
+    for (let i = 0; i < 5; i++) R.add(cloud(P2 - 140 + i * 70, 70 + rnd(i + 80) * 30, -230 - rnd(i + 81) * 40, 12 + rnd(i + 82) * 6, i * 29 + 3));
     const frondG = new THREE.SphereGeometry(0.5, 14, 8);
     const fern = (x: number, z: number, s: number, col: string) => {
       const g = new THREE.Group();
@@ -419,6 +539,7 @@ export class FarmWorld {
     // vulcão com fumaça
     R.add(mesh(new THREE.CylinderGeometry(7, 48, 46, 28), toon("#7a5a48"), V(P2 + 34, 23, -150)));
     R.add(mesh(new THREE.CylinderGeometry(6, 7, 1, 20), toon("#3a2a22"), V(P2 + 34, 46.4, -150)));
+    R.add(mesh(new THREE.CylinderGeometry(5.2, 5.2, 0.4, 20), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 0.8, 0.25), toneMapped: false }), V(P2 + 34, 46.95, -150), { noink: true }));
     const smokeM = toon("#a8a098");
     for (let i = 0; i < 7; i++) { const s = mesh(new THREE.SphereGeometry(3.2 + i * 0.5, 14, 10), smokeM, V(P2 + 34 + i * 1.5, 50 + i * 5, -150)); this.smoke.push(s); R.add(s); }
     for (const [x, z, r, h] of [[-80, -160, 70, 30], [130, -180, 80, 34]] as [number, number, number, number][]) R.add(hill(P2 + x, z, r, h, "#4f8a3c"));
@@ -461,7 +582,7 @@ export class FarmWorld {
     sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 5; sc.far = 140; sc.updateProjectionMatrix();
     this.fog.color.set(hor); this.fog.near = night ? 18 : inOld ? 30 : golden ? 60 : 50; this.fog.far = night ? 140 : inOld ? 340 : golden ? 420 : 300;
     scene.fog = this.fog; scene.background = null;
-    this.moon.visible = night; this.stars.visible = night;
+    this.moon.visible = night; this.stars.visible = night; this.clouds.visible = !night;
     if (night) { this.moon.position.copy(cam.position).add(V(-0.55, 0.2, -1).normalize().multiplyScalar(420)); this.stars.position.copy(cam.position); }
     for (const sp of this.sparks) sp.visible = false;
 
