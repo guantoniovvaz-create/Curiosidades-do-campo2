@@ -1,0 +1,11 @@
+node_modules/
+out/
+.rtmp/
+.ruff_cache/
+__pycache__/
+*.wav
+*.mp3
+audio/cand/
+audio/lines_oldG/
+audio/stems/
+*.zip
