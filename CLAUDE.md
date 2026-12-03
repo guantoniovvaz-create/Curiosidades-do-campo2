@@ -34,9 +34,10 @@ Outro exemplo: `src/videos/campo2d/` (formigas, composição `Campo2D`) + `audio
 
 ## Rotina diária automática (quando a tarefa agendada pedir "faça o episódio de hoje")
 
-O dono autorizou: gerar o episódio sozinho, commitar e dar push direto na branch `main` deste repositório, e subir o
-vídeo no Upload-Post **sem publicar** (TikTok em rascunho, YouTube privado). Ele revisa e publica pelo celular.
-Nunca publique público direto, nunca poste em outra conta/plataforma além das listadas aqui.
+O dono autorizou (03/12): gerar o episódio sozinho, commitar e dar push direto na branch `main` deste repositório, e
+**publicar PÚBLICO, agendado, no TikTok e no YouTube**, todos os dias em dois horários fixos: **12h30 e 19h30**
+(horário de Brasília). A rotina roda às 7h37 (→ post das 12h30) e às 13h37 (→ post das 19h30).
+Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses dois horários.
 
 1. **Preparar a máquina** (container novo a cada execução):
    - `npm ci` (ou `npm install`) e `pip install scipy numpy pillow`
@@ -87,8 +88,11 @@ Nunca publique público direto, nunca poste em outra conta/plataforma além das 
    quadros. Não poste vídeo com quadro preto/congelado, buraco de silêncio ou fala errada.
 8. **Subir no Upload-Post** (perfil `default`):
    - `create_media_upload` → PUT do mp4 → `complete_media_upload` → `upload_video` com `platforms: ["tiktok","youtube"]`,
-     `scheduledDate` = agora + 15 min (fuso America/Sao_Paulo),
-     `platformOptions: { tiktokPostMode: "MEDIA_UPLOAD", youtubePrivacyStatus: "private", tiktokIsAiGenerated: true,
+     `scheduledDate` = o **próximo horário de post livre** (fuso `America/Sao_Paulo`, passe `timezone`): se agora for
+     antes das 12h00 → 12h30 de hoje; se antes das 19h00 → 19h30 de hoje; senão → 12h30 de amanhã. Antes de agendar,
+     confira com `list_scheduled` que esse horário ainda não tem vídeo deste canal; se tiver, use o horário seguinte.
+     Se o vídeo ficar pronto depois do horário (atraso), agende para daqui a 15 min e avise no resumo.
+     `platformOptions: { tiktokPostMode: "DIRECT_POST", tiktokPrivacyLevel: "PUBLIC_TO_EVERYONE", youtubePrivacyStatus: "public", tiktokIsAiGenerated: true,
      youtubeContainsSyntheticMedia: true, youtubeSelfDeclaredMadeForKids: false, youtubeDefaultLanguage: "pt-BR",
      youtubeDefaultAudioLanguage: "pt-BR" }`.
    - **Texto do post (legenda do post), padrão de engajamento:**
@@ -107,8 +111,8 @@ Nunca publique público direto, nunca poste em outra conta/plataforma além das 
 9. **Registrar e salvar**: marque a ideia `[x]`, acrescente a linha em `automacao/publicados.md` (data, episódio,
    pasta, duração, request_id, status), `git add` (código, roteiro, lines.tsv; nada de `.wav`/`out/`), commit e
    `git push origin main`.
-10. **Avisar o dono** com uma notificação curta: tema do dia, duração, e que o vídeo está no rascunho do TikTok e
-    privado no YouTube esperando ele aprovar.
+10. **Avisar o dono** com uma notificação curta: tema, duração e o horário em que o post vai ao ar (12h30 ou 19h30),
+    público no TikTok e no YouTube.
 
 Se algo travar de vez (crédito da Fish Audio, Upload-Post fora, render quebrando), não invente: registre em
 `automacao/publicados.md` com status `falhou: motivo`, faça push e avise o dono.
