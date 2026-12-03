@@ -122,3 +122,19 @@ Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses d
 
 Se algo travar de vez (crédito da Fish Audio, Upload-Post fora, render quebrando), não invente: registre em
 `automacao/publicados.md` com status `falhou: motivo`, faça push e avise o dono.
+
+## Reels da Bergvann (quando a tarefa agendada pedir "faça o reel da Bergvann de hoje")
+
+O dono autorizou (03/12): **1 reel por dia, público, no Instagram @bergvann_**, às **18h00** de Brasília (18h30 se
+já houver post da Bergvann às 18h00 naquele dia). A rotina roda às 22h37 e agenda para as 18h00 do dia seguinte.
+Só Instagram nesses reels; nunca TikTok/YouTube nem outra conta.
+
+- Tema: primeiro `[ ]` de `automacao/bergvann/ideias.md` que não esteja em `automacao/bergvann/publicados.md`.
+- Regras de conteúdo, estrutura, visual e legenda do post: `automacao/bergvann/roteiros.md`.
+- Produção: os mesmos passos 1, 3–7 da rotina diária acima (mesmo modelo 2D, mesmas vozes, legenda palavra a
+  palavra, QA), com pasta `episodios/bergvann-<slug>/` e composição `Bergvann<Slug>`.
+- Fecho obrigatório na voz do narrador: "Consulte sempre o rótulo, a bula e um engenheiro agrônomo."
+- Post: `upload_video` com `platforms: ["instagram"]`, `instagramMediaType: "REELS"`, `instagramShareToFeed: true`,
+  `timezone: "America/Sao_Paulo"`; acompanhe com `get_status`.
+- Registro: marque `[x]` em `automacao/bergvann/ideias.md`, linha em `automacao/bergvann/publicados.md`, commit e
+  push na `main`, e avise o dono (tema, duração, horário).
