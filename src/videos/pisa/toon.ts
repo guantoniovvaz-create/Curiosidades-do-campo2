@@ -227,7 +227,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick";
+  | "pained" | "smile" | "smile_closed" | "lick" | "angry" | "angry_talk" | "talk" | "talk_wide" | "smile_talk" | "happy_talk" | "nervous_talk";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -246,6 +246,15 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   smile: { eye: ["dot", "dot"], brow: [0, -1], mouth: "smirk" },
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
+  // fala (alternadas com a boca fechada pelas sílabas): bravo, normal, sorrindo
+  angry: { eye: ["lid", "lid"], brow: [6, -3], mouth: "frown" },
+  angry_talk: { eye: ["lid", "lid"], brow: [6, -3], mouth: "teeth" },
+  talk: { eye: ["dot", "dot"], brow: [-1, -1], mouth: "o" },
+  talk_wide: { eye: ["dot", "dot"], brow: [-2, -2], mouth: "O" },
+  smile_talk: { eye: ["dot", "dot"], brow: [-1, -2], mouth: "grin" },
+  // fala com os MESMOS olhos da expressão de base (só a boca mexe; olho trocando a cada sílaba parece piscar)
+  happy_talk: { eye: ["happy", "happy"], brow: [-3, -3], mouth: "O" },
+  nervous_talk: { eye: ["small", "small"], brow: [-3, 2], mouth: "o" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -404,6 +413,15 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
         p.ell(px, py, 32 * u, 0.06 * HH, shade(col, 0.8), ow, 0, 180, deg);
       }
     }
+  } else if (o.hat === "straw") {
+    // chapéu de palha: copa baixa e aba larga, cor de palha com fita escura
+    const col = o.cap ?? "#e9cf86", yb = crown + 0.2 * HH, ht = 0.42 * HH, wb = 0.34 * W, wt = 0.27 * W;
+    const body = R([...sag(yb, wb).reverse(), [cx - wt, yb - ht], [cx - wt * 0.6, yb - ht - 0.05 * HH], [cx + wt * 0.6, yb - ht - 0.05 * HH], [cx + wt, yb - ht]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wt, 0.4);
+    p.clip(body, () => p.band(R([[cx - wt - 6 * u, yb - 0.1 * HH], [cx + wt + 6 * u, yb - 0.1 * HH]]), "#3a2a20", 0.12 * HH, 0.8 * u));
+    p.poly(body, null, ow);
+    const [bx, by] = R([[cx, yb + 1 * u]])[0];
+    p.ell(bx, by, 0.66 * W, 0.075 * HH, shade(col, 0.95), ow, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "tophat") {
     const yb = crown + 0.22 * HH, ht = 0.8 * HH, wb = 0.31 * W, wt = 0.33 * W, col = "#2e2a36";
     const body = R([...sag(yb, wb).reverse(), [cx - wt, yb - ht], [cx + wt, yb - ht]]);

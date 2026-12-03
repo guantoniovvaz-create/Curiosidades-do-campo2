@@ -1,14 +1,35 @@
 # Curiosidades do campo — shorts 3D do Seu Zé e do Doutor Gustavo
 
-Projeto Remotion + three.js que faz shorts verticais (1080x1920, 30 fps, ~55–70 s) no estilo da skill
-`desenho-animado` (está em `.claude/skills/desenho-animado`, use o estilo **3D**). O episódio de referência, com tudo
-que já foi acertado com o dono do canal, é `src/videos/formigas/` + `audio/` + `SCRIPT.md`.
+Projeto Remotion + three.js que faz shorts verticais (1080x1920, 30 fps, ~28–60 s) no **modelo 2D aprovado pelo dono**:
+bonecos 2D chapados (cartões virados para a câmera) dentro de um mundo 3D muito detalhado, câmera sempre andando,
+closes grandes de rosto, narração rápida e **legenda palavra a palavra** (é a "dublagem" em português).
+Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-animado`.
+
+**Episódio-modelo:** `src/videos/vaca2d/` ("Por que a vaca rumina", composição `Vaca2D`) + `audio_vaca/`.
+Outro exemplo: `src/videos/campo2d/` (formigas, composição `Campo2D`) + `audio2d/`. O episódio 01 em 3D
+(`src/videos/formigas/Formigas.tsx`) é antigo e só serve de referência histórica.
+
+### Kit do mundo (reaproveite em todo episódio)
+- `src/videos/formigas/props.ts`: casa de tábuas com varanda, celeiro, paiol, cerca de estacas, telha colonial,
+  fardos, latões, baldes, lampião, sela, poço, carrinho, caixotes, barris, torrões.
+- `src/videos/formigas/detail.ts`: árvores detalhadas (galhos, folhas pintadas, ipê florido), flores/mato/samambaia/
+  folhas secas/gravetos/pedrinhas (`groundDetail`), madeira com veios (`grainTex`), milho, couve, cenoura.
+- `src/videos/formigas/landscape.ts`: horizonte em camadas (lavouras, mata, morros, fazendas vizinhas, estrada,
+  postes, serras, passarinhos). Nunca deixe o fundo vazio.
+- `src/videos/formigas/animals.ts`: bichos 2D animados (galinha, pintinho, cachorro caramelo, gato, bem-te-vi,
+  borboleta) — `new Zoo(parent, [...])` e `zoo.update(t, cam, tint)` todo quadro; ponha-os dentro do enquadramento.
+- `src/videos/formigas/realism.ts`: sombras suaves (`softShadows(gl)`), luz de preenchimento, sombra de contato
+  (`ao`), musgo, sujeira no telhado, feixes de luz com poeira, bebedouro com água, poças.
+- `src/videos/pisa/toon.ts`: desenho dos bonecos (Zé: chapéu `straw`; Gustavo: boné `cap`). Para falar, alterne a
+  expressão de base com a de fala que tem os MESMOS olhos (`smile`/`smile_talk`, `nervous`/`nervous_talk`,
+  `angry`/`angry_talk`, `grin`/`happy_talk`) — olho trocando a cada sílaba parece piscar.
+- Bicho principal do episódio: desenhe em 2D no mesmo traço (ver `src/videos/vaca2d/cow.ts`, com versão "raio-X").
 
 ## Personagens
 - **Seu Zé**: dono da fazenda, chapéu de palha, bigode, camisa laranja, jeito caipira. É quem encontra o problema ou
   o mistério e fica bravo/assustado/curioso.
 - **Doutor Gustavo**: engenheiro agrônomo de 30–45 anos que ajuda o Seu Zé na fazenda. Boné verde, polo cáqui, sem
-  bigode e sem óculos (`this.ger` em `scene.ts`). Explica com calma e conta curiosidades do mundo agrícola. O narrador
+  bigode e sem óculos (outfit `GUS` em `Campo2D.tsx`/`Vaca2D.tsx`). Explica com calma e conta curiosidades do mundo agrícola. O narrador
   e o Zé o chamam de "Doutor Gustavo". (O episódio 01 ainda foi feito com o antigo "Sr. Geraldo", que saiu do canal.)
 
 ## Rotina diária automática (quando a tarefa agendada pedir "faça o episódio de hoje")
@@ -25,7 +46,8 @@ Nunca publique público direto, nunca poste em outra conta/plataforma além das 
 2. **Escolher a ideia**: a primeira `[ ]` de `automacao/ideias.md` que não esteja em `automacao/publicados.md`.
    Pesquise o fato em fonte confiável (artigo científico, Embrapa, universidade, livro de referência). Se não
    confirmar, marque a ideia com `[descartada: motivo]` e pegue a próxima. Pode acrescentar ideias novas no fim.
-3. **Roteiro** (português do Brasil, ~18–21 falas, 55–70 s de fala):
+3. **Roteiro** (português do Brasil, ~9–14 falas curtas, ~28–40 s, ~3,4 palavras/s, pausas < 0,3 s; gancho com o fato
+   absurdo na 1ª frase, "Veja só:" antes da explicação):
    - Mesmo formato do episódio 01: N narra a situação → Seu Zé encontra o problema e fica bravo/assustado → corre até
      o Doutor Gustavo → Gustavo explica com calma, passo a passo, com 1–2 frases "uau" → Zé fica pensativo →
      pergunta pros comentários → "Siga para mais curiosidades do campo."
@@ -34,11 +56,16 @@ Nunca publique público direto, nunca poste em outra conta/plataforma além das 
 4. **Vozes** (Fish Audio, `audio/gen.py` / `audio/asr.py` / `audio/assemble.py`; credencial já injetada pelo proxy):
    - N narrador `0ba1afd27db44eb2b4cb27fd331b93aa`, Z Seu Zé (caipira) `bafaf0466e80493f90b67c45ce8bbafc`,
      G Doutor Gustavo (calma e profissional, escolhida pelo dono) `d0a1020822f64d07905bd4f4cb37fba9`. Não troque as vozes.
-   - Velocidade: atempo 1.1 em todas, resample 48 kHz mono; cada fala normalizada a -18 LUFS.
+   - Use `audio_vaca/gen.py` + `assemble.py` como modelo: atempo 1.18 (N) e 1.12 (Z, G), resample 48 kHz mono,
+     cada fala a -18 LUFS, pausas de 0,10–0,18 s. Gere `captions.json` com as palavras do ROTEIRO nos tempos da
+     transcrição (ver o passo no histórico de `audio_vaca`).
    - Confira a transcrição de cada fala contra o roteiro; regenere a fala que sair errada.
    - Episódio novo começa sem warp: não use `audio/warp.json`/`newToOld` (foi só um remendo do episódio 01); a linha do tempo da animação é a da voz.
-5. **Animação**: copie `src/videos/formigas` para `src/videos/<slug>` e adapte (mesmos bonecos `Char` do Zé e do
-   Doutor Gustavo, mesma fazenda; crie os cenários/bichos do tema). Registre a composição em `src/Root.tsx`.
+5. **Animação (modelo 2D)**: copie `src/videos/vaca2d` para `src/videos/<slug>` e adapte: cenário novo do tema
+   montado com o kit do mundo (sempre detalhado, com horizonte, bichos e luz de realismo), bonecos 2D do Zé e do
+   Gustavo, bicho/objeto do tema desenhado em 2D, câmera contínua (`glide`) com closes grandes, flash só nas trocas
+   de lugar, legenda palavra a palavra (Nunito Black, `public/fonts`). Registre a composição em `src/Root.tsx` e
+   acrescente a pasta em `tsconfig.json`.
    Regras que o dono pediu e que valem para todo episódio:
    - Close de bicho pequeno: foco cravado no bicho (veja `antSubject`/`focusAt`) e desfoque baixo (`blurAt` 2–6).
    - Rosto nunca recebe sombra do chapéu/cabelo (`head.receiveShadow = false`); chapéu assentado na cabeça, cabelo em
@@ -48,7 +75,7 @@ Nunca publique público direto, nunca poste em outra conta/plataforma além das 
    - Cenários no padrão aprovado: grama com manchas (`grassTex2`), nuvens, serra ao longe, campo de capim e flores
      (`meadow`, sempre deixando livres os caminhos dos personagens e dos bichos e a frente das câmeras), moitas, árvores
      cheias; subsolo com raízes e pedras. Confira em quadros de teste que nada tampa o assunto do plano.
-   - Sem legendas nem texto desenhado; rostos de 3/4 para a câmera; nada de copiar personagem de outra obra.
+   - Legenda só a da dublagem (palavra a palavra); nenhum outro texto desenhado; nada de copiar personagem de outra obra.
    - Revise com quadros de teste (`scripts/bridge-stills.mjs`, GL=swangle) antes do render completo.
 6. **Som**: adapte `audio/build.py` (trilha de baião original + efeitos sintetizados; música -26 LUFS com duck de
    -13 dB sob a fala, efeitos -30 LUFS, mix final -14,5 LUFS e teto -1 dBFS).
