@@ -2,8 +2,9 @@
 
 Como usar: a rotina pega o primeiro tema `[ ]` da seção PRIORIDADE de `ideias.md`, confere o fato em fonte confiável
 (artigo científico, Embrapa, universidade, museu) e escreve o roteiro final a partir desta base, no ritmo do modelo 2D:
-~9–14 falas curtas, ~28–40 s, gancho na 1ª frase, "Veja só:" antes da explicação, virada no fim, pergunta pros
-comentários e "Siga para mais curiosidades do campo." Se o fato não se confirmar, ajuste ou descarte — nunca invente.
+16–24 falas curtas, **45 s a 1min10**, gancho na 1ª frase, diálogo com humor, "Veja só:" antes da explicação em 3
+passos, **"E tem mais:" com uma 2ª curiosidade verdadeira do mesmo tema** (pesquise e confira), virada no fim, pergunta
+pros comentários e "Siga para mais curiosidades do campo." Se o fato não se confirmar, ajuste ou descarte — nunca invente.
 
 N = narrador · Z = Seu Zé · G = Doutor Gustavo
 

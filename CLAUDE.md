@@ -1,6 +1,6 @@
 # Curiosidades do campo — shorts 3D do Seu Zé e do Doutor Gustavo
 
-Projeto Remotion + three.js que faz shorts verticais (1080x1920, 30 fps, ~28–60 s) no **modelo 2D aprovado pelo dono**:
+Projeto Remotion + three.js que faz shorts verticais (1080x1920, 30 fps, **45 s a 1min10**) no **modelo 2D aprovado pelo dono**:
 bonecos 2D chapados (cartões virados para a câmera) dentro de um mundo 3D muito detalhado, câmera sempre andando,
 closes grandes de rosto, narração rápida e **legenda palavra a palavra** (é a "dublagem" em português).
 Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-animado`.
@@ -49,8 +49,14 @@ Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses d
    (gancho, história do Zé e do Gustavo, cenário e o fato a conferir).
    Pesquise o fato em fonte confiável (artigo científico, Embrapa, universidade, livro de referência). Se não
    confirmar, marque a ideia com `[descartada: motivo]` e pegue a próxima. Pode acrescentar ideias novas no fim.
-3. **Roteiro** (português do Brasil, ~9–14 falas curtas, ~28–40 s, ~3,4 palavras/s, pausas < 0,3 s; gancho com o fato
-   absurdo na 1ª frase, "Veja só:" antes da explicação):
+3. **Roteiro — duração-alvo 45 s a 1min10** (pedido do dono): português do Brasil, ~3,4 palavras/s → **150 a 230
+   palavras em 16 a 24 falas curtas**, pausas < 0,3 s. Se a voz montada ficar fora de 45–70 s, corte ou acrescente
+   falas e gere de novo. Estrutura em batidas (cada uma com imagem nova para a câmera nunca parar):
+   1. **Gancho** (0–3 s): o fato absurdo numa frase. 2. **Situação**: o Zé encontra o problema e reage.
+   3. **Diálogo**: o Zé leva ao Doutor Gustavo (2–3 trocas rápidas, com humor). 4. **"Veja só:"** explicação em 3
+   passos visuais (raio-X/corte/zoom no bicho). 5. **"E tem mais:"** uma segunda curiosidade verdadeira ligada ao tema
+   (número ou comparação do dia a dia). 6. **Virada/piada** do Zé. 7. **Pergunta pros comentários** + "Siga para
+   mais curiosidades do campo." Use o roteiro-base de `automacao/roteiros.md` e expanda com o passo 5.
    - Mesmo formato do episódio 01: N narra a situação → Seu Zé encontra o problema e fica bravo/assustado → corre até
      o Doutor Gustavo → Gustavo explica com calma, passo a passo, com 1–2 frases "uau" → Zé fica pensativo →
      pergunta pros comentários → "Siga para mais curiosidades do campo."
