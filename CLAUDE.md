@@ -91,8 +91,18 @@ Nunca publique público direto, nunca poste em outra conta/plataforma além das 
      `platformOptions: { tiktokPostMode: "MEDIA_UPLOAD", youtubePrivacyStatus: "private", tiktokIsAiGenerated: true,
      youtubeContainsSyntheticMedia: true, youtubeSelfDeclaredMadeForKids: false, youtubeDefaultLanguage: "pt-BR",
      youtubeDefaultAudioLanguage: "pt-BR" }`.
-   - Título curto com gancho + `#shorts`; descrição com 2–3 linhas do fato, a fonte principal e 4–6 hashtags
-     (#curiosidades #campo #roça #natureza ...). TikTok: `platformOptions.tiktokTitle`/`tiktokDescription`.
+   - **Texto do post (legenda do post), padrão de engajamento:**
+     - Linha 1 = gancho curto com emoji do bicho/tema (ex.: "A galinha é parente de dinossauro? 🐔🦖").
+     - Linha 2 = o fato em 1 frase + "Seu Zé e o Doutor Gustavo são personagens; a ciência é de verdade."
+     - Linha 3 = pergunta que puxa comentário ("Você sabia? Comenta 👇" / "Já viu isso na roça? Conta aqui 👇").
+     - YouTube: título ≤ 70 caracteres com gancho e `#shorts`; descrição com as 3 linhas + "Fonte: ..." + hashtags.
+       Só as 3 primeiras hashtags aparecem em cima do título: use #shorts + 2 do tema. `youtubeTags` com 10–15 termos
+       (tema, bicho, roça, fazenda, agro, curiosidades, você sabia, ciência, desenho animado).
+     - TikTok: `tiktokTitle` = linhas 1–3 + 5 a 7 hashtags, nesta ordem: 2 do tema (ex.: #galinha #dinossauro),
+       3 do nicho (#curiosidades #vocesabia #roça ou #fazenda ou #agro), 1–2 amplas (#ciencia #animais ou #natureza)
+       e #aprendanotiktok. Sem #fyp/#viral (não ajudam). Use 1 `firstComment` com uma pergunta extra para puxar conversa.
+   - Antes de subir, confira no vídeo final que a **legenda palavra a palavra** (dublagem) aparece do começo ao fim,
+     sem palavra faltando nem atrasada.
    - Acompanhe com `get_status` até concluir. Se falhar, registre o erro; não repita o upload em loop.
 9. **Registrar e salvar**: marque a ideia `[x]`, acrescente a linha em `automacao/publicados.md` (data, episódio,
    pasta, duração, request_id, status), `git add` (código, roteiro, lines.tsv; nada de `.wav`/`out/`), commit e
