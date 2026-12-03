@@ -7,15 +7,31 @@ Cada ideia abaixo é só o ponto de partida: a rotina CONFERE o fato em fonte co
 livro de referência) antes de escrever o roteiro, e descarta a ideia se não achar fonte. Marque [x] quando publicar.
 A rotina pode acrescentar ideias novas no fim (sempre do mesmo universo: roça, bichos, plantas, clima, comida do campo).
 
+## PRIORIDADE — temas com mais chance de viralizar (pesquisa de 03/12; faça nesta ordem)
+Roteiro-base de cada um em `automacao/roteiros.md` (gancho, história do Zé e do Gustavo, cenário, fato a conferir).
+
+- [ ] V01 A galinha do Seu Zé é parente dos dinossauros (aves descendem dos terópodes — mas não do T-rex)
+- [ ] V02 O galo não fica surdo com o próprio canto (o ouvido se fecha em parte quando ele canta)
+- [ ] V03 A galinha que viveu 18 meses sem cabeça (o caso real do Mike, EUA, anos 1940)
+- [ ] V04 Mel não estraga nunca (mel comestível achado em tumbas antigas)
+- [ ] V05 Vaca tem melhor amiga (fica menos estressada perto da companheira preferida)
+- [ ] V06 Cavalo não consegue vomitar (válvula no estômago só deixa passar num sentido)
+- [ ] V07 Por que a cabra tem pupila retangular (visão panorâmica para fugir de predador)
+- [ ] V08 Porco não é sujo: ele não sua e usa a lama para se refrescar
+- [ ] V09 Minhoca cortada ao meio não vira duas
+- [ ] V10 A formiga zumbi: o fungo que controla a formiga
+- [ ] V11 Ovo branco ou marrom: a cor vem da raça da galinha, não do valor nutritivo
+- [ ] V12 A vaca não tem os dentes da frente de cima (tem uma almofada dura no lugar)
+
+## Lista geral
 - [x] Saúvas não comem as folhas: elas cultivam fungo (episódio 01, já feito)
-- [ ] Por que a vaca rumina: os 4 compartimentos do estômago e os micróbios que digerem o capim
-- [ ] O galo canta antes do sol nascer por causa do relógio biológico, não porque vê a luz
+- [x] Por que a vaca rumina: os 4 compartimentos do estômago e os micróbios que digerem o capim (postado 02/12)
+- [x] O galo canta antes do sol nascer por causa do relógio biológico, não porque vê a luz (postado 02/12)
 - [ ] Minhocas: aram e adubam a terra; cada uma passa toneladas de solo pelo corpo ao longo dos anos
 - [ ] Feijão e soja "fabricam" adubo: bactérias nas raízes (rizóbios) tiram nitrogênio do ar
 - [ ] As abelhas dançam para contar às outras onde estão as flores (dança do requebrado)
 - [ ] O cupinzeiro tem "ar-condicionado": túneis que ventilam e controlam a temperatura
 - [ ] Vagalume: a luz fria é uma reação química (luciferina + luciferase) e serve para namorar
-- [ ] Porco não sua: rola na lama para se refrescar e se proteger do sol
 - [ ] Galinha não precisa de galo para botar ovo (só para o ovo virar pintinho)
 - [ ] O joão-de-barro constrói a casa com barro e palha, com a porta protegida do vento e da chuva
 - [ ] Girassol jovem acompanha o sol durante o dia; o adulto fica virado para o leste

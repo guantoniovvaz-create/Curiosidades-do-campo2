@@ -44,6 +44,8 @@ Nunca publique público direto, nunca poste em outra conta/plataforma além das 
      `/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`,
      e `export REMOTION_TMP=$PWD/.rtmp TMPDIR=$PWD/.rtmp` (crie a pasta).
 2. **Escolher a ideia**: a primeira `[ ]` de `automacao/ideias.md` que não esteja em `automacao/publicados.md`.
+   Comece pela seção PRIORIDADE (temas virais V01–V12) e use o roteiro-base do tema em `automacao/roteiros.md`
+   (gancho, história do Zé e do Gustavo, cenário e o fato a conferir).
    Pesquise o fato em fonte confiável (artigo científico, Embrapa, universidade, livro de referência). Se não
    confirmar, marque a ideia com `[descartada: motivo]` e pegue a próxima. Pode acrescentar ideias novas no fim.
 3. **Roteiro** (português do Brasil, ~9–14 falas curtas, ~28–40 s, ~3,4 palavras/s, pausas < 0,3 s; gancho com o fato
