@@ -34,3 +34,18 @@ Material de estudo apenas: não copiar roteiro, bonecos nem cenas, não citar o 
 - `src/videos/campo2d/` (composição `Campo2D`, 28,9 s): Zé e Gustavo desenhados com `src/videos/pisa/toon.ts`
   (chapéu de palha novo `straw`, bocas de fala `angry_talk`/`talk`/`smile_talk`), dentro da fazenda 3D (FarmWorld),
   câmera contínua com flashes só nas trocas de lugar, legenda palavra a palavra. Voz: `audio2d/` (N 1,18x, Z/G 1,12x).
+
+
+## Formato história (aprovado em 04/12/2026 — episódio-modelo `src/videos/palha2d`)
+Aprendido com shorts animados virais de curiosidade (sem copiar personagens nem roteiros):
+- **Narrador conta a história** (~3,7 palavras/s) e cita as falas dos personagens; Zé e Gustavo só têm 1–3 falas
+  próprias curtas. A curiosidade vira **o motivo** de alguém fazer algo que parece errado.
+- **7–10 lugares** e **roteiro de cores**: tarde dourada → céu fechando → noite de tempestade (relâmpago, chuva,
+  lampião na varanda) → manhã azulada → corte de "laboratório". Presets `LIGHTS` + `mixLight()` em `palha2d/world.ts`.
+- **Figurantes** (vizinhos na cerca, criança) e **emotes** sobre os bonecos (riso, suor, raiva, fumaça, brilho,
+  susto) — classe `Card` com planos de emote em `Palha2D.tsx`. Pele roxa de raiva/susto no vilão da piada.
+- **"Veja só:" com corte opaco** (blocos de terra flutuando, gota caindo, respingo, enxurrada) + comparação do dia a
+  dia ("bate igual martelinho").
+- **VFX no clímax**: chuva instanciada, clarão branco/azulado (`FLASH_T`, `STRIKES`), respingos, palha voando.
+- **Termina na virada/piada**, sem pedir para seguir: o vídeo dá loop. O "siga" e a pergunta vão no texto do post e
+  no primeiro comentário.

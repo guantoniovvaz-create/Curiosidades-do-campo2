@@ -2,7 +2,7 @@
 // Acabamento igual ao do episódio 01: contorno -> lente -> bloom -> tone map NEUTRAL -> cor. Legenda palavra a palavra.
 import React, { useEffect, useMemo } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { BlendFunction, BloomEffect, EffectComposer, EffectPass, RenderPass, ToneMappingEffect, ToneMappingMode } from "postprocessing";
@@ -158,7 +158,8 @@ export const Vaca2D: React.FC = () => {
         <Inner />
       </ThreeCanvas>
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
-      <Caption t={t} />
+      {/* capa (thumbnail): renderize com --props='{"thumb":true}' para sair sem legenda */}
+      {!(getInputProps() as { thumb?: boolean }).thumb && <Caption t={t} />}
     </AbsoluteFill>
   );
 };

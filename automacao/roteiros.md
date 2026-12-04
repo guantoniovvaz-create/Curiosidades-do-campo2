@@ -1,5 +1,9 @@
 # Roteiros-base — temas virais (V01–V12)
 
+> **Formato (04/12/2026):** estes roteiros-base viram HISTÓRIA contada pelo narrador — alguém faz algo que
+> parece errado, outro ri/duvida, troca de luz/tempo, resultado, "Veja só:" do Doutor Gustavo e fim na piada,
+> sem "siga" na voz. Modelo: `episodios/02-palhada/SCRIPT.md` e `CLAUDE.md` passo 3.
+
 Como usar: a rotina pega o primeiro tema `[ ]` da seção PRIORIDADE de `ideias.md`, confere o fato em fonte confiável
 (artigo científico, Embrapa, universidade, museu) e escreve o roteiro final a partir desta base, no ritmo do modelo 2D:
 16–24 falas curtas, **45 s a 1min10**, gancho na 1ª frase, diálogo com humor, "Veja só:" antes da explicação em 3

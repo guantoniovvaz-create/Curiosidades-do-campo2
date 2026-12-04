@@ -5,8 +5,11 @@ bonecos 2D chapados (cartões virados para a câmera) dentro de um mundo 3D muit
 closes grandes de rosto, narração rápida e **legenda palavra a palavra** (é a "dublagem" em português).
 Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-animado`.
 
-**Episódio-modelo:** `src/videos/vaca2d/` ("Por que a vaca rumina", composição `Vaca2D`) + `audio_vaca/`.
-Outro exemplo: `src/videos/campo2d/` (formigas, composição `Campo2D`) + `audio2d/`. O episódio 01 em 3D
+**Episódio-modelo (formato história, aprovado em 04/12/2026):** `src/videos/palha2d/` ("Por que o Seu Zé deixa a
+palha no chão", composição `Palha2D`) + `audio_palha/` + `episodios/02-palhada/` — narrador conta uma história,
+vários lugares, troca de luz (dia → tempestade à noite → manhã), figurantes, emotes, corte opaco no "Veja só:" e fim
+na piada. Regras do formato: seção "Formato história" de `ESTILO_2D.md`.
+Modelo anterior (Zé-pergunta/Gustavo-explica): `src/videos/vaca2d/` (`Vaca2D`) + `audio_vaca/`. Outro exemplo: `src/videos/campo2d/` (formigas, composição `Campo2D`) + `audio2d/`. O episódio 01 em 3D
 (`src/videos/formigas/Formigas.tsx`) é antigo e só serve de referência histórica.
 
 ### Kit do mundo (reaproveite em todo episódio)
@@ -51,15 +54,17 @@ Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses d
    confirmar, marque a ideia com `[descartada: motivo]` e pegue a próxima. Pode acrescentar ideias novas no fim.
 3. **Roteiro — duração-alvo 45 s a 1min10** (pedido do dono): português do Brasil, ~3,4 palavras/s → **150 a 230
    palavras em 16 a 24 falas curtas**, pausas < 0,3 s. Se a voz montada ficar fora de 45–70 s, corte ou acrescente
-   falas e gere de novo. Estrutura em batidas (cada uma com imagem nova para a câmera nunca parar):
-   1. **Gancho** (0–3 s): o fato absurdo numa frase. 2. **Situação**: o Zé encontra o problema e reage.
-   3. **Diálogo**: o Zé leva ao Doutor Gustavo (2–3 trocas rápidas, com humor). 4. **"Veja só:"** explicação em 3
-   passos visuais (raio-X/corte/zoom no bicho). 5. **"E tem mais:"** uma segunda curiosidade verdadeira ligada ao tema
-   (número ou comparação do dia a dia). 6. **Virada/piada** do Zé. 7. **Pergunta pros comentários** + "Siga para
-   mais curiosidades do campo." Use o roteiro-base de `automacao/roteiros.md` e expanda com o passo 5.
-   - Mesmo formato do episódio 01: N narra a situação → Seu Zé encontra o problema e fica bravo/assustado → corre até
-     o Doutor Gustavo → Gustavo explica com calma, passo a passo, com 1–2 frases "uau" → Zé fica pensativo →
-     pergunta pros comentários → "Siga para mais curiosidades do campo."
+   falas e gere de novo. **Formato história** (aprovado pelo dono em 04/12/2026; modelo `episodios/02-palhada`):
+   o narrador conta a história e cita as falas dos outros; Zé e Gustavo têm só 1–3 falas próprias curtas. A
+   curiosidade vira **o motivo** de alguém fazer algo que parece errado (ou de um bicho/planta agir de um jeito
+   estranho). Batidas (cada uma num lugar/luz diferente, para a câmera nunca parar):
+   1. **Gancho** (0–4 s): o Zé (ou o bicho) faz algo que parece errado/absurdo.
+   2. **Alguém duvida/ri** (vizinho, figurantes, emotes). 3. **O "jeito certo"** de quem duvida.
+   4. **Tensão + troca de luz** (chuva, noite, seca, tempo passando; o Gustavo só diz "espera").
+   5. **Resultado** que vira o jogo. 6. **"Veja só:"** — o Doutor Gustavo explica em 3 passos visuais (corte opaco,
+   raio-X, zoom) com uma comparação do dia a dia. 7. **Virada/piada final** — o vídeo **termina na piada**, sem
+   "siga" nem pergunta na voz (o vídeo dá loop); a pergunta e o "Siga para mais curiosidades do campo." vão no
+   texto do post e no primeiro comentário. Adapte o roteiro-base de `automacao/roteiros.md` a essa estrutura.
    - Só fatos verdadeiros; nada de número inventado. Escreva `episodios/<slug>/SCRIPT.md` com fatos + fontes + falas
      e `episodios/<slug>/lines.tsv` (id, speaker N/Z/G — G = Doutor Gustavo, texto). Tags `(excited)` no máximo em 2 falas.
 4. **Vozes** (Fish Audio, `audio/gen.py` / `audio/asr.py` / `audio/assemble.py`; credencial já injetada pelo proxy):
@@ -70,7 +75,8 @@ Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses d
      transcrição (ver o passo no histórico de `audio_vaca`).
    - Confira a transcrição de cada fala contra o roteiro; regenere a fala que sair errada.
    - Episódio novo começa sem warp: não use `audio/warp.json`/`newToOld` (foi só um remendo do episódio 01); a linha do tempo da animação é a da voz.
-5. **Animação (modelo 2D)**: copie `src/videos/vaca2d` para `src/videos/<slug>` e adapte: cenário novo do tema
+5. **Animação (modelo 2D)**: copie `src/videos/palha2d` (formato história: luzes `LIGHTS`/`mixLight`, figurantes,
+   emotes, chuva/relâmpago, corte opaco) para `src/videos/<slug>` e adapte: cenário novo do tema
    montado com o kit do mundo (sempre detalhado, com horizonte, bichos e luz de realismo), bonecos 2D do Zé e do
    Gustavo, bicho/objeto do tema desenhado em 2D, câmera contínua (`glide`) com closes grandes, flash só nas trocas
    de lugar, legenda palavra a palavra (Nunito Black, `public/fonts`). Registre a composição em `src/Root.tsx` e
@@ -101,16 +107,26 @@ Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses d
      `platformOptions: { tiktokPostMode: "DIRECT_POST", tiktokPrivacyLevel: "PUBLIC_TO_EVERYONE", youtubePrivacyStatus: "public", tiktokIsAiGenerated: true,
      youtubeContainsSyntheticMedia: true, youtubeSelfDeclaredMadeForKids: false, youtubeDefaultLanguage: "pt-BR",
      youtubeDefaultAudioLanguage: "pt-BR" }`.
-   - **Texto do post (legenda do post), padrão de engajamento:**
-     - Linha 1 = gancho curto com emoji do bicho/tema (ex.: "A galinha é parente de dinossauro? 🐔🦖").
-     - Linha 2 = o fato em 1 frase + "Seu Zé e o Doutor Gustavo são personagens; a ciência é de verdade."
-     - Linha 3 = pergunta que puxa comentário ("Você sabia? Comenta 👇" / "Já viu isso na roça? Conta aqui 👇").
-     - YouTube: título ≤ 70 caracteres com gancho e `#shorts`; descrição com as 3 linhas + "Fonte: ..." + hashtags.
-       Só as 3 primeiras hashtags aparecem em cima do título: use #shorts + 2 do tema. `youtubeTags` com 10–15 termos
-       (tema, bicho, roça, fazenda, agro, curiosidades, você sabia, ciência, desenho animado).
-     - TikTok: `tiktokTitle` = linhas 1–3 + 5 a 7 hashtags, nesta ordem: 2 do tema (ex.: #galinha #dinossauro),
-       3 do nicho (#curiosidades #vocesabia #roça ou #fazenda ou #agro), 1–2 amplas (#ciencia #animais ou #natureza)
-       e #aprendanotiktok. Sem #fyp/#viral (não ajudam). Use 1 `firstComment` com uma pergunta extra para puxar conversa.
+   - **Capa (thumbnail) boa e chamativa** (pedido do dono, 04/12/2026): escolha o quadro mais expressivo (rosto
+     grande com emoção forte — susto, raiva, riso — e o resultado do tema atrás), renderize-o sem legenda com
+     `npx remotion still src/index.ts <Comp> out/thumb_raw.png --frame=<N> --props='{"thumb":true}' --gl=swangle
+     --browser-executable=<chrome>` e monte a capa com `python3 scripts/thumb.py --img out/thumb_raw.png
+     --text "LINHA 1|LINHA 2" --out out/thumb.jpg [--tag "VOCÊ SABIA?"] [--circle x,y,r]` (2 a 4 palavras em
+     MAIÚSCULAS, contorno preto, 2ª linha amarela). Olhe a capa antes de usar. Suba o jpg com `create_media_upload`
+     → PUT → `complete_media_upload` e passe o `media_url` em `youtubeThumbnailUrl` e, se a conta TikTok tiver a
+     capacidade `cover_image` em `list_users`, em `tiktokCoverImageUrl` (senão `tiktokCoverTimestamp` = ms do quadro
+     da capa). Se a plataforma recusar a capa, o post segue e você registra o aviso.
+   - **Título** (pedido do dono): **2 a 4 palavras fortes e relevantes, TODAS EM MAIÚSCULAS**, seguidas de **no
+     máximo 5 hashtags**, sendo uma delas **#shorts** (no TikTok troque #shorts por #aprendanotiktok). Ex.:
+     "PALHA SALVA A ROÇA #shorts #plantiodireto #erosao #agro #curiosidades". Sem #fyp/#viral.
+   - **Descrição**: começa com **uma frase curta apresentando o conteúdo do vídeo**; depois **5 a 6 palavras-chave
+     relevantes** (separadas por vírgula); depois "Seu Zé e o Doutor Gustavo são personagens; a ciência é de verdade."
+     e "Fonte: ...". Ex.: "Por que deixar a palha no chão segura a terra na chuva forte. Palavras-chave: palhada,
+     plantio direto, erosão do solo, chuva, conservação do solo, roça." No TikTok, `tiktokTitle` = título +
+     descrição (as mesmas no máximo 5 hashtags).
+   - **Tags** (`youtubeTags`): 10–15 termos do tema do vídeo primeiro (ex.: palhada, plantio direto, erosão, chuva
+     forte, solo), depois os do nicho (roça, fazenda, agro, curiosidades, você sabia, ciência, desenho animado).
+   - **Primeiro comentário** (`firstComment`): a pergunta que puxa conversa + "Siga para mais curiosidades do campo."
    - Antes de subir, confira no vídeo final que a **legenda palavra a palavra** (dublagem) aparece do começo ao fim,
      sem palavra faltando nem atrasada.
    - Acompanhe com `get_status` até concluir. Se falhar, registre o erro; não repita o upload em loop.
@@ -131,6 +147,9 @@ Só Instagram nesses reels; nunca TikTok/YouTube nem outra conta.
 
 - Tema: primeiro `[ ]` de `automacao/bergvann/ideias.md` que não esteja em `automacao/bergvann/publicados.md`.
 - Regras de conteúdo, estrutura, visual e legenda do post: `automacao/bergvann/roteiros.md`.
+- Capa, título, descrição e tags: mesmas regras do passo 8 da rotina diária (capa com `scripts/thumb.py` em
+  `instagramCoverUrl`; título de 2–4 palavras em MAIÚSCULAS com no máximo 5 hashtags — no Instagram sem #shorts;
+  descrição com frase curta + 5–6 palavras-chave).
 - Produção: os mesmos passos 1, 3–7 da rotina diária acima (mesmo modelo 2D, mesmas vozes, legenda palavra a
   palavra, QA), com pasta `episodios/bergvann-<slug>/` e composição `Bergvann<Slug>`.
 - Fecho obrigatório na voz do narrador: "Consulte sempre o rótulo, a bula e um engenheiro agrônomo."

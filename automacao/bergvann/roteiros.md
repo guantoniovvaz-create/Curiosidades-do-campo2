@@ -31,13 +31,16 @@ Bergvann já publica (fósforo, salinidade, enraizamento, bioinsumos).
   instagramShareToFeed: true }`, `scheduledDate` = **18h00 de hoje se ainda faltar > 1 h, senão 18h00 de amanhã**
   (`timezone: "America/Sao_Paulo"`). Antes, `list_scheduled`: se já houver um post da Bergvann às 18h00 nesse dia,
   use **18h30**.
-- Legenda (caption), no tom da Bergvann:
-  - Linha 1: gancho com emoji (🌱🌽🍅🧪).
-  - 2–4 linhas curtas explicando o problema e a solução.
+- Capa (thumbnail) chamativa: quadro mais expressivo sem legenda + `scripts/thumb.py` (2 a 4 palavras em
+  MAIÚSCULAS), subida com `create_media_upload` e passada em `instagramCoverUrl` (ver passo 8 do `CLAUDE.md`).
+- Legenda (caption), no tom da Bergvann (regras do dono de 04/12/2026):
+  - Linha 1 = **título: 2 a 4 palavras fortes em MAIÚSCULAS** (ex.: "FÓSFORO PRESO NO SOLO").
+  - Frase curta apresentando o conteúdo do vídeo + 1–3 linhas curtas com o problema e a solução.
+  - **5 a 6 palavras-chave** relevantes (ex.: "fósforo, solo ácido, adubação, milho, raiz, bioinsumos").
   - "Seu Zé e o Doutor Gustavo são personagens; a agronomia é de verdade."
   - "⚠️ Consulte sempre o rótulo, a bula e um engenheiro agrônomo."
   - Pergunta para comentário ("Já viu isso na sua lavoura? Conta aqui 👇").
-  - Hashtags: #agro #agricultura #agronomia #lavoura #bioinsumos #Bergvann #solucoesemagricultura + 2–3 do tema.
+  - **No máximo 5 hashtags**: #Bergvann #agro #agronomia + 2 do tema (no Instagram não use #shorts).
 
 ## Roteiros-base
 - **B01 Fósforo preso:** Zé jogou adubo e o milho está com folha arroxeada. G: em solo ácido e argiloso o fósforo
