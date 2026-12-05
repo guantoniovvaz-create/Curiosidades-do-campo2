@@ -95,16 +95,22 @@ def tag(img, text):
     return Image.alpha_composite(img, lay)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--img", required=True)
-    ap.add_argument("--text", required=True, help="linhas separadas por |, 2 a 4 palavras no total")
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--circle", help="x,y,r do detalhe a destacar (coordenadas da capa 1080x1920)")
-    ap.add_argument("--tag", help="selo pequeno acima do texto, ex.: VOCÊ SABIA?")
-    a = ap.parse_args()
+def brand(img, text):
+    """marca fixa do canal no rodapé (mesmo lugar em toda capa: o perfil vira coleção)"""
+    f = ImageFont.truetype(FONT, 46)
+    bb = f.getbbox(text)
+    w, h = bb[2] - bb[0] + 56, bb[3] - bb[1] + 34
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    x, y = 48, int(H * 0.80)
+    d.rounded_rectangle((x + 6, y + 8, x + w + 6, y + h + 8), radius=h // 2, fill=(0, 0, 0, 120))
+    d.rounded_rectangle((x, y, x + w, y + h), radius=h // 2, fill="#1d6b3a", outline="#111111", width=6)
+    d.text((x + 28 - bb[0], y + 17 - bb[1]), text, font=f, fill="#ffffff")
+    return Image.alpha_composite(img, lay)
 
-    img = cover(Image.open(a.img).convert("RGB"))
+
+def photo_look(img):
+    """quadro do vídeo: mais cor e contraste, vinheta e faixa escura no alto atrás do texto"""
     img = ImageEnhance.Color(img).enhance(1.32)
     img = ImageEnhance.Contrast(img).enhance(1.12)
     img = img.filter(ImageFilter.UnsharpMask(radius=3, percent=70, threshold=2))
@@ -119,6 +125,26 @@ def main():
     shade.paste(Image.new("RGBA", (W, H // 2), (0, 0, 0, 255)), (0, 0), grad.resize((W, H // 2)))
     img = Image.alpha_composite(img, shade)
 
+    return img
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--img", required=True)
+    ap.add_argument("--text", required=True, help="linhas separadas por |, 2 a 4 palavras no total")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--circle", help="x,y,r do detalhe a destacar (coordenadas da capa 1080x1920)")
+    ap.add_argument("--tag", help="selo pequeno acima do texto, ex.: VOCÊ SABIA?")
+    ap.add_argument("--art", action="store_true",
+                    help="--img é a arte do molde de capa (composição Capa): sem escurecer nem vinheta")
+    ap.add_argument("--brand", default="CURIOSIDADES DO CAMPO", help="marca no rodapé ('' para tirar)")
+    a = ap.parse_args()
+
+    img = cover(Image.open(a.img).convert("RGB"))
+    if a.art:
+        img = img.convert("RGBA")
+    else:
+        img = photo_look(img)
     if a.circle:
         cx, cy, r = (int(v) for v in a.circle.split(","))
         img = ring(img, cx, cy, r)
@@ -127,6 +153,8 @@ def main():
     img.alpha_composite(blk, ((W - blk.width) // 2, int(H * (0.15 if a.tag else 0.1))))
     if a.tag:
         img = tag(img, a.tag.upper())
+    if a.brand:
+        img = brand(img, a.brand.upper())
 
     out = img.convert("RGB")
     q = 92

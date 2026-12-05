@@ -124,3 +124,6 @@ export class Bug {
   }
   hide() { this.mesh.visible = this.shadow.visible = false; }
 }
+
+/** desenha um bicho num canvas 512x512 (pé em y = 500) — usado pela capa (`src/capa`) */
+export const drawBug = (g: CanvasRenderingContext2D, kind: BugKind, frame = 0) => DEF[kind].draw(g, frame);

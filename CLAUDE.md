@@ -117,15 +117,20 @@ Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses d
      `platformOptions: { tiktokPostMode: "DIRECT_POST", tiktokPrivacyLevel: "PUBLIC_TO_EVERYONE", youtubePrivacyStatus: "public", tiktokIsAiGenerated: true,
      youtubeContainsSyntheticMedia: true, youtubeSelfDeclaredMadeForKids: false, youtubeDefaultLanguage: "pt-BR",
      youtubeDefaultAudioLanguage: "pt-BR" }`.
-   - **Capa (thumbnail) boa e chamativa** (pedido do dono, 04/12/2026): escolha o quadro mais expressivo (rosto
-     grande com emoção forte — susto, raiva, riso — e o resultado do tema atrás), renderize-o sem legenda com
-     `npx remotion still src/index.ts <Comp> out/thumb_raw.png --frame=<N> --props='{"thumb":true}' --gl=swangle
-     --browser-executable=<chrome>` e monte a capa com `python3 scripts/thumb.py --img out/thumb_raw.png
-     --text "LINHA 1|LINHA 2" --out out/thumb.jpg [--tag "VOCÊ SABIA?"] [--circle x,y,r]` (2 a 4 palavras em
-     MAIÚSCULAS, contorno preto, 2ª linha amarela). Olhe a capa antes de usar. Suba o jpg com `create_media_upload`
-     → PUT → `complete_media_upload` e passe o `media_url` em `youtubeThumbnailUrl` e, se a conta TikTok tiver a
-     capacidade `cover_image` em `list_users`, em `tiktokCoverImageUrl` (senão `tiktokCoverTimestamp` = ms do quadro
-     da capa). Se a plataforma recusar a capa, o post segue e você registra o aviso.
+   - **Capa (thumbnail) no molde do canal** (pedido do dono, 05/12/2026 — modelo: capa da joaninha): cartaz desenhado,
+     não um quadro do vídeo. Composição `Capa` (`src/capa/Capa.tsx`): fundo de cor chapada com raios (`bg`:
+     amarelo, vermelho, azul, verde ou roxo — alterne a cor a cada vídeo), o **bicho/objeto do tema bem grande** dentro
+     de um círculo vermelho e o **Zé (ou o Gustavo) em close com emoção forte** (`expr`: `shock`, `angry`, `laugh`…)
+     olhando para ele. Registre o desenho do assunto do episódio em `src/capa/subjects.ts` (o mesmo desenho 2D do
+     vídeo, num canvas 512x512 com o "pé" em y = 500; use `flip: true` para a cabeça do bicho ficar à esquerda, longe
+     do personagem). Passos:
+     `npx remotion still src/index.ts Capa out/capa_art.png --props='{"subject":"<chave>","who":"ze","expr":"shock","bg":"amarelo","flip":true}' --gl=swangle --browser-executable=<chrome>`
+     e `python3 scripts/thumb.py --img out/capa_art.png --art --text "LINHA 1|LINHA 2" --tag "VOCÊ SABIA?" --out out/thumb.jpg`
+     (2 a 4 palavras em MAIÚSCULAS, a 2ª linha amarela, um título diferente da legenda; a marca "CURIOSIDADES DO
+     CAMPO" entra sozinha no rodapé). Olhe a capa antes de usar: assunto inteiro e nítido, rosto inteiro, nada por
+     cima do título. Suba o jpg com `create_media_upload` → PUT → `complete_media_upload` e passe o `media_url` em
+     `youtubeThumbnailUrl` e em `tiktokCoverImageUrl` (a conta TikTok tem `cover_image`). Se a plataforma recusar a
+     capa, o post segue e você registra o aviso.
    - **Título** (pedido do dono): **2 a 4 palavras fortes e relevantes, TODAS EM MAIÚSCULAS**, seguidas de **no
      máximo 5 hashtags**, sendo uma delas **#shorts** (no TikTok troque #shorts por #aprendanotiktok). Ex.:
      "PALHA SALVA A ROÇA #shorts #plantiodireto #erosao #agro #curiosidades". Sem #fyp/#viral.

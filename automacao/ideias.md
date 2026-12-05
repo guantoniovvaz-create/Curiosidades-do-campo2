@@ -48,7 +48,7 @@ Roteiro-base de cada um em `automacao/roteiros.md` (gancho, história do Zé e d
 - [ ] As formigas lava-pés constroem jangadas vivas quando a terra alaga
 - [ ] Café: o grão é a semente de uma fruta vermelha (a cereja do café)
 - [ ] Rotação de culturas: plantar sempre a mesma coisa cansa a terra e chama praga
-- [ ] Controle biológico: vespinhas e joaninhas que trabalham de graça contra as pragas
+- [x] Controle biológico: vespinhas e joaninhas que trabalham de graça contra as pragas (03-joaninha)
 - [ ] Plantio direto: a palhada que protege o solo como um cobertor
 - [ ] Calcário no solo: por que o agrônomo manda "corrigir a acidez" antes de plantar
 - [ ] Enxertia: como uma laranjeira pode dar frutos de outra variedade
