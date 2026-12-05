@@ -91,33 +91,33 @@ const lookPt = (_t: number, c: Cam) => c.look.clone();
 export type Seg = { a: number; b: number; cam: (u: number, t: number) => Cam; actors: (t: number) => ActorPose[]; blur: number; focus: (t: number, cam: Cam) => THREE.Vector3; grade: "day" | "golden" };
 const LV = (x: number, z: number) => onLeaf(x, z);
 // enquadramento do gancho (é também o último quadro do vídeo, para o loop)
-const HOOK0: [number[], number[], number] = [L(LARVA0[0] + 0.6, 0.75, LARVA0[1] + 1.9), L(LARVA0[0] + 0.12, 0.3, LARVA0[1]), 34];
-const HOOK1: [number[], number[], number] = [L(LARVA0[0] + 0.4, 0.6, LARVA0[1] + 1.45), L(LARVA0[0] + 0.12, 0.3, LARVA0[1]), 31];
+const HOOK0: [number[], number[], number] = [L(LARVA0[0] + 0.45, 0.8, LARVA0[1] + 2.1), L(LARVA0[0] + 0.2, 0.3, LARVA0[1]), 34];
+const HOOK1: [number[], number[], number] = [L(LARVA0[0] + 0.38, 0.68, LARVA0[1] + 1.8), L(LARVA0[0] + 0.2, 0.3, LARVA0[1]), 33];
 
 export const SEGS: Seg[] = [
   { a: 0, b: 2.8, blur: 5, grade: "day", focus: () => LV(LARVA0[0] + 0.2, LARVA0[1]), // GANCHO: larva em close, a sombra da mão chegando
     cam: (u) => glide(u, ...HOOK0, ...HOOK1, 0, true), actors: () => [] },
   { a: 2.8, b: 5.0, blur: 4, grade: "day", focus: face(ZE[0], ZE[1]), // a horta de manhã: drone descendo até o Zé no canteiro
-    cam: (u) => glide(u, [3.5, 5.5, 7.5], [0, 0.4, -1.5], 46, [0.6, 1.6, 3.6], [-0.4, 1.0, -0.2], 38),
+    cam: (u) => glide(u, [3.5, 5.5, 7.5], [0, 0.4, -1.5], 46, [ZE[0] + 1.0, 1.6, ZE[1] + 3.0], [ZE[0], 1.0, ZE[1]], 40),
     actors: () => [on("ze", ZE[0], ZE[1], 1, "shock", { emote: "shock" })] },
   { a: 5.0, b: 7.35, blur: 4, grade: "day", focus: (t, c) => c.look.clone(), // macro: varre a colônia de pulgões até a larva
-    cam: (u) => glide(u, L(3.4, 0.6, 1.4), L(2.6, 0.15, 0.1), 40, L(-0.1, 0.5, 1.25), L(-0.6, 0.3, 0.25), 36, 0.03, true), actors: () => [] },
+    cam: (u) => glide(u, L(3.4, 0.6, 1.4), L(2.6, 0.15, 0.1), 40, L(LARVA0[0] + 0.45, 0.8, LARVA0[1] + 2.1), L(LARVA0[0] + 0.2, 0.3, LARVA0[1]), 36, 0.03, true), actors: () => [] },
   { a: 7.35, b: 9.05, blur: 9, grade: "day", focus: face(ZE[0], ZE[1]), // "Mais um! Esse eu esmago!"
-    cam: (u) => glide(u, [-0.35, 1.5, 2.55], [ZE[0], 1.45, ZE[1]], 30, [-0.5, 1.52, 2.25], [ZE[0], 1.5, ZE[1]], 26, 0.03),
+    cam: (u) => glide(u, [ZE[0] + 0.45, 1.5, ZE[1] + 1.95], [ZE[0], 1.42, ZE[1]], 32, [ZE[0] + 0.35, 1.5, ZE[1] + 1.7], [ZE[0], 1.45, ZE[1]], 30, 0.03),
     actors: () => [on("ze", ZE[0], ZE[1], 1, "angry", { talkExpr: "angry_talk", emote: "anger" })] },
   { a: 9.05, b: 11.25, blur: 6, grade: "day", focus: face(0.1, 1.0), // o Doutor Gustavo chega e segura o braço do Zé
-    cam: (u) => glide(u, [0.2, 1.35, 4.6], [0.05, 1.2, 0.6], 40, [0.15, 1.4, 4.0], [0.1, 1.25, 0.8], 36),
+    cam: (u) => glide(u, [-0.3, 1.3, 4.8], [-0.5, 1.15, 1.0], 40, [-0.45, 1.3, 4.6], [-0.5, 1.15, 1.0], 40),
     actors: (t) => [on("ze", ZE[0], ZE[1], 1, "shock", { emote: t > 9.9 ? "shock" : undefined }), on("gus", lerp(2.6, -0.1, sm((t - 9.05) / 0.9)), GUS[1], -1, "stern")] },
   { a: 11.25, b: 13.25, blur: 10, grade: "day", focus: face(-0.1, GUS[1]), // "Para! Isso é filhote de joaninha."
-    cam: (u) => glide(u, [0.45, 1.5, 3.55], [-0.1, 1.45, GUS[1]], 30, [0.35, 1.52, 3.2], [-0.1, 1.5, GUS[1]], 26, -0.02),
+    cam: (u) => glide(u, [0.45, 1.5, 3.55], [-0.1, 1.45, GUS[1]], 30, [0.38, 1.5, 3.35], [-0.1, 1.48, GUS[1]], 28, -0.02),
     actors: () => [on("gus", -0.1, GUS[1], -1, "smile", { talkExpr: "smile_talk" }), on("ze", ZE[0], ZE[1], 1, "nervous", { emote: "sweat" })] },
   { a: 13.25, b: 17.0, blur: 4, grade: "day", focus: (t) => larvaAt(t).pos.clone().add(V(0.2, 0.2, 0)), // ciclo 1: a larva come um, outro, mais um
-    cam: (u, t) => { const p = larvaAt(t).pos; const k = sm(u); return { pos: V(p.x + 0.5 - k * 0.2, p.y + 0.45, p.z + 1.25 - k * 0.2), look: V(p.x + 0.45, p.y + 0.2, p.z), fov: 36, roll: 0.02, macro: true }; },
+    cam: (u, t) => { const p = larvaAt(t).pos; const k = sm(u); return { pos: V(p.x + 0.6, p.y + 0.6 - k * 0.08, p.z + 1.95 - k * 0.2), look: V(p.x + 0.22, p.y + 0.22, p.z), fov: 36, roll: 0.02, macro: true }; },
     actors: () => [] },
   { a: 17.0, b: 19.45, blur: 4, grade: "day", focus: () => LV(2.05, -0.55).add(V(0, 0.25, 0)), // a joaninha adulta chega voando e come
-    cam: (u) => glide(u, L(0.6, 1.0, 1.6), L(1.6, 0.6, -0.4), 40, L(1.4, 0.45, 0.95), L(2.1, 0.25, -0.5), 34, 0, true), actors: () => [] },
+    cam: (u) => glide(u, L(0.6, 1.0, 1.6), L(1.6, 0.6, -0.4), 40, L(1.5, 0.6, 1.35), L(2.05, 0.25, -0.5), 36, 0, true), actors: () => [] },
   { a: 19.45, b: 20.65, blur: 9, grade: "day", focus: face(ZE[0], ZE[1]), // "Ganhamos, Doutor!"
-    cam: (u) => glide(u, [-0.55, 1.45, 2.6], [ZE[0], 1.45, ZE[1]], 30, [-0.6, 1.5, 2.35], [ZE[0], 1.5, ZE[1]], 27, -0.03),
+    cam: (u) => glide(u, [ZE[0] + 0.4, 1.48, ZE[1] + 1.9], [ZE[0], 1.42, ZE[1]], 32, [ZE[0] + 0.32, 1.5, ZE[1] + 1.7], [ZE[0], 1.45, ZE[1]], 30, -0.03),
     actors: (t) => [on("ze", ZE[0], ZE[1], 1, "grin", { talkExpr: "happy_talk", emote: "sparkle", wave: Math.sin(t * 9) })] },
   { a: 20.65, b: 24.3, blur: 5, grade: "golden", focus: (t, c) => c.look.clone(), // "Ainda não": a fila de formigas subindo o caule
     cam: (u) => { // acompanha a fila subindo (altura da 2ª formiga), de frente para o caule
@@ -128,7 +128,7 @@ export const SEGS: Seg[] = [
     cam: (u) => glide(u, L(HERO_APHID[0] - 0.4, 0.35, HERO_APHID[1] + 1.0), L(HERO_APHID[0] - 0.3, 0.15, HERO_APHID[1]), 34, L(1.9, 0.75, 1.5), L(2.1, 0.3, -0.3), 40, 0, true),
     actors: () => [] },
   { a: 30.1, b: 32.85, blur: 6, grade: "day", focus: face(KALE.x - 0.5, 0.5, 0.9), // o Zé agachado na couve, desconfiado
-    cam: (u) => glide(u, [0.9, 0.85, 2.5], [KALE.x - 0.45, 0.55, 0.1], 40, [0.45, 0.7, 1.8], [KALE.x - 0.5, 0.5, 0.15], 34),
+    cam: (u) => glide(u, [0.35, 1.0, 2.65], [KALE.x - 0.5, 0.85, 0.3], 40, [0.05, 1.0, 2.6], [KALE.x - 0.5, 0.85, 0.3], 40),
     actors: () => [on("ze", KALE.x - 0.55, 0.45, 1, "stern", { mode: "sit" })] },
   { a: 32.85, b: 34.0, blur: 4, grade: "day", focus: () => onLeaf(0.6, 0, LEAF2).add(V(0, 0.2, 0)), // "vira a folha": a câmera gira e acha a colônia escondida
     cam: (u) => { const p0 = onLeaf(-0.6, 1.6, LEAF2), l0 = onLeaf(0.6, 0, LEAF2); const k = sm(u); return { pos: V(p0.x + k * 0.4, p0.y + 0.7 - k * 0.2, p0.z), look: V(l0.x, l0.y + 0.15, l0.z), fov: 40 - k * 4, roll: (1 - k) * Math.PI * 0.5, macro: true }; },
