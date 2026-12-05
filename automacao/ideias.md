@@ -10,15 +10,15 @@ A rotina pode acrescentar ideias novas no fim (sempre do mesmo universo: roça, 
 ## PRIORIDADE — temas com mais chance de viralizar (pesquisa de 03/12; faça nesta ordem)
 Roteiro-base de cada um em `automacao/roteiros.md` (gancho, história do Zé e do Gustavo, cenário, fato a conferir).
 
-- [ ] V01 A galinha do Seu Zé é parente dos dinossauros (aves descendem dos terópodes — mas não do T-rex)
-- [ ] V02 O galo não fica surdo com o próprio canto (o ouvido se fecha em parte quando ele canta)
-- [ ] V03 A galinha que viveu 18 meses sem cabeça (o caso real do Mike, EUA, anos 1940)
-- [ ] V04 Mel não estraga nunca (mel comestível achado em tumbas antigas)
-- [ ] V05 Vaca tem melhor amiga (fica menos estressada perto da companheira preferida)
-- [ ] V06 Cavalo não consegue vomitar (válvula no estômago só deixa passar num sentido)
-- [ ] V07 Por que a cabra tem pupila retangular (visão panorâmica para fugir de predador)
-- [ ] V08 Porco não é sujo: ele não sua e usa a lama para se refrescar
-- [ ] V09 Minhoca cortada ao meio não vira duas
+- [x] V01 A galinha do Seu Zé é parente dos dinossauros (aves descendem dos terópodes — mas não do T-rex)
+- [x] V02 O galo não fica surdo com o próprio canto (o ouvido se fecha em parte quando ele canta)
+- [x] V03 A galinha que viveu 18 meses sem cabeça (o caso real do Mike, EUA, anos 1940)
+- [x] V04 Mel não estraga nunca (mel comestível achado em tumbas antigas)
+- [x] V05 Vaca tem melhor amiga (fica menos estressada perto da companheira preferida)
+- [ ] V06 Cavalo não consegue vomitar (válvula no estômago só deixa passar num sentido) — **roteiro pronto: episodios/04-cavalo/**
+- [ ] V07 Por que a cabra tem pupila retangular (visão panorâmica para fugir de predador) — **roteiro pronto: episodios/05-cabra/**
+- [ ] V08 Porco não é sujo: ele não sua e usa a lama para se refrescar — **roteiro pronto: episodios/06-porco/**
+- [ ] V09 Minhoca cortada ao meio não vira duas — **roteiro pronto: episodios/07-minhoca/**
 - [ ] V10 A formiga zumbi: o fungo que controla a formiga
 - [ ] V11 Ovo branco ou marrom: a cor vem da raça da galinha, não do valor nutritivo
 - [ ] V12 A vaca não tem os dentes da frente de cima (tem uma almofada dura no lugar)

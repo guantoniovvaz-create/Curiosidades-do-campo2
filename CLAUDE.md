@@ -72,6 +72,10 @@ Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses d
       o "Siga para mais curiosidades do campo." vão no texto do post e no primeiro comentário.
    Escolha 4–6 **plaquinhas** (2–4 palavras em MAIÚSCULAS, o número/fato-chave) e 6–10 **palavras-chave** da
    legenda (ficam amarelas). Adapte o roteiro-base de `automacao/roteiros.md` a essa estrutura.
+   - **Roteiro pronto**: se o tema escolhido já tiver `episodios/<slug>/SCRIPT.md` marcado "ROTEIRO PRONTO" (a ideia
+     aponta a pasta), use esse roteiro e o `lines.tsv` dele (plaquinhas, palavras-chave, cenário e capa já definidos):
+     só confira os fatos de novo e ajuste a duração se precisar. Ao usar o último roteiro pronto, escreva os dos 2
+     temas seguintes no mesmo formato, para a fila nunca ficar sem roteiro.
    - Só fatos verdadeiros; nada de número inventado. Escreva `episodios/<slug>/SCRIPT.md` com fatos + fontes + falas
      e `episodios/<slug>/lines.tsv` (id, speaker N/Z/G — G = Doutor Gustavo, texto). Tags `(excited)` no máximo em 2 falas.
 4. **Vozes** (Fish Audio, `audio/gen.py` / `audio/asr.py` / `audio/assemble.py`; credencial já injetada pelo proxy):
