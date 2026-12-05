@@ -162,10 +162,10 @@ Só Instagram nesses reels; nunca TikTok/YouTube nem outra conta.
 
 - Tema: primeiro `[ ]` de `automacao/bergvann/ideias.md` que não esteja em `automacao/bergvann/publicados.md`.
 - Regras de conteúdo, estrutura, visual e legenda do post: `automacao/bergvann/roteiros.md`.
-- Capa, título, descrição e tags: mesmas regras do passo 8 da rotina diária (capa com `scripts/thumb.py` em
-  `instagramCoverUrl`; título de 2–4 palavras em MAIÚSCULAS com no máximo 5 hashtags — no Instagram sem #shorts;
+- Capa, título, descrição e tags: mesmas regras do passo 8 da rotina diária (capa no molde `Capa` + `scripts/thumb.py
+  --art --brand "BERGVANN"` em `instagramCoverUrl`; título de 2–4 palavras em MAIÚSCULAS com no máximo 5 hashtags — no Instagram sem #shorts;
   descrição com frase curta + 5–6 palavras-chave).
-- Produção: os mesmos passos 1, 3–7 da rotina diária acima (mesmo modelo 2D, mesmas vozes, legenda palavra a
+- Produção: os mesmos passos 1, 3–7 da rotina diária acima (mesmo molde curto com loop de 30 a 40 s, mesmo modelo 2D, mesmas vozes, legenda palavra a
   palavra, QA), com pasta `episodios/bergvann-<slug>/` e composição `Bergvann<Slug>`.
 - Fecho obrigatório na voz do narrador: "Consulte sempre o rótulo, a bula e um engenheiro agrônomo."
 - Post: `upload_video` com `platforms: ["instagram"]`, `instagramMediaType: "REELS"`, `instagramShareToFeed: true`,

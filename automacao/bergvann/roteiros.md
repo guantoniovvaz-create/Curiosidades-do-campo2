@@ -1,29 +1,34 @@
 # Reels da Bergvann — regras e roteiros-base
 
 ## O que é
-Reels verticais (1080x1920, 45 s a 1min10) no **mesmo modelo 2D** do Curiosidades do campo (Seu Zé + Doutor
+Reels verticais (1080x1920, **30 a 40 s**, molde curto com loop de 05/12/2026) no **mesmo modelo 2D** do Curiosidades do campo (Seu Zé + Doutor
 Gustavo, bonecos 2D num mundo 3D detalhado, legenda palavra a palavra), mas com **conteúdo agronômico** para o
 Instagram da Bergvann (soluções em agricultura). Tom: educativo, prático, do produtor rural — igual aos posts que a
 Bergvann já publica (fósforo, salinidade, enraizamento, bioinsumos).
 
-## Estrutura (16–24 falas, 150–230 palavras)
-1. **Gancho (N, 0–3 s):** o problema da lavoura numa frase forte ("Seu Zé adubou… e a planta continua passando fome.").
-2. **Situação:** o Zé vê o sintoma na roça (folha roxa, planta murcha, fruto com fundo preto) e se irrita.
-3. **Diálogo:** chama o Doutor Gustavo; 2–3 trocas rápidas com humor.
-4. **"Veja só:"** Gustavo explica em 3 passos visuais (corte do solo, raio-X da raiz/folha, zoom nas bactérias).
-5. **"E tem mais:"** um 2º fato verdadeiro (número da Embrapa/universidade, comparação do dia a dia).
-6. **Solução:** o manejo certo (análise de solo, calagem, inoculação, bioinsumo, momento de aplicação). Pode citar
-   a categoria de produto (bioestimulante, inoculante, condicionador de solo) e **só cite nome de produto que a
-   própria Bergvann já divulga** nos posts dela (ex.: RIZOFOS, RETROSAL, RADIFARM), descrevendo-o apenas com o que
-   está no site/rótulo do fabricante. Nunca prometa porcentagem de ganho de produtividade que não esteja numa fonte.
-7. **Fecho:** Zé faz a piada final; N: "Consulte sempre o rótulo, a bula e um engenheiro agrônomo." + "Siga a
-   Bergvann para mais soluções em agricultura."
+## Estrutura — mesmo molde do Curiosidades do campo (9–13 falas, 100–135 palavras; modelo `episodios/03-joaninha`)
+1. **Gancho em 2ª pessoa (N, 0–3 s):** ameaça ou promessa para o produtor ("Se você adubar assim, seu milho passa
+   fome.") com o sintoma em close no 1º quadro.
+2. **Problema 1 e o Zé erra:** vê o sintoma na roça (folha roxa, planta murcha, fruto com fundo preto) e faz o que
+   parece certo (mais adubo, mais água…).
+3. **Solução 1:** o Doutor Gustavo corrige e a causa aparece em ação na tela (corte do solo, raio-X da raiz/folha).
+4. **Falsa vitória** do Zé → N: **"Ainda não."** → **problema 2** (o 2º fato verdadeiro do tema, Embrapa/universidade).
+5. **"Veja só:"** a explicação em 1–2 imagens, com comparação do dia a dia.
+6. **Manejo certo** (análise de solo, calagem, inoculação, bioinsumo, momento de aplicação). Pode citar a categoria de
+   produto (bioestimulante, inoculante, condicionador de solo) e **só cite nome de produto que a própria Bergvann já
+   divulga** nos posts dela (ex.: RIZOFOS, RETROSAL, RADIFARM), descrevendo-o apenas com o que está no site/rótulo do
+   fabricante. Nunca prometa porcentagem de ganho de produtividade que não esteja numa fonte.
+7. **Fecho obrigatório (N):** "Consulte sempre o rótulo, a bula e um engenheiro agrônomo." — dito sobre o último plano,
+   que volta ao enquadramento do 1º quadro (loop). "Siga a Bergvann" vai só na legenda e no primeiro comentário.
+- 4–6 plaquinhas de ciência na tela e 6–10 palavras-chave amarelas na legenda; zoom só em close de emoção (regra de
+  zoom do `ESTILO_2D.md`).
 
 ## Visual
 - Cenários de lavoura com o kit do mundo: talhão de soja/milho/tomate/hortaliças em fileiras, terra com palhada,
   pivô ou carreador ao fundo, galpão de insumos, horizonte em camadas (`landscape`), bichos (`Zoo`), luz de realismo.
 - Corte do solo com raízes, nódulos, bactérias/fungos desenhados em 2D no mesmo traço (versão "raio-X").
-- Sem logo nem texto desenhado (só a legenda da dublagem). Não desenhe embalagem/marca de produto.
+- Texto na tela: só a legenda da dublagem e as plaquinhas de ciência do molde. Sem logo; não desenhe embalagem/marca
+  de produto.
 
 ## Post no Instagram
 - Perfil Upload-Post `default`, plataforma **`instagram`** apenas (conta @bergvann_). Nada de TikTok/YouTube nestes.
@@ -31,8 +36,9 @@ Bergvann já publica (fósforo, salinidade, enraizamento, bioinsumos).
   instagramShareToFeed: true }`, `scheduledDate` = **18h00 de hoje se ainda faltar > 1 h, senão 18h00 de amanhã**
   (`timezone: "America/Sao_Paulo"`). Antes, `list_scheduled`: se já houver um post da Bergvann às 18h00 nesse dia,
   use **18h30**.
-- Capa (thumbnail) chamativa: quadro mais expressivo sem legenda + `scripts/thumb.py` (2 a 4 palavras em
-  MAIÚSCULAS), subida com `create_media_upload` e passada em `instagramCoverUrl` (ver passo 8 do `CLAUDE.md`).
+- Capa no molde do canal (composição `Capa` + `scripts/thumb.py --art`, ver passo 8 do `CLAUDE.md`), com a planta/
+  raiz/sintoma do tema registrado em `src/capa/subjects.ts` e a marca da Bergvann no rodapé:
+  `--brand "BERGVANN"`. Suba com `create_media_upload` e passe em `instagramCoverUrl`.
 - Legenda (caption), no tom da Bergvann (regras do dono de 04/12/2026):
   - Linha 1 = **título: 2 a 4 palavras fortes em MAIÚSCULAS** (ex.: "FÓSFORO PRESO NO SOLO").
   - Frase curta apresentando o conteúdo do vídeo + 1–3 linhas curtas com o problema e a solução.

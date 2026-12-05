@@ -1,14 +1,16 @@
 # Roteiros-base — temas virais (V01–V12)
 
-> **Formato (04/12/2026):** estes roteiros-base viram HISTÓRIA contada pelo narrador — alguém faz algo que
-> parece errado, outro ri/duvida, troca de luz/tempo, resultado, "Veja só:" do Doutor Gustavo e fim na piada,
-> sem "siga" na voz. Modelo: `episodios/02-palhada/SCRIPT.md` e `CLAUDE.md` passo 3.
+> **Molde atual (05/12/2026): curto com loop** — modelo `episodios/03-joaninha/SCRIPT.md`, regras no passo 3 do
+> `CLAUDE.md` e na seção "Molde curto com loop" do `ESTILO_2D.md`. Os roteiros-base abaixo são só a matéria-prima
+> (gancho, fato, cenário): reescreva cada um nas 7 batidas do molde novo.
 
 Como usar: a rotina pega o primeiro tema `[ ]` da seção PRIORIDADE de `ideias.md`, confere o fato em fonte confiável
-(artigo científico, Embrapa, universidade, museu) e escreve o roteiro final a partir desta base, no ritmo do modelo 2D:
-16–24 falas curtas, **45 s a 1min10**, gancho na 1ª frase, diálogo com humor, "Veja só:" antes da explicação em 3
-passos, **"E tem mais:" com uma 2ª curiosidade verdadeira do mesmo tema** (pesquise e confira), virada no fim, pergunta
-pros comentários e "Siga para mais curiosidades do campo." Se o fato não se confirmar, ajuste ou descarte — nunca invente.
+(artigo científico, Embrapa, universidade, museu) e escreve o roteiro final a partir desta base, no molde curto:
+9–13 falas curtas, **30 a 40 s** (100–135 palavras); 1ª frase em 2ª pessoa (ameaça ou promessa para quem assiste:
+"Se você…, …"); problema 1 e o Zé erra; o Doutor Gustavo corrige e a curiosidade aparece em ação; falsa vitória →
+"Ainda não." → problema 2 (use aqui a 2ª curiosidade verdadeira do tema, pesquisada e conferida); "Veja só:" com uma
+comparação do dia a dia; dica prática; última fala em aberto que emenda no gancho (loop). Sem pergunta nem "siga" na
+voz: vão no texto do post e no primeiro comentário. Se o fato não se confirmar, ajuste ou descarte — nunca invente.
 
 N = narrador · Z = Seu Zé · G = Doutor Gustavo
 
