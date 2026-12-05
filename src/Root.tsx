@@ -7,9 +7,11 @@ import { FormigasShort, FORMIGAS_FRAMES } from "./videos/formigas/Formigas";
 import { Campo2D, CAMPO2D_FRAMES } from "./videos/campo2d/Campo2D";
 import { Vaca2D, VACA2D_FRAMES } from "./videos/vaca2d/Vaca2D";
 import { Palha2D, PALHA2D_FRAMES } from "./videos/palha2d/Palha2D";
+import { Joaninha2D, JOANINHA2D_FRAMES } from "./videos/joaninha2d/Joaninha2D";
 // Cada desenho novo: copie templates/pisa/ (2D) ou templates/dumont3d/ (3D) para src/videos/<nome>/, renomeie e registre aqui.
 export const Root: React.FC = () => (
   <>
+    <Composition id="Joaninha2D" component={Joaninha2D} durationInFrames={JOANINHA2D_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Palha2D" component={Palha2D} durationInFrames={PALHA2D_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PisaShort" component={PisaShort} durationInFrames={PISA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Vaca2D" component={Vaca2D} durationInFrames={VACA2D_FRAMES} fps={30} width={1080} height={1920} />

@@ -1,11 +1,15 @@
 # Curiosidades do campo — shorts 3D do Seu Zé e do Doutor Gustavo
 
-Projeto Remotion + three.js que faz shorts verticais (1080x1920, 30 fps, **45 s a 1min10**) no **modelo 2D aprovado pelo dono**:
+Projeto Remotion + three.js que faz shorts verticais (1080x1920, 30 fps, **30 a 40 s**) no **modelo 2D aprovado pelo dono**:
 bonecos 2D chapados (cartões virados para a câmera) dentro de um mundo 3D muito detalhado, câmera sempre andando,
 closes grandes de rosto, narração rápida e **legenda palavra a palavra** (é a "dublagem" em português).
 Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-animado`.
 
-**Episódio-modelo (formato história, aprovado em 04/12/2026):** `src/videos/palha2d/` ("Por que o Seu Zé deixa a
+**Episódio-modelo ATUAL (molde curto com loop, 05/12/2026):** `src/videos/joaninha2d/` ("Não mate esse bicho",
+composição `Joaninha2D`) + `audio_joaninha/` + `episodios/03-joaninha/` — gancho em 2ª pessoa, dois ciclos
+problema→solução, plaquinhas de ciência na tela, palavra-chave amarela na legenda e fim que emenda no começo.
+Regras: seção "Molde curto com loop" de `ESTILO_2D.md`.
+Episódio-modelo anterior (formato história longo, 04/12/2026): `src/videos/palha2d/` ("Por que o Seu Zé deixa a
 palha no chão", composição `Palha2D`) + `audio_palha/` + `episodios/02-palhada/` — narrador conta uma história,
 vários lugares, troca de luz (dia → tempestade à noite → manhã), figurantes, emotes, corte opaco no "Veja só:" e fim
 na piada. Regras do formato: seção "Formato história" de `ESTILO_2D.md`.
@@ -52,19 +56,22 @@ Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses d
    (gancho, história do Zé e do Gustavo, cenário e o fato a conferir).
    Pesquise o fato em fonte confiável (artigo científico, Embrapa, universidade, livro de referência). Se não
    confirmar, marque a ideia com `[descartada: motivo]` e pegue a próxima. Pode acrescentar ideias novas no fim.
-3. **Roteiro — duração-alvo 45 s a 1min10** (pedido do dono): português do Brasil, ~3,4 palavras/s → **150 a 230
-   palavras em 16 a 24 falas curtas**, pausas < 0,3 s. Se a voz montada ficar fora de 45–70 s, corte ou acrescente
-   falas e gere de novo. **Formato história** (aprovado pelo dono em 04/12/2026; modelo `episodios/02-palhada`):
-   o narrador conta a história e cita as falas dos outros; Zé e Gustavo têm só 1–3 falas próprias curtas. A
-   curiosidade vira **o motivo** de alguém fazer algo que parece errado (ou de um bicho/planta agir de um jeito
-   estranho). Batidas (cada uma num lugar/luz diferente, para a câmera nunca parar):
-   1. **Gancho** (0–4 s): o Zé (ou o bicho) faz algo que parece errado/absurdo.
-   2. **Alguém duvida/ri** (vizinho, figurantes, emotes). 3. **O "jeito certo"** de quem duvida.
-   4. **Tensão + troca de luz** (chuva, noite, seca, tempo passando; o Gustavo só diz "espera").
-   5. **Resultado** que vira o jogo. 6. **"Veja só:"** — o Doutor Gustavo explica em 3 passos visuais (corte opaco,
-   raio-X, zoom) com uma comparação do dia a dia. 7. **Virada/piada final** — o vídeo **termina na piada**, sem
-   "siga" nem pergunta na voz (o vídeo dá loop); a pergunta e o "Siga para mais curiosidades do campo." vão no
-   texto do post e no primeiro comentário. Adapte o roteiro-base de `automacao/roteiros.md` a essa estrutura.
+3. **Roteiro — duração-alvo 30 a 40 s** (molde novo, 05/12/2026): português do Brasil → **100 a 135 palavras em
+   9 a 13 falas curtas**, pausas ≤ 0,18 s. Se a voz montada ficar fora de 30–42 s, corte ou acrescente e gere de novo.
+   **Molde curto com loop** (modelo `episodios/03-joaninha`): o narrador conduz; Zé e Gustavo têm 1–2 falas curtas
+   cada. A câmera troca de plano a cada 1,5–3,5 s. Batidas:
+   1. **Gancho em 2ª pessoa** (0–3 s): ameaça ou promessa para quem assiste ("Se você fizer X, sua roça Y."), com o
+      assunto em close grande já no 1º quadro (o 1º quadro também serve de capa).
+   2. **Problema 1** e o Zé erra (vai fazer o que parece certo e é errado).
+   3. **Solução 1**: o Doutor Gustavo corrige e a curiosidade aparece EM AÇÃO na tela (contador, close, raio-X).
+   4. **Falsa vitória** do Zé ("Ganhamos!") → narrador: **"Ainda não."** → **problema 2** (a reviravolta do tema).
+   5. **"Veja só:"** — o Gustavo explica em 1–2 imagens, com comparação do dia a dia.
+   6. **Dica prática** que o público leva para casa (1 frase).
+   7. **Loop**: a última fala fica em aberto ("…lembra…" / "…porque…") e o último plano volta ao enquadramento do
+      1º quadro, para o vídeo recomeçar no gancho e completar a frase. Sem "siga" nem pergunta na voz; a pergunta e
+      o "Siga para mais curiosidades do campo." vão no texto do post e no primeiro comentário.
+   Escolha 4–6 **plaquinhas** (2–4 palavras em MAIÚSCULAS, o número/fato-chave) e 6–10 **palavras-chave** da
+   legenda (ficam amarelas). Adapte o roteiro-base de `automacao/roteiros.md` a essa estrutura.
    - Só fatos verdadeiros; nada de número inventado. Escreva `episodios/<slug>/SCRIPT.md` com fatos + fontes + falas
      e `episodios/<slug>/lines.tsv` (id, speaker N/Z/G — G = Doutor Gustavo, texto). Tags `(excited)` no máximo em 2 falas.
 4. **Vozes** (Fish Audio, `audio/gen.py` / `audio/asr.py` / `audio/assemble.py`; credencial já injetada pelo proxy):
@@ -75,8 +82,10 @@ Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses d
      transcrição (ver o passo no histórico de `audio_vaca`).
    - Confira a transcrição de cada fala contra o roteiro; regenere a fala que sair errada.
    - Episódio novo começa sem warp: não use `audio/warp.json`/`newToOld` (foi só um remendo do episódio 01); a linha do tempo da animação é a da voz.
-5. **Animação (modelo 2D)**: copie `src/videos/palha2d` (formato história: luzes `LIGHTS`/`mixLight`, figurantes,
-   emotes, chuva/relâmpago, corte opaco) para `src/videos/<slug>` e adapte: cenário novo do tema
+5. **Animação (modelo 2D)**: copie `src/videos/joaninha2d` (molde curto: `SEGS` com câmera `glide`, `FLASH_T`,
+   `TAGS`/`tagAt` + `TagCard` para as plaquinhas, `KEYWORDS` amarelas na legenda, palco macro para bicho pequeno,
+   último plano voltando ao 1º quadro) para `src/videos/<slug>` e adapte; para luz que muda, chuva, figurantes e
+   emotes extras, reaproveite de `src/videos/palha2d` (`LIGHTS`/`mixLight`, chuva/relâmpago, corte opaco): cenário novo do tema
    montado com o kit do mundo (sempre detalhado, com horizonte, bichos e luz de realismo), bonecos 2D do Zé e do
    Gustavo, bicho/objeto do tema desenhado em 2D, câmera contínua (`glide`) com closes grandes, flash só nas trocas
    de lugar, legenda palavra a palavra (Nunito Black, `public/fonts`). Registre a composição em `src/Root.tsx` e
@@ -90,9 +99,10 @@ Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses d
    - Cenários no padrão aprovado: grama com manchas (`grassTex2`), nuvens, serra ao longe, campo de capim e flores
      (`meadow`, sempre deixando livres os caminhos dos personagens e dos bichos e a frente das câmeras), moitas, árvores
      cheias; subsolo com raízes e pedras. Confira em quadros de teste que nada tampa o assunto do plano.
-   - Legenda só a da dublagem (palavra a palavra); nenhum outro texto desenhado; nada de copiar personagem de outra obra.
+   - Texto na tela: só a legenda da dublagem (palavra a palavra, palavras-chave em amarelo) e as plaquinhas de ciência
+     do molde (`TagCard`, escondidas na capa com `thumb`); nada de copiar personagem de outra obra.
    - Revise com quadros de teste (`scripts/bridge-stills.mjs`, GL=swangle) antes do render completo.
-6. **Som**: adapte `audio/build.py` (trilha de baião original + efeitos sintetizados; música -26 LUFS com duck de
+6. **Som**: adapte `audio_joaninha/build.py` (molde curto: trilha que emenda no loop, sem batida final; trilha de baião original + efeitos sintetizados; música -26 LUFS com duck de
    -13 dB sob a fala, efeitos -30 LUFS, mix final -14,5 LUFS e teto -1 dBFS).
 7. **Render + QA**: `npx remotion render src/index.ts <Comp> out/render/video.mp4 --codec h264 --crf 16 --gl=swangle
    --concurrency=4 --browser-executable=<chrome acima>` (≈2 h), junte o `audio/mix.wav` com ffmpeg (aac 192k,

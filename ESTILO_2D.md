@@ -49,3 +49,18 @@ Aprendido com shorts animados virais de curiosidade (sem copiar personagens nem 
 - **VFX no clímax**: chuva instanciada, clarão branco/azulado (`FLASH_T`, `STRIKES`), respingos, palha voando.
 - **Termina na virada/piada**, sem pedir para seguir: o vídeo dá loop. O "siga" e a pergunta vão no texto do post e
   no primeiro comentário.
+
+## Molde curto com loop (05/12/2026 — episódio-modelo `src/videos/joaninha2d`, substitui o formato história longo)
+Tirado da análise dos shorts que mais retêm (curiosidade/ciência animada, 30–40 s):
+- **Duração 30–40 s**: ~100–135 palavras em 9–13 falas, narração rápida (N 1,18x, Z/G 1,12x), pausas ≤ 0,18 s.
+- **1ª frase em 2ª pessoa, ameaça ou promessa** ao espectador, com o assunto em close grande já no 1º quadro
+  ("Se você matar esse bicho, sua horta perde a guerra."). O 1º quadro serve de capa: assunto grande e nítido.
+- **Dois ciclos problema → solução**: problema 1 → o Zé erra → o Gustavo corrige e a curiosidade aparece em ação →
+  falsa vitória ("Ganhamos!") → "Ainda não." problema 2 → "Veja só:" explicação visual → dica prática.
+- **Plaquinhas de ciência na tela** (pílula amarela no topo, 2–4 palavras em MAIÚSCULAS; vermelha para o vilão),
+  4–6 por vídeo, no instante da palavra; contador quando há algo para contar ("PULGÕES COMIDOS: 3"). Implementado
+  em `TAGS`/`tagAt` (`joaninha2d/story.ts`) e `TagCard` (`Joaninha2D.tsx`).
+- **Legenda palavra a palavra com palavra-chave em amarelo** (#ffd23a, 1,12x): lista `KEYWORDS` em `story.ts`.
+- **Loop**: a última fala fica em aberto ("…lembra…") e o último plano volta ao enquadramento do 1º quadro, para o
+  vídeo recomeçar no gancho e "completar" a frase. Trilha e ambiente também emendam (sem batida final).
+- Corte a cada 1,5–3,5 s (14 planos em 37 s), câmera sempre andando, closes macro com foco cravado no bicho.
