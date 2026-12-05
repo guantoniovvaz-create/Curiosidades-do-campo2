@@ -64,3 +64,10 @@ Tirado da análise dos shorts que mais retêm (curiosidade/ciência animada, 30�
 - **Loop**: a última fala fica em aberto ("…lembra…") e o último plano volta ao enquadramento do 1º quadro, para o
   vídeo recomeçar no gancho e "completar" a frase. Trilha e ambiente também emendam (sem batida final).
 - Corte a cada 1,5–3,5 s (14 planos em 37 s), câmera sempre andando, closes macro com foco cravado no bicho.
+- **Zoom (aprendido no episódio da joaninha)**: aproximação só em close de emoção (Zé bravo/feliz, "Para!" do
+  Gustavo), curta (fov cai no máximo 2–4° e a câmera anda ≤ 0,3) e sempre centrada no rosto — o rosto termina
+  inteiro, com o chapéu dentro do quadro. Planos de informação (drone até o personagem, quem chega, bicho comendo,
+  personagem com a planta) ficam SEM zoom: deslize lateral lento, com o assunto inteiro do começo ao fim. Em bicho
+  pequeno, lembre que o quadro em pé é estreito (largura ≈ 0,56 × altura): afaste a câmera até o bicho caber com
+  folga e mire na cabeça dele, nunca no meio do corpo. O último quadro de cada plano tem de mostrar o assunto —
+  confira o começo, o meio e o fim de cada plano nos quadros de teste.
