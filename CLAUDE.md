@@ -5,6 +5,12 @@ bonecos 2D chapados (cartões virados para a câmera) dentro de um mundo 3D muit
 closes grandes de rosto, narração rápida e **legenda palavra a palavra** (é a "dublagem" em português).
 Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-animado`.
 
+**Dois formatos por dia (pedido do dono, 07/12/2026):**
+- **12h30 — explicativo**: molde curto com loop (30 a 40 s), tema de `automacao/ideias.md`. Modelos: joaninha e porco.
+- **19h30 — "Causos do Zé"**: uma história da fazenda (45 a 55 s) contada pelo narrador, com começo, meio, fim e piada
+  no final; a curiosidade de verdade é o motivo da história. Tema de `automacao/causos.md`; regras na seção
+  "Causos do Zé" de `ESTILO_2D.md`; modelo de animação `src/videos/palha2d` (formato história).
+
 **Episódio-modelo ATUAL (molde curto com loop, 05/12/2026):** `src/videos/joaninha2d/` ("Não mate esse bicho",
 composição `Joaninha2D`) + `audio_joaninha/` + `episodios/03-joaninha/` — gancho em 2ª pessoa, dois ciclos
 problema→solução, plaquinhas de ciência na tela, palavra-chave amarela na legenda e fim que emenda no começo.
@@ -43,8 +49,18 @@ Modelo anterior (Zé-pergunta/Gustavo-explica): `src/videos/vaca2d/` (`Vaca2D`) 
 
 O dono autorizou (03/12): gerar o episódio sozinho, commitar e dar push direto na branch `main` deste repositório, e
 **publicar PÚBLICO, agendado, no TikTok e no YouTube**, todos os dias em dois horários fixos: **12h30 e 19h30**
-(horário de Brasília). A rotina roda às 7h37 (→ post das 12h30) e às 13h37 (→ post das 19h30).
-Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses dois horários.
+(horário de Brasília). A rotina roda às 7h37 (→ post das 12h30, **explicativo**) e às 13h37 (→ post das 19h30,
+**Causos do Zé**). Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses dois horários.
+
+**Quando a tarefa pedir "faça o Causos do Zé de hoje"** (rotina das 13h37), siga os mesmos passos abaixo com estas
+trocas: tema = primeiro `[ ]` de `automacao/causos.md` que não esteja publicado nem agendado (use o
+`episodios/causo-*/SCRIPT.md` "ROTEIRO PRONTO" quando houver); roteiro de **45 a 55 s (150 a 200 palavras em 12 a
+16 falas)** no formato "Causos do Zé" de `ESTILO_2D.md` (sem as batidas do molde curto e sem loop); animação a partir
+de `src/videos/palha2d` (pasta `src/videos/causo<Slug>`, composição `Causo<Slug>`), com a plaquinha "CAUSOS DO ZÉ" no
+1º segundo e meio; som a partir de `audio_palha/build.py`; capa com `--tag "CAUSOS DO ZÉ"`; título com `#causosdoze`
+entre as no máximo 5 hashtags; primeiro comentário termina com "Siga para mais Causos do Zé."; `scheduledDate` =
+19h30 (se já passou das 19h00, 19h30 do dia seguinte). Ao usar o último roteiro pronto de causo, escreva os 2
+seguintes no mesmo formato. Registre em `automacao/publicados.md` com "Causos do Zé" no nome do episódio.
 
 1. **Preparar a máquina** (container novo a cada execução):
    - `npm ci` (ou `npm install`) e `pip install scipy numpy pillow`

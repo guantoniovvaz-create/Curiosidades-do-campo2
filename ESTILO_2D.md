@@ -71,3 +71,20 @@ Tirado da análise dos shorts que mais retêm (curiosidade/ciência animada, 30�
   pequeno, lembre que o quadro em pé é estreito (largura ≈ 0,56 × altura): afaste a câmera até o bicho caber com
   folga e mire na cabeça dele, nunca no meio do corpo. O último quadro de cada plano tem de mostrar o assunto —
   confira o começo, o meio e o fim de cada plano nos quadros de teste.
+
+## Causos do Zé (07/12/2026 — série de histórias, post das 19h30)
+Pedido do dono: um vídeo por dia explicativo (molde curto, 12h30) e outro contando histórias (19h30), com a marca
+"Causos do Zé". Parte do formato história (`src/videos/palha2d`), mais curto e com gancho mais rápido:
+- **45 a 55 s**, 150 a 200 palavras em 12 a 16 falas; narrador conta (~3,7 palavras/s) e cita o vizinho; Zé 1–3 falas,
+  Gustavo 2–5 (a explicação "Veja só:" é dele).
+- **Gancho no 1º segundo**: frase de suspense na voz do narrador sobre algo que parece doido ou perigoso ("O Seu Zé
+  ligou o aspersor na noite mais fria do ano…"), com o momento mais forte da história já no 1º quadro (capa).
+- **Marca da série**: plaquinha "CAUSOS DO ZÉ" (TagCard) de 0 a 1,5 s, e `--tag "CAUSOS DO ZÉ"` na capa.
+- Batidas: gancho → situação → o Zé (ou o vizinho Tonho) faz o que parece certo → o Doutor Gustavo propõe o
+  esquisito → clímax com troca de luz (noite, chuva, geada, tempestade) → resultado de manhã → "Veja só:" em corte
+  opaco/estúdio com a ciência em imagem e comparação do dia a dia → virada final engraçada (fim na piada, sem loop e
+  sem "siga" na voz).
+- 3–5 plaquinhas (fora a da marca) e 6–10 palavras-chave amarelas, como no molde curto. Câmera, legenda, zoom,
+  closes de bicho e regras de rosto/chapéu: as mesmas do molde curto.
+- A história é inventada; a ciência é de verdade, com fonte no `SCRIPT.md`. Bicho doente = "chama o veterinário";
+  nada de tratamento caseiro.
