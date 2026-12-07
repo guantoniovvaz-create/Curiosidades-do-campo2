@@ -16,8 +16,7 @@ import { BlendFunction, BloomEffect, EffectComposer, EffectPass, RenderPass, Ton
 import { InkPass, noInkFallback, NOINK } from "../pisa/ink";
 import { LensBlur } from "../pisa/lensblur";
 import { GradeEffect, GRADES, gradeFor } from "../pisa/grade";
-import { Pen, INK, Outfit, Expr } from "../pisa/toon";
-import { bodyFront2 as bodyFront } from "../pisa/toon2";
+import { Pen, bodyFront, INK, Outfit, Expr } from "../pisa/toon";
 import { Pool } from "../pisa/cast";
 import { Zoo } from "../formigas/animals";
 import { softShadows } from "../formigas/realism";
