@@ -4,3 +4,7 @@
 |---|---|---|---|---|---|
 | 2026-12-02 | 01 — Saúvas: as formigas fazendeiras | src/videos/formigas | 65,6 s | (feito à mão, ainda não postado pela rotina) | pronto |
 | 2026-12-05 | 03 — Não mate esse bicho (joaninha × pulgão × formiga), molde curto com loop | src/videos/joaninha2d | 37,2 s | TikTok + YouTube, 05/12 18h58 (pedido do dono), request_id 21788a186d4242f29cb773de6b439413 | publicado (YouTube ud5y21fRDi8; TikTok 7715942594374831380) |
+| 2026-12-06 | V06 — Cavalo não vomita (molde curto) | episodios/04-cavalo | 37,8 s | TikTok + YouTube, 06/12 12h30, request_id 60daa2ee67be41c0b4bd6f240d5b78c5 | publicado (YouTube ciZcj4IcS-k; TikTok 7716213352514538753) |
+| 2026-12-06 | V07 — Olho quadrado da cabra (molde curto) | episodios/05-cabra | 39,3 s | TikTok + YouTube, 06/12 19h30, request_id 3410e978d3de49c19af59a3444de1d12 | publicado (YouTube joNZoA2Qy_A; TikTok 7716321958941510930) |
+| 2026-12-07 | V08 — Não tire a lama (porco, molde curto) | src/videos/porco2d (branch claude/porco-teste-guia) | 36,7 s | TikTok + YouTube, 07/12 12h30, request_id 0814afcb19254c129cdb172f31e65703 | publicado (YouTube w5iGuTlA1-4; TikTok 7716584201239268614) |
+| 2026-12-07 | V09 — Não vira duas (minhoca, molde curto) | episodios/07-minhoca | — | TikTok + YouTube, 07/12 19h30, request_id 848453656e9742768886088d3414b380 | agendado |

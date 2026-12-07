@@ -8,7 +8,7 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
 **Dois formatos por dia (pedido do dono, 07/12/2026):**
 - **12h30 — explicativo**: molde curto com loop (30 a 40 s), tema de `automacao/ideias.md`. Modelos: joaninha e porco.
 - **19h30 — "Causos do Zé"**: uma história da fazenda (45 a 55 s) contada pelo narrador, com começo, meio, fim e piada
-  no final; a curiosidade de verdade é o motivo da história. Tema de `automacao/causos.md`; regras na seção
+  no final; a curiosidade de verdade é o motivo da história. Tema de `automacao/causos.md` (agenda dia a dia: `automacao/agenda.md`); regras na seção
   "Causos do Zé" de `ESTILO_2D.md`; modelo de animação `src/videos/palha2d` (formato história).
   Cerca de 1 a cada 3 causos é um **"conto na varanda"**: o Zé conta a história (causo ou **lenda do folclore**,
   brasileiro ou de outros países) à noite na varanda para os netos Juca e Nina, os vizinhos ou o Doutor Gustavo,

@@ -15,10 +15,10 @@ Roteiro-base de cada um em `automacao/roteiros.md` (gancho, história do Zé e d
 - [x] V03 A galinha que viveu 18 meses sem cabeça (o caso real do Mike, EUA, anos 1940)
 - [x] V04 Mel não estraga nunca (mel comestível achado em tumbas antigas)
 - [x] V05 Vaca tem melhor amiga (fica menos estressada perto da companheira preferida)
-- [ ] V06 Cavalo não consegue vomitar (válvula no estômago só deixa passar num sentido) — **roteiro pronto: episodios/04-cavalo/**
-- [ ] V07 Por que a cabra tem pupila retangular (visão panorâmica para fugir de predador) — **roteiro pronto: episodios/05-cabra/**
-- [ ] V08 Porco não é sujo: ele não sua e usa a lama para se refrescar — **roteiro pronto: episodios/06-porco/**
-- [ ] V09 Minhoca cortada ao meio não vira duas — **roteiro pronto: episodios/07-minhoca/**
+- [x] V06 Cavalo não consegue vomitar (válvula no estômago só deixa passar num sentido) — **roteiro pronto: episodios/04-cavalo/** (publicado 06/12 12h30)
+- [x] V07 Por que a cabra tem pupila retangular (visão panorâmica para fugir de predador) — **roteiro pronto: episodios/05-cabra/** (publicado 06/12 19h30)
+- [x] V08 Porco não é sujo: ele não sua e usa a lama para se refrescar — **roteiro pronto: episodios/06-porco/** (publicado 07/12 12h30)
+- [x] V09 Minhoca cortada ao meio não vira duas — **roteiro pronto: episodios/07-minhoca/** (agendado 07/12 19h30)
 - [ ] V10 A formiga zumbi: o fungo que controla a formiga
 - [ ] V11 Ovo branco ou marrom: a cor vem da raça da galinha, não do valor nutritivo
 - [ ] V12 A vaca não tem os dentes da frente de cima (tem uma almofada dura no lugar)
@@ -27,7 +27,6 @@ Roteiro-base de cada um em `automacao/roteiros.md` (gancho, história do Zé e d
 - [x] Saúvas não comem as folhas: elas cultivam fungo (episódio 01, já feito)
 - [x] Por que a vaca rumina: os 4 compartimentos do estômago e os micróbios que digerem o capim (postado 02/12)
 - [x] O galo canta antes do sol nascer por causa do relógio biológico, não porque vê a luz (postado 02/12)
-- [ ] Minhocas: aram e adubam a terra; cada uma passa toneladas de solo pelo corpo ao longo dos anos
 - [ ] Feijão e soja "fabricam" adubo: bactérias nas raízes (rizóbios) tiram nitrogênio do ar
 - [ ] As abelhas dançam para contar às outras onde estão as flores (dança do requebrado)
 - [ ] O cupinzeiro tem "ar-condicionado": túneis que ventilam e controlam a temperatura
@@ -35,10 +34,10 @@ Roteiro-base de cada um em `automacao/roteiros.md` (gancho, história do Zé e d
 - [ ] Galinha não precisa de galo para botar ovo (só para o ovo virar pintinho)
 - [ ] O joão-de-barro constrói a casa com barro e palha, com a porta protegida do vento e da chuva
 - [ ] Girassol jovem acompanha o sol durante o dia; o adulto fica virado para o leste
-- [ ] Por que a mandioca brava é venenosa crua e fica segura depois de processada (ácido cianídrico)
+- [x] [virou o causo C12, lenda da mandioca] Por que a mandioca brava é venenosa crua e fica segura depois de processada (ácido cianídrico)
 - [ ] Coruja vira a cabeça até ~270 graus porque os olhos não giram dentro da cabeça
 - [ ] Morcegos polinizam e espalham sementes: muita fruta depende deles
-- [ ] A geada queima a planta porque a água congela dentro das células
+- [x] [virou o causo C01, noite da geada] A geada queima a planta porque a água congela dentro das células
 - [ ] Cheiro de terra molhada (petricor) vem de substâncias de bactérias do solo (geosmina)
 - [ ] O tatu-bola é o único tatu que fecha em bola completa (e é brasileiro, da Caatinga)
 - [ ] Bicho-pau e louva-a-deus: camuflagem para não virar comida de passarinho
@@ -54,3 +53,4 @@ Roteiro-base de cada um em `automacao/roteiros.md` (gancho, história do Zé e d
 - [ ] Enxertia: como uma laranjeira pode dar frutos de outra variedade
 - [ ] A soja no Cerrado: como a pesquisa brasileira fez a soja crescer onde antes não crescia
 - [ ] Polinização: sem abelha, quanto cai a produção de café, maçã e melão
+- [ ] Minhocas: aram e adubam a terra; cada uma passa toneladas de solo pelo corpo ao longo dos anos (movida pro fim: minhoca acabou de sair em 07/12)
