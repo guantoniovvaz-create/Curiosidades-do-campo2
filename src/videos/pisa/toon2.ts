@@ -4,7 +4,7 @@
 // mãos com polegar, botas, gola, bolso, cinto, palha trançada no chapéu e costuras no boné.
 // Mesma entrada do bodyFront (Pen, Outfit, FrontOpts) e mesmo espaço de desenho 600 x 1000 (sola em y = 975), com a
 // cabeça no mesmo lugar: troque o import e o resto do episódio (câmeras, mangueira, pano) continua batendo.
-import { Pen, Outfit, FrontOpts, Expr, INK, SKIN, Blob, blobPts, headBlob, thickAngle, mul, shade, mix, bodyFront } from "./toon";
+import { Pen, Outfit, FrontOpts, Expr, INK, SKIN, Blob, blobPts, headBlob, thickAngle, mul, shade, mix, bodyFront, faceFront } from "./toon";
 
 type P2 = [number, number];
 const WHITE = "#ffffff", MOUTH = "#4a1520", TONGUE = "#e8707c", IRIS = "#6b4226", BLUSH = "#ff8f8f", RIMC = "#fff1c9";
@@ -377,7 +377,9 @@ export const bodyFront2 = (p: Pen, o: Outfit, opts: FrontOpts) => {
   void hairCol;
   p.inkRing(hp, ow, thick);
   // rosto antes do chapéu: sobrancelha levantada some por baixo da aba/pala (não risca o chapéu)
-  face(p, 300, hc, W, expr, facing, look, lid, o.hat === "cap" ? 15.5 : o.hat ? 17 : 0, skin, o.moustache, browCol, o.build === "stout");
+  // rosto: o do jeito antigo (pedido do dono, 07/12) — olhos de bolinha, sobrancelhas finas, boca simples, bigode fino
+  faceFront(p, 300, hc, W, expr, facing, look, lid, !!o.hat && o.hat !== "cap", skin, o.moustache, o.build === "stout");
+  void face; void browCol;
   hatOn(p, o, hp, H, 300, hc, light, facing);
   p.rot = null;
 };
