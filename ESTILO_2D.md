@@ -88,3 +88,28 @@ Pedido do dono: um vídeo por dia explicativo (molde curto, 12h30) e outro conta
   closes de bicho e regras de rosto/chapéu: as mesmas do molde curto.
 - A história é inventada; a ciência é de verdade, com fonte no `SCRIPT.md`. Bicho doente = "chama o veterinário";
   nada de tratamento caseiro.
+
+### Conto na varanda (variante dos Causos, pedido do dono 07/12/2026)
+Mais ou menos **1 a cada 3 causos** (os marcados "conto" em `automacao/causos.md`): em vez do narrador contar o causo
+direto, o **Zé conta a história na varanda** — à noite, lampião aceso, cadeira de balanço — para uma plateia, e a
+história vira um flashback. Alterne a plateia:
+- **netos Juca (~9 anos: camiseta vermelha, boné azul virado, joelho ralado) e Nina (~7 anos: tranças, vestido
+  amarelo, chinelo)**, sentados numa esteira;
+- **vizinhos** (Tonho de bigode grisalho e chapéu de couro; Dona Cida de lenço na cabeça e xícara de café), em
+  banquinhos;
+- **o Doutor Gustavo**, encostado na coluna com uma caneca.
+Netos e vizinhos **não têm voz própria** (as vozes são fixas: N, Z, G): o narrador conta o que eles dizem ("A Nina
+quis saber…"). Desenhe-os com `bodyFront` de `src/videos/pisa/toon.ts` (crianças em ~0,7 da altura, cabeça um pouco
+maior) e guarde os outfits num lugar reaproveitável para os próximos contos.
+- **Temas**: causos de roça E **lendas do folclore** — brasileiro (Boitatá, Saci, Curupira, Iara, boto, lendas
+  indígenas da mandioca, do guaraná, da vitória-régia) e de outros países (o pastor Kaldi e o café, Johnny Appleseed,
+  a cigarra e a formiga, o imperador e o chá). Diga de que povo/lugar é a lenda; lenda indígena com respeito, como
+  história de um povo, nunca como bobagem.
+- **A ciência continua obrigatória**: o Zé conta a lenda como lenda; o Doutor Gustavo mostra no "Veja só:" o fato de
+  verdade que está por trás (fogo-fátuo, redemoinho, cafeína, mandioca brava…). Se a ciência ainda discute, diga
+  isso ("a ciência ainda discute os detalhes"). Nunca afirme que o ser da lenda existe.
+- **Visual**: gancho com close do Zé no lampião e o elemento da lenda já no 1º quadro; flashback em tom de lembrança
+  (cor quente desbotada + vinheta + grão leve, o Zé menino sem bigode quando for lembrança dele); corte de volta à
+  varanda nas reações da plateia; fim na piada com a plateia (ou com o próprio Zé) — sem loop.
+- Personagens da lenda são desenhos novos e simpáticos do canal, sem copiar a versão de nenhuma obra (livro,
+  novela, desenho ou jogo). Nada de cena de terror: suspense de fogueira, de rir no fim.

@@ -10,6 +10,9 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
 - **19h30 — "Causos do Zé"**: uma história da fazenda (45 a 55 s) contada pelo narrador, com começo, meio, fim e piada
   no final; a curiosidade de verdade é o motivo da história. Tema de `automacao/causos.md`; regras na seção
   "Causos do Zé" de `ESTILO_2D.md`; modelo de animação `src/videos/palha2d` (formato história).
+  Cerca de 1 a cada 3 causos é um **"conto na varanda"**: o Zé conta a história (causo ou **lenda do folclore**,
+  brasileiro ou de outros países) à noite na varanda para os netos Juca e Nina, os vizinhos ou o Doutor Gustavo,
+  com flashback e a ciência de verdade por trás da lenda no "Veja só:" (regras em `ESTILO_2D.md` → "Conto na varanda").
 
 **Episódio-modelo ATUAL (molde curto com loop, 05/12/2026):** `src/videos/joaninha2d/` ("Não mate esse bicho",
 composição `Joaninha2D`) + `audio_joaninha/` + `episodios/03-joaninha/` — gancho em 2ª pessoa, dois ciclos
