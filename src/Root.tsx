@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition, Still } from "remotion";
 import { Capa } from "./capa/Capa";
+import { Bonecos } from "./capa/Bonecos";
 import { PisaShort, PISA_FRAMES } from "./videos/pisa/Pisa";
 import { BridgeShort, BRIDGE_FRAMES } from "./videos/bridge/Bridge";
 import { DumontShort, DUMONT_FRAMES } from "./videos/dumont3d/Dumont";
@@ -13,6 +14,7 @@ import { Porco2D, PORCO2D_FRAMES } from "./videos/porco2d/Porco2D";
 // Cada desenho novo: copie templates/pisa/ (2D) ou templates/dumont3d/ (3D) para src/videos/<nome>/, renomeie e registre aqui.
 export const Root: React.FC = () => (
   <>
+    <Still id="Bonecos" component={Bonecos} width={1920} height={2000} />
     <Still id="Capa" component={Capa} width={1080} height={1920} defaultProps={{ subject: "larva", who: "ze" as const, expr: "shock" as const, bg: "amarelo" as const, subjectScale: 1, ring: true, flip: false }} />
     <Composition id="Joaninha2D" component={Joaninha2D} durationInFrames={JOANINHA2D_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Porco2D" component={Porco2D} durationInFrames={PORCO2D_FRAMES} fps={30} width={1080} height={1920} />
