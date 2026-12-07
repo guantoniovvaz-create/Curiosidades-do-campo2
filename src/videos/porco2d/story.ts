@@ -93,7 +93,7 @@ export const SEGS: Seg[] = [
     cam: (u) => { if (u < 0.45) { const k = ease(u / 0.45); return { pos: bez(HOOK1[0], [PIG0.x + 0.6, 3.2, PIG0.z + 5.5], [0.5, 9, 9.5], k), look: bez(HOOK1[1], [0, 0.5, -3], [0, 0, -11], k), fov: lerp(HOOK1[2], 52, k) }; }
       const k = ease((u - 0.45) / 0.55); return { pos: bez([0.5, 9, 9.5], [-0.5, 5, 8.5], DRONE_END[0], k), look: bez([0, 0, -11], [-0.5, 0, -3], DRONE_END[1], k), fov: lerp(52, DRONE_END[2], k) }; },
     actors: (t) => [on("ze", ZE[0], ZE[1], 1, t < 5.3 ? "stern" : "angry", { emote: t > 5.3 ? "anger" : undefined })],
-    pig: (t) => ({ pose: "stand", face: t > 4.0 ? "shock" : "happy", mud: 1, pos: V(0.75, 0, 0.75), dir: -1, emote: t > 4.2 ? "shock" : undefined }) },
+    pig: (t) => t < 3.65 ? lyingPig(t, { roll: 0.05 * Math.sin(t * 2.2) }) : ({ pose: "stand", face: t > 4.0 ? "shock" : "happy", mud: 1, pos: V(0.75, 0, 0.75), dir: -1, emote: t > 4.2 ? "shock" : undefined }) },
   { a: 6.1, b: 8.75, blur: 8, grade: "day", light: noon, focus: face(ZE[0], ZE[1], 1.5), // contra-plongée grande-angular: "Porco sujo, não!"
     cam: (u) => u < 0.22 ? glide(u / 0.22, ...DRONE_END, [ZE[0] + 0.66, 0.58, ZE[1] + 1.45], ZE_LOW[1], 55) : glide((u - 0.22) / 0.78, [ZE[0] + 0.66, 0.58, ZE[1] + 1.45], ZE_LOW[1], 55, ...ZE_LOW, -0.03),
     actors: () => [on("ze", ZE[0], ZE[1], 1, "angry", { talkExpr: "angry_talk", emote: "anger", hose: true })],
@@ -121,7 +121,7 @@ export const SEGS: Seg[] = [
     cam: (u) => glide(u, ...THERMO_CAM, [THERMO_CAM[0][0] - 0.12, 1.1, THERMO_CAM[0][2] - 0.1], THERMO_CAM[1], 41),
     actors: () => [], pig: (t) => ({ pose: "stand", face: t > 22.2 ? "hot" : "happy", mud: t < 21.4 ? 2 : 0, pos: PIG_S7.clone(), dir: 1, emote: t > 22.3 ? "sweat" : undefined }) },
   { a: 22.95, b: 23.8, blur: 7, grade: "day", light: hot, focus: () => PIG_S7.clone().add(V(0.5, 0.8, 0)), // PUNCH-IN no Bolota ofegante
-    cam: (u) => glide(Math.min(1, u / 0.35), [THERMO_CAM[0][0] - 0.12, 1.1, THERMO_CAM[0][2] - 0.1], THERMO_CAM[1], 41, [PIG_S7.x + 0.85, 0.85, PIG_S7.z + 1.35], [PIG_S7.x + 0.5, 0.78, PIG_S7.z], 34),
+    cam: (u) => glide(u, [PIG_S7.x + 0.95, 0.88, PIG_S7.z + 1.5], [PIG_S7.x + 0.5, 0.78, PIG_S7.z], 36, [PIG_S7.x + 0.85, 0.85, PIG_S7.z + 1.35], [PIG_S7.x + 0.5, 0.78, PIG_S7.z], 34),
     actors: () => [], pig: () => ({ pose: "stand", face: "hot", mud: 0, pos: PIG_S7.clone(), dir: 1, emote: "sweat" }) },
   { a: 23.8, b: 27.6, blur: 3, grade: "day", light: studio, xfade: true, studio: true, focus: (t, c) => c.look.clone(), // ESTÚDIO "Veja só": corte em seção da pele, água × lama
     cam: (u, t) => {
