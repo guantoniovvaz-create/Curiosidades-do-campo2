@@ -59,9 +59,9 @@ Fila em `ideias.md` (rodízio dos pilares [DOENÇA] [APLICAÇÃO/BICO] [MANEJO] 
 ## Post no Instagram
 - Perfil Upload-Post `default`, plataforma **`instagram`** apenas (conta @bergvann_). Nada de TikTok/YouTube nestes.
 - `upload_video` com `platforms: ["instagram"]`, `platformOptions: { instagramMediaType: "REELS",
-  instagramShareToFeed: true }`, `scheduledDate` = **18h00 de hoje se ainda faltar > 1 h, senão 18h00 de amanhã**
-  (`timezone: "America/Sao_Paulo"`). Antes, `list_scheduled`: se já houver um post da Bergvann às 18h00 nesse dia,
-  use **18h30**.
+  instagramShareToFeed: true }`, `scheduledDate` = **18h30 de hoje se ainda faltar > 1 h, senão 18h30 de amanhã**
+  (`timezone: "America/Sao_Paulo"`; horário pedido pelo dono em 08/12). Antes, `list_scheduled`: se já houver um post
+  da Bergvann às 18h30 nesse dia, use **19h00**.
 - Capa no molde do canal (composição `Capa` + `scripts/thumb.py --art`, ver passo 8 do `CLAUDE.md`), com a planta/
   raiz/sintoma do tema registrado em `src/capa/subjects.ts` e a marca da Bergvann no rodapé:
   `--brand "BERGVANN"`. Suba com `create_media_upload` e passe em `instagramCoverUrl`.

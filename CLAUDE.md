@@ -179,8 +179,8 @@ Se algo travar de vez (crédito da Fish Audio, Upload-Post fora, render quebrand
 
 ## Reels da Bergvann (quando a tarefa agendada pedir "faça o reel da Bergvann de hoje")
 
-O dono autorizou (03/12): **1 reel por dia, público, no Instagram @bergvann_**, às **18h00** de Brasília (18h30 se
-já houver post da Bergvann às 18h00 naquele dia). A rotina roda às 22h37 e agenda para as 18h00 do dia seguinte.
+O dono autorizou (03/12): **1 reel por dia, público, no Instagram @bergvann_**, às **18h30** de Brasília (pedido do dono, 08/12;
+19h00 se já houver post da Bergvann às 18h30 naquele dia). A rotina roda às 22h37 e agenda para as 18h30 do dia seguinte.
 Só Instagram nesses reels; nunca TikTok/YouTube nem outra conta.
 **Novo foco (08/12/2026): só reels, nada de post de foto/carrossel no feed.** Temas: doenças da lavoura por cultura,
 tipos de aplicação, tipos de bico, manejo e cuidados com a cultura, e produtos do catálogo Bergvann que podem ajudar
