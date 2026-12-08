@@ -188,6 +188,9 @@ tipos de aplicação, tipos de bico, manejo e cuidados com a cultura, e produtos
 `automacao/bergvann/roteiros.md` → "Novo foco" e "Produto no reel". A rotina das 22h37 é a mesma tarefa agendada dos
 shorts (ela tem o Upload-Post); quando roda depois das 20h00, faz o reel da Bergvann.
 
+- **Antes de começar**: confira `list_scheduled` e `automacao/bergvann/publicados.md`. Se o dia do post já tiver reel da
+  Bergvann agendado ou reservado (pedido avulso do dono), **não faça outro**: registre "dia já ocupado" e encerre.
+  Reservado pelo dono: **09/12/2026 18h30 → reel do SIGNUM** (feito fora da rotina).
 - Tema: primeiro `[ ]` de `automacao/bergvann/ideias.md` que não esteja em `automacao/bergvann/publicados.md`.
 - Regras de conteúdo, estrutura, visual e legenda do post: `automacao/bergvann/roteiros.md`.
 - Capa, título, descrição e tags: mesmas regras do passo 8 da rotina diária (capa no molde `Capa` + `scripts/thumb.py
