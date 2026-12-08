@@ -108,3 +108,4 @@ hortaliças, frutíferas, citros, trigo, algodão, cana).
   rotação de modos de ação (fato: IRAC/FRAC/HRAC Brasil, Embrapa)
 - [ ] B44 [PRODUTO · trigo/cereais] Semente que demora a sair da terra: tratamento de sementes e arranque inicial →
   produto do catálogo indicado para TS na página (conferir em `catalogo.md`) (fato: Embrapa Trigo, emergência)
+- [ ] B45 [MANEJO · soja] Ureia na soja: a fábrica de nitrogênio desliga (rascunho pronto: `episodios/bergvann-ureia/`)

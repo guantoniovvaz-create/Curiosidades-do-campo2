@@ -10,12 +10,14 @@ import { Vaca2D, VACA2D_FRAMES } from "./videos/vaca2d/Vaca2D";
 import { Palha2D, PALHA2D_FRAMES } from "./videos/palha2d/Palha2D";
 import { Joaninha2D, JOANINHA2D_FRAMES } from "./videos/joaninha2d/Joaninha2D";
 import { BergvannInoculacao, BERGVANN_INOC_FRAMES } from "./videos/bergvann/BergvannInoculacao";
+import { BergvannSignum, BERGVANN_SIGNUM_FRAMES } from "./videos/bergvannSignum/BergvannSignum";
 // Cada desenho novo: copie templates/pisa/ (2D) ou templates/dumont3d/ (3D) para src/videos/<nome>/, renomeie e registre aqui.
 export const Root: React.FC = () => (
   <>
     <Still id="Capa" component={Capa} width={1080} height={1920} defaultProps={{ subject: "larva", who: "ze" as const, expr: "shock" as const, bg: "amarelo" as const, subjectScale: 1, ring: true, flip: false }} />
     <Composition id="Joaninha2D" component={Joaninha2D} durationInFrames={JOANINHA2D_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BergvannInoculacao" component={BergvannInoculacao} durationInFrames={BERGVANN_INOC_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BergvannSignum" component={BergvannSignum} durationInFrames={BERGVANN_SIGNUM_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Palha2D" component={Palha2D} durationInFrames={PALHA2D_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PisaShort" component={PisaShort} durationInFrames={PISA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Vaca2D" component={Vaca2D} durationInFrames={VACA2D_FRAMES} fps={30} width={1080} height={1920} />
