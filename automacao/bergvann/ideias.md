@@ -3,7 +3,11 @@
 Pedido do dono: **só reels** (nada de post de foto/carrossel no feed), **1 por dia**, com o Seu Zé e o Doutor
 Gustavo explicando: **doenças da lavoura por cultura, tipos de aplicação, tipos de bico, manejo e cuidados com a
 cultura, e os produtos do catálogo que podem ajudar** (`catalogo.md`). A fila gira entre 4 pilares:
-**[DOENÇA]** · **[APLICAÇÃO/BICO]** · **[MANEJO]** · **[PRODUTO]**.
+**[DOENÇA]** · **[APLICAÇÃO/BICO]** · **[MANEJO]** · **[PRODUTO]** · **[PLANTIO]** · **[DEFENSIVO]**.
+
+Formatos que o dono pediu (08/12): **problema → produto como solução** (o Zé vê o problema na roça, o Gustavo
+explica a causa e mostra o produto do catálogo que ajuda) e **básico do campo** para plantio de cereais e hortaliças
+(profundidade da semente, velocidade de plantio, semente híbrida, para que serve cada defensivo).
 
 Regra: a rotina pega o primeiro `[ ]` que não esteja em `publicados.md`, confere os fatos em fonte confiável
 (Embrapa, universidade, MAPA/Agrofit, bula oficial) e o produto na página do catálogo + site do fabricante. Se não
@@ -82,3 +86,25 @@ hortaliças, frutíferas, citros, trigo, algodão, cana).
   (fato: universidade, deficiência de ferro)
 - [ ] B34 [DOENÇA · batata/tomate] Pinta-preta (*Alternaria*): anéis concêntricos nas folhas velhas; nutrição e
   rotação (fato: Embrapa Hortaliças)
+
+### Básico do campo — plantio de cereais e hortaliças (pedido do dono, 08/12/2026)
+- [ ] B35 [PLANTIO · milho/soja] Profundidade da semente: rasa demais seca, funda demais gasta a reserva antes de
+  sair da terra; varia com a cultura e a umidade do solo (fato: Embrapa Milho e Sorgo / Embrapa Soja, semeadura)
+- [ ] B36 [PLANTIO · milho] Velocidade de plantio: plantadeira rápida demais dá falha e semente dupla na linha
+  (estande desigual) (fato: Embrapa/universidade, qualidade de semeadura)
+- [ ] B37 [PLANTIO · milho/hortaliças] O que é semente híbrida (F1): cruzamento de duas linhagens; por que não se
+  replanta o grão colhido (a geração seguinte "separa") (fato: Embrapa Milho e Sorgo, híbridos)
+- [ ] B38 [DEFENSIVO] Para que serve cada defensivo: herbicida (mato), inseticida (inseto), fungicida (fungo),
+  acaricida (ácaro), nematicida (nematoide) — e só com receituário agronômico (fato: MAPA/Agrofit, Lei 7.802/89)
+- [ ] B39 [DEFENSIVO] Contato × sistêmico: o que fica na superfície da folha e o que entra e anda na planta; por que
+  isso muda a cobertura da pulverização (fato: Embrapa/universidade, modo de ação)
+- [ ] B40 [PLANTIO · hortaliças] Semeadura direta × muda: cenoura e rabanete vão direto no canteiro; alface e tomate
+  vão em bandeja e depois são transplantados → RADIFARM (p.28) no transplante (fato: Embrapa Hortaliças)
+- [ ] B41 [PLANTIO · grandes culturas] Espaçamento e população: planta demais disputa luz e água, de menos sobra mato
+  e espaço vazio (fato: Embrapa, população de plantas)
+- [ ] B42 [PLANTIO] Época de plantio e ZARC: a janela de menor risco climático de cada cidade (fato: MAPA, Zoneamento
+  Agrícola de Risco Climático)
+- [ ] B43 [DEFENSIVO] Resistência: usar sempre o mesmo modo de ação seleciona a praga/o mato/o fungo resistente;
+  rotação de modos de ação (fato: IRAC/FRAC/HRAC Brasil, Embrapa)
+- [ ] B44 [PRODUTO · trigo/cereais] Semente que demora a sair da terra: tratamento de sementes e arranque inicial →
+  produto do catálogo indicado para TS na página (conferir em `catalogo.md`) (fato: Embrapa Trigo, emergência)

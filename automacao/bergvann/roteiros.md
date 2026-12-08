@@ -44,7 +44,10 @@ Fila em `ideias.md` (rodízio dos pilares [DOENÇA] [APLICAÇÃO/BICO] [MANEJO] 
   radicular, ajuda a muda a soltar raiz nova depois do transplante"). **Sem dose, sem preço, sem "o melhor", sem
   porcentagem de ganho.** Associação de dois produtos só se estiver na lista do fim do `catalogo.md`, e falada como
   funções que se completam (não como mistura que rende mais).
-- Na tela: o nome do produto pode aparecer numa plaquinha (TagCard); não desenhe embalagem nem logo.
+- Na tela: o nome do produto pode aparecer numa plaquinha (TagCard); não desenhe embalagem.
+- **Logo no fim (pedido do dono, 08/12/2026):** depois do fecho, ~2 s de cartão com a logo da Bergvann
+  (`public/bergvann/logo.png`, recortada do catálogo) sobre fundo azul-marinho, com "@bergvann_" embaixo. O cartão
+  quebra o loop de propósito; o último plano antes dele continua voltando ao 1º quadro.
 - Na legenda do post: o nome do produto + "(fabricante: …)" e o lembrete do rótulo/bula/agrônomo.
 
 ## Visual
@@ -52,7 +55,7 @@ Fila em `ideias.md` (rodízio dos pilares [DOENÇA] [APLICAÇÃO/BICO] [MANEJO] 
   pivô ou carreador ao fundo, galpão de insumos, horizonte em camadas (`landscape`), bichos (`Zoo`), luz de realismo.
 - Corte do solo com raízes, nódulos, bactérias/fungos desenhados em 2D no mesmo traço (versão "raio-X").
 - Texto na tela: só a legenda da dublagem e as plaquinhas de ciência do molde (o nome do produto pode ir numa
-  plaquinha). Sem logo; não desenhe embalagem/marca de produto.
+  plaquinha). Logo da Bergvann só no cartão final; não desenhe embalagem/marca de produto.
 - Pulverizador de barra, bicos, gotas, drone, caixa d'água de fertirrigação e semente tratada: desenhe em 2D no mesmo
   traço (novo kit de "tecnologia de aplicação" — guarde num arquivo reaproveitável, ex. `src/videos/bergvann/kit.ts`).
 

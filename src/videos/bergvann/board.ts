@@ -1,0 +1,171 @@
+// Tela do "raio-X" do reel da inoculação (face da frente da caixa de solo), desenhada em 2D no traço do canal.
+// Cenas: "root" (raiz da soja com nódulos e N₂ do ar entrando), "seeds" (sementes inoculadas no sol: as bactérias
+// morrem), "cut" (nódulo cortado: rosado trabalhando × branco parado), "shield" (protetor em volta das bactérias na
+// semente). Tudo sem estado: cada quadro redesenha a partir de t (o render pode pular quadros).
+export const BOARD_W = 3.2, BOARD_H = 3.6;
+export const CW = 1024, CH = Math.round(1024 * BOARD_H / BOARD_W);
+const INK = "#15101c";
+const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const cl = (x: number) => Math.max(0, Math.min(1, x));
+const sm = (x: number) => { const u = cl(x); return u * u * (3 - 2 * u); };
+
+export type BoardState =
+  | { kind: "root"; grow: number; active: number; n2: number; question: number }
+  | { kind: "seeds"; die: number }
+  | { kind: "cut"; n2: number; white: number }
+  | { kind: "shield"; shield: number; cal: number };
+
+const soilBg = (g: CanvasRenderingContext2D) => {
+  const gr = g.createLinearGradient(0, 0, 0, CH); gr.addColorStop(0, "#8a5c38"); gr.addColorStop(1, "#5a3820");
+  g.fillStyle = gr; g.fillRect(0, 0, CW, CH);
+  for (let i = 0; i < 520; i++) { const x = rnd(i) * CW, y = 40 + rnd(i + 99) * CH, r = 2 + rnd(i + 7) * 7; g.fillStyle = ["#6a4428", "#9a6a42", "#4e3018", "#a8784c"][i % 4]; g.beginPath(); g.ellipse(x, y, r, r * 0.7, rnd(i + 4) * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 16; i++) { const x = rnd(i + 500) * CW, y = 200 + rnd(i + 600) * (CH - 240), r = 14 + rnd(i + 700) * 22; g.fillStyle = "#9a8f84"; g.beginPath(); g.ellipse(x, y, r, r * 0.7, rnd(i) * 3, 0, 7); g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); g.fillStyle = "rgba(255,255,255,.25)"; g.beginPath(); g.ellipse(x - r * 0.3, y - r * 0.25, r * 0.35, r * 0.2, 0, 0, 7); g.fill(); }
+  // superfície com palhada
+  g.fillStyle = "#6a4a2c"; g.fillRect(0, 0, CW, 46);
+  g.lineCap = "round"; for (let i = 0; i < 60; i++) { const x = rnd(i + 800) * CW, a = (rnd(i + 900) - 0.5) * 0.6, l = 20 + rnd(i) * 30; g.strokeStyle = ["#d8b878", "#c9a35f"][i % 2]; g.lineWidth = 6; g.beginPath(); g.moveTo(x, 30 + rnd(i + 3) * 14); g.lineTo(x + Math.cos(a) * l, 30 + Math.sin(a) * l); g.stroke(); }
+  g.lineWidth = 8; g.strokeStyle = INK; g.beginPath(); g.moveTo(0, 46); g.lineTo(CW, 46); g.stroke();
+};
+const tarpBg = (g: CanvasRenderingContext2D, warm: number) => {
+  g.fillStyle = "#2f7fb8"; g.fillRect(0, 0, CW, CH);
+  for (let i = 0; i < 14; i++) { g.strokeStyle = "rgba(10,30,60,.18)"; g.lineWidth = 10; g.beginPath(); g.moveTo(rnd(i) * CW, 0); g.quadraticCurveTo(rnd(i + 3) * CW, CH / 2, rnd(i + 5) * CW, CH); g.stroke(); }
+  const gr = g.createRadialGradient(CW, 0, 0, CW, 0, CH * 1.2); gr.addColorStop(0, `rgba(255,230,140,${0.75 * warm})`); gr.addColorStop(1, "rgba(255,200,80,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, CW, CH);
+};
+const sunIcon = (g: CanvasRenderingContext2D, t: number, x: number, y: number, r: number) => {
+  g.save(); g.translate(x, y); g.rotate(t * 0.6);
+  for (let k = 0; k < 12; k++) { g.rotate(Math.PI / 6); g.beginPath(); g.moveTo(r * 1.15, -14); g.lineTo(r * 1.75 + 10 * Math.sin(t * 6 + k), 0); g.lineTo(r * 1.15, 14); g.closePath(); g.fillStyle = "#ffcf3a"; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); }
+  g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = "#ffe36a"; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.restore();
+};
+/** bactéria em bastão (Bradyrhizobium desenhado): cápsula verde com contorno; dead 0..1 vira cinza e encolhe */
+const bact = (g: CanvasRenderingContext2D, x: number, y: number, a: number, s: number, dead = 0, t = 0) => {
+  if (dead >= 1) return;
+  g.save(); g.translate(x, y + Math.sin(t * 5 + x) * 2 * (1 - dead)); g.rotate(a + Math.sin(t * 3 + y) * 0.15 * (1 - dead)); const k = s * (1 - 0.5 * dead);
+  g.beginPath(); g.ellipse(0, 0, 18 * k, 7 * k, 0, 0, 7);
+  const c = [95 + (150 - 95) * dead, 208 + (150 - 208) * dead, 106 + (150 - 106) * dead];
+  g.globalAlpha = 1 - dead * 0.6; g.fillStyle = `rgb(${c.map(Math.round).join(",")})`; g.fill(); g.lineWidth = 4 * k; g.strokeStyle = INK; g.stroke();
+  if (dead < 0.3) { g.fillStyle = "rgba(255,255,255,.6)"; g.beginPath(); g.ellipse(-5 * k, -2 * k, 6 * k, 2 * k, 0, 0, 7); g.fill(); }
+  g.restore();
+};
+const seed = (g: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) => {
+  g.save(); g.translate(x, y); g.rotate(a);
+  g.beginPath(); g.ellipse(0, 0, r, r * 0.8, 0, 0, 7); g.fillStyle = "#ecd27e"; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
+  g.fillStyle = "rgba(255,255,255,.35)"; g.beginPath(); g.ellipse(-r * 0.35, -r * 0.35, r * 0.35, r * 0.18, -0.5, 0, 7); g.fill();
+  g.fillStyle = "#6a4428"; g.beginPath(); g.ellipse(r * 0.55, 0, r * 0.08, r * 0.28, 0, 0, 7); g.fill(); g.restore();
+};
+const n2Bubble = (g: CanvasRenderingContext2D, x: number, y: number, s: number, alpha = 1) => {
+  g.save(); g.globalAlpha = alpha; g.translate(x, y); g.scale(s, s);
+  g.beginPath(); g.arc(0, 0, 30, 0, 7); g.fillStyle = "#bfe6ff"; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke();
+  g.fillStyle = INK; g.font = "900 26px NunitoBlack, DejaVu Sans, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("N₂", 0, 2); g.restore();
+};
+
+// ---------------- raiz da soja com nódulos
+type P = [number, number];
+const bz = (p0: P, p1: P, p2: P, u: number): P => [(1 - u) * (1 - u) * p0[0] + 2 * (1 - u) * u * p1[0] + u * u * p2[0], (1 - u) * (1 - u) * p0[1] + 2 * (1 - u) * u * p1[1] + u * u * p2[1]];
+const TAP: [P, P, P] = [[512, 46], [470, 600], [540, CH - 40]];
+const LAT: [P, P, P][] = (() => {
+  const out: [P, P, P][] = [];
+  for (let i = 0; i < 9; i++) {
+    const u = 0.06 + i * 0.075, p = bz(...TAP, u), s = i % 2 ? 1 : -1, L = 260 + rnd(i + 20) * 160 - i * 12;
+    out.push([p, [p[0] + s * L * 0.5, p[1] + 20 + rnd(i) * 40], [p[0] + s * L, p[1] + 120 + rnd(i + 5) * 120]]);
+  }
+  return out;
+})();
+const NODS: { x: number; y: number; r: number; at: number }[] = (() => {
+  const out: { x: number; y: number; r: number; at: number }[] = [];
+  for (let i = 0; i < 4; i++) { const p = bz(...TAP, 0.08 + i * 0.07); out.push({ x: p[0] + (i % 2 ? 16 : -16), y: p[1], r: 26 + rnd(i) * 6, at: rnd(i + 40) * 0.6 }); }
+  LAT.forEach((l, j) => { for (let k = 0; k < 3; k++) { const p = bz(...l, 0.25 + k * 0.25 + rnd(j * 3 + k) * 0.08); out.push({ x: p[0], y: p[1] + (k % 2 ? 12 : -12), r: 15 + rnd(j * 5 + k) * 9, at: rnd(j * 7 + k + 3) }); } });
+  return out;
+})();
+const drawRoot = (g: CanvasRenderingContext2D, t: number, s: { grow: number; active: number; n2: number; question: number }) => {
+  soilBg(g);
+  g.lineCap = "round"; g.lineJoin = "round";
+  const stroke = (pts: [P, P, P], w: number) => { for (const [lw, c] of [[w + 10, INK], [w, "#f1e2c2"]] as [number, string][]) { g.lineWidth = lw; g.strokeStyle = c; g.beginPath(); g.moveTo(...pts[0]); g.quadraticCurveTo(...pts[1], ...pts[2]); g.stroke(); } };
+  LAT.forEach((l, i) => { stroke(l, 9 - i * 0.4); for (let k = 0; k < 5; k++) { const p = bz(...l, 0.3 + k * 0.15), q: [P, P, P] = [p, [p[0] + (rnd(i * 9 + k) - 0.5) * 60, p[1] + 30], [p[0] + (rnd(i * 9 + k + 1) - 0.5) * 90, p[1] + 70]]; g.lineWidth = 3; g.strokeStyle = "#e9d7b0"; g.beginPath(); g.moveTo(...q[0]); g.quadraticCurveTo(...q[1], ...q[2]); g.stroke(); } });
+  stroke(TAP, 22);
+  // N₂ do ar descendo até os nódulos
+  if (s.n2 > 0) for (let i = 0; i < 9; i++) {
+    const n = NODS[(i * 5 + 2) % NODS.length], ph = (t * 0.45 + rnd(i + 60)) % 1, x = n.x + (rnd(i + 61) - 0.5) * 200 * (1 - ph), y = 10 + (n.y - 10) * ph;
+    n2Bubble(g, x, y, 0.85 + 0.2 * rnd(i), s.n2 * Math.min(1, (1 - ph) * 4));
+  }
+  for (const n of NODS) {
+    const k = sm((s.grow - n.at * 0.9) / 0.12); if (k <= 0) continue;
+    const r = n.r * k * (1 + 0.06 * Math.sin(t * 6 + n.x) * s.active);
+    const pink = [232, 106, 134], beige = [233, 220, 192], c = pink.map((v, j) => Math.round(beige[j] + (v - beige[j]) * s.active));
+    g.beginPath(); g.arc(n.x, n.y, r, 0, 7); g.fillStyle = `rgb(${c.join(",")})`; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
+    g.fillStyle = "rgba(255,255,255,.5)"; g.beginPath(); g.ellipse(n.x - r * 0.35, n.y - r * 0.35, r * 0.3, r * 0.18, -0.6, 0, 7); g.fill();
+  }
+  if (s.question > 0) { g.save(); g.globalAlpha = s.question; g.translate(700, 330); g.rotate(0.12); g.scale(0.8 + 0.2 * s.question, 0.8 + 0.2 * s.question); g.font = "900 260px NunitoBlack, DejaVu Sans, sans-serif"; g.textAlign = "center"; g.lineWidth = 22; g.strokeStyle = INK; g.strokeText("?", 0, 0); g.fillStyle = "#ffd23a"; g.fillText("?", 0, 0); g.restore(); }
+};
+
+// ---------------- sementes no sol: as bactérias morrem
+const drawSeeds = (g: CanvasRenderingContext2D, t: number, die: number) => {
+  tarpBg(g, 0.4 + die * 0.6);
+  const S: [number, number, number, number][] = [[300, 420, 150, 0.3], [690, 380, 140, -0.4], [480, 700, 160, 0.1], [240, 900, 130, -0.2], [790, 760, 140, 0.5], [600, 1010, 120, 0.2]];
+  S.forEach(([x, y, r, a], i) => {
+    seed(g, x, y, r, a);
+    for (let k = 0; k < 9; k++) { const aa = rnd(i * 20 + k) * 6.28, rr = r * (0.2 + rnd(i * 20 + k + 9) * 0.55); bact(g, x + Math.cos(aa) * rr, y + Math.sin(aa) * rr * 0.75, rnd(k + i) * 3, 1.2, sm((die - rnd(i * 13 + k) * 0.75) / 0.25), t); }
+  });
+  // ondas de calor
+  g.lineCap = "round"; for (let i = 0; i < 6; i++) { const x = 140 + i * 150, y = 220 - ((t * 120 + i * 50) % 160); g.globalAlpha = 0.55 * die; g.strokeStyle = "#fff3c0"; g.lineWidth = 8; g.beginPath(); for (let k = 0; k <= 10; k++) g.lineTo(x + Math.sin(k + t * 8) * 10, y + 60 - k * 6); g.stroke(); }
+  g.globalAlpha = 1;
+  sunIcon(g, t, CW - 120, 120, 70 + die * 20);
+};
+
+// ---------------- nódulo cortado: rosado (trabalhando) × branco (parado)
+const cutNod = (g: CanvasRenderingContext2D, t: number, x: number, y: number, R: number, pink: boolean) => {
+  g.beginPath(); g.arc(x, y, R, 0, 7); g.fillStyle = "#c9a67a"; g.fill(); g.lineWidth = 10; g.strokeStyle = INK; g.stroke();
+  g.beginPath(); g.arc(x, y, R * 0.8, 0, 7); g.fillStyle = pink ? "#e2557a" : "#eef0d6"; g.fill(); g.lineWidth = 5; g.strokeStyle = "rgba(21,16,28,.5)"; g.stroke();
+  for (let i = 0; i < 70; i++) { const a = rnd(i + (pink ? 0 : 300)) * 6.28, r = Math.sqrt(rnd(i + 77)) * R * 0.72; g.fillStyle = pink ? "#a8264c" : "#b9bc9c"; g.beginPath(); g.ellipse(x + Math.cos(a) * r, y + Math.sin(a) * r, 7 * R / 230, 3.5 * R / 230, a + (pink ? t * 0.8 : 0), 0, 7); g.fill(); }
+  g.fillStyle = "rgba(255,255,255,.35)"; g.beginPath(); g.ellipse(x - R * 0.4, y - R * 0.45, R * 0.28, R * 0.12, -0.6, 0, 7); g.fill();
+};
+const drawCut = (g: CanvasRenderingContext2D, t: number, s: { n2: number; white: number }) => {
+  soilBg(g);
+  const px = 512 - 190 * sm(s.white), py = 560 - 130 * sm(s.white), R = 270 - 60 * sm(s.white);
+  cutNod(g, t, px, py, R, true);
+  if (s.n2 > 0) for (let i = 0; i < 7; i++) { const ph = (t * 0.55 + i / 7) % 1, a = -Math.PI / 2 + (rnd(i) - 0.5) * 1.4; const x = px + Math.cos(a) * (R + 260 * (1 - ph)), y = py + Math.sin(a) * (R + 260 * (1 - ph)); n2Bubble(g, x, y, 1.1, s.n2 * Math.min(1, (1 - ph) * 5)); }
+  if (s.white > 0) {
+    const k = sm(s.white), x = 700, y = 860, R2 = 190 * k;
+    if (R2 > 4) cutNod(g, t, x, y, R2, false);
+    const kx = sm((s.white - 0.45) / 0.3);
+    if (kx > 0) { g.save(); g.translate(x + R2 * 0.75, y - R2 * 0.75); g.scale(kx, kx); g.lineCap = "round"; for (const [w, c] of [[44, INK], [26, "#ff4a3a"]] as [number, string][]) { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); g.moveTo(-55, -55); g.lineTo(55, 55); g.moveTo(55, -55); g.lineTo(-55, 55); g.stroke(); } g.restore(); }
+  }
+};
+
+// ---------------- protetor: escudo em volta das bactérias na semente
+const drawShield = (g: CanvasRenderingContext2D, t: number, s: { shield: number; cal: number }) => {
+  tarpBg(g, 0.6);
+  const x = 470, y = 640, r = 290;
+  seed(g, x, y, r, 0.15);
+  for (let k = 0; k < 16; k++) { const a = rnd(k + 400) * 6.28, rr = r * (0.15 + rnd(k + 420) * 0.6); bact(g, x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.75, rnd(k) * 3, 1.6, 0, t); }
+  const k = sm(s.shield);
+  if (k > 0) {
+    const R = (r + 70) * (0.6 + 0.4 * k);
+    g.save(); g.globalAlpha = 0.55 * k; g.beginPath(); g.ellipse(x, y, R, R * 0.86, 0.15, 0, 7); const gr = g.createRadialGradient(x - R * 0.3, y - R * 0.3, R * 0.2, x, y, R); gr.addColorStop(0, "rgba(160,220,255,.15)"); gr.addColorStop(1, "rgba(90,170,255,.75)"); g.fillStyle = gr; g.fill(); g.restore();
+    g.save(); g.globalAlpha = k; g.beginPath(); g.ellipse(x, y, R, R * 0.86, 0.15, 0, 7); g.lineWidth = 10; g.strokeStyle = INK; g.stroke(); g.lineWidth = 5; g.strokeStyle = "#e8f6ff"; g.beginPath(); g.ellipse(x, y, R - 14, R * 0.86 - 14, 0.15, 3.6, 4.6); g.stroke(); g.restore();
+    // raios de sol batendo e voltando
+    for (let i = 0; i < 4; i++) { const ph = (t * 0.9 + i / 4) % 1, sx = CW - 130, sy = 130, ex = x + R * 0.62 + i * 10, ey = y - R * 0.62 + i * 30; const kk = Math.min(1, ph * 2), bx = sx + (ex - sx) * kk, by = sy + (ey - sy) * kk;
+      g.lineCap = "round"; g.lineWidth = 12; g.strokeStyle = `rgba(255,200,40,${k})`; g.beginPath(); g.moveTo(sx + (ex - sx) * Math.max(0, kk - 0.3), sy + (ey - sy) * Math.max(0, kk - 0.3)); g.lineTo(bx, by); g.stroke();
+      if (ph > 0.5) { const b = (ph - 0.5) * 2; g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex + 160 * b, ey + 40 * b); g.stroke(); } }
+  }
+  sunIcon(g, t, CW - 120, 120, 70);
+  // calendário: páginas virando (tratar com antecedência)
+  if (s.cal > 0) {
+    const c = sm(s.cal); g.save(); g.translate(430, 210); g.scale(c * 0.75, c * 0.75); g.rotate(-0.08);
+    g.fillStyle = "#ffffff"; g.fillRect(-110, -95, 220, 200); g.lineWidth = 9; g.strokeStyle = INK; g.strokeRect(-110, -95, 220, 200);
+    g.fillStyle = "#e8333a"; g.fillRect(-110, -95, 220, 55); g.strokeRect(-110, -95, 220, 55);
+    for (let r = 0; r < 3; r++) for (let q = 0; q < 4; q++) { g.fillStyle = "#c9c2b6"; g.fillRect(-90 + q * 48, -22 + r * 40, 30, 24); }
+    const flip = (t * 2.2) % 1; g.fillStyle = "#f3efe6"; g.beginPath(); g.moveTo(-110, -40); g.lineTo(110, -40); g.lineTo(110 - 220 * (1 - flip) * 0, -40 + 145 * (1 - flip)); g.lineTo(-110, -40 + 145 * (1 - flip)); g.closePath(); g.globalAlpha = 0.9 * (1 - flip); g.fill(); g.globalAlpha = 1;
+    g.restore();
+  }
+};
+
+export const drawBoard = (g: CanvasRenderingContext2D, t: number, s: BoardState) => {
+  g.save(); g.clearRect(0, 0, CW, CH);
+  if (s.kind === "root") drawRoot(g, t, s);
+  else if (s.kind === "seeds") drawSeeds(g, t, s.die);
+  else if (s.kind === "cut") drawCut(g, t, s);
+  else drawShield(g, t, s);
+  // vinheta da tela
+  const v = g.createRadialGradient(CW / 2, CH / 2, CH * 0.35, CW / 2, CH / 2, CH * 0.75); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(10,6,16,.35)"); g.fillStyle = v; g.fillRect(0, 0, CW, CH);
+  g.restore();
+};

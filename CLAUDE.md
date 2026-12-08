@@ -196,6 +196,7 @@ shorts (ela tem o Upload-Post); quando roda depois das 20h00, faz o reel da Berg
 - Produção: os mesmos passos 1, 3–7 da rotina diária acima (mesmo molde curto com loop de 30 a 40 s, mesmo modelo 2D, mesmas vozes, legenda palavra a
   palavra, QA), com pasta `episodios/bergvann-<slug>/` e composição `Bergvann<Slug>`.
 - Fecho obrigatório na voz do narrador: "Consulte sempre o rótulo, a bula e um engenheiro agrônomo."
+- Fim do reel: ~2 s de cartão com a logo da Bergvann (`public/bergvann/logo.png`) — modelo `src/videos/bergvann`.
 - Post: `upload_video` com `platforms: ["instagram"]`, `instagramMediaType: "REELS"`, `instagramShareToFeed: true`,
   `timezone: "America/Sao_Paulo"`; acompanhe com `get_status`.
 - Registro: marque `[x]` em `automacao/bergvann/ideias.md`, linha em `automacao/bergvann/publicados.md`, commit e
