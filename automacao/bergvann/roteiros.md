@@ -26,7 +26,7 @@ Como fica no nosso desenho: o **Doutor Gustavo** conduz a explicação técnica 
 é o produtor que fez o "erro comum" e faz as perguntas do público ("Mas alguém mediu isso?", "Então nunca pode?");
 o narrador abre com o gancho e fecha com a regra. O "raio-X" (tela do corte, `src/videos/bergvann/board.ts`) é onde
 entram o mecanismo, o cronômetro, a metáfora e o experimento lado a lado.
-Exemplo pronto nesse formato: `episodios/bergvann-inoculacao/ROTEIRO_V2.md`.
+Exemplo pronto nesse formato — **modelo APROVADO pelo dono (08/12/2026), "gostei do modelo e da história"**: `episodios/bergvann-inoculacao/ROTEIRO_V2.md` (vídeo: `src/videos/bergvann`, som: `audio_bergvann_inoc2`). Todo reel novo da Bergvann segue esse modelo.
 Regras que continuam: só fato conferido em fonte confiável (número só com a fonte na tela e no SCRIPT.md), produto só
 do catálogo, sem dose/preço, fecho do rótulo/bula/agrônomo e logo no fim. Nomes comerciais de defensivos de outras
 empresas: só quando a explicação precisa e sem juízo de valor; prefira o ingrediente ativo.

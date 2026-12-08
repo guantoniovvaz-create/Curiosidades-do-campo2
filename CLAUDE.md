@@ -193,8 +193,16 @@ shorts (ela tem o Upload-Post); quando roda depois das 20h00, faz o reel da Berg
 - Capa, título, descrição e tags: mesmas regras do passo 8 da rotina diária (capa no molde `Capa` + `scripts/thumb.py
   --art --brand "BERGVANN"` em `instagramCoverUrl`; título de 2–4 palavras em MAIÚSCULAS com no máximo 5 hashtags — no Instagram sem #shorts;
   descrição com frase curta + 5–6 palavras-chave).
-- Produção: os mesmos passos 1, 3–7 da rotina diária acima (mesmo molde curto com loop de 30 a 40 s, mesmo modelo 2D, mesmas vozes, legenda palavra a
-  palavra, QA), com pasta `episodios/bergvann-<slug>/` e composição `Bergvann<Slug>`.
+- **Modelo aprovado pelo dono (08/12/2026): o reel da inoculação V2** — `src/videos/bergvann` (composição `BergvannInoculacao`)
+  + `audio_bergvann_inoc2/` + `episodios/bergvann-inoculacao/ROTEIRO_V2.md`. Formato: **causo do Zé de 60 a 90 s na linha
+  @arquivoagro** (o Zé erra de um jeito concreto → o Gustavo explica o mecanismo no quadro "raio-X" com comparação do dia a
+  dia → Zé: "alguém mediu?" → número de fonte confiável → produto do catálogo como saída → piada de fecho na safra
+  seguinte → regra prática + pergunta para comentar → fecho do rótulo → logo). Detalhes em `automacao/bergvann/roteiros.md`
+  → "Linha editorial NOVA". **Boca pelo volume da voz**: `assemble.py` grava `mouth.json` (RMS por quadro de cada fala) e a
+  boca abre/fecha junto com o som; mantenha isso em todo reel.
+- Produção: os mesmos passos 1, 3–7 da rotina diária acima (mesmo modelo 2D, mesmas vozes, legenda palavra a palavra, QA),
+  mas copiando o modelo acima em vez do molde curto, com pasta `episodios/bergvann-<slug>/` e composição `Bergvann<Slug>`.
+  Texto do quadro raio-X nunca na faixa da legenda (terço de baixo do quadro).
 - Fecho obrigatório na voz do narrador: "Consulte sempre o rótulo, a bula e um engenheiro agrônomo."
 - Fim do reel: ~2 s de cartão com a logo da Bergvann (`public/bergvann/logo.png`) — modelo `src/videos/bergvann`.
 - Post: `upload_video` com `platforms: ["instagram"]`, `instagramMediaType: "REELS"`, `instagramShareToFeed: true`,

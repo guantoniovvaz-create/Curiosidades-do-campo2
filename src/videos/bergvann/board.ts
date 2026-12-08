@@ -207,9 +207,9 @@ const drawCompare = (g: CanvasRenderingContext2D, t: number, s: { day: number })
   tarpBg(g, 0.25);
   const d = s.day; // 0..1 (dia 1 -> dia 6)
   for (const [x, lab, keep, bg] of [[270, "INDÚSTRIA", 0.75, "#9fe07a"], [760, "NA MÃO", 0.2, "#ff8a6a"]] as [number, string, number, string][]) {
-    seed(g, x, 640, 200, 0.1);
-    for (let k = 0; k < 14; k++) { const aa = rnd(k + x) * 6.28, rr = 200 * (0.15 + rnd(k + x + 9) * 0.55); const die = sm((d * (1 - keep) * 1.6 - rnd(k + x * 2) * 0.8) / 0.2); bact(g, x + Math.cos(aa) * rr, 640 + Math.sin(aa) * rr * 0.75, rnd(k) * 3, 1.3, die, t); }
-    label(g, x, 900, lab, bg, 50);
+    seed(g, x, 720, 200, 0.1);
+    for (let k = 0; k < 14; k++) { const aa = rnd(k + x) * 6.28, rr = 200 * (0.15 + rnd(k + x + 9) * 0.55); const die = sm((d * (1 - keep) * 1.6 - rnd(k + x * 2) * 0.8) / 0.2); bact(g, x + Math.cos(aa) * rr, 720 + Math.sin(aa) * rr * 0.75, rnd(k) * 3, 1.3, die, t); }
+    label(g, x, 485, lab, bg, 50); // em cima das sementes: a legenda da dublagem passa embaixo
   }
   g.save(); g.translate(CW / 2, 350); g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(-150, -80, 300, 160, 30); g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
   g.fillStyle = INK; g.font = "900 84px NunitoBlack, DejaVu Sans, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(`DIA ${1 + Math.floor(Math.min(0.999, d) * 6)}`, 0, 6); g.restore();
