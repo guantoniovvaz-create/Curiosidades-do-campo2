@@ -13,7 +13,12 @@ export type BoardState =
   | { kind: "root"; grow: number; active: number; n2: number; question: number }
   | { kind: "seeds"; die: number }
   | { kind: "cut"; n2: number; white: number }
-  | { kind: "shield"; shield: number; cal: number };
+  | { kind: "shield"; shield: number; cal: number }
+  | { kind: "treat"; k: number; chem: number }
+  | { kind: "bread"; k: number; heat: number }
+  | { kind: "compare"; day: number }
+  | { kind: "bars"; k: number }
+  | { kind: "vote"; k: number };
 
 const soilBg = (g: CanvasRenderingContext2D) => {
   const gr = g.createLinearGradient(0, 0, 0, CH); gr.addColorStop(0, "#8a5c38"); gr.addColorStop(1, "#5a3820");
@@ -159,12 +164,89 @@ const drawShield = (g: CanvasRenderingContext2D, t: number, s: { shield: number;
   }
 };
 
+
+const label = (g: CanvasRenderingContext2D, x: number, y: number, txt: string, bg: string, size = 44, rot = -0.04) => {
+  g.save(); g.translate(x, y); g.rotate(rot); g.font = `900 ${size}px NunitoBlack, DejaVu Sans, sans-serif`; const w = g.measureText(txt).width + size * 0.9, h = size * 1.45;
+  g.fillStyle = bg; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h * 0.3); g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke();
+  g.fillStyle = INK; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 0, size * 0.05); g.restore();
+};
+const drop = (g: CanvasRenderingContext2D, x: number, y: number, r: number, col: string) => {
+  g.beginPath(); g.moveTo(x, y - r * 1.6); g.bezierCurveTo(x + r * 0.9, y - r * 0.4, x + r, y + r, x, y + r); g.bezierCurveTo(x - r, y + r, x - r * 0.9, y - r * 0.4, x, y - r * 1.6); g.closePath();
+  g.fillStyle = col; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); g.fillStyle = "rgba(255,255,255,.5)"; g.beginPath(); g.ellipse(x - r * 0.3, y, r * 0.2, r * 0.35, 0, 0, 7); g.fill();
+};
+// ---------------- tratamento da semente: gotas caindo (k = andamento); chem > 0 = fungicida matando as bactérias
+const drawTreat = (g: CanvasRenderingContext2D, t: number, s: { k: number; chem: number }) => {
+  tarpBg(g, 0.15);
+  const S: [number, number, number, number][] = [[310, 520, 165, 0.3], [700, 470, 150, -0.4], [500, 820, 170, 0.1], [250, 1030, 130, -0.2], [800, 900, 140, 0.5]];
+  S.forEach(([x, y, r, a], i) => {
+    seed(g, x, y, r, a);
+    if (s.k > 0.55) for (let k = 0; k < 8; k++) { const aa = rnd(i * 20 + k) * 6.28, rr = r * (0.2 + rnd(i * 20 + k + 9) * 0.55); bact(g, x + Math.cos(aa) * rr, y + Math.sin(aa) * rr * 0.75, rnd(k + i) * 3, 1.2 * sm((s.k - 0.55) / 0.15), sm((s.chem - rnd(i * 13 + k) * 0.7) / 0.3), t); }
+    if (s.chem > 0) for (let k = 0; k < 4; k++) { const aa = rnd(i * 40 + k) * 6.28, rr = r * 0.45; g.globalAlpha = 0.75; g.fillStyle = "#9b4fd0"; g.beginPath(); g.ellipse(x + Math.cos(aa) * rr, y + Math.sin(aa) * rr * 0.7, 22, 14, aa, 0, 7); g.fill(); g.globalAlpha = 1; }
+  });
+  const cols: [string, number, number][] = [["#9b4fd0", 0, 0.3], ["#ff9a2a", 0.22, 0.52], ["#5fd06a", 0.45, 0.75]];
+  for (const [c, a0, a1] of cols) { const kk = (s.k - a0) / (a1 - a0); if (kk <= 0 || kk >= 1.2) continue; for (let i = 0; i < 7; i++) { const ph = (kk * 1.6 + i * 0.13) % 1.2; if (ph > 1) continue; drop(g, 150 + i * 120 + rnd(i + a0 * 9) * 40, 60 + ph * 900, 22, c); } }
+  if (s.k > 0.05) label(g, 300, 330, "FUNGICIDA", "#d2a6f2", 40); if (s.k > 0.3) label(g, 540, 410, "INSETICIDA", "#ffc58a", 40, 0.03); if (s.k > 0.52) label(g, 700, 490, "INOCULANTE", "#9fe07a", 40);
+};
+// ---------------- fermento: massa viva cresce; massa esquentada não cresce
+const drawBread = (g: CanvasRenderingContext2D, t: number, s: { k: number; heat: number }) => {
+  g.fillStyle = "#f2e6cf"; g.fillRect(0, 0, CW, CH);
+  for (let i = 0; i < 10; i++) { g.fillStyle = i % 2 ? "#e9dcc0" : "#f2e6cf"; g.fillRect(0, i * CH / 10, CW, CH / 20); }
+  const bowl = (x: number, y: number, rise: number, hot: boolean) => {
+    g.fillStyle = "#f4d79a"; g.beginPath(); g.ellipse(x, y - 60 - rise * 170, 190, 90 + rise * 140, 0, Math.PI, 0); g.lineTo(x + 190, y - 40); g.lineTo(x - 190, y - 40); g.closePath(); g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
+    for (let i = 0; i < 10 * (1 - (hot ? 1 : 0)) * rise; i++) { g.beginPath(); g.arc(x - 120 + rnd(i) * 240, y - 90 - rnd(i + 5) * rise * 160, 6 + rnd(i + 2) * 6, 0, 7); g.lineWidth = 3; g.stroke(); }
+    g.fillStyle = "#3f86c9"; g.beginPath(); g.moveTo(x - 230, y - 50); g.lineTo(x + 230, y - 50); g.lineTo(x + 170, y + 110); g.lineTo(x - 170, y + 110); g.closePath(); g.fill(); g.lineWidth = 9; g.stroke();
+  };
+  bowl(270, 800, sm(s.k), false); bowl(760, 800, 0.05 * sm(s.k), true);
+  label(g, 270, 980, "VIVO", "#9fe07a", 52); label(g, 760, 980, "ESQUENTOU", "#ff8a6a", 52);
+  // termômetro e calor na massa da direita
+  if (s.heat > 0) { const h = sm(s.heat); g.save(); g.translate(930, 430); g.fillStyle = "#fff"; g.beginPath(); g.roundRect(-26, -200, 52, 260, 26); g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); g.fillStyle = "#e8333a"; g.beginPath(); g.roundRect(-12, 40 - 220 * h, 24, 220 * h, 12); g.fill(); g.beginPath(); g.arc(0, 70, 44, 0, 7); g.fill(); g.stroke(); g.restore();
+    g.lineCap = "round"; for (let i = 0; i < 4; i++) { const x = 680 + i * 50, y = 560 - ((t * 120 + i * 40) % 120); g.globalAlpha = 0.7 * h; g.strokeStyle = "#ff6a3a"; g.lineWidth = 9; g.beginPath(); for (let k = 0; k <= 8; k++) g.lineTo(x + Math.sin(k + t * 8) * 10, y - k * 9); g.stroke(); } g.globalAlpha = 1; }
+};
+// ---------------- "a Embrapa mediu": semente da indústria × tratada na mão, dias passando
+const drawCompare = (g: CanvasRenderingContext2D, t: number, s: { day: number }) => {
+  tarpBg(g, 0.25);
+  const d = s.day; // 0..1 (dia 1 -> dia 6)
+  for (const [x, lab, keep, bg] of [[270, "INDÚSTRIA", 0.75, "#9fe07a"], [760, "NA MÃO", 0.2, "#ff8a6a"]] as [number, string, number, string][]) {
+    seed(g, x, 640, 200, 0.1);
+    for (let k = 0; k < 14; k++) { const aa = rnd(k + x) * 6.28, rr = 200 * (0.15 + rnd(k + x + 9) * 0.55); const die = sm((d * (1 - keep) * 1.6 - rnd(k + x * 2) * 0.8) / 0.2); bact(g, x + Math.cos(aa) * rr, 640 + Math.sin(aa) * rr * 0.75, rnd(k) * 3, 1.3, die, t); }
+    label(g, x, 900, lab, bg, 50);
+  }
+  g.save(); g.translate(CW / 2, 350); g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(-150, -80, 300, 160, 30); g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
+  g.fillStyle = INK; g.font = "900 84px NunitoBlack, DejaVu Sans, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(`DIA ${1 + Math.floor(Math.min(0.999, d) * 6)}`, 0, 6); g.restore();
+};
+// ---------------- reinocular todo ano: barras de produtividade (sem escala; só a diferença medida, ~8%)
+const drawBars = (g: CanvasRenderingContext2D, t: number, s: { k: number }) => {
+  soilBg(g);
+  g.fillStyle = "rgba(255,248,230,.92)"; g.beginPath(); g.roundRect(80, 160, CW - 160, CH - 300, 40); g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
+  const base = 960, H0 = 440, k = sm(s.k);
+  for (const [x, f, lab, col] of [[330, 1, "SEM", "#c9b48a"], [690, 1.084, "TODO ANO", "#5fbf4a"]] as [number, number, string, string][]) {
+    const h = H0 * f * k; g.fillStyle = col; g.fillRect(x - 110, base - h, 220, h); g.lineWidth = 8; g.strokeStyle = INK; g.strokeRect(x - 110, base - h, 220, h);
+    for (let i = 0; i < 5; i++) { g.fillStyle = "#f2d46a"; g.beginPath(); g.ellipse(x - 60 + (i % 3) * 60, base - h - 26 - Math.floor(i / 3) * 34, 26, 18, 0, 0, 7); g.fill(); g.lineWidth = 4; g.stroke(); }
+    label(g, x, base + 70, lab, "#ffffff", 44, 0);
+  }
+  if (s.k > 0.8) label(g, 690, base - H0 * 1.084 - 120, "+8%", "#ffd23a", 80 * (0.8 + 0.2 * sm((s.k - 0.8) / 0.2)), 0.05);
+};
+// ---------------- enquete do fim
+const drawVote = (g: CanvasRenderingContext2D, t: number, s: { k: number }) => {
+  tarpBg(g, 0.3);
+  const k = sm(s.k);
+  label(g, CW / 2, 380, "E VOCÊ?", "#ffffff", 80 * (0.6 + 0.4 * k), -0.03);
+  const p = 1 + 0.04 * Math.sin(t * 6);
+  g.save(); g.translate(CW / 2, 560); g.scale(k * p, k * p); label(g, 0, 0, "INOCULA NA HORA", "#9fe07a", 56, -0.02); g.restore();
+  g.save(); g.translate(CW / 2, 740); g.scale(k * (2 - p), k * (2 - p)); label(g, 0, 0, "SEMENTE TRATADA", "#8fd0ff", 56, 0.02); g.restore();
+};
+
 export const drawBoard = (g: CanvasRenderingContext2D, t: number, s: BoardState) => {
   g.save(); g.clearRect(0, 0, CW, CH);
   if (s.kind === "root") drawRoot(g, t, s);
   else if (s.kind === "seeds") drawSeeds(g, t, s.die);
   else if (s.kind === "cut") drawCut(g, t, s);
-  else drawShield(g, t, s);
+  else if (s.kind === "shield") drawShield(g, t, s);
+  else if (s.kind === "treat") drawTreat(g, t, s);
+  else if (s.kind === "bread") drawBread(g, t, s);
+  else if (s.kind === "compare") drawCompare(g, t, s);
+  else if (s.kind === "bars") drawBars(g, t, s);
+  else drawVote(g, t, s);
   // vinheta da tela
   const v = g.createRadialGradient(CW / 2, CH / 2, CH * 0.35, CW / 2, CH / 2, CH * 0.75); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(10,6,16,.35)"); g.fillStyle = v; g.fillRect(0, 0, CW, CH);
   g.restore();

@@ -1,17 +1,19 @@
-// Reel de TESTE da Bergvann — "Inoculação da soja" (B05). Tempos da voz em audio_bergvann_inoc/words.json (40,0 s)
-// + 2,4 s do cartão com a logo da Bergvann no fim (pedido do dono, 08/12/2026).
-// Molde curto com loop: gancho em 2ª pessoa no raio-X da raiz; o Zé larga a semente inoculada no sol; o Gustavo
-// corrige (bactéria viva, plantar no mesmo dia); falsa vitória ("Ganhamos!") -> "Ainda não." -> nódulo cortado
-// (rosado × branco); inocular todo ano; produto do catálogo (RIZOLIQ LLI + PREMAX); fecho volta ao 1º quadro.
+// Reel de TESTE da Bergvann — "Inoculação da soja" (B05), VERSÃO 2 na linha editorial da @arquivoagro (pedido do
+// dono, 08/12/2026): causo do Zé (tratou tudo junto às 6h, a plantadeira quebrou, semente o dia todo no sol, raiz
+// pelada) -> por quê (bactéria viva, fermento de pão, fungicida) -> nódulo rosado × branco -> "alguém mediu?" (Embrapa:
+// indústria × na mão; reinocular +8% em 4 ensaios) -> nuance (pode tratar antes com o inoculante certo: RIZOLIQ LLI +
+// PREMAX, catálogo pp.11–12) -> piada (a plantadeira quebra de novo) -> regra + enquete -> fecho + logo.
+// Tempos da voz: audio_bergvann_inoc2/words.json (80,1 s). A boca dos bonecos segue o VOLUME da voz (mouth.json).
 import * as THREE from "three";
 import CAPS from "./captions.json";
+import MOUTH from "./mouth.json";
 import { ZE, GUS, SACK, BX } from "./world";
 import { BOARD_W, BOARD_H, CW, CH, BoardState } from "./board";
 
-export const FPS = 30, VOICE_S = 40.4, LOGO_S = 2.4, TOTAL_S = VOICE_S + LOGO_S, TOTAL = Math.ceil(TOTAL_S * FPS);
+export const FPS = 30, VOICE_S = 80.4, LOGO_S = 2.4, TOTAL_S = VOICE_S + LOGO_S, TOTAL = Math.ceil(TOTAL_S * FPS);
 export type Cap = { w: string; s: number; e: number; who: "N" | "Z" | "G"; line: string };
 export const CAPTIONS = CAPS as Cap[];
-export const KEYWORDS = ["nitrogênio", "sol", "bactéria", "viva", "mesmo", "bolinhas", "nódulo", "rosado", "branco", "ano", "RIZOLIQ", "PREMAX"];
+export const KEYWORDS = ["pelada", "sol", "morreram", "vivo", "fungicidas", "nódulo", "rosado", "branco", "Embrapa", "oito", "RIZOLIQ", "PREMAX", "rótulo", "mesmo"];
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -34,87 +36,101 @@ const face = (x: number, z: number, y = 1.45) => () => V(x, y, z);
 
 export type Seg = { a: number; b: number; cam: (u: number, t: number) => Cam; actors: (t: number) => ActorPose[]; blur: number; focus: (t: number, cam: Cam) => THREE.Vector3; grade: "day" | "golden"; sun?: number };
 const atBoard = (t: number, c: Cam) => V(c.look.x, c.look.y, BX.z + 0.751);
-// enquadramento do gancho (é também o último quadro antes da logo, para o loop)
-const HOOK0: [number[], number[], number] = [B(530, 470, 4.3), B(530, 470), 36];
-const HOOK1: [number[], number[], number] = [B(520, 450, 3.7), B(520, 450), 34];
-// Zé plantando: anda pela fileira
-const zePlant = (t: number) => lerp(-2.2, -0.6, clamp01((t - 15.0) / 1.6));
+type CamFn = (u: number, t: number) => Cam;
+const board = (a: number[], b: number[], roll = 0): CamFn => (u) => glide(u, B(a[0], a[1], a[2]), B(a[0], a[1]), a[3] ?? 40, B(b[0], b[1], b[2]), B(b[0], b[1]), b[3] ?? 40, roll);
+const zeClose = (roll = 0.03): CamFn => (u) => glide(u, [ZE[0] + 0.45, 1.5, ZE[1] + 1.95], [ZE[0], 1.42, ZE[1]], 32, [ZE[0] + 0.35, 1.5, ZE[1] + 1.7], [ZE[0], 1.45, ZE[1]], 30, roll);
+const gusClose = (roll = -0.02): CamFn => (u) => glide(u, [GUS[0] - 0.5, 1.5, GUS[1] + 1.95], [GUS[0], 1.45, GUS[1]], 32, [GUS[0] - 0.38, 1.5, GUS[1] + 1.7], [GUS[0], 1.48, GUS[1]], 29, roll);
+const sackWide: CamFn = (u) => glide(u, [2.5, 4.2, 7.0], [-0.6, 0.6, 0.4], 46, [-0.2, 1.1, 3.4], [-1.1, 0.75, 0.9], 40);
+const sackNear: CamFn = (u) => glide(u, [0.6, 1.3, 3.3], [-1.2, 0.8, 0.9], 40, [0.3, 1.25, 2.9], [-1.1, 0.85, 0.9], 38, 0.02);
+const twoShot: CamFn = (u) => glide(u, [0.25, 1.4, 5.6], [0.05, 1.15, 1.25], 40, [0.1, 1.4, 5.1], [0.05, 1.18, 1.25], 40);
+const ze = (expr: string, more: Partial<ActorPose> = {}) => on("ze", ZE[0], ZE[1], 1, expr, more);
+const gus = (expr: string, more: Partial<ActorPose> = {}) => on("gus", GUS[0], GUS[1], -1, expr, more);
+const S = (a: number, b: number, cam: CamFn, x: Partial<Seg> = {}): Seg => ({ a, b, cam, actors: () => [], blur: 3, grade: "day", focus: atBoard, ...x });
+const faceZ = { focus: face(ZE[0], ZE[1]), blur: 9 }, faceG = { focus: face(GUS[0], GUS[1]), blur: 10 };
 
 export const SEGS: Seg[] = [
-  { a: 0, b: 3.85, blur: 3, grade: "day", focus: atBoard, // GANCHO: raio-X da raiz da soja com nódulos rosados e N₂ entrando
-    cam: (u) => glide(u, ...HOOK0, ...HOOK1), actors: () => [] },
-  { a: 3.85, b: 7.0, blur: 5, grade: "golden", sun: 1, focus: () => SACK.clone().add(V(0, 0.4, 0)), // manhã -> tarde: o saco no sol, o Zé ao lado
-    cam: (u) => glide(u, [2.5, 4.2, 7.0], [-0.6, 0.6, 0.4], 46, [-0.2, 1.1, 3.4], [-1.1, 0.75, 0.9], 40),
-    actors: () => [on("ze", ZE[0], ZE[1], -1, "smile", { emote: "sweat" })] },
-  { a: 7.0, b: 9.45, blur: 9, grade: "golden", sun: 1, focus: face(ZE[0], ZE[1]), // "Depois eu planto. As bactéria aguenta!"
-    cam: (u) => glide(u, [ZE[0] + 0.45, 1.5, ZE[1] + 1.95], [ZE[0], 1.42, ZE[1]], 32, [ZE[0] + 0.35, 1.5, ZE[1] + 1.7], [ZE[0], 1.45, ZE[1]], 30, 0.03),
-    actors: (t) => [on("ze", ZE[0], ZE[1], 1, "grin", { talkExpr: "happy_talk", wave: Math.sin(t * 6) * 0.5 })] },
-  { a: 9.45, b: 11.1, blur: 10, grade: "golden", sun: 1, focus: face(GUS[0], GUS[1]), // "Não aguentam! Inoculante é bactéria viva"
-    cam: (u) => glide(u, [GUS[0] - 0.5, 1.5, GUS[1] + 1.95], [GUS[0], 1.45, GUS[1]], 32, [GUS[0] - 0.38, 1.5, GUS[1] + 1.7], [GUS[0], 1.48, GUS[1]], 29, -0.02),
-    actors: () => [on("gus", GUS[0], GUS[1], -1, "angry", { talkExpr: "angry_talk" }), on("ze", ZE[0], ZE[1], 1, "nervous")] },
-  { a: 11.1, b: 12.88, blur: 3, grade: "golden", focus: atBoard, // raio-X: sementes no sol, as bactérias morrendo
-    cam: (u) => glide(u, B(500, 680, 4.9), B(500, 680), 40, B(500, 660, 4.3), B(500, 660), 40, 0.02), actors: () => [] },
-  { a: 12.88, b: 15.0, blur: 7, grade: "day", focus: face(GUS[0], GUS[1]), // "Inocula por último e planta no mesmo dia."
-    cam: (u) => glide(u, [0.25, 1.4, 5.6], [0.05, 1.15, 1.25], 40, [0.1, 1.4, 5.1], [0.05, 1.18, 1.25], 40),
-    actors: () => [on("gus", GUS[0], GUS[1], -1, "smile", { talkExpr: "smile_talk" }), on("ze", ZE[0], ZE[1], 1, "nervous", { emote: "sweat" })] },
-  { a: 15.0, b: 16.6, blur: 5, grade: "day", focus: (t) => V(zePlant(t), 1.2, -1.5), // o Zé plantando na hora, pela fileira
-    cam: (u) => glide(u, [0.9, 1.6, 1.9], [-1.9, 0.8, -1.5], 40, [0.9, 1.5, 1.6], [-0.9, 0.85, -1.5], 38),
-    actors: (t) => [on("ze", zePlant(t), -1.48, 1, "grin", { mode: "march", phase: (Math.floor(t * 6) % 4) / 4 })] },
-  { a: 16.6, b: 18.2, blur: 3, grade: "day", focus: atBoard, // semanas depois: raiz cheia de bolinhas
-    cam: (u) => glide(u, B(512, 560, 4.6), B(512, 560), 40, B(520, 500, 3.9), B(520, 500), 40), actors: () => [] },
-  { a: 18.2, b: 19.75, blur: 9, grade: "day", focus: face(ZE[0], ZE[1]), // "Ganhamos, Doutor!"
-    cam: (u) => glide(u, [ZE[0] + 0.4, 1.48, ZE[1] + 1.9], [ZE[0], 1.42, ZE[1]], 32, [ZE[0] + 0.32, 1.5, ZE[1] + 1.7], [ZE[0], 1.45, ZE[1]], 30, -0.03),
-    actors: (t) => [on("ze", ZE[0], ZE[1], 1, "grin", { talkExpr: "happy_talk", emote: "sparkle", wave: Math.sin(t * 9) })] },
-  { a: 19.75, b: 21.95, blur: 3, grade: "golden", focus: atBoard, // "Ainda não. Bolinha tem que trabalhar." — nódulos parados, "?"
-    cam: (u) => glide(u, B(600, 420, 3.0), B(600, 420), 36, B(560, 460, 3.4), B(560, 460), 38, -0.03), actors: () => [] },
-  { a: 21.95, b: 27.65, blur: 3, grade: "day", focus: atBoard, // "Veja só": nódulo cortado, rosado (N₂ entrando) × branco (X)
-    cam: (u) => glide(u, B(512, 560, 3.0), B(512, 560), 40, B(560, 680, 4.0), B(560, 680), 40), actors: () => [] },
-  { a: 27.65, b: 30.85, blur: 6, grade: "day", focus: face(GUS[0], GUS[1]), // "E inocule todo ano"
-    cam: (u) => glide(u, [-0.15, 1.4, 5.6], [0.05, 1.15, 1.25], 40, [0.2, 1.4, 5.0], [0.1, 1.18, 1.25], 40),
-    actors: () => [on("gus", GUS[0], GUS[1], -1, "smile", { talkExpr: "smile_talk" }), on("ze", ZE[0], ZE[1], 1, "smile")] },
-  { a: 30.85, b: 32.2, blur: 10, grade: "day", focus: face(GUS[0], GUS[1]), // "Quer adiantar?"
-    cam: (u) => glide(u, [GUS[0] - 0.45, 1.5, GUS[1] + 1.9], [GUS[0], 1.45, GUS[1]], 32, [GUS[0] - 0.35, 1.5, GUS[1] + 1.7], [GUS[0], 1.48, GUS[1]], 29, 0.02),
-    actors: () => [on("gus", GUS[0], GUS[1], -1, "smile", { talkExpr: "smile_talk" })] },
-  { a: 32.2, b: 36.85, blur: 3, grade: "day", focus: atBoard, // RIZOLIQ LLI + PREMAX: escudo em volta das bactérias na semente
-    cam: (u) => glide(u, B(470, 640, 3.4), B(470, 640), 40, B(440, 560, 4.2), B(440, 560), 40), actors: () => [] },
-  { a: 36.85, b: TOTAL_S + 0.2, blur: 3, grade: "day", focus: atBoard, // LOOP: volta à raiz no enquadramento do gancho
-    cam: (u, t) => glide(clamp01((t - 36.85) / (VOICE_S - 36.85)), B(420, 700, 4.6), B(420, 700), 40, ...HOOK0), actors: () => [] },
+  S(0, 5.37, board([520, 520, 3.9, 38], [520, 480, 3.2, 36])), // GANCHO: raiz pelada, "cadê os nódulos?"
+  S(5.37, 8.1, sackWide, { grade: "golden", sun: 0.4, blur: 5, focus: () => SACK.clone().add(V(0, 0.4, 0)), actors: () => [ze("grin")] }), // 6h da manhã
+  S(8.1, 12.31, board([500, 640, 6.2], [500, 620, 5.7], 0.02)), // tudo junto na semente
+  S(12.31, 15.35, sackNear, { grade: "golden", sun: 1, blur: 6, focus: () => V(ZE[0], 1.2, ZE[1]), actors: () => [ze("nervous", { emote: "sweat" })] }), // plantadeira quebrou, sol
+  S(15.35, 18.55, zeClose(), { ...faceZ, grade: "golden", sun: 1, actors: (t) => [ze("grin", { talkExpr: "happy_talk", wave: Math.sin(t * 6) * 0.5 })] }), // "pus o dobro!"
+  S(18.55, 20.25, gusClose(), { ...faceG, actors: () => [gus("smile", { talkExpr: "smile_talk" }), ze("nervous")] }), // "não faltou inoculante"
+  S(20.25, 22.23, board([500, 680, 4.9], [500, 660, 4.3], 0.02), { grade: "golden" }), // morreram antes
+  S(22.23, 26.54, board([512, 720, 7.4], [512, 700, 6.9])), // fermento de pão
+  S(26.54, 30.83, board([500, 640, 6.0], [500, 620, 5.5], -0.02)), // fungicida × bactéria
+  S(30.83, 33.05, board([512, 560, 4.6], [520, 500, 3.9])), // viva: faz o nódulo
+  S(33.05, 37.43, board([512, 560, 3.2], [512, 600, 3.6])), // "veja só": nódulo cortado, rosado
+  S(37.43, 40.13, board([512, 600, 3.6], [560, 700, 4.1])), // branco = parado
+  S(40.13, 42.4, zeClose(-0.03), { ...faceZ, actors: () => [ze("angry", { talkExpr: "angry_talk", headTilt: 0.1 })] }), // "alguém mediu?"
+  S(42.4, 47.52, board([512, 620, 6.6], [512, 600, 6.0])), // Embrapa: indústria × na mão
+  S(47.52, 53.14, board([512, 600, 6.4], [512, 580, 5.9])), // +8% em 4 ensaios
+  S(53.14, 55.0, zeClose(), { ...faceZ, actors: () => [ze("nervous", { talkExpr: "nervous_talk" })] }), // "nunca pode tratar antes?"
+  S(55.0, 56.75, gusClose(0.02), { ...faceG, actors: () => [gus("smile", { talkExpr: "smile_talk" })] }), // "pode, com o inoculante certo"
+  S(56.75, 61.59, board([470, 640, 3.4], [440, 560, 4.2])), // RIZOLIQ LLI + PREMAX
+  S(61.59, 64.1, sackNear, { sun: 0.4, blur: 6, focus: () => V(ZE[0], 1.2, ZE[1]), actors: () => [ze("whistle")] }), // safra seguinte: quebrou de novo
+  S(64.1, 65.51, zeClose(), { ...faceZ, actors: (t) => [ze("grin", { talkExpr: "happy_talk", emote: "sparkle", wave: Math.sin(t * 9) })] }), // "pode quebrar à vontade!"
+  S(65.51, 67.38, gusClose(), { ...faceG, actors: () => [gus("smile", { talkExpr: "smile_talk", headTilt: -0.12 })] }), // "dentro do prazo do rótulo"
+  S(67.38, 73.55, twoShot, { blur: 6, focus: face(0.05, 1.3, 1.3), actors: () => [gus("smile"), ze("smile")] }), // a regra
+  S(73.55, 77.18, board([512, 700, 6.6], [512, 690, 6.2])), // enquete
+  S(77.18, TOTAL_S + 0.2, (u, t) => glide(clamp01((t - 77.18) / (VOICE_S - 77.18)), B(512, 560, 5.0), B(512, 560), 40, B(520, 500, 4.2), B(520, 500), 38)), // fecho: raiz cheia de nódulos rosados
 ];
 export const segAt = (t: number) => SEGS.find((s) => t >= s.a && t < s.b) ?? SEGS[SEGS.length - 1];
-/** trocas de lugar com flash branco curto */
-export const FLASH_T = [3.85, 11.1, 12.88, 16.6, 19.75, 21.95, 32.2, 36.85];
+/** trocas de plano com flash branco curto */
+export const FLASH_T = SEGS.slice(1).map((s) => s.a).filter((a) => a < VOICE_S);
 
 /** o que a tela do raio-X mostra em cada momento */
 export const boardAt = (t: number): BoardState => {
-  if (t < 11.1 && t >= 3.85) return { kind: "root", grow: 1, active: 1, n2: 1, question: 0 };
-  if (t < 3.85) return { kind: "root", grow: 1, active: 1, n2: 1, question: 0 };
-  if (t < 12.88) return { kind: "seeds", die: clamp01((t - 11.25) / 1.4) };
-  if (t < 19.75) return { kind: "root", grow: clamp01((t - 16.6) / 1.4), active: 0.15, n2: 0, question: 0 };
-  if (t < 21.95) return { kind: "root", grow: 1, active: 0.15, n2: 0, question: sm((t - 20.9) / 0.35) };
-  if (t < 27.65) return { kind: "cut", n2: sm((t - 23.0) / 0.4) * (1 - sm((t - 25.9) / 0.3)) + 0.25 * sm((t - 26.0) / 0.3), white: clamp01((t - 25.85) / 1.3) };
-  if (t < 36.85) return { kind: "shield", shield: clamp01((t - 34.1) / 0.9), cal: sm((t - 35.4) / 0.35) };
+  if (t < 8.1) return { kind: "root", grow: 0.14, active: 0, n2: 0, question: sm((t - 3.2) / 0.35) };
+  if (t < 20.25) return { kind: "treat", k: clamp01((t - 8.2) / 3.9), chem: 0 };
+  if (t < 22.23) return { kind: "seeds", die: clamp01((t - 20.35) / 1.6) };
+  if (t < 26.54) return { kind: "bread", k: clamp01((t - 22.4) / 2.2), heat: clamp01((t - 24.3) / 0.8) };
+  if (t < 30.83) return { kind: "treat", k: 1, chem: clamp01((t - 27.0) / 3.2) };
+  if (t < 33.05) return { kind: "root", grow: clamp01((t - 30.9) / 1.8), active: 1, n2: 0, question: 0 };
+  if (t < 40.13) return { kind: "cut", n2: sm((t - 35.6) / 0.4) * (1 - sm((t - 37.45) / 0.3)) + 0.25 * sm((t - 37.6) / 0.3), white: clamp01((t - 37.5) / 1.3) };
+  if (t < 47.52) return { kind: "compare", day: clamp01((t - 43.4) / 3.6) };
+  if (t < 56.75) return { kind: "bars", k: clamp01((t - 47.9) / 3.0) };
+  if (t < 73.55) return { kind: "shield", shield: clamp01((t - 59.6) / 0.9), cal: 0 };
+  if (t < 77.18) return { kind: "vote", k: clamp01((t - 73.7) / 0.6) };
   return { kind: "root", grow: 1, active: 1, n2: 1, question: 0 };
 };
 
 // ---------------- plaquinhas
 export type Tag = { a: number; b: number; text: (t: number) => string; color: string };
 export const TAGS: Tag[] = [
-  { a: 1.2, b: 3.85, text: () => "NITROGÊNIO DO AR", color: "#ffd23a" },
-  { a: 5.0, b: 7.0, text: () => "SEMENTE NO SOL", color: "#ff6a4a" },
-  { a: 10.3, b: 12.88, text: () => "BACTÉRIA VIVA", color: "#ff6a4a" },
-  { a: 13.4, b: 15.0, text: () => "PLANTE NO MESMO DIA", color: "#ffd23a" },
-  { a: 23.0, b: 25.9, text: () => "ROSADO = TRABALHANDO", color: "#ff9ab4" },
-  { a: 26.0, b: 27.65, text: () => "BRANCO = PARADO", color: "#ffffff" },
-  { a: 28.0, b: 30.85, text: () => "INOCULE TODO ANO", color: "#ffd23a" },
-  { a: 32.45, b: 34.1, text: () => "RIZOLIQ LLI", color: "#9fe07a" },
-  { a: 34.1, b: 35.4, text: () => "+ PREMAX", color: "#8fd0ff" },
-  { a: 35.4, b: 36.85, text: () => "PRÉ-INOCULAÇÃO", color: "#ffd23a" },
+  { a: 0.3, b: 3.0, text: () => "40 DIAS DEPOIS", color: "#ffd23a" },
+  { a: 3.1, b: 5.37, text: () => "CADÊ OS NÓDULOS?", color: "#ff6a4a" },
+  { a: 5.5, b: 8.1, text: () => "6h DA MANHÃ", color: "#ffd23a" },
+  { a: 12.45, b: 14.0, text: () => "PLANTADEIRA QUEBROU", color: "#ff6a4a" },
+  { a: 14.0, b: 15.35, text: () => "O DIA TODO NO SOL", color: "#ffd23a" },
+  { a: 16.9, b: 18.55, text: () => "2× INOCULANTE", color: "#ffd23a" },
+  { a: 20.4, b: 22.23, text: () => "MORRERAM ANTES", color: "#ff6a4a" },
+  { a: 22.4, b: 24.4, text: () => "FERMENTO = VIVO", color: "#9fe07a" },
+  { a: 24.4, b: 26.54, text: () => "QUENTE = NÃO CRESCE", color: "#ff6a4a" },
+  { a: 27.3, b: 30.83, text: () => "FUNGICIDA × BACTÉRIA", color: "#d2a6f2" },
+  { a: 31.0, b: 33.05, text: () => "VIVA = NÓDULO", color: "#9fe07a" },
+  { a: 34.4, b: 37.43, text: () => "ROSADO = TRABALHANDO", color: "#ff9ab4" },
+  { a: 37.6, b: 40.13, text: () => "BRANCO = PARADO", color: "#ffffff" },
+  { a: 42.5, b: 44.9, text: () => "A EMBRAPA MEDIU", color: "#ffd23a" },
+  { a: 44.9, b: 47.52, text: () => "INDÚSTRIA × NA MÃO", color: "#ffffff" },
+  { a: 47.7, b: 50.4, text: () => "REINOCULAR TODO ANO", color: "#9fe07a" },
+  { a: 50.4, b: 53.14, text: () => "EMBRAPA · 4 ENSAIOS", color: "#ffd23a" },
+  { a: 56.9, b: 59.6, text: () => "RIZOLIQ LLI", color: "#9fe07a" },
+  { a: 59.6, b: 61.59, text: () => "+ PREMAX", color: "#8fd0ff" },
+  { a: 61.7, b: 64.1, text: () => "SAFRA SEGUINTE", color: "#ffd23a" },
+  { a: 65.6, b: 67.38, text: () => "PRAZO: NO RÓTULO", color: "#ffffff" },
+  { a: 67.6, b: 71.2, text: () => "COMUM: MESMO DIA", color: "#ffd23a" },
+  { a: 71.3, b: 73.55, text: () => "LONGA-VIDA + PROTETOR", color: "#9fe07a" },
+  { a: 73.7, b: 77.18, text: () => "COMENTA AÍ", color: "#ffd23a" },
 ];
 export const tagAt = (t: number) => TAGS.find((g) => t >= g.a && t < g.b);
 
-// ---------------- fala: boca mexe nas palavras do personagem
+// ---------------- fala: a boca abre pelo VOLUME da voz do personagem naquele quadro (mouth.json, 30 fps),
+// com um pouco de histerese para não piscar; boca do narrador não existe (só Z e G)
+type MouthLine = { who: "N" | "Z" | "G"; f0: number; v: number[] };
+const ML = MOUTH as MouthLine[];
+const level = (who: Who, f: number) => { const W = who === "ze" ? "Z" : "G"; for (const m of ML) if (m.who === W && f >= m.f0 && f < m.f0 + m.v.length) return m.v[f - m.f0]; return 0; };
 export const mouthOpen = (who: Who, t: number) => {
-  const w = CAPTIONS.find((c) => (who === "ze" ? c.who === "Z" : c.who === "G") && t >= c.s - 0.03 && t < c.e + 0.02);
-  return !!w && ((t - w.s) * 8.5) % 1 < 0.55;
+  const f = Math.round(t * FPS), v = level(who, f), p = level(who, f - 1);
+  return v > 0.42 || (v > 0.28 && p > 0.42);
 };
 export { GUS };
