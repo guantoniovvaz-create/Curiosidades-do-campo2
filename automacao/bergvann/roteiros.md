@@ -1,12 +1,43 @@
 # Reels da Bergvann — regras e roteiros-base
 
+## Linha editorial NOVA (pedido do dono, 08/12/2026) — referência: reels da @arquivoagro
+O dono pediu: "conteúdo igual" ao reel https://www.instagram.com/reel/DgqZgVwgoHj/ ("Seca rápido e rebrota?",
+glifosato + diquat na touceira, 2 min) e "na mesma linha dessa conta". O que a conta faz (12 reels de 27/11 a
+07/12/2026; os que mais rodaram: dessecar à noite 147 mil, chuva depois da aplicação 126 mil, fungo que é inseticida
+110 mil):
+- **Um erro comum de campo, explicado pelo mecanismo.** Gancho com cena real do produtor e um paradoxo: "Você
+  dessecou e em 2 dias estava tudo palha. 3 semanas depois, a touceira voltou." / "Você sabia que o herbicida que
+  seca mais rápido pode salvar a touceira?" — sempre "Você..." e uma pergunta.
+- **Como funciona por dentro:** folha, célula, raiz, gema, semente em corte; produto viajando dentro da planta;
+  **cronômetro/contador de dias e horas** na tela (DIA 0 → DIA 2, 0h / 1h / 24h).
+- **Uma metáfora do dia a dia** que fica na cabeça (pôr fogo na ponte antes do caminhão atravessar).
+- **"Alguém mediu isso?"**: um experimento de verdade com a fonte na tela (UFV, Unesp, Embrapa, universidade de fora)
+  e o número principal (ex.: 92% de manhã × 17% à noite). Comparação lado a lado (vaso A × vaso B).
+- **"Então todo X é erro? Não."**: a exceção/nuance (quando funciona e quando não funciona).
+- **Bula/registro:** confere o que a bula diz (na nossa versão, o produto do catálogo Bergvann que resolve, com a
+  página do catálogo; e o lembrete do rótulo).
+- **Regra prática em uma linha** ("Na touceira: 1º glifosato → 2º queimador") + **pergunta de comentário com duas
+  opções** ("Comenta: junto ou espera?").
+- Legenda do post: "Você sabia que …? 🌱" + 2–3 linhas com o mecanismo e o número da pesquisa + a fonte.
+- Ritmo: plano novo a cada 2–4 s, rótulos na tela em quase todo plano (nome do produto, órgão da planta, número).
+- Duração da conta: 95–130 s. **Para a Bergvann: 60 a 90 s** (≈ 200–300 palavras em 18–28 falas), mais longo
+  que o molde do canal; sem loop (termina na regra prática + pergunta + cartão com a logo).
+Como fica no nosso desenho: o **Doutor Gustavo** conduz a explicação técnica (é o "narrador técnico"), o **Seu Zé**
+é o produtor que fez o "erro comum" e faz as perguntas do público ("Mas alguém mediu isso?", "Então nunca pode?");
+o narrador abre com o gancho e fecha com a regra. O "raio-X" (tela do corte, `src/videos/bergvann/board.ts`) é onde
+entram o mecanismo, o cronômetro, a metáfora e o experimento lado a lado.
+Exemplo pronto nesse formato: `episodios/bergvann-inoculacao/ROTEIRO_V2.md`.
+Regras que continuam: só fato conferido em fonte confiável (número só com a fonte na tela e no SCRIPT.md), produto só
+do catálogo, sem dose/preço, fecho do rótulo/bula/agrônomo e logo no fim. Nomes comerciais de defensivos de outras
+empresas: só quando a explicação precisa e sem juízo de valor; prefira o ingrediente ativo.
+
 ## O que é
 Reels verticais (1080x1920, **30 a 40 s**, molde curto com loop de 05/12/2026) no **mesmo modelo 2D** do Curiosidades do campo (Seu Zé + Doutor
 Gustavo, bonecos 2D num mundo 3D detalhado, legenda palavra a palavra), mas com **conteúdo agronômico** para o
 Instagram da Bergvann (soluções em agricultura). Tom: educativo, prático, do produtor rural — igual aos posts que a
 Bergvann já publica (fósforo, salinidade, enraizamento, bioinsumos).
 
-## Estrutura — mesmo molde do Curiosidades do campo (9–13 falas, 100–135 palavras; modelo `episodios/03-joaninha`)
+## Estrutura antiga (molde curto, 9–13 falas, 100–135 palavras; modelo `episodios/03-joaninha`) — só para temas que não rendem a linha nova
 1. **Gancho em 2ª pessoa (N, 0–3 s):** ameaça ou promessa para o produtor ("Se você adubar assim, seu milho passa
    fome.") com o sintoma em close no 1º quadro.
 2. **Problema 1 e o Zé erra:** vê o sintoma na roça (folha roxa, planta murcha, fruto com fundo preto) e faz o que
