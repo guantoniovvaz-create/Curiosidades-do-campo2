@@ -182,6 +182,11 @@ Se algo travar de vez (crédito da Fish Audio, Upload-Post fora, render quebrand
 O dono autorizou (03/12): **1 reel por dia, público, no Instagram @bergvann_**, às **18h00** de Brasília (18h30 se
 já houver post da Bergvann às 18h00 naquele dia). A rotina roda às 22h37 e agenda para as 18h00 do dia seguinte.
 Só Instagram nesses reels; nunca TikTok/YouTube nem outra conta.
+**Novo foco (08/12/2026): só reels, nada de post de foto/carrossel no feed.** Temas: doenças da lavoura por cultura,
+tipos de aplicação, tipos de bico, manejo e cuidados com a cultura, e produtos do catálogo Bergvann que podem ajudar
+(`automacao/bergvann/catalogo.md` + páginas em `automacao/bergvann/catalogo_paginas/`). Regras em
+`automacao/bergvann/roteiros.md` → "Novo foco" e "Produto no reel". A rotina das 22h37 é a mesma tarefa agendada dos
+shorts (ela tem o Upload-Post); quando roda depois das 20h00, faz o reel da Bergvann.
 
 - Tema: primeiro `[ ]` de `automacao/bergvann/ideias.md` que não esteja em `automacao/bergvann/publicados.md`.
 - Regras de conteúdo, estrutura, visual e legenda do post: `automacao/bergvann/roteiros.md`.

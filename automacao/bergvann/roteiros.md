@@ -14,21 +14,47 @@ Bergvann já publica (fósforo, salinidade, enraizamento, bioinsumos).
 3. **Solução 1:** o Doutor Gustavo corrige e a causa aparece em ação na tela (corte do solo, raio-X da raiz/folha).
 4. **Falsa vitória** do Zé → N: **"Ainda não."** → **problema 2** (o 2º fato verdadeiro do tema, Embrapa/universidade).
 5. **"Veja só:"** a explicação em 1–2 imagens, com comparação do dia a dia.
-6. **Manejo certo** (análise de solo, calagem, inoculação, bioinsumo, momento de aplicação). Pode citar a categoria de
-   produto (bioestimulante, inoculante, condicionador de solo) e **só cite nome de produto que a própria Bergvann já
-   divulga** nos posts dela (ex.: RIZOFOS, RETROSAL, RADIFARM), descrevendo-o apenas com o que está no site/rótulo do
-   fabricante. Nunca prometa porcentagem de ganho de produtividade que não esteja numa fonte.
+6. **Manejo certo** (análise de solo, calagem, inoculação, monitoramento, rotação, bico e condição de aplicação certos,
+   momento de aplicação). Quando a linha da fila indicar, o Doutor Gustavo cita **um produto do catálogo**
+   (ver "Produto no reel" abaixo). Nunca prometa porcentagem de ganho.
 7. **Fecho obrigatório (N):** "Consulte sempre o rótulo, a bula e um engenheiro agrônomo." — dito sobre o último plano,
    que volta ao enquadramento do 1º quadro (loop). "Siga a Bergvann" vai só na legenda e no primeiro comentário.
 - 4–6 plaquinhas de ciência na tela e 6–10 palavras-chave amarelas na legenda; zoom só em close de emoção (regra de
   zoom do `ESTILO_2D.md`).
 
+## Novo foco (pedido do dono, 08/12/2026)
+**Só reels, 1 por dia** (nada de post de foto/carrossel no feed), sobre: **doenças da lavoura por cultura**, **tipos
+de aplicação**, **tipos de bico**, **manejo e cuidados com a cultura** e **produtos do catálogo que podem ajudar**.
+Fila em `ideias.md` (rodízio dos pilares [DOENÇA] [APLICAÇÃO/BICO] [MANEJO] [PRODUTO]).
+- **[DOENÇA]**: nome popular + agente, sintoma em close (folha, vagem, raiz), condição que favorece (clima, palhada,
+  semente), como monitorar e o manejo integrado (cultivar, rotação, época, vazio sanitário). Controle químico só como
+  "fungicida/inseticida registrado para a cultura, indicado pelo agrônomo", sem nome comercial de defensivo. Produto
+  do catálogo só se a linha indicar e o alvo estiver na página do catálogo E no registro (Agrofit).
+- **[APLICAÇÃO/BICO]**: mostrar em imagem (pulverizador de barra, bico desenhado em corte, leque × cone, gotas finas
+  × grossas, deriva com vento, drone, fertirrigação, tratamento de sementes). Números (pressão, gota, vento) só com
+  fonte.
+- **[MANEJO]**: um cuidado prático por reel (hora de aplicar, calibração, água da calda, EPI, tríplice lavagem).
+- **[PRODUTO]**: o problema primeiro; o produto entra na batida 6 como uma das ferramentas, nunca como a única
+  saída.
+
+### Produto no reel (regras)
+- Só produtos de `catalogo.md` (37 produtos; páginas em `catalogo_paginas/`). Antes de citar, abra a página do produto
+  e confira no site do fabricante; biológico/defensivo, confira também o registro para a cultura e o alvo (Agrofit).
+- Na voz: nome do produto + categoria + para que serve, com as palavras do catálogo ("o RADIFARM, um promotor
+  radicular, ajuda a muda a soltar raiz nova depois do transplante"). **Sem dose, sem preço, sem "o melhor", sem
+  porcentagem de ganho.** Associação de dois produtos só se estiver na lista do fim do `catalogo.md`, e falada como
+  funções que se completam (não como mistura que rende mais).
+- Na tela: o nome do produto pode aparecer numa plaquinha (TagCard); não desenhe embalagem nem logo.
+- Na legenda do post: o nome do produto + "(fabricante: …)" e o lembrete do rótulo/bula/agrônomo.
+
 ## Visual
 - Cenários de lavoura com o kit do mundo: talhão de soja/milho/tomate/hortaliças em fileiras, terra com palhada,
   pivô ou carreador ao fundo, galpão de insumos, horizonte em camadas (`landscape`), bichos (`Zoo`), luz de realismo.
 - Corte do solo com raízes, nódulos, bactérias/fungos desenhados em 2D no mesmo traço (versão "raio-X").
-- Texto na tela: só a legenda da dublagem e as plaquinhas de ciência do molde. Sem logo; não desenhe embalagem/marca
-  de produto.
+- Texto na tela: só a legenda da dublagem e as plaquinhas de ciência do molde (o nome do produto pode ir numa
+  plaquinha). Sem logo; não desenhe embalagem/marca de produto.
+- Pulverizador de barra, bicos, gotas, drone, caixa d'água de fertirrigação e semente tratada: desenhe em 2D no mesmo
+  traço (novo kit de "tecnologia de aplicação" — guarde num arquivo reaproveitável, ex. `src/videos/bergvann/kit.ts`).
 
 ## Post no Instagram
 - Perfil Upload-Post `default`, plataforma **`instagram`** apenas (conta @bergvann_). Nada de TikTok/YouTube nestes.
