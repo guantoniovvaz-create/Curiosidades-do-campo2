@@ -24,7 +24,7 @@ hortaliças, frutíferas, citros, trigo, algodão, cana).
   deriva menos — o bico certo depende do alvo (fato: Embrapa/universidade, tecnologia de aplicação)
 - [ ] B04 [MANEJO] Hora certa de pulverizar: temperatura, umidade do ar e vento (e por que não aplicar no calor do
   meio-dia) → CONTROL DMP (p.47) no preparo da calda (fato: Embrapa/extensão, condições de aplicação)
-- [~] [em teste com o dono, 08/12 — não pegar] B05 [PRODUTO · soja] Inoculação: as bactérias que dão nitrogênio de graça, e como protegê-las na semente →
+- [x] B05 [PRODUTO · soja] Inoculação: as bactérias que dão nitrogênio de graça, e como protegê-las na semente →
   RIZOLIQ LLI + PREMAX (pp.11–12, associação documentada) (fato: Embrapa Soja, FBN)
 - [ ] B06 [DOENÇA · soja] Ferrugem-asiática: vazio sanitário, semeadura no início da janela, monitoramento e
   fungicida registrado com rotação de modos de ação (sem produto do catálogo) (fato: Embrapa Soja / Consórcio
