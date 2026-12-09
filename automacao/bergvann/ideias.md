@@ -15,6 +15,23 @@ confirmar: `[descartada: motivo]`. Produto só quando a linha indicar e do jeito
 Quando a fila acabar, crie mais seguindo o rodízio dos pilares, alternando culturas (soja, milho, feijão, café,
 hortaliças, frutíferas, citros, trigo, algodão, cana).
 
+## PRIORIDADE — um reel por produto (pedido do dono, 09/12/2026)
+Roteiros-base em `roteiros_produtos.md` (história, mecanismo, fonte a conferir, produto em cena com a embalagem
+animada). A rotina usa esta seção ANTES do resto da fila, na ordem. Item com ⏳ fica parado até o dono mandar a
+informação; pule para o próximo.
+- [ ] P01 [PRODUTO · milho] NETURE — "O mosquito do milho"
+- [ ] P02 [PRODUTO · soja] REVERB — "A chave copiada"
+- [ ] P03 [PRODUTO · morango/frutíferas] MC EXTRA — "A flor que cai"
+- [ ] P04 [PRODUTO] BIOSIXX — ⏳ aguardando foto e bula do dono (não está no catálogo)
+- [ ] P05 [PRODUTO · soja/milho] AVAKITT NEO — "A raiz emprestada" (⏳ confirmar com o dono e pegar a ficha técnica)
+- [ ] P06 [PRODUTO · café/hortaliças] VIVA BR — "Muda no sol quente"
+- [ ] P07 [PRODUTO · soja] ALFANUTRITEK SOJA CoMo — "A peça que faltou na fábrica"
+- [ ] P08 [PRODUTO · citros/soja] TRINADOR MZ + TRINADOR K MAX — "A tábua mais curta"
+- [ ] P09 [PRODUTO · milho/trigo] NUELLO AZO — "A bactéria que não faz nódulo"
+- [ ] P10 [PRODUTO · grandes culturas] OPIFOL VEGETATIVO + OPIFOL MATURAÇÃO — "Comida de criança e de atleta"
+- [ ] P11 [PRODUTO · soja/milho] MEGAFOL BR — "Depois da pedra"
+- [ ] P12 [PRODUTO · café/frutíferas] BOROPLUS — "A ponte do pólen"
+
 - [ ] B01 [PRODUTO · soja/milho] Fósforo "preso" no solo: o adubo está lá e a planta não pega — bactérias
   solubilizadoras → RIZOFOS (p.15) (fato: Embrapa, fixação de P em solo ácido)
 - [ ] B02 [DOENÇA · soja/feijão] Mofo-branco: escleródios no solo e flor em clima úmido e fresco; palhada, rotação,

@@ -192,6 +192,9 @@ shorts (ela tem o Upload-Post); quando roda depois das 20h00, faz o reel da Berg
   Bergvann agendado ou reservado (pedido avulso do dono), **não faça outro**: registre "dia já ocupado" e encerre.
   Reservado pelo dono: **09/12/2026 18h30 → reel do SIGNUM** (feito fora da rotina).
 - Tema: primeiro `[ ]` de `automacao/bergvann/ideias.md` que não esteja em `automacao/bergvann/publicados.md`.
+  **Fila PRIORIDADE (09/12/2026)**: um reel por produto pedido pelo dono, roteiros em
+  `automacao/bergvann/roteiros_produtos.md`, com a **embalagem do produto desenhada em 2D** (o Gustavo mostra para o Zé e o
+  Zé usa) a partir da foto do dono em `public/bergvann/produtos/`.
 - Regras de conteúdo, estrutura, visual e legenda do post: `automacao/bergvann/roteiros.md`.
 - Capa, título, descrição e tags: mesmas regras do passo 8 da rotina diária (capa no molde `Capa` + `scripts/thumb.py
   --art --brand "BERGVANN"` em `instagramCoverUrl`; título de 2–4 palavras em MAIÚSCULAS com no máximo 5 hashtags — no Instagram sem #shorts;
