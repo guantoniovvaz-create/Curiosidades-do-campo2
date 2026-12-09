@@ -1,6 +1,7 @@
 // Bichos/objetos que podem ir na capa. Cada episódio novo registra aqui o desenho do seu assunto
 // (função que pinta num canvas 512x512, "pé" em y = 500), reaproveitando o mesmo desenho do vídeo.
 import { drawBug } from "../videos/joaninha2d/bugs";
+import { drawNetureFront } from "../videos/bergvannNeture/pkg";
 
 export type SubjectDraw = (g: CanvasRenderingContext2D) => void;
 
@@ -37,5 +38,15 @@ export const SUBJECTS: Record<string, SubjectDraw> = {
     for (let i = 0; i < 40; i++) { const a = i * 2.39, d = r * 0.7 * Math.sqrt((i + 0.5) / 40);
       g.beginPath(); g.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d, 6, 3, a, 0, Math.PI * 2); g.fill(); }
     g.beginPath(); g.arc(x - 28, y - 30, 18, 0, Math.PI * 2); g.fillStyle = "rgba(255,255,255,.45)"; g.fill();
+  },
+  // Bergvann NETURE (P01): a caixa do produto em pé, com a lateral aparecendo
+  neture: (g) => {
+    const x = 120, y = 100, w = 300, h = 380, d = 70;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + d * 0.8, y - d * 0.6); g.lineTo(x + w + d * 0.8, y - d * 0.6); g.lineTo(x + w, y); g.closePath();
+    g.fillStyle = "#f3f3ee"; g.fill(); g.lineWidth = 9; g.strokeStyle = "#15101c"; g.stroke();
+    g.beginPath(); g.moveTo(x + w, y); g.lineTo(x + w + d * 0.8, y - d * 0.6); g.lineTo(x + w + d * 0.8, y + h - d * 0.6); g.lineTo(x + w, y + h); g.closePath();
+    g.fillStyle = "#d9dee8"; g.fill(); g.stroke();
+    g.fillStyle = "#2238b8"; g.beginPath(); g.moveTo(x + w, y + h * 0.78); g.lineTo(x + w + d * 0.8, y + h * 0.78 - d * 0.6); g.lineTo(x + w + d * 0.8, y + h * 0.91 - d * 0.6); g.lineTo(x + w, y + h * 0.91); g.closePath(); g.fill(); g.stroke();
+    drawNetureFront(g, x, y, w, h, 9);
   },
 };
