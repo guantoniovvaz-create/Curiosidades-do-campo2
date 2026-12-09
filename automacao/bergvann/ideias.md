@@ -32,10 +32,12 @@ informação; pule para o próximo.
 - [ ] P11 [PRODUTO · soja/milho] MEGAFOL BR — "Depois da pedra"
 - [ ] P12 [PRODUTO · café/frutíferas] BOROPLUS — "A ponte do pólen"
 - [ ] P13 [PRODUTO · soja] ARVATICO — "O inimigo que não aparece" (nematoides)
+- [ ] P14 [PRODUTO · soja/feijão] RIZODERMA — "O fungo que come fungo" (mofo-branco)
+- [ ] P15 [PRODUTO · soja/milho] RIZOFOS — "O cofre trancado" (fósforo)
 
-- [ ] B01 [PRODUTO · soja/milho] Fósforo "preso" no solo: o adubo está lá e a planta não pega — bactérias
+- [x] B01 (virou P15) [PRODUTO · soja/milho] Fósforo "preso" no solo: o adubo está lá e a planta não pega — bactérias
   solubilizadoras → RIZOFOS (p.15) (fato: Embrapa, fixação de P em solo ácido)
-- [ ] B02 [DOENÇA · soja/feijão] Mofo-branco: escleródios no solo e flor em clima úmido e fresco; palhada, rotação,
+- [x] B02 (virou P14) [DOENÇA · soja/feijão] Mofo-branco: escleródios no solo e flor em clima úmido e fresco; palhada, rotação,
   semente sadia e biológico → RIZODERMA (p.20, alvo *Sclerotinia sclerotiorum* — confirmar registro no Agrofit)
   (fato: Embrapa Soja, manejo do mofo-branco)
 - [ ] B03 [APLICAÇÃO/BICO] Tamanho de gota: gota fina cobre mais e deriva mais; gota grossa (bico com indução de ar)

@@ -1,12 +1,12 @@
 # Fila de reels por produto — pedido do dono (09/12/2026)
 
 Fotos das embalagens (enviadas pelo dono 09/12): `public/bergvann/produtos/` — falta só SOJA CoMo.
-Extras enviados: RIZODERMA e RIZOFOS (fotos guardadas para reels futuros).
+
 
 Pedido: "um vídeo para cada [produto], crie uma história, e no vídeo […] o Seu Zé usando o produto animado (a
 embalagem) ou o Doutor Gustavo mostrando o produto para ele". Ordem do dono: NETURE, REVERB, MC EXTRA, BIOSIXX,
 AVAKITT NEO, VIVA BR, SOJA CoMo, TRINADOR MZ + TRINADOR K MAX, NUELLO AZO, OPIFOL VEGETATIVO + MATURAÇÃO, MEGAFOL BR,
-BOROPLUS, ARVATICO (acrescentado pelo dono).
+BOROPLUS, ARVATICO, RIZODERMA e RIZOFOS (acrescentados pelo dono).
 
 Formato: o modelo aprovado (reel da inoculação V2 / SIGNUM): causo de 60 a 90 s → o Zé erra de um jeito concreto → o
 Gustavo explica o mecanismo no quadro raio-X com uma comparação do dia a dia → Zé: "alguém mediu?" → o número de fonte
@@ -229,3 +229,39 @@ engenheiro agrônomo." → logo.
 - **Piada**: o Zé passa a procurar "o bicho invisível" com uma lupa enorme pela lavoura.
 - **Regra**: mancha redonda que não melhora com adubo pede análise de nematoide (amostra de solo e raiz para
   laboratório). **Pergunta**: "Já mandou amostra de nematoide pro laboratório?"
+
+## P14 RIZODERMA — "O fungo que come fungo" (soja/feijão · biofungicida *Trichoderma*, pedido do dono 09/12)
+- Rótulo real (foto do dono): *Trichoderma afroharzianum* Th2RI99; registro MAPA 29421; titular Rizobacter, importado
+  pela Syngenta; caixa branca com faixa verde "PRODUTO MICROBIOLÓGICO". Alvos no rótulo: *Fusarium solani*
+  (podridão-radicular-seca), *Macrophomina phaseolina* (podridão-cinzenta-do-caule), *Rhizoctonia solani* (tombamento) e
+  *Sclerotinia sclerotiorum* (podridão-de-esclerotínia = **mofo-branco**), em todas as culturas com o alvo.
+- **Gancho**: "Aquelas bolinhas pretas no meio da sua soja são uma bomba-relógio."
+- **Erro do Zé**: vê o algodão branco nas hastes da soja na florada úmida, colhe e acha que o problema acabou junto com a
+  safra; as "bolinhas pretas" (escleródios) caem no chão e ficam lá.
+- **Mecanismo (raio-X)**: o escleródio é o "ovo de resistência" do fungo: fica anos no solo esperando tempo fresco e
+  úmido para germinar de novo na florada. O *Trichoderma* é um fungo do bem que se enrola no fungo ruim e no escleródio
+  e se alimenta dele. Comparação: **gato no paiol** — não adianta só tirar o milho comido, tem que ter quem cace o rato.
+- **Zé: "alguém mediu?"** → Embrapa Soja (manejo do mofo-branco): escleródios sobrevivem vários anos no solo
+  (**conferir quantos**); manejo integrado com palhada, rotação, semente sadia e biológico.
+- **Produto**: o Gustavo mostra o RIZODERMA; aplicação conforme bula (o Zé no pulverizador/na área, do jeito do rótulo).
+- **Piada**: o Zé adota um gato para o paiol e chama de "Trichoderma".
+- **Regra**: mofo-branco se combate antes da florada e no solo, não só na lavoura doente. **Pergunta**: "Já teve
+  mofo-branco aí?"
+
+## P15 RIZOFOS — "O cofre trancado" (soja/milho · bactéria solubilizadora de fósforo, pedido do dono 09/12)
+- Rótulo real (foto do dono): inoculante líquido com *Pseudomonas fluorescens*, "bactérias solubilizadoras de fósforo e
+  promotoras de crescimento de plantas"; aplicação direta na semente; caixa branca com faixa rosa/vinho, Syngenta.
+- **Gancho**: "Você paga pelo fósforo, e boa parte dele fica trancada no solo."
+- **Erro do Zé**: a planta mostra falta de fósforo (folha arroxeada, crescimento lento) e ele joga mais adubo fosfatado
+  em cima.
+- **Mecanismo (raio-X)**: em solo ácido e com muito ferro e alumínio (a maioria dos solos do Cerrado), o fósforo gruda
+  nessas partículas e a raiz não consegue pegar. As bactérias soltam ácidos que "destrancam" parte desse fósforo perto
+  da raiz. Comparação: **dinheiro no cofre sem a senha**.
+- **Zé: "alguém mediu?"** → Embrapa: grande parte do fósforo aplicado em solos tropicais fica fixado e indisponível
+  (**conferir a fonte e o número**); a Embrapa também tem pesquisa e produto com bactérias solubilizadoras de P.
+- **Produto**: o Gustavo mostra o RIZOFOS; o Zé inocula a semente. Associação documentada no catálogo: RIZOLIQ LLI +
+  RIZOFOS (N + P), só como "funções complementares".
+- **Piada**: o Zé tenta abrir o cofre velho da fazenda com a "bactéria" e o Gustavo explica que ela só sabe a senha do
+  fósforo.
+- **Regra**: antes de jogar mais fósforo, veja quanto do que está no solo a planta consegue pegar (análise de solo).
+  **Pergunta**: "Você sabe quanto fósforo tem trancado na sua terra?"
