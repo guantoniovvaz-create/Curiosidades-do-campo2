@@ -31,6 +31,7 @@ informação; pule para o próximo.
 - [ ] P10 [PRODUTO · grandes culturas] OPIFOL VEGETATIVO + OPIFOL MATURAÇÃO — "Comida de criança e de atleta"
 - [ ] P11 [PRODUTO · soja/milho] MEGAFOL BR — "Depois da pedra"
 - [ ] P12 [PRODUTO · café/frutíferas] BOROPLUS — "A ponte do pólen"
+- [ ] P13 [PRODUTO · soja] ARVATICO — "O inimigo que não aparece" (nematoides)
 
 - [ ] B01 [PRODUTO · soja/milho] Fósforo "preso" no solo: o adubo está lá e a planta não pega — bactérias
   solubilizadoras → RIZOFOS (p.15) (fato: Embrapa, fixação de P em solo ácido)

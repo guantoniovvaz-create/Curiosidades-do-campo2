@@ -3,7 +3,7 @@
 Pedido: "um vídeo para cada [produto], crie uma história, e no vídeo […] o Seu Zé usando o produto animado (a
 embalagem) ou o Doutor Gustavo mostrando o produto para ele". Ordem do dono: NETURE, REVERB, MC EXTRA, BIOSIXX,
 AVAKITT NEO, VIVA BR, SOJA CoMo, TRINADOR MZ + TRINADOR K MAX, NUELLO AZO, OPIFOL VEGETATIVO + MATURAÇÃO, MEGAFOL BR,
-BOROPLUS.
+BOROPLUS, ARVATICO (acrescentado pelo dono).
 
 Formato: o modelo aprovado (reel da inoculação V2 / SIGNUM): causo de 60 a 90 s → o Zé erra de um jeito concreto → o
 Gustavo explica o mecanismo no quadro raio-X com uma comparação do dia a dia → Zé: "alguém mediu?" → o número de fonte
@@ -186,3 +186,20 @@ embalagem e a bula/ficha técnica (o que é, para que serve, aplicação e cultu
 - **Piada**: o Zé pede desculpas às abelhas.
 - **Regra**: flor que não pega pode ser falta de boro — confirme com análise de folha e solo. **Pergunta**: "Seu café
   segura bem a florada?"
+
+## P13 ARVATICO — "O inimigo que não aparece" (soja · nematicida e fungicida microbiológico, pedido do dono 09/12)
+- **Gancho**: "Sua soja tem mancha de planta baixinha e amarela no meio da lavoura? O culpado é invisível."
+- **Erro do Zé**: vê as "reboleiras" (manchas redondas de soja baixa e amarelada) e acha que é falta de adubo; joga
+  adubo em cima da mancha e nada muda.
+- **Mecanismo (raio-X)**: nematoides são vermes microscópicos que vivem no solo e furam a raiz para se alimentar; a
+  raiz fica cheia de galhas/feridas, não puxa água nem nutriente, e a planta definha em manchas. Comparação: **cano
+  furado** — não adianta abrir mais a torneira (adubo) se o cano está vazando.
+- **Zé: "alguém mediu?"** → Embrapa Soja: os nematoides causam prejuízos grandes à soja no Brasil (estimativa anual em
+  bilhões de reais; **conferir número e ano na Embrapa/SBN**).
+- **Produto**: o Gustavo mostra o ARVATICO — fungicida e nematicida microbiológico à base de *Bacillus velezensis*, que
+  forma uma "capa" (biofilme) na raiz desde o começo, contra nematoides e doenças iniciais. Aplicação: tratamento de
+  sementes e sulco de plantio (o Zé aplica na semente). Culturas: soja, milho, algodão, feijão, amendoim, trigo, arroz e
+  outras com o alvo. ⚠️ Confirmar na bula/Agrofit as espécies de nematoide registradas antes de citar uma.
+- **Piada**: o Zé passa a procurar "o bicho invisível" com uma lupa enorme pela lavoura.
+- **Regra**: mancha redonda que não melhora com adubo pede análise de nematoide (amostra de solo e raiz para
+  laboratório). **Pergunta**: "Já mandou amostra de nematoide pro laboratório?"
