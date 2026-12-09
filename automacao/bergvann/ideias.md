@@ -16,7 +16,7 @@ Quando a fila acabar, crie mais seguindo o rodízio dos pilares, alternando cult
 hortaliças, frutíferas, citros, trigo, algodão, cana).
 
 ## PRIORIDADE — um reel por produto (pedido do dono, 09/12/2026)
-Roteiros-base em `roteiros_produtos.md` (história, mecanismo, fonte a conferir, produto em cena com a embalagem
+Roteiros COMPLETOS fala a fala em `episodios/bergvann-produtos/ROTEIROS.md` (já copiados para `episodios/bergvann-<slug>/lines.tsv`). Roteiros-base em `roteiros_produtos.md` (história, mecanismo, fonte a conferir, produto em cena com a embalagem
 animada). A rotina usa esta seção ANTES do resto da fila, na ordem. Item com ⏳ fica parado até o dono mandar a
 informação; pule para o próximo.
 - [ ] P01 [PRODUTO · milho] NETURE — "O mosquito do milho"

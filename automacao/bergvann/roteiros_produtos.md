@@ -1,5 +1,7 @@
 # Fila de reels por produto — pedido do dono (09/12/2026)
 
+**Roteiros completos, fala a fala (produto no centro, pedido do dono 09/12): `episodios/bergvann-produtos/ROTEIROS.md`** (+ `episodios/bergvann-<slug>/lines.tsv`).
+
 **Antes de gravar cada reel, leia a ficha do produto em `pesquisa_produtos.md`** (rótulo, registro, alvos, números
 confirmados com fonte e alertas). Ela vale mais que os números marcados "conferir" abaixo.
 
