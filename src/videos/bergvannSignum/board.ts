@@ -233,7 +233,7 @@ const drawTrials = (g: CanvasRenderingContext2D, t: number, s: { k: number; hit:
   tarpBg(g, 0.2);
   const HIT = [4, 11];
   for (let i = 0; i < 15; i++) {
-    const r = Math.floor(i / 3), c = i % 3, x = 270 + c * 240, y = 330 + r * 140, k = sm((s.k * 15 - i) / 1.5); if (k <= 0) continue;
+    const r = Math.floor(i / 3), c = i % 3, x = 290 + c * 220, y = 320 + r * 98, k = 0.72 * sm((s.k * 15 - i) / 1.5); if (k <= 0) continue;
     const hit = HIT.includes(i) ? sm(s.hit) : 0;
     g.save(); g.translate(x, y); g.scale(k, k);
     g.fillStyle = hit > 0.5 ? "#9fe07a" : "#f3efe6"; g.beginPath(); g.roundRect(-95, -52, 190, 104, 22); g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();

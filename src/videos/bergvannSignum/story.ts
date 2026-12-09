@@ -108,7 +108,7 @@ export const TAGS: Tag[] = [
   { a: 50.4, b: 53.2, text: () => "ATÉ 20 DIAS ANTES", color: "#8fd0ff" },
   { a: 53.3, b: 56.31, text: () => "SAFRA SEGUINTE", color: "#ffd23a" },
   { a: 59.3, b: 61.56, text: () => "MILHO PRECISA DE N", color: "#ffd23a" },
-  { a: 61.7, b: 65.6, text: () => "SOJA INOCULADA: SEM N DO SACO", color: "#9fe07a" },
+  { a: 61.7, b: 65.6, text: () => "INOCULOU? SEM UREIA", color: "#9fe07a" },
   { a: 65.7, b: 69.47, text: () => "ROSADO = FÁBRICA LIGADA", color: "#ff9ab4" },
   { a: 69.6, b: 72.45, text: () => "COMENTA AÍ", color: "#ffd23a" },
 ];
