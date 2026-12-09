@@ -1,7 +1,7 @@
-# Causos do Zé — fila de histórias (post das 19h30)
+# Causos do Zé — fila de histórias (post das 20h45)
 
-Série de histórias do canal (aprovada pelo dono em 07/12/2026): o vídeo das **19h30** conta um causo da fazenda; o das
-12h30 continua explicativo (molde curto com loop). Regras do formato: seção "Causos do Zé" de `ESTILO_2D.md` e
+Série de histórias do canal (aprovada pelo dono em 07/12/2026): o vídeo das **20h45** conta um causo da fazenda; o das
+12h10 continua explicativo (molde curto com loop). Regras do formato: seção "Causos do Zé" de `ESTILO_2D.md` e
 passo 3 do `CLAUDE.md`. A história é inventada, a ciência é de verdade: a rotina CONFERE o fato em fonte confiável
 antes de produzir e descarta o tema se não confirmar. Marque [x] quando publicar. Pode acrescentar temas no fim
 (causos de roça: bicho, planta, clima, comida, ferramenta; ou lendas do folclore), com o "fato a conferir".

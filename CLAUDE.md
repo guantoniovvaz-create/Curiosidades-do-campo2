@@ -6,8 +6,8 @@ closes grandes de rosto, narração rápida e **legenda palavra a palavra** (é 
 Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-animado`.
 
 **Dois formatos por dia (pedido do dono, 07/12/2026):**
-- **12h30 — explicativo**: molde curto com loop (30 a 40 s), tema de `automacao/ideias.md`. Modelos: joaninha e porco.
-- **19h30 — "Causos do Zé"**: uma história da fazenda (45 a 55 s) contada pelo narrador, com começo, meio, fim e piada
+- **12h10 — explicativo**: molde curto com loop (30 a 40 s), tema de `automacao/ideias.md`. Modelos: joaninha e porco.
+- **20h45 — "Causos do Zé"**: uma história da fazenda (45 a 55 s) contada pelo narrador, com começo, meio, fim e piada
   no final; a curiosidade de verdade é o motivo da história. Tema de `automacao/causos.md` (agenda dia a dia: `automacao/agenda.md`); regras na seção
   "Causos do Zé" de `ESTILO_2D.md`; modelo de animação `src/videos/palha2d` (formato história).
   Cerca de 1 a cada 3 causos é um **"conto na varanda"**: o Zé conta a história (causo ou **lenda do folclore**,
@@ -51,8 +51,8 @@ Modelo anterior (Zé-pergunta/Gustavo-explica): `src/videos/vaca2d/` (`Vaca2D`) 
 ## Rotina diária automática (quando a tarefa agendada pedir "faça o episódio de hoje")
 
 O dono autorizou (03/12): gerar o episódio sozinho, commitar e dar push direto na branch `main` deste repositório, e
-**publicar PÚBLICO, agendado, no TikTok e no YouTube**, todos os dias em dois horários fixos: **12h30 e 19h30**
-(horário de Brasília). A rotina roda às 7h37 (→ post das 12h30, **explicativo**) e às 13h37 (→ post das 19h30,
+**publicar PÚBLICO, agendado, no TikTok e no YouTube**, todos os dias em dois horários fixos: **12h10 e 20h45** (pedido do dono, 09/12/2026; antes eram 12h30 e 19h30)
+(horário de Brasília). A rotina roda às 7h37 (→ post das 12h10, **explicativo**) e às 13h37 (→ post das 20h45,
 **Causos do Zé**). Nunca poste em outra conta/plataforma além das listadas aqui, nem fora desses dois horários.
 
 **Quando a tarefa pedir "faça o Causos do Zé de hoje"** (rotina das 13h37), siga os mesmos passos abaixo com estas
@@ -62,7 +62,7 @@ trocas: tema = primeiro `[ ]` de `automacao/causos.md` que não esteja publicado
 de `src/videos/palha2d` (pasta `src/videos/causo<Slug>`, composição `Causo<Slug>`), com a plaquinha "CAUSOS DO ZÉ" no
 1º segundo e meio; som a partir de `audio_palha/build.py`; capa com `--tag "CAUSOS DO ZÉ"`; título com `#causosdoze`
 entre as no máximo 5 hashtags; primeiro comentário termina com "Siga para mais Causos do Zé."; `scheduledDate` =
-19h30 (se já passou das 19h00, 19h30 do dia seguinte). Ao usar o último roteiro pronto de causo, escreva os 2
+20h45 (se já passou das 20h15, 20h45 do dia seguinte). Ao usar o último roteiro pronto de causo, escreva os 2
 seguintes no mesmo formato. Registre em `automacao/publicados.md` com "Causos do Zé" no nome do episódio.
 
 1. **Preparar a máquina** (container novo a cada execução):
@@ -134,7 +134,7 @@ seguintes no mesmo formato. Registre em `automacao/publicados.md` com "Causos do
 8. **Subir no Upload-Post** (perfil `default`):
    - `create_media_upload` → PUT do mp4 → `complete_media_upload` → `upload_video` com `platforms: ["tiktok","youtube"]`,
      `scheduledDate` = o **próximo horário de post livre** (fuso `America/Sao_Paulo`, passe `timezone`): se agora for
-     antes das 12h00 → 12h30 de hoje; se antes das 19h00 → 19h30 de hoje; senão → 12h30 de amanhã. Antes de agendar,
+     antes das 11h40 → 12h10 de hoje; se antes das 20h15 → 20h45 de hoje; senão → 12h10 de amanhã. Antes de agendar,
      confira com `list_scheduled` que esse horário ainda não tem vídeo deste canal; se tiver, use o horário seguinte.
      Se o vídeo ficar pronto depois do horário (atraso), agende para daqui a 15 min e avise no resumo.
      `platformOptions: { tiktokPostMode: "DIRECT_POST", tiktokPrivacyLevel: "PUBLIC_TO_EVERYONE", youtubePrivacyStatus: "public", tiktokIsAiGenerated: true,
@@ -171,7 +171,7 @@ seguintes no mesmo formato. Registre em `automacao/publicados.md` com "Causos do
 9. **Registrar e salvar**: marque a ideia `[x]`, acrescente a linha em `automacao/publicados.md` (data, episódio,
    pasta, duração, request_id, status), `git add` (código, roteiro, lines.tsv; nada de `.wav`/`out/`), commit e
    `git push origin main`.
-10. **Avisar o dono** com uma notificação curta: tema, duração e o horário em que o post vai ao ar (12h30 ou 19h30),
+10. **Avisar o dono** com uma notificação curta: tema, duração e o horário em que o post vai ao ar (12h10 ou 20h45),
     público no TikTok e no YouTube.
 
 Se algo travar de vez (crédito da Fish Audio, Upload-Post fora, render quebrando), não invente: registre em

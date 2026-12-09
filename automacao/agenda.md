@@ -1,11 +1,11 @@
 # Agenda de posts — Curiosidades do campo (TikTok + YouTube)
 
-Pedido do dono (07/12/2026): **12h30 = explicativo** (molde curto com loop, fila `automacao/ideias.md`) e
-**19h30 = Causos do Zé** (fila `automacao/causos.md`; **[conto]** = conto na varanda). A rotina das 7h37 faz o das
-12h30 e a das 13h37 faz o das 19h30, sempre o próximo item das filas. Esta agenda é a previsão: se um fato não
+Horários novos desde 10/12/2026 (pedido do dono, 09/12): 12h10 e 20h45. Pedido do dono (07/12/2026): **12h10 = explicativo** (molde curto com loop, fila `automacao/ideias.md`) e
+**20h45 = Causos do Zé** (fila `automacao/causos.md`; **[conto]** = conto na varanda). A rotina das 7h37 faz o das
+12h10 e a das 13h37 faz o das 20h45, sempre o próximo item das filas. Esta agenda é a previsão: se um fato não
 confirmar, a rotina descarta o tema e puxa o seguinte, e as datas andam. Atualize ao publicar.
 
-| Data | 12h30 — explicativo | 19h30 — Causos do Zé |
+| Data | 12h10 — explicativo | 20h45 — Causos do Zé |
 |---|---|---|
 | 08/12 (ter) | V10 A formiga zumbi (fungo que controla a formiga) | C01 A noite da geada — roteiro pronto |
 | 09/12 (qua) | V11 Ovo branco ou marrom: a cor vem da raça | C02 A vaca que achou o paiol aberto — roteiro pronto |
