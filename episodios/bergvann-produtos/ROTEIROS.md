@@ -293,8 +293,9 @@ PENDENTE: confirmar no rótulo a cultura e a fase de aplicação.
 16	N	Consulte sempre o rótulo, a bula e um engenheiro agrônomo.
 ```
 
-## P13 ARVATICO — "O inimigo que não aparece" (soja · nematicida biológico)
-PENDENTE: lista de alvos do rótulo (Agrofit / foto da embalagem de perto) antes de nomear espécie de nematoide.
+## P13 ARVATICO — "O inimigo que não aparece" (soja · fungicida e nematicida microbiológico)
+Alvos confirmados no rótulo (foto do dono, 09/12): nematoides de cisto, das galhas, das lesões e reniforme; fungos
+*Fusarium solani*, *Macrophomina* e *Rhizoctonia*.
 ```
 00	N	Tem reboleira na sua soja que não é falta de adubo. É bicho que você nem enxerga.
 01	N	O Seu Zé viu umas manchas de soja baixinha e amarela no meio da lavoura, e jogou mais adubo nelas.
@@ -305,8 +306,8 @@ PENDENTE: lista de alvos do rótulo (Agrofit / foto da embalagem de perto) antes
 06	G	A Embrapa estima que os nematoides tiram mais de dezesseis bilhões de reais por ano da soja no Brasil.
 07	Z	E como eu mato um bicho que nem vejo?
 08	G	Protegendo a raiz desde a semente. Olha aqui: ARVATICO.	Protegendo a raiz desde a semente. Olha aqui: Arváticô.
-09	G	É um nematicida biológico com uma bactéria, o Bacillus velezensis, isolado pela Embrapa Soja.	É um nematicida biológico com uma bactéria, o Bacílus velezênsis, isolado pela Embrapa Soja.
-10	G	Ela coloniza a raiz e forma uma camada de proteção contra os nematoides.
+09	G	É um fungicida e nematicida microbiológico com uma bactéria, o Bacillus velezensis, isolado pela Embrapa Soja.	É um fungicida e nematicida microbiológico com uma bactéria, o Bacílus velezênsis, isolado pela Embrapa Soja.
+10	G	Ela coloniza a raiz e protege contra os nematoides. O rótulo traz o de cisto, o das galhas, o das lesões e o reniforme, e ainda fungos de solo.
 11	G	Vai no tratamento de semente ou no sulco de plantio, e entra no manejo com rotação de culturas e variedade resistente.
 12	N	Na safra seguinte, o Seu Zé tratou a semente com o ARVATICO.	Na safra seguinte, o Seu Zé tratou a semente com o Arváticô.
 13	N	E agora, toda semana, ele confere as raízes de perto.
@@ -340,7 +341,8 @@ PENDENTE: lista de alvos do rótulo (Agrofit / foto da embalagem de perto) antes
 ```
 
 ## P15 RIZOFOS — "O cofre trancado" (soja · Pseudomonas solubilizadora de fósforo)
-PENDENTE: foto do verso da caixa (culturas e modo de aplicação).
+Verso da caixa confirmado (09/12): soja, tratamento de sementes, pré-inoculação até 10 dias antes do plantio junto com
+o inoculante de Bradyrhizobium; o inoculante é sempre o último produto do tratamento.
 ```
 00	N	Boa parte do fósforo que você paga fica trancada no solo.
 01	N	O Seu Zé adubou com fósforo, e mesmo assim a planta mostrou falta dele.
@@ -352,7 +354,7 @@ PENDENTE: foto do verso da caixa (culturas e modo de aplicação).
 07	Z	E como eu abro esse cofre?
 08	G	Com quem sabe a senha. Olha aqui: RIZOFOS.	Com quem sabe a senha. Olha aqui: Rizofós.
 09	G	É um inoculante com Pseudomonas fluorescens, uma bactéria que solta ácidos e destrava parte do fósforo preso.	É um inoculante com Pseudomônas fluorescens, uma bactéria que solta ácidos e destrava parte do fósforo preso.
-10	G	Vai na semente, do jeito que o rótulo manda, junto com a adubação certa.
+10	G	Vai na semente da soja, junto com o inoculante de sempre, e dá pra tratar até dez dias antes do plantio.
 11	N	Na safra seguinte, o Seu Zé inoculou a semente com o RIZOFOS.	Na safra seguinte, o Seu Zé inoculou a semente com o Rizofós.
 12	N	Folha verdinha, sem sinal de falta de fósforo.
 13	Z	Doutor, essa bactéria não abre o cofre velho da fazenda também?

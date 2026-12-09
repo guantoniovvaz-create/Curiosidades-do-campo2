@@ -126,8 +126,10 @@ Regra de sempre: nos reels **sem dose e sem preço**; praga/doença só se estiv
 ## 13. ARVATICO (Syngenta) — nematicida e fungicida microbiológico
 - **Rótulo (foto) + bula**: ***Bacillus velezensis* CNPSo 3602** (isolado da Embrapa Soja), 150 g/L, SC; registro MAPA
   **03221** ✅ ([bula Syngenta](https://www.syngenta.com.br/sites/g/files/kgtney466/files/media/document/2023/01/30/BULA_ARVATICO_DEZEMBRO_2022.pdf)).
-  Alvos na bula: **nematoide-das-galhas (*Meloidogyne incognita*, *M. javanica*)**, **nematoide-de-cisto
-  (*Heterodera glycines*)**, *Pratylenchus brachyurus* e *Fusarium* — confirmar a lista exata no Agrofit ⚠️. Aplicação:
+  **Rótulo de perto (foto do dono, 09/12)**: classe **FUNGICIDA E NEMATICIDA MICROBIOLÓGICO**; "registrado para o
+  controle de *Fusarium solani*, *Heterodera glycines* (nematoide-de-cisto), *Macrophomina phaseolina*, *Meloidogyne
+  incognita* e *M. javanica* (nematoide-das-galhas), *Pratylenchus brachyurus* (nematoide-das-lesões), *Rhizoctonia
+  solani* e *Rotylenchulus reniformis* (nematoide reniforme)" ✅; categoria toxicológica 5, classe ambiental IV ✅. Aplicação:
   **tratamento de sementes e sulco de plantio** ✅. Não confundir com ARVATICO ULTRA (outra cepa, registro 29525).
 - **Fato**: Embrapa Soja (citando Favoreto et al., 2019) — perdas por nematoides no Brasil **superam R$ 16,5 bilhões por
   ano** ✅ ([Embrapa, Bioinsumos na soja cap. 3](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1147038/1/cap-3-Bioinsumos-na-cultura-da-soja.pdf)).
@@ -145,8 +147,12 @@ Regra de sempre: nos reels **sem dose e sem preço**; praga/doença só se estiv
 ## 15. RIZOFOS (Syngenta/Rizobacter) — solubilizador de fósforo
 - **Caixa (foto)**: inoculante líquido de aplicação direta, ***Pseudomonas fluorescens***, "bactérias solubilizadoras de
   fósforo e promotoras de crescimento de plantas"; 2 L "para inocular 2.000 kg de sementes"; fabricação argentina ✅.
-  Registro MAPA não encontrado online ❌ (está no verso da caixa — pedir foto do verso). Ganho "8 a 10%" = dado da
-  Rizobacter ⚠️.
+  **Verso da caixa (foto do dono, 09/12)** ✅: *P. fluorescens* **CEPA 1008**, "cepas selecionadas por sua alta
+  eficiência na solubilização do fósforo do solo e ação de promotor de crescimento"; cultura no rótulo: **soja**
+  (tratamento de sementes); **pré-inoculação: a semente pode ser tratada até 10 dias antes do plantio junto com o
+  inoculante de *Bradyrhizobium***; o inoculante é sempre o último produto do tratamento; sementes à sombra, em local
+  fresco. Produzido pela Rizobacter Argentina, importado pela Syngenta; registro MAPA **SP 002476-7.000012** ✅.
+  Ganho "8 a 10%" = dado da Rizobacter ⚠️.
 - **Fato**: Embrapa — em solos tropicais **mais de 70% do fósforo aplicado como adubo não é usado pelas culturas**
   (fica preso a ferro, alumínio e cálcio) ✅ ([Embrapa, BiomaPhos](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1160910/1/Open-innovation-model-in-bioeconomy-the-first-microbiological-phosphate-solubilization.pdf)).
 
@@ -154,8 +160,8 @@ Regra de sempre: nos reels **sem dose e sem preço**; praga/doença só se estiv
 
 ## O que ainda falta (pedir ao dono ou à Syngenta)
 1. AVAKITT NEO: número de registro e bula/ficha técnica oficial.
-2. RIZOFOS: foto do verso da caixa (registro e culturas).
-3. ARVATICO: lista oficial de nematoides no Agrofit (a foto do rótulo está pequena demais para ler tudo).
+2. ~~RIZOFOS: verso da caixa~~ — recebido 09/12 ✅.
+3. ~~ARVATICO: lista de alvos~~ — rótulo de perto recebido 09/12 ✅.
 
 ## Prompt para repetir a pesquisa (copiar e colar num assistente com busca na web)
 > Pesquise a fundo, em português, o produto agrícola **[NOME]** (fabricante [FABRICANTE]) vendido no Brasil. Use, nesta
