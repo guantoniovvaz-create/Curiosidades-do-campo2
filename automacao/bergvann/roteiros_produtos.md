@@ -1,5 +1,8 @@
 # Fila de reels por produto — pedido do dono (09/12/2026)
 
+**Antes de gravar cada reel, leia a ficha do produto em `pesquisa_produtos.md`** (rótulo, registro, alvos, números
+confirmados com fonte e alertas). Ela vale mais que os números marcados "conferir" abaixo.
+
 Fotos das embalagens (enviadas pelo dono 09/12): `public/bergvann/produtos/` — todas recebidas (15 produtos).
 
 

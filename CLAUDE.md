@@ -195,6 +195,8 @@ shorts (ela tem o Upload-Post); quando roda depois das 20h00, faz o reel da Berg
   **Fila PRIORIDADE (09/12/2026)**: um reel por produto pedido pelo dono, roteiros em
   `automacao/bergvann/roteiros_produtos.md`, com a **embalagem do produto desenhada em 2D** (o Gustavo mostra para o Zé e o
   Zé usa) a partir da foto do dono em `public/bergvann/produtos/`.
+  Fatos, registro, alvos e números com fonte de cada produto: `automacao/bergvann/pesquisa_produtos.md` (use só o que
+  estiver marcado ✅; ⚠️ = dado do fabricante; ❌ = não usar).
 - Regras de conteúdo, estrutura, visual e legenda do post: `automacao/bergvann/roteiros.md`.
 - Capa, título, descrição e tags: mesmas regras do passo 8 da rotina diária (capa no molde `Capa` + `scripts/thumb.py
   --art --brand "BERGVANN"` em `instagramCoverUrl`; título de 2–4 palavras em MAIÚSCULAS com no máximo 5 hashtags — no Instagram sem #shorts;
