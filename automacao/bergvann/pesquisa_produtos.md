@@ -159,7 +159,15 @@ Regra de sempre: nos reels **sem dose e sem preço**; praga/doença só se estiv
 ---
 
 ## O que ainda falta (pedir ao dono ou à Syngenta)
-1. AVAKITT NEO: número de registro e bula/ficha técnica oficial.
+1. AVAKITT NEO: número de registro MAPA (pesquisa de 09/12 não achou). Achado: fungo micorrízico *Glomus/Rhizophagus
+   intraradices* + bioestimulante vegetal; soja, milho, algodão, cana; aplicação no plantio (sulco, segundo a Syngenta)
+   ([Syngenta](https://portal.syngenta.com.br/produtos/avakitt/); [Biologicals Latam](https://biologicalslatam.com/syngenta-lanza-en-brasil-avakitt-neo-su-nueva-solucion-con-hongos-micorricicos-para-mejorar-la-eficiencia-nutricional-de-los-cultivos/);
+   [The AgriBiz](https://www.theagribiz.com/antes-da-porteira/em-busca-da-lideranca-syngenta-lanca-biologico-inedito-no-mercado-brasileiro/)) ⚠️ (fabricante/imprensa).
+4. MC EXTRA: folheto brasileiro (Syngenta Biologicals) lista batata, tomate/pimentão, folhosas, cebola, hortaliças,
+   ornamentais, melão/melancia — sem morango; reel trocado para tomate ([folheto](https://www.syngentabiologicals.com/media/filer_public/d8/fb/d8fb4046-e642-4104-952c-bdd172365ebc/mc_extra_port_2019.pdf)) ✅.
+5. NUELLO AZO: modo de aplicação no rótulo não achado online — foto do verso resolve.
+6. BOROPLUS: boro complexado com etanolamina, foliar ou fertirrigação; rótulo dos EUA: antes dos botões florais ⚠️;
+   recomendação brasileira por cultura não achada — foto do verso resolve.
 2. ~~RIZOFOS: verso da caixa~~ — recebido 09/12 ✅.
 3. ~~ARVATICO: lista de alvos~~ — rótulo de perto recebido 09/12 ✅.
 

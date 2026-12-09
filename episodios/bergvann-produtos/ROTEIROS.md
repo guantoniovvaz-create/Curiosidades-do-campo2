@@ -66,11 +66,12 @@ Aplicação: pulverização foliar. Doença do reel = mancha-alvo (alvo do rótu
 19	N	Consulte sempre o rótulo, a bula e um engenheiro agrônomo.
 ```
 
-## P03 MC EXTRA — "A flor que cai" (morango · bioestimulante de alga)
-PENDENTE: conferir no rótulo se o morango/hortifrúti está entre as culturas; se não, troque a cultura.
+## P03 MC EXTRA — "A flor que cai" (tomate · bioestimulante de alga)
+Cultura trocada de morango para TOMATE (09/12): o folheto brasileiro do MC EXTRA lista batata, tomate/pimentão,
+folhosas, cebola, hortaliças, ornamentais e melão/melancia; morango não aparece.
 ```
 00	N	Sua lavoura pode florir bonito e derrubar as flores na primeira onda de calor.
-01	N	Foi o que aconteceu no morango do Seu Zé: uma semana de calor forte, e flor no chão.
+01	N	Foi o que aconteceu no tomate do Seu Zé: uma semana de calor forte, e flor no chão.
 02	Z	Deve ser praga! Vou passar veneno em tudo!
 03	G	Não é praga, Seu Zé. É estresse. No calor e com pouca água, a planta corta gasto, e a primeira coisa que ela solta é flor.
 04	G	É que nem família apertada no fim do mês: corta primeiro o passeio, pra garantir o arroz e o feijão.
@@ -82,7 +83,7 @@ PENDENTE: conferir no rótulo se o morango/hortifrúti está entre as culturas; 
 10	Z	E alguém estudou essa alga?
 11	G	É uma das algas mais estudadas na agricultura. Mas não faz milagre: vai antes do aperto, com água e nutrição em dia.
 12	N	Na florada seguinte, o Seu Zé aplicou o MC EXTRA antes da previsão de calor.	Na florada seguinte, o Seu Zé aplicou o Emecê Extra antes da previsão de calor.
-13	N	Veio o calor, e o morango segurou muito mais flor.
+13	N	Veio o calor, e o tomate segurou muito mais flor.
 14	Z	Doutor, eu quero conhecer a praia dessa alga!
 15	G	A passagem é por conta do senhor, Seu Zé.
 16	N	A regra: bioestimulante é pra antes do estresse, não pra depois do estrago.
@@ -113,8 +114,10 @@ PENDENTE: conferir no rótulo se o morango/hortifrúti está entre as culturas; 
 ```
 
 ## P05 AVAKITT NEO — "A raiz emprestada" (milho · inoculante com fungo micorrízico)
-PENDENTE: registro MAPA / ficha técnica (pedido ao dono). Sem confirmação, a fala 10 fica só "inoculante pra
-semente" e o fungo não é nomeado.
+Pesquisa 09/12: Syngenta descreve o AVAKITT NEO como fungo micorrízico (*Glomus/Rhizophagus intraradices*) +
+bioestimulante vegetal, para soja, milho, algodão e cana, aplicado NO PLANTIO (a Syngenta fala em sulco; uma página
+cita também semente). Por isso o roteiro não diz "semente": diz "no plantio, do jeito que o rótulo manda". Número do
+registro MAPA ainda não achado (conferir no rótulo/Agrofit antes de citar número; o roteiro não cita).
 ```
 00	N	A raiz da sua planta pode ganhar uma rede de canudinhos que vai buscar fósforo longe.
 01	N	O Seu Zé adubou o milho com fósforo, e mesmo assim a folha ficou roxinha.
@@ -126,9 +129,9 @@ semente" e o fungo não é nomeado.
 07	G	Os fios buscam fósforo e água onde a raiz não chega, e em troca a planta dá açúcar pro fungo.
 08	Z	E isso funciona mesmo?
 09	G	É uma parceria de centenas de milhões de anos. A maioria das plantas cultivadas faz isso.
-10	G	Olha aqui: AVAKITT NEO. Um inoculante pra semente que leva fungo micorrízico pra lavoura já nascer com a rede.	Olha aqui: Avakit Néo. Um inoculante pra semente que leva fungo micorrízico pra lavoura já nascer com a rede.
-11	G	Vai no tratamento de semente, do jeito que o rótulo manda.
-12	N	Na safra seguinte, o Seu Zé tratou a semente com o AVAKITT NEO.	Na safra seguinte, o Seu Zé tratou a semente com o Avakit Néo.
+10	G	Olha aqui: AVAKITT NEO. Ele leva fungo micorrízico pra lavoura já começar com a rede montada.	Olha aqui: Avakit Néo. Ele leva fungo micorrízico pra lavoura já começar com a rede montada.
+11	G	Vai no plantio, do jeito que o rótulo manda, pra o fungo já estar lá quando a raiz chegar.
+12	N	Na safra seguinte, o Seu Zé plantou o milho com o AVAKITT NEO.	Na safra seguinte, o Seu Zé plantou o milho com o Avakit Néo.
 13	N	O milho cresceu verdinho, sem sinal de roxo.
 14	Z	Doutor, esse fungo eu contrato de carteira assinada!
 15	G	E ele nem cobra salário, Seu Zé. Só um pouco de açúcar.
@@ -205,7 +208,8 @@ Cuidado (Embrapa Circular 283): nunca mostrar CoMo e inoculante misturados no me
 ```
 
 ## P09 NUELLO AZO — "A bactéria que não faz nódulo" (milho · Azospirillum Ab-V5/Ab-V6)
-PENDENTE: confirmar no rótulo o modo de aplicação (semente e/ou sulco) e, se for usar número, o Doc 325 (+24–30%).
+Modo de aplicação do NUELLO AZO não achado online (09/12): o roteiro diz só "no plantio, do jeito que o rótulo manda".
+Sem número de ganho na fala (o "+24–30%" do Doc 325 não foi conferido).
 ```
 00	N	Tem bactéria que não faz nódulo nenhum, e mesmo assim ajuda o seu milho a economizar adubo.
 01	N	O Seu Zé ouviu falar em inoculante no milho e foi procurar nódulo na raiz.
@@ -217,7 +221,7 @@ PENDENTE: confirmar no rótulo o modo de aplicação (semente e/ou sulco) e, se 
 07	G	A Embrapa mediu em ensaios pelo Brasil: o milho inoculado rendeu mais, e deu pra cortar parte do nitrogênio de cobertura.
 08	Z	E qual bactéria eu uso?
 09	G	Olha aqui: NUELLO AZO. Leva as estirpes Ab-V5 e Ab-V6, as mesmas selecionadas pela pesquisa da Embrapa.	Olha aqui: Nuélo Azo. Leva as estirpes A Bê Vê Cinco e A Bê Vê Seis, as mesmas selecionadas pela pesquisa da Embrapa.
-10	G	Vai na semente, do jeito que o rótulo manda.
+10	G	Vai no plantio, do jeito que o rótulo manda.
 11	N	Na safra seguinte, o Seu Zé inoculou o milho com o NUELLO AZO.	Na safra seguinte, o Seu Zé inoculou o milho com o Nuélo Azo.
 12	N	Na hora de arrancar um pé, nada de nódulo. Mas que raiz!
 13	Z	Olha que cabeleira! Parece a minha quando eu era moço!
@@ -272,7 +276,9 @@ PENDENTE: confirmar no rótulo o modo de aplicação (semente e/ou sulco) e, se 
 ```
 
 ## P12 BOROPLUS — "A ponte do pólen" (pomar · boro foliar)
-PENDENTE: confirmar no rótulo a cultura e a fase de aplicação.
+Pesquisa 09/12: BOROPLUS = boro complexado com etanolamina, via folha ou fertirrigação (Valagro/Syngenta); o rótulo
+norte-americano manda aplicar antes da formação dos botões florais. Dose e cultura no Brasil não achadas online: o
+roteiro diz "na fase que o rótulo indica" e não cita dose.
 ```
 00	N	Seu pomar pode florir inteiro e não segurar fruta, e a culpa não é das abelhas.
 01	N	O Seu Zé viu a florada mais bonita da vida, mas quase nenhuma fruta vingou.
