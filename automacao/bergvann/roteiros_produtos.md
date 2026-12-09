@@ -1,6 +1,6 @@
 # Fila de reels por produto — pedido do dono (09/12/2026)
 
-Fotos das embalagens (enviadas pelo dono 09/12): `public/bergvann/produtos/` — faltam NETURE, REVERB e SOJA CoMo.
+Fotos das embalagens (enviadas pelo dono 09/12): `public/bergvann/produtos/` — falta só SOJA CoMo.
 Extras enviados: RIZODERMA e RIZOFOS (fotos guardadas para reels futuros).
 
 Pedido: "um vídeo para cada [produto], crie uma história, e no vídeo […] o Seu Zé usando o produto animado (a
@@ -37,8 +37,10 @@ engenheiro agrônomo." → logo.
   muito a produção em lavoura muito atacada (**conferir estádio e número exatos na Embrapa**).
 - **Produto**: o Gustavo mostra o NETURE — inseticida microbiológico (bactérias) que entra no manejo integrado, desde
   cedo, junto com monitoramento e as outras práticas. Zé coloca no tanque do pulverizador.
-  ⚠️ Confirmar na bula/Agrofit que a cigarrinha-do-milho é alvo registrado; não citar a espécie da bactéria (o catálogo
-  tem divergência — ver `catalogo.md`).
+  Rótulo real (foto do dono, 09/12): *Pseudomonas fluorescens* isolado SVG00043-B + *Pseudomonas chlororaphis*
+  isolado SVG00044-B; registro MAPA 15522; **alvos no rótulo incluem *Dalbulus maidis* (cigarrinha-do-milho)**, além de
+  mosca-branca, percevejo-marrom, percevejo barriga-verde e outros. Caixa branca com faixa azul "PRODUTO
+  MICROBIOLÓGICO". Pode citar "duas bactérias do gênero *Pseudomonas*".
 - **Piada**: na safra seguinte o Zé ensina o vizinho a "dar vacina antes da febre".
 - **Regra**: cigarrinha se maneja no começo, não quando o milho já está baixinho. **Pergunta**: "Na sua região a
   cigarrinha já deu problema?"
@@ -53,7 +55,11 @@ engenheiro agrônomo." → logo.
 - **"Alguém mediu?"** → Embrapa Soja / FRAC: perda de sensibilidade do fungo da ferrugem asiática a grupos de
   fungicidas ao longo das safras (**conferir texto e ano**).
 - **Produto**: o Gustavo mostra o REVERB, fungicida microbiológico para doenças foliares dentro de um programa de
-  manejo integrado (rotação de modos de ação). ⚠️ Confirmar alvo e cultura registrados antes de citar a doença.
+  manejo integrado (rotação de modos de ação). Rótulo real (foto do dono): *Bacillus subtilis*, *B. velezensis* e
+  *B. pumilus*; registro MAPA 27221; galão branco de 5 L com faixa azul. A lista de alvos do rótulo traz doenças como
+  *Septoria glycines* e *Cercospora kikuchii* (doenças de final de ciclo da soja) e *Corynespora cassiicola* (mancha-alvo)
+  — **o exemplo de doença do reel tem de ser um alvo do rótulo** (conferir no Agrofit); a ferrugem fica só como exemplo
+  de resistência a fungicida químico, sem ligar ao REVERB.
 - **Piada**: o Zé põe três cadeados na porteira "pra combinar com a lavoura".
 - **Regra**: rodar modos de ação e montar programa, não apostar num remédio só. **Pergunta**: "Você roda os
   fungicidas ou usa sempre o mesmo?"
