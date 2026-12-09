@@ -1,3 +1,6 @@
+// Reel do SIGNUM (09/12/2026), copiado do reel da inoculação. Cenas novas: "plants" (soja clarinha vivendo da reserva
+// da semente), raiz com "urea" (ureia caindo: a fábrica desliga) e "crown" (nódulos precoces e maiores na raiz
+// principal + calendário de até 20 dias), "chef" (marmita pro cozinheiro), "trials" (15 ensaios da Embrapa).
 // Tela do "raio-X" do reel da inoculação (face da frente da caixa de solo), desenhada em 2D no traço do canal.
 // Cenas: "root" (raiz da soja com nódulos e N₂ do ar entrando), "seeds" (sementes inoculadas no sol: as bactérias
 // morrem), "cut" (nódulo cortado: rosado trabalhando × branco parado), "shield" (protetor em volta das bactérias na
@@ -10,7 +13,10 @@ const cl = (x: number) => Math.max(0, Math.min(1, x));
 const sm = (x: number) => { const u = cl(x); return u * u * (3 - 2 * u); };
 
 export type BoardState =
-  | { kind: "root"; grow: number; active: number; n2: number; question: number }
+  | { kind: "root"; grow: number; active: number; n2: number; question: number; urea?: number; crown?: number; cal?: number }
+  | { kind: "plants"; green: number; coty: number }
+  | { kind: "chef"; k: number }
+  | { kind: "trials"; k: number; hit: number; money: number }
   | { kind: "seeds"; die: number }
   | { kind: "cut"; n2: number; white: number }
   | { kind: "shield"; shield: number; cal: number }
@@ -18,7 +24,7 @@ export type BoardState =
   | { kind: "bread"; k: number; heat: number }
   | { kind: "compare"; day: number }
   | { kind: "bars"; k: number }
-  | { kind: "vote"; k: number };
+  | { kind: "vote"; k: number; q?: string; a?: string; b?: string };
 
 const soilBg = (g: CanvasRenderingContext2D) => {
   const gr = g.createLinearGradient(0, 0, 0, CH); gr.addColorStop(0, "#8a5c38"); gr.addColorStop(1, "#5a3820");
@@ -81,7 +87,7 @@ const NODS: { x: number; y: number; r: number; at: number }[] = (() => {
   LAT.forEach((l, j) => { for (let k = 0; k < 3; k++) { const p = bz(...l, 0.25 + k * 0.25 + rnd(j * 3 + k) * 0.08); out.push({ x: p[0], y: p[1] + (k % 2 ? 12 : -12), r: 15 + rnd(j * 5 + k) * 9, at: rnd(j * 7 + k + 3) }); } });
   return out;
 })();
-const drawRoot = (g: CanvasRenderingContext2D, t: number, s: { grow: number; active: number; n2: number; question: number }) => {
+const drawRoot = (g: CanvasRenderingContext2D, t: number, s: { grow: number; active: number; n2: number; question: number; urea?: number; crown?: number; cal?: number }) => {
   soilBg(g);
   g.lineCap = "round"; g.lineJoin = "round";
   const stroke = (pts: [P, P, P], w: number) => { for (const [lw, c] of [[w + 10, INK], [w, "#f1e2c2"]] as [number, string][]) { g.lineWidth = lw; g.strokeStyle = c; g.beginPath(); g.moveTo(...pts[0]); g.quadraticCurveTo(...pts[1], ...pts[2]); g.stroke(); } };
@@ -92,13 +98,29 @@ const drawRoot = (g: CanvasRenderingContext2D, t: number, s: { grow: number; act
     const n = NODS[(i * 5 + 2) % NODS.length], ph = (t * 0.45 + rnd(i + 60)) % 1, x = n.x + (rnd(i + 61) - 0.5) * 200 * (1 - ph), y = 10 + (n.y - 10) * ph;
     n2Bubble(g, x, y, 0.85 + 0.2 * rnd(i), s.n2 * Math.min(1, (1 - ph) * 4));
   }
-  for (const n of NODS) {
-    const k = sm((s.grow - n.at * 0.9) / 0.12); if (k <= 0) continue;
-    const r = n.r * k * (1 + 0.06 * Math.sin(t * 6 + n.x) * s.active);
-    const pink = [232, 106, 134], beige = [233, 220, 192], c = pink.map((v, j) => Math.round(beige[j] + (v - beige[j]) * s.active));
+  const urea = s.urea ?? 0, crown = s.crown ?? 0, act = s.active * (1 - sm((urea - 0.35) / 0.5));
+  NODS.forEach((n, ni) => {
+    const main = ni < 4; // os 4 primeiros ficam na raiz principal, perto da coroa
+    // crown: nodulação precoce — os da raiz principal nascem primeiro e maiores; os das laterais vêm depois
+    const at = crown > 0 ? (main ? n.at * 0.15 : 0.35 + n.at * 0.65) : n.at;
+    const k = sm((s.grow - at * 0.9) / 0.12); if (k <= 0) return;
+    const r = n.r * k * (main ? 1 + 0.45 * crown : 1) * (1 + 0.06 * Math.sin(t * 6 + n.x) * act);
+    const pink = [232, 106, 134], beige = [233, 220, 192], c = pink.map((v, j) => Math.round(beige[j] + (v - beige[j]) * act));
     g.beginPath(); g.arc(n.x, n.y, r, 0, 7); g.fillStyle = `rgb(${c.join(",")})`; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
     g.fillStyle = "rgba(255,255,255,.5)"; g.beginPath(); g.ellipse(n.x - r * 0.35, n.y - r * 0.35, r * 0.3, r * 0.18, -0.6, 0, 7); g.fill();
-  }
+    if (urea > 0.6 && act < 0.3) { g.save(); g.globalAlpha = sm((urea - 0.6) / 0.3); g.fillStyle = INK; g.font = `900 ${Math.round(r * 0.9)}px NunitoBlack, DejaVu Sans, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("z", n.x + r * 0.9, n.y - r * 0.9 - 6 * Math.sin(t * 3 + ni)); g.restore(); }
+  });
+  // ureia: grânulos brancos caindo da superfície
+  if (urea > 0) for (let i = 0; i < 46; i++) { const ph = (urea * 1.3 + rnd(i + 900) * 0.9) % 1.3; if (ph > 1) continue; const x = rnd(i + 950) * CW, y = 50 + ph * (CH - 80);
+    g.beginPath(); g.arc(x, y, 11, 0, 7); g.fillStyle = "#fbfbf4"; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); }
+  if (urea > 0.2) label(g, 512, 330, "UREIA", "#ffffff", 54 * (0.7 + 0.3 * sm((urea - 0.2) / 0.2)), -0.06);
+  // calendário: até 20 dias de pré-plantio
+  if ((s.cal ?? 0) > 0) { const c = sm(s.cal!); g.save(); g.translate(700, 560); g.scale(c * 0.8, c * 0.8); g.rotate(0.06);
+    g.fillStyle = "#ffffff"; g.fillRect(-150, -120, 300, 250); g.lineWidth = 10; g.strokeStyle = INK; g.strokeRect(-150, -120, 300, 250);
+    g.fillStyle = "#e8333a"; g.fillRect(-150, -120, 300, 66); g.strokeRect(-150, -120, 300, 66);
+    g.font = "900 34px NunitoBlack, DejaVu Sans, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff"; g.fillText("ATÉ", 0, -86);
+    g.fillStyle = INK; g.font = "900 120px NunitoBlack, DejaVu Sans, sans-serif"; g.fillText(String(Math.max(1, Math.round(20 * Math.min(1, s.cal! * 1.4)))), 0, 20);
+    g.font = "900 34px NunitoBlack, DejaVu Sans, sans-serif"; g.fillText("DIAS", 0, 100); g.restore(); }
   if (s.question > 0) { g.save(); g.globalAlpha = s.question; g.translate(700, 330); g.rotate(0.12); g.scale(0.8 + 0.2 * s.question, 0.8 + 0.2 * s.question); g.font = "900 260px NunitoBlack, DejaVu Sans, sans-serif"; g.textAlign = "center"; g.lineWidth = 22; g.strokeStyle = INK; g.strokeText("?", 0, 0); g.fillStyle = "#ffd23a"; g.fillText("?", 0, 0); g.restore(); }
 };
 
@@ -155,16 +177,72 @@ const drawShield = (g: CanvasRenderingContext2D, t: number, s: { shield: number;
   sunIcon(g, t, CW - 120, 120, 70);
   // calendário: páginas virando (tratar com antecedência)
   if (s.cal > 0) {
-    const c = sm(s.cal); g.save(); g.translate(790, 400); g.scale(c * 0.85, c * 0.85); g.rotate(0.08);
+    const c = sm(s.cal); g.save(); g.translate(430, 210); g.scale(c * 0.75, c * 0.75); g.rotate(-0.08);
     g.fillStyle = "#ffffff"; g.fillRect(-110, -95, 220, 200); g.lineWidth = 9; g.strokeStyle = INK; g.strokeRect(-110, -95, 220, 200);
     g.fillStyle = "#e8333a"; g.fillRect(-110, -95, 220, 55); g.strokeRect(-110, -95, 220, 55);
     for (let r = 0; r < 3; r++) for (let q = 0; q < 4; q++) { g.fillStyle = "#c9c2b6"; g.fillRect(-90 + q * 48, -22 + r * 40, 30, 24); }
-    g.fillStyle = "#ffffff"; g.fillRect(-100, -36, 200, 136); g.fillStyle = INK; g.font = "900 84px NunitoBlack, DejaVu Sans, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("20", 0, 18); g.font = "900 30px NunitoBlack, DejaVu Sans, sans-serif"; g.fillText("DIAS", 0, 80);
     const flip = (t * 2.2) % 1; g.fillStyle = "#f3efe6"; g.beginPath(); g.moveTo(-110, -40); g.lineTo(110, -40); g.lineTo(110 - 220 * (1 - flip) * 0, -40 + 145 * (1 - flip)); g.lineTo(-110, -40 + 145 * (1 - flip)); g.closePath(); g.globalAlpha = 0.9 * (1 - flip); g.fill(); g.globalAlpha = 1;
     g.restore();
   }
 };
 
+// ---------------- soja novinha: verde-clara enquanto vive da reserva da semente (cotilédones); verde quando o nódulo liga
+const drawPlants = (g: CanvasRenderingContext2D, t: number, s: { green: number; coty: number }) => {
+  const sky = g.createLinearGradient(0, 0, 0, CH * 0.62); sky.addColorStop(0, "#7cc6f2"); sky.addColorStop(1, "#d8f0ff"); g.fillStyle = sky; g.fillRect(0, 0, CW, CH);
+  const gy = 760; g.fillStyle = "#7a4e2c"; g.fillRect(0, gy, CW, CH - gy); g.lineWidth = 8; g.strokeStyle = INK; g.beginPath(); g.moveTo(0, gy); g.lineTo(CW, gy); g.stroke();
+  for (let i = 0; i < 120; i++) { g.fillStyle = ["#5e3a1e", "#946440"][i % 2]; g.beginPath(); g.ellipse(rnd(i + 30) * CW, gy + 20 + rnd(i + 31) * (CH - gy - 30), 4 + rnd(i) * 5, 3, 0, 0, 7); g.fill(); }
+  const pale = [214, 214, 120], grn = [66, 160, 60], gk = sm(s.green), col = pale.map((v, j) => Math.round(v + (grn[j] - v) * gk)), colS = `rgb(${col.join(",")})`;
+  const leaf = (x: number, y: number, a: number, L: number) => { g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(L * 0.5, -L * 0.42, L, 0); g.quadraticCurveTo(L * 0.5, L * 0.42, 0, 0); g.fillStyle = colS; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
+    g.strokeStyle = "rgba(21,16,28,.35)"; g.lineWidth = 3; g.beginPath(); g.moveTo(6, 0); g.lineTo(L * 0.85, 0); g.stroke(); g.restore(); };
+  for (const [x, sc] of [[250, 0.8], [512, 1.1], [780, 0.85]] as [number, number][]) {
+    const sw = Math.sin(t * 1.6 + x) * 0.03, H = 380 * sc;
+    g.save(); g.translate(x, gy); g.rotate(sw); g.lineCap = "round";
+    for (const [w, c] of [[22 * sc, INK], [12 * sc, "#8fbf5a"]] as [number, string][]) { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(10, -H * 0.5, 0, -H); g.stroke(); }
+    // cotilédones (reserva da semente): grossos, amarelados, murcham quando a reserva acaba
+    const ck = s.coty; if (ck > 0.02) for (const sd of [-1, 1]) { g.save(); g.translate(0, -H * 0.38); g.rotate(sd * (1.25 + (1 - ck) * 0.5)); g.beginPath(); g.ellipse(0, -48 * sc * (0.5 + 0.5 * ck), 30 * sc * (0.5 + 0.5 * ck), 48 * sc * (0.5 + 0.5 * ck), 0, 0, 7); g.fillStyle = "#e9d27a"; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); g.restore(); }
+    leaf(0, -H, -2.3, 150 * sc); leaf(0, -H, -0.85, 150 * sc); leaf(0, -H * 0.78, -1.57, 130 * sc);
+    g.restore();
+  }
+  if (s.coty > 0.3 && s.coty < 0.99) label(g, 512, 860, "RESERVA DA SEMENTE", "#ffe08a", 44, -0.03);
+};
+// ---------------- marmita pro cozinheiro: a bactéria-cozinheira mexe a panela (N saindo) até chegar a marmita pronta
+const drawChef = (g: CanvasRenderingContext2D, t: number, s: { k: number }) => {
+  g.fillStyle = "#f3e2c0"; g.fillRect(0, 0, CW, CH);
+  for (let y = 0; y < CH; y += 96) for (let x = (y / 96) % 2 ? 48 : 0; x < CW; x += 96) { g.fillStyle = "rgba(160,110,60,.12)"; g.fillRect(x, y, 48, 48); }
+  const stop = sm((s.k - 0.45) / 0.25), cx = 400, cy = 700;
+  g.fillStyle = "#4a4a52"; g.fillRect(cx - 230, cy + 120, 460, 60); g.lineWidth = 8; g.strokeStyle = INK; g.strokeRect(cx - 230, cy + 120, 460, 60);
+  g.fillStyle = "#8a95a6"; g.beginPath(); g.moveTo(cx - 190, cy - 40); g.lineTo(cx + 190, cy - 40); g.lineTo(cx + 160, cy + 120); g.lineTo(cx - 160, cy + 120); g.closePath(); g.fill(); g.stroke();
+  for (let i = 0; i < 4; i++) { const ph = (t * 0.5 + i / 4) % 1; n2Bubble(g, cx - 120 + i * 60 + Math.sin(t * 2 + i) * 20, cy - 70 - ph * 220, 1.1, (1 - stop) * Math.min(1, (1 - ph) * 3)); }
+  const bx = cx + 60, by = cy - 230, bob = (1 - stop) * Math.sin(t * 7) * 8;
+  g.save(); g.translate(bx, by + bob); g.rotate(stop * 0.25);
+  g.beginPath(); g.ellipse(0, 0, 70, 130, 0, 0, 7); g.fillStyle = "#5fd06a"; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
+  g.fillStyle = "#fff"; g.beginPath(); g.roundRect(-55, -205, 110, 80, 30); g.fill(); g.stroke(); g.beginPath(); g.arc(-30, -205, 34, 0, 7); g.arc(30, -205, 34, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = INK; if (stop < 0.5) { g.beginPath(); g.arc(-22, -40, 9, 0, 7); g.arc(22, -40, 9, 0, 7); g.fill(); } else { g.lineWidth = 6; g.beginPath(); g.moveTo(-34, -40); g.lineTo(-10, -40); g.moveTo(10, -40); g.lineTo(34, -40); g.stroke(); }
+  g.lineWidth = 6; g.beginPath(); g.arc(0, -8, 20, 0.2, Math.PI - 0.2); g.stroke();
+  g.restore();
+  g.save(); g.translate(bx - 40, by + 60); g.rotate(-0.6 + (1 - stop) * Math.sin(t * 7) * 0.35 + stop * 0.9); g.lineCap = "round"; g.lineWidth = 18; g.strokeStyle = INK; g.beginPath(); g.moveTo(0, 0); g.lineTo(-150, 180); g.stroke(); g.lineWidth = 9; g.strokeStyle = "#c58a4a"; g.stroke(); g.restore();
+  const mk = sm(s.k / 0.45), mx = 1200 - 450 * mk, my = 560;
+  if (mk > 0) { g.save(); g.translate(mx, my); g.rotate(-0.08 * (1 - mk));
+    g.fillStyle = "#cfd6de"; g.beginPath(); g.roundRect(-110, -60, 220, 120, 24); g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
+    g.fillStyle = "#e6ebf0"; g.beginPath(); g.roundRect(-120, -78, 240, 40, 16); g.fill(); g.stroke(); g.restore();
+    label(g, mx, my + 115, "UREIA", "#ffffff", 42, 0.03); }
+  if (stop > 0.6) { g.save(); g.globalAlpha = sm((stop - 0.6) / 0.3); g.fillStyle = INK; g.font = "900 90px NunitoBlack, DejaVu Sans, sans-serif"; g.textAlign = "center"; g.fillText("z", bx + 110, by - 140 - 10 * Math.sin(t * 3)); g.font = "900 64px NunitoBlack, DejaVu Sans, sans-serif"; g.fillText("z", bx + 160, by - 210 - 8 * Math.sin(t * 3 + 1)); g.restore(); }
+};
+// ---------------- 15 ensaios, 6 safras (Embrapa Cerrados): N tardio; só 2 subiram, sem retorno econômico
+const drawTrials = (g: CanvasRenderingContext2D, t: number, s: { k: number; hit: number; money: number }) => {
+  tarpBg(g, 0.2);
+  const HIT = [4, 11];
+  for (let i = 0; i < 15; i++) {
+    const r = Math.floor(i / 3), c = i % 3, x = 270 + c * 240, y = 330 + r * 140, k = sm((s.k * 15 - i) / 1.5); if (k <= 0) continue;
+    const hit = HIT.includes(i) ? sm(s.hit) : 0;
+    g.save(); g.translate(x, y); g.scale(k, k);
+    g.fillStyle = hit > 0.5 ? "#9fe07a" : "#f3efe6"; g.beginPath(); g.roundRect(-95, -52, 190, 104, 22); g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
+    g.fillStyle = INK; g.font = "900 54px NunitoBlack, DejaVu Sans, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(hit > 0.5 ? "+" : "=", 0, 4);
+    if (hit > 0.5 && s.money > 0) { const m = sm(s.money); g.save(); g.globalAlpha = m; g.lineCap = "round"; for (const [w, cc] of [[18, INK], [9, "#ff4a3a"]] as [number, string][]) { g.lineWidth = w; g.strokeStyle = cc; g.beginPath(); g.moveTo(-70, -36); g.lineTo(70, 36); g.stroke(); } g.restore(); }
+    g.restore();
+  }
+};
 
 const label = (g: CanvasRenderingContext2D, x: number, y: number, txt: string, bg: string, size = 44, rot = -0.04) => {
   g.save(); g.translate(x, y); g.rotate(rot); g.font = `900 ${size}px NunitoBlack, DejaVu Sans, sans-serif`; const w = g.measureText(txt).width + size * 0.9, h = size * 1.45;
@@ -228,13 +306,13 @@ const drawBars = (g: CanvasRenderingContext2D, t: number, s: { k: number }) => {
   if (s.k > 0.8) label(g, 690, base - H0 * 1.084 - 120, "+8%", "#ffd23a", 80 * (0.8 + 0.2 * sm((s.k - 0.8) / 0.2)), 0.05);
 };
 // ---------------- enquete do fim
-const drawVote = (g: CanvasRenderingContext2D, t: number, s: { k: number }) => {
+const drawVote = (g: CanvasRenderingContext2D, t: number, s: { k: number; q?: string; a?: string; b?: string }) => {
   tarpBg(g, 0.3);
   const k = sm(s.k);
-  label(g, CW / 2, 380, "E VOCÊ?", "#ffffff", 80 * (0.6 + 0.4 * k), -0.03);
+  label(g, CW / 2, 380, s.q ?? "E VOCÊ?", "#ffffff", 70 * (0.6 + 0.4 * k), -0.03);
   const p = 1 + 0.04 * Math.sin(t * 6);
-  g.save(); g.translate(CW / 2, 560); g.scale(k * p, k * p); label(g, 0, 0, "INOCULA NA HORA", "#9fe07a", 56, -0.02); g.restore();
-  g.save(); g.translate(CW / 2, 740); g.scale(k * (2 - p), k * (2 - p)); label(g, 0, 0, "SEMENTE TRATADA", "#8fd0ff", 56, 0.02); g.restore();
+  g.save(); g.translate(CW / 2, 560); g.scale(k * p, k * p); label(g, 0, 0, s.a ?? "INOCULA NA HORA", "#9fe07a", 56, -0.02); g.restore();
+  g.save(); g.translate(CW / 2, 740); g.scale(k * (2 - p), k * (2 - p)); label(g, 0, 0, s.b ?? "SEMENTE TRATADA", "#8fd0ff", 56, 0.02); g.restore();
 };
 
 export const drawBoard = (g: CanvasRenderingContext2D, t: number, s: BoardState) => {
@@ -247,6 +325,9 @@ export const drawBoard = (g: CanvasRenderingContext2D, t: number, s: BoardState)
   else if (s.kind === "bread") drawBread(g, t, s);
   else if (s.kind === "compare") drawCompare(g, t, s);
   else if (s.kind === "bars") drawBars(g, t, s);
+  else if (s.kind === "plants") drawPlants(g, t, s);
+  else if (s.kind === "chef") drawChef(g, t, s);
+  else if (s.kind === "trials") drawTrials(g, t, s);
   else drawVote(g, t, s);
   // vinheta da tela
   const v = g.createRadialGradient(CW / 2, CH / 2, CH * 0.35, CW / 2, CH / 2, CH * 0.75); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(10,6,16,.35)"); g.fillStyle = v; g.fillRect(0, 0, CW, CH);

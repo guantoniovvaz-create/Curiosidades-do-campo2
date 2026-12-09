@@ -1,6 +1,6 @@
-# Som do reel de TESTE da Bergvann "Inoculação da soja" — VERSÃO 2 (80 s + logo): baião no causo, tensão no "morreram",
-# caixinha de música na explicação (fermento, fungicida, nódulo), baião de volta do "alguém mediu?" até a regra e acorde final na logo.
-# Tempos: src/videos/bergvann/story.ts.
+# Som do reel da Bergvann — SIGNUM (história nova "ureia na soja", 76 s + logo): baião no causo, caixinha de música na
+# explicação (fábrica de N, reserva da semente, ureia desliga, marmita), baião do "alguém mediu?" até a regra e acorde final.
+# Tempos: src/videos/bergvannSignum/story.ts.
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "audio", "tpl"))
 import numpy as np
@@ -8,8 +8,8 @@ from dsp import SR, TAU, ns, tt, rng, lp, hp, bp, fades, place, pan, st, widen, 
 from instruments import pluck, pad, glock, musicbox, triangle, brush, timpani
 from sfx_gen import bird_chirps, breeze, whoosh, water_bed, bubbles
 D = os.path.dirname(os.path.abspath(__file__))
-W = json.load(open(f"{D}/words.json")); DUR = 2449 / 30; N = ns(DUR); R = rng(12)
-FLASH = [5.37, 8.1, 12.31, 15.35, 18.55, 20.25, 22.23, 26.54, 30.83, 33.05, 37.43, 40.13, 42.4, 47.52, 53.14, 55.0, 56.75, 60.43, 62.94, 64.35, 66.22, 72.39, 76.02]
+W = json.load(open(f"{D}/words.json")); DUR = 2354 / 30; N = ns(DUR); R = rng(12)
+FLASH = [3.99, 7.78, 11.04, 15.24, 19.27, 24.94, 27.11, 30.06, 32.67, 40.15, 42.6, 44.3, 53.2, 56.31, 59.12, 61.56, 65.6, 69.47, 72.45]
 def m2f(m): return 440.0 * 2 ** ((m - 69) / 12)
 def env(a, b, fi=0.2, fo=0.3):
     e = np.zeros(N); i, j = ns(a), min(N, ns(b)); e[i:j] = 1
@@ -32,19 +32,19 @@ def baiao(a, b, prog, vel=1.0):
         place(mus["tri"], pan(triangle((0.22 if beat % 2 else 0.12) * vel, R, 0.35 if beat % 2 else 0.12), -0.3), t)
         if beat in (2, 6): place(mus["brush"], pan(brush(0.35 * vel, R), 0.1), t)
         t += BEAT / 2
-baiao(0, 20.25, ["G", "C", "D", "G"])
-t = 20.25
-while t < 22.23: place(mus["pad"], pad([m2f(m) for m in CH["Em"][1:]], BAR, 0.3, R, att=0.3, rel=0.8, warm=700), t); t += BAR
-for i in range(4): place(mus["timp"], pan(timpani(m2f(40), 0.18 + 0.05 * i, R, 1.2), 0), 20.4 + i * 0.45)
-t = 22.23
-while t < 42.3:
-    k = int(round((t - 22.23) / (BEAT / 2))); ch = chord(t - 22.23, ["Em", "C", "G", "D"])
+baiao(0, 15.24, ["G", "C", "D", "G"])
+t = 15.24
+while t < 30.0:
+    k = int(round((t - 15.24) / (BEAT / 2))); ch = chord(t - 15.24, ["Em", "C", "G", "D"])
     place(mus["box"], pan(musicbox(m2f(ch[[1, 2, 3, 2][k % 4]] + 12), 0.3, R, 1.0), 0.15), t)
     if k % 4 == 0: place(mus["bass"], pan(pluck(m2f(ch[0] - 12), 0.55, R, 1.0, 0.25), 0), t)
     t += BEAT / 2
-baiao(42.4, 79.14, ["G", "C", "D", "G"], 1.0)
-for j, m in enumerate(CH["G"]): place(mus["guitar"], pan(pluck(m2f(m), 0.6, R, 2.5, 0.5), -0.3 + 0.2 * j), 79.24 + j * 0.03)
-place(mus["bass"], pan(pluck(m2f(43), 0.9, R, 2.5, 0.3), 0), 79.24); place(mus["pad"], pad([m2f(m) for m in CH["G"]], 2.3, 0.3, R, att=0.05, rel=1.2, warm=900), 79.24)
+# ureia desliga a fábrica: pad grave + tímpano
+place(mus["pad"], pad([m2f(m) for m in CH["Em"][1:]], 2.2, 0.25, R, att=0.3, rel=0.8, warm=700), 24.94)
+for i in range(3): place(mus["timp"], pan(timpani(m2f(40), 0.16 + 0.05 * i, R, 1.2), 0), 25.4 + i * 0.45)
+baiao(30.06, 76.0, ["G", "C", "D", "G"], 1.0)
+for j, m in enumerate(CH["G"]): place(mus["guitar"], pan(pluck(m2f(m), 0.6, R, 2.5, 0.5), -0.3 + 0.2 * j), 76.1 + j * 0.03)
+place(mus["bass"], pan(pluck(m2f(43), 0.9, R, 2.5, 0.3), 0), 76.1); place(mus["pad"], pad([m2f(m) for m in CH["G"]], 2.3, 0.3, R, att=0.05, rel=1.2, warm=900), 76.1)
 # ---------------- efeitos
 fx = {k: np.zeros((2, N)) for k in ["amb", "foley", "magic", "comic"]}
 
@@ -66,42 +66,37 @@ def buzz(d=0.9, vel=0.18, f=190):
 fx["amb"] += fit(bird_chirps(DUR + 0.1, R, 0.5)) * 0.5
 fx["amb"] += fit(breeze(DUR + 0.1, R, 1.0)) * 0.3
 for tf in FLASH: place(fx["comic"], st(whoosh(0.55, R, 0.3)), tf - 0.3, 0.55)
-# gotas do tratamento caindo na semente
-for i, tp in enumerate(np.arange(8.3, 12.2, 0.16)): place(fx["comic"], pan(plip(700 + 90 * (i % 5), 0.1, 0.16), R.uniform(-0.4, 0.4)), tp)
-# plantadeira quebra (1ª e 2ª safra): estalo metálico
-def clank(vel=0.5):
-    d = 0.5; t = tt(d); return (sum(np.sin(TAU * f * t) * np.exp(-t / (0.08 + 0.02 * i)) for i, f in enumerate([420, 1130, 1790, 2650])) * 0.25 + bp(noise(d), 1500, 6000, 2) * np.exp(-t / 0.02)) * vel
-place(fx["foley"], pan(clank(0.5), -0.2), 12.5); place(fx["foley"], pan(clank(0.5), -0.2), 60.84)
-# sol: chiado nas sementes (bactérias morrendo)
-place(fx["foley"], pan(hp(noise(1.8), 3000, 2) * np.linspace(0.05, 0.35, ns(1.8)), 0), 20.35)
-for te in np.arange(20.6, 22.0, 0.13): place(fx["comic"], pan(slide(900, 300, 0.12, 0.08), R.uniform(-0.4, 0.4)), te)
-# "pus o dobro!": slide confiante
-place(fx["comic"], pan(slide(300, 900, 0.4, 0.22), 0.2), 17.0)
-# fermento: massa subindo; calor
-place(fx["comic"], pan(slide(200, 700, 1.6, 0.2), -0.2), 22.5); place(fx["foley"], pan(hp(noise(1.5), 2500, 2) * np.linspace(0.05, 0.3, ns(1.5)), 0.3), 24.4)
-# fungicida em cima das bactérias
-for te in np.arange(27.2, 30.4, 0.3): place(fx["comic"], pan(slide(700, 250, 0.18, 0.1), R.uniform(-0.4, 0.4)), te)
-# nódulos brotando
-for i, tp in enumerate(np.linspace(31.0, 32.6, 14)): place(fx["comic"], pan(plip(900 + 60 * i, 0.1, 0.2), R.uniform(-0.3, 0.3)), tp)
-# corte do nódulo, N₂ entrando, nódulo branco com X
-place(fx["foley"], pan(crunch(0.5), 0), 33.2)
-for t0 in [0.4, 35.6, 76.14, 77.64]: place(fx["magic"], pan(bubbles(1.2, R, 7, 500, 1500), 0.1), t0)
-place(fx["comic"], pan(thud(0.5, 140), 0.2), 38.4)
-# "?" do gancho
-place(fx["comic"], pan(slide(500, 300, 0.3, 0.2), 0), 3.2)
-# contador de dias (Embrapa) e barras subindo
-for tp in np.arange(43.4, 47.1, 0.6): place(fx["comic"], pan(plip(1600, 0.06, 0.2), 0), tp)
-place(fx["comic"], pan(slide(250, 800, 1.8, 0.2), 0), 47.9); chime(50.4, 88, 5, 0.26)
-# escudo do protetor
-place(fx["magic"], pan(slide(200, 800, 0.8, 0.25), 0), 57.2); chime(58.7, 84, 5, 0.22)
-# "pode quebrar à vontade!": tchan
-chime(63.14, 86, 5, 0.28)
+# saco de ureia caindo no chão
+place(fx["foley"], pan(thud(0.7, 80), -0.2), 6.2)
+# "comigo não!": slide bravo
+place(fx["comic"], pan(slide(300, 900, 0.4, 0.22), 0.2), 9.4)
+# nódulos brotando + N₂ entrando (fábrica liga)
+for i, tp in enumerate(np.linspace(15.4, 16.9, 14)): place(fx["comic"], pan(plip(900 + 60 * i, 0.1, 0.2), R.uniform(-0.3, 0.3)), tp)
+for t0 in [0.4, 16.3, 68.1, 72.6, 74.1]: place(fx["magic"], pan(bubbles(1.2, R, 7, 500, 1500), 0.1), t0)
+# soja ficando verde
+place(fx["comic"], pan(slide(250, 800, 1.8, 0.2), 0), 22.1)
+# ureia caindo + fábrica desligando
+for te in np.arange(25.0, 26.9, 0.11): place(fx["comic"], pan(crunch(0.18), R.uniform(-0.5, 0.5)), te)
+place(fx["comic"], pan(slide(900, 160, 0.9, 0.22), 0), 25.8)
+# marmita chegando; cozinheira para e cochila
+place(fx["comic"], pan(slide(400, 700, 0.5, 0.18), 0.4), 27.3); place(fx["foley"], pan(thud(0.5, 140), 0.3), 28.4)
+place(fx["comic"], pan(buzz(0.9, 0.12, 120), 0.1), 29.0)
+# 15 ensaios aparecendo; os 2 que subiram; "sem lucro"
+for tp in np.linspace(33.9, 36.3, 15): place(fx["comic"], pan(plip(1600, 0.06, 0.2), R.uniform(-0.3, 0.3)), tp)
+chime(37.8, 86, 4, 0.22); place(fx["comic"], pan(thud(0.5, 110), 0.2), 39.1)
+# SIGNUM: nódulos precoces na raiz principal + calendário
+for i, tp in enumerate(np.linspace(46.0, 49.8, 16)): place(fx["comic"], pan(plip(800 + 50 * i, 0.1, 0.2), R.uniform(-0.3, 0.3)), tp)
+for tp in np.linspace(50.8, 51.6, 8): place(fx["comic"], pan(plip(1400, 0.05, 0.18), 0), tp)
+# "pode levar!": tchan
+chime(57.0, 86, 5, 0.28)
+# corte do nódulo
+place(fx["foley"], pan(crunch(0.5), 0), 65.7)
 # enquete: botões
-place(fx["comic"], pan(plip(1200, 0.1, 0.3), -0.2), 72.59); place(fx["comic"], pan(plip(1500, 0.1, 0.3), 0.2), 72.79)
+place(fx["comic"], pan(plip(1200, 0.1, 0.3), -0.2), 69.8); place(fx["comic"], pan(plip(1500, 0.1, 0.3), 0.2), 70.0)
 # plaquinhas: plim
-for tg in [0.3, 3.1, 5.5, 12.45, 14.0, 16.9, 20.4, 22.4, 24.4, 27.3, 31.0, 34.4, 37.6, 42.5, 44.9, 47.7, 50.4, 56.9, 58.7, 60.54, 64.44, 66.44, 70.14, 72.54]: place(fx["magic"], pan(glock(m2f(96), 0.2, R, 0.6), 0.3), tg)
+for tg in [0.3, 4.1, 7.9, 12.6, 15.4, 22.0, 25.0, 27.2, 32.8, 33.9, 37.5, 44.35, 47.6, 50.4, 53.3, 59.3, 61.7, 65.7, 69.6]: place(fx["magic"], pan(glock(m2f(96), 0.2, R, 0.6), 0.3), tg)
 # logo: brilho
-chime(79.19, 88, 7, 0.3)
+chime(76.05, 88, 7, 0.3)
 # ---------------- mixagem (metas do canal)
 v, sr = read_wav(f"{D}/voice.wav"); voice = st(v[0])[:, :N]; voice = np.pad(voice, ((0, 0), (0, N - voice.shape[1])))
 ir = make_ir(1.1, 3)
