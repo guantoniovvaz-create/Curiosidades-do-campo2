@@ -1,5 +1,8 @@
 # Fila de reels por produto — pedido do dono (09/12/2026)
 
+Fotos das embalagens (enviadas pelo dono 09/12): `public/bergvann/produtos/` — faltam NETURE, REVERB e SOJA CoMo.
+Extras enviados: RIZODERMA e RIZOFOS (fotos guardadas para reels futuros).
+
 Pedido: "um vídeo para cada [produto], crie uma história, e no vídeo […] o Seu Zé usando o produto animado (a
 embalagem) ou o Doutor Gustavo mostrando o produto para ele". Ordem do dono: NETURE, REVERB, MC EXTRA, BIOSIXX,
 AVAKITT NEO, VIVA BR, SOJA CoMo, TRINADOR MZ + TRINADOR K MAX, NUELLO AZO, OPIFOL VEGETATIVO + MATURAÇÃO, MEGAFOL BR,
@@ -71,9 +74,25 @@ engenheiro agrônomo." → logo.
 - **Piada**: o Zé quer levar a família para "a praia de onde vem a alga".
 - **Regra**: flor caindo não se resolve só com mais nitrogênio. **Pergunta**: "Qual cultura sua mais derruba flor?"
 
-## P04 BIOSIXX — ⏳ aguardando informação do dono
-O BIOSIXX **não está no catálogo** e a busca não achou o produto. Antes de roteirizar: pedir ao dono a foto da
-embalagem e a bula/ficha técnica (o que é, para que serve, aplicação e culturas).
+## P04 BIOSIXX — "A gripe que só pega lagarta" (milho · inseticida microbiológico, baculovírus)
+- O que é (foto da embalagem do dono + Agrofit/Agrolink): inseticida microbiológico da Promip à base de **baculovírus
+  *Spodoptera frugiperda* multiple nucleopolyhedrovirus (SfMNPV)**, pó molhável, registrado no MAPA (2021); mesmo
+  registro do Baculomip-SF e outras marcas; embalagem traz "uso aprovado pela agricultura orgânica". O vírus vem da
+  Embrapa Milho e Sorgo (informação da Promip). Alvo: **lagarta-do-cartucho** (*Spodoptera frugiperda*).
+- **Gancho**: "Existe uma gripe que só pega a lagarta-do-cartucho — e ela mata."
+- **Erro do Zé**: espera a lagarta ficar grandona e o cartucho todo comido para aplicar, e passa sempre o mesmo químico.
+- **Mecanismo (raio-X)**: a lagarta come a folha com o vírus; o vírus se multiplica dentro dela, ela para de comer e
+  morre "derretida", pendurada na planta, soltando mais vírus para as vizinhas. Só funciona em lagarta desse tipo — não
+  pega em gente, bicho, abelha nem inimigo natural. Lagarta pequena é muito mais sensível. Comparação: **gripe que só
+  pega um tipo de gente** (ou: a lagarta doente vira "espalhador" da gripe na lavoura).
+- **Zé: "alguém mediu?"** → a Embrapa usa baculovírus há décadas (o da lagarta-da-soja chegou a ser usado em milhões
+  de hectares — **conferir número**); ensaios mostram eficácia de bioinseticidas parecida com químicos contra a
+  lagarta-do-cartucho (**conferir a fonte da notícia da Revista Cultivar antes de citar**).
+- **Produto**: o Gustavo mostra o BIOSIXX (pacote prateado/branco de 1 kg); o Zé coloca no tanque e aplica **cedo, na
+  lagarta pequena**, com boa cobertura do cartucho. Grupo IRAC 31 — bom para rotação de modos de ação.
+- **Piada**: o Zé avisa as galinhas: "Podem ficar tranquilas, essa gripe é só da lagarta."
+- **Regra**: lagarta-do-cartucho se combate pequena; monitore a lavoura desde o começo. **Pergunta**: "Você já usou
+  vírus contra lagarta?"
 
 ## P05 AVAKITT NEO — "A raiz emprestada" (soja/milho · fungos micorrízicos)
 - **Gancho**: "A raiz da sua soja enxerga só um dedo de terra à sua volta."
@@ -84,9 +103,10 @@ embalagem e a bula/ficha técnica (o que é, para que serve, aplicação e cultu
 - **"Alguém mediu?"** → literatura de micorrizas: zona de esgotamento de P em volta da raiz de poucos milímetros × hifas
   que exploram centímetros (**conferir valores numa fonte**). O ganho divulgado pela empresa (até 15% em ensaios) só
   pode ser citado como "dado da empresa", nunca como estudo independente.
-- **Produto**: o AVAKITT NEO (Syngenta, apresentado no Congresso Andav 2026), à base de fungos micorrízicos, usado
-  **antes/no plantio** para os fungos estarem prontos quando a raiz começa a crescer. ⚠️ Não está no catálogo da
-  Bergvann: confirmar com o dono e pegar a ficha técnica oficial (aplicação e culturas).
+- **Produto**: o AVAKITT NEO (Syngenta Biologicals; foto do dono): "inoculante sólido para soja, milho, feijão, trigo,
+  cevada, aveia e arroz", **tratamento de sementes** com endomicorrizas que, em associação com as raízes, ampliam a
+  exploração do solo e a absorção de água e nutrientes (texto da embalagem). O Zé aplica na semente. Pacote verde e
+  branco de 150 g.
 - **Piada**: o Zé quer contratar o fungo "de carteira assinada".
 - **Regra**: antes de jogar mais adubo, veja se a raiz alcança o que já está lá. **Pergunta**: "Você já ouviu falar de
   micorriza?"

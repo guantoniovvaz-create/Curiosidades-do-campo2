@@ -22,8 +22,8 @@ informação; pule para o próximo.
 - [ ] P01 [PRODUTO · milho] NETURE — "O mosquito do milho"
 - [ ] P02 [PRODUTO · soja] REVERB — "A chave copiada"
 - [ ] P03 [PRODUTO · morango/frutíferas] MC EXTRA — "A flor que cai"
-- [ ] P04 [PRODUTO] BIOSIXX — ⏳ aguardando foto e bula do dono (não está no catálogo)
-- [ ] P05 [PRODUTO · soja/milho] AVAKITT NEO — "A raiz emprestada" (⏳ confirmar com o dono e pegar a ficha técnica)
+- [ ] P04 [PRODUTO · milho] BIOSIXX — "A gripe que só pega lagarta" (baculovírus da lagarta-do-cartucho)
+- [ ] P05 [PRODUTO · soja/milho] AVAKITT NEO — "A raiz emprestada"
 - [ ] P06 [PRODUTO · café/hortaliças] VIVA BR — "Muda no sol quente"
 - [ ] P07 [PRODUTO · soja] ALFANUTRITEK SOJA CoMo — "A peça que faltou na fábrica"
 - [ ] P08 [PRODUTO · citros/soja] TRINADOR MZ + TRINADOR K MAX — "A tábua mais curta"
