@@ -1,6 +1,6 @@
 # Fila de reels por produto — pedido do dono (09/12/2026)
 
-Fotos das embalagens (enviadas pelo dono 09/12): `public/bergvann/produtos/` — falta só SOJA CoMo.
+Fotos das embalagens (enviadas pelo dono 09/12): `public/bergvann/produtos/` — todas recebidas (15 produtos).
 
 
 Pedido: "um vídeo para cada [produto], crie uma história, e no vídeo […] o Seu Zé usando o produto animado (a
@@ -139,7 +139,10 @@ engenheiro agrônomo." → logo.
 - **"Alguém mediu?"** → Embrapa Soja recomenda cobalto e molibdênio para a soja (semente ou foliar) dentro do sistema
   de FBN (**citar a edição atual de "Tecnologias de produção de soja"**).
 - **Produto**: o ALFANUTRITEK SOJA CoMo (cobalto + molibdênio; nodulação, metabolismo e vigor inicial), via semente no
-  plantio ou foliar. O Gustavo mostra a embalagem; o Zé põe na semente. Associação documentada no catálogo: RIZOLIQ LLI
+  plantio ou foliar. O Gustavo mostra a embalagem; o Zé põe na semente.
+  Rótulo real (foto do dono): frasco branco de 1 L com rótulo verde "ALFANUTRITEK SOJA" e "CoMo" na vertical,
+  Valagro; cobalto + molibdênio (+ fósforo); "auxílio para maior efetividade da fixação biológica do nitrogênio";
+  aplicação via semente ou foliar. Associação documentada no catálogo: RIZOLIQ LLI
   + SOJA CoMo (só como "funções complementares").
 - **Piada**: o Zé corta um nódulo e comemora: "Rosado! Até parece goiaba."
 - **Regra**: nódulo bom é rosado por dentro. **Pergunta**: "Você já cortou um nódulo pra ver a cor?"
