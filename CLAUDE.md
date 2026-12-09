@@ -192,6 +192,9 @@ shorts (ela tem o Upload-Post); quando roda depois das 20h00, faz o reel da Berg
   Bergvann agendado ou reservado (pedido avulso do dono), **não faça outro**: registre "dia já ocupado" e encerre.
   Reservado pelo dono: **09/12/2026 18h30 → reel do SIGNUM** (feito fora da rotina); **10/12/2026 18h30 → reel do NETURE** (P01, aprovado 09/12).
 - Tema: primeiro `[ ]` de `automacao/bergvann/ideias.md` que não esteja em `automacao/bergvann/publicados.md`.
+  **Rodízio (pedido do dono, 09/12/2026): alterne 1 dia produto (seção PRIORIDADE, P02…) e 1 dia tema da fila programada
+  (B03…: doença, aplicação/bico, manejo, plantio, defensivo)** — se o último reel em `publicados.md` foi produto, faça um
+  tema B; se foi tema B, faça produto. Regra completa no topo de `ideias.md`.
   **Fila PRIORIDADE (09/12/2026)**: um reel por produto pedido pelo dono, roteiros em
   `automacao/bergvann/roteiros_produtos.md`, com a **embalagem do produto desenhada em 2D** (o Gustavo mostra para o Zé e o
   Zé usa) a partir da foto do dono em `public/bergvann/produtos/`.

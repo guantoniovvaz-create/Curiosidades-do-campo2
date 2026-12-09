@@ -9,7 +9,13 @@ Formatos que o dono pediu (08/12): **problema → produto como solução** (o Z�
 explica a causa e mostra o produto do catálogo que ajuda) e **básico do campo** para plantio de cereais e hortaliças
 (profundidade da semente, velocidade de plantio, semente híbrida, para que serve cada defensivo).
 
-Regra: a rotina pega o primeiro `[ ]` que não esteja em `publicados.md`, confere os fatos em fonte confiável
+**Rodízio (pedido do dono, 09/12/2026): o conteúdo VARIA, um dia produto, um dia tema da fila programada.**
+Olhe a última linha de `publicados.md`: se o último reel foi de PRODUTO (P01–P15), o próximo é o primeiro `[ ]` da fila
+programada (B03 em diante: doença, aplicação/bico, manejo, plantio, defensivo); se foi da fila programada, o próximo é
+o primeiro `[ ]` da seção PRIORIDADE (P02 em diante). Quando uma das duas filas acabar, siga só com a outra.
+Ordem prevista: 11/12 B03 (tamanho de gota) → 12/12 P02 REVERB → 13/12 B04 → 14/12 P03 MC EXTRA → …
+
+Regra: dentro da fila escolhida, a rotina pega o primeiro `[ ]` que não esteja em `publicados.md`, confere os fatos em fonte confiável
 (Embrapa, universidade, MAPA/Agrofit, bula oficial) e o produto na página do catálogo + site do fabricante. Se não
 confirmar: `[descartada: motivo]`. Produto só quando a linha indicar e do jeito de `roteiros.md` → "Produto no reel".
 Quando a fila acabar, crie mais seguindo o rodízio dos pilares, alternando culturas (soja, milho, feijão, café,
@@ -17,7 +23,7 @@ hortaliças, frutíferas, citros, trigo, algodão, cana).
 
 ## PRIORIDADE — um reel por produto (pedido do dono, 09/12/2026)
 Roteiros COMPLETOS fala a fala em `episodios/bergvann-produtos/ROTEIROS.md` (já copiados para `episodios/bergvann-<slug>/lines.tsv`). Roteiros-base em `roteiros_produtos.md` (história, mecanismo, fonte a conferir, produto em cena com a embalagem
-animada). A rotina usa esta seção ANTES do resto da fila, na ordem. Item com ⏳ fica parado até o dono mandar a
+animada). A rotina alterna esta seção com o resto da fila (ver "Rodízio" acima), na ordem. Item com ⏳ fica parado até o dono mandar a
 informação; pule para o próximo.
 - [x] P01 [PRODUTO · milho] NETURE — "O mosquito do milho"
 - [ ] P02 [PRODUTO · soja] REVERB — "A chave copiada"
@@ -51,20 +57,20 @@ informação; pule para o próximo.
   Antiferrugem)
 - [ ] B07 [APLICAÇÃO/BICO] Bico leque × bico cone: qual usar para herbicida, fungicida e inseticida, e por quê
   (fato: universidade/fabricante de bicos, catálogo técnico)
-- [ ] B08 [PRODUTO · milho/trigo/pastagem] Azospirillum: a bactéria que ajuda a raiz a crescer (coinoculação na
+- [x] B08 (coberto pelo reel P09 NUELLO AZO) [PRODUTO · milho/trigo/pastagem] Azospirillum: a bactéria que ajuda a raiz a crescer (coinoculação na
   soja) → NUELLO AZO (p.14) (fato: Embrapa Soja, coinoculação)
-- [ ] B09 [DOENÇA · milho] Cigarrinha-do-milho e enfezamentos: milho tiguera, sincronia de plantio, híbridos
+- [x] B09 (coberto pelo reel P01 NETURE) [DOENÇA · milho] Cigarrinha-do-milho e enfezamentos: milho tiguera, sincronia de plantio, híbridos
   tolerantes e controle no começo do ciclo (sem produto do catálogo) (fato: Embrapa Milho e Sorgo)
 - [ ] B10 [MANEJO] Calibração do pulverizador: medir a vazão dos bicos e trocar bico gasto (fato: Embrapa/extensão,
   calibração de pulverizadores)
-- [ ] B11 [PRODUTO · grandes culturas] Granizo, geada, seca ou fitotoxidade: como a planta se recupera do estresse →
+- [x] B11 (coberto pelo reel P11 MEGAFOL BR) [PRODUTO · grandes culturas] Granizo, geada, seca ou fitotoxidade: como a planta se recupera do estresse →
   MEGAFOL BR (p.24) (fato: fisiologia do estresse abiótico, universidade)
 - [ ] B12 [DOENÇA · feijão] Podridões de raiz (*Fusarium solani*, *Rhizoctonia solani*): sintomas, solo compactado
   e encharcado, rotação → RIZODERMA (p.20; eficácia comprovada no feijão segundo o catálogo) (fato: Embrapa Arroz e
   Feijão)
 - [ ] B13 [APLICAÇÃO/BICO] Drone na lavoura: o que muda (faixa, altura, volume de calda) e as regras do MAPA para
   aplicação com drone (fato: Portaria MAPA nº 298/2021)
-- [ ] B14 [PRODUTO · soja] Nematoides: reboleira, raiz com galhas, análise de solo; biológico no tratamento de
+- [x] B14 (coberto pelo reel P13 ARVATICO) [PRODUTO · soja] Nematoides: reboleira, raiz com galhas, análise de solo; biológico no tratamento de
   sementes e no sulco → CERTANO / ARVATICO (pp.18–19) (fato: Embrapa Soja, nematoides)
 - [ ] B15 [MANEJO] Tríplice lavagem e devolução das embalagens vazias + EPI na hora de preparar a calda
   (fato: inpEV / Lei 9.974/2000)
@@ -84,7 +90,7 @@ informação; pule para o próximo.
   inoculante (fato: Embrapa Soja, TS e inoculação)
 - [ ] B23 [DOENÇA · citros] Greening (HLB): o psilídeo, a planta doente que tem de sair e a muda certificada
   (sem produto do catálogo) (fato: Fundecitrus)
-- [ ] B24 [PRODUTO · soja] Cobalto e molibdênio: os "ajudantes" da nodulação → ALFANUTRITEK SOJA CoMo (p.44)
+- [x] B24 (coberto pelo reel P07 ALFANUTRITEK SOJA CoMo) [PRODUTO · soja] Cobalto e molibdênio: os "ajudantes" da nodulação → ALFANUTRITEK SOJA CoMo (p.44)
   (fato: Embrapa Soja, Co e Mo)
 - [ ] B25 [MANEJO] Deriva: o produto que vai parar no vizinho; vento, altura de barra, velocidade e bico
   (fato: Embrapa/universidade, deriva)
