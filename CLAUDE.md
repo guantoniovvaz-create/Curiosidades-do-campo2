@@ -190,7 +190,7 @@ shorts (ela tem o Upload-Post); quando roda depois das 20h00, faz o reel da Berg
 
 - **Antes de começar**: confira `list_scheduled` e `automacao/bergvann/publicados.md`. Se o dia do post já tiver reel da
   Bergvann agendado ou reservado (pedido avulso do dono), **não faça outro**: registre "dia já ocupado" e encerre.
-  Reservado pelo dono: **09/12/2026 18h30 → reel do SIGNUM** (feito fora da rotina).
+  Reservado pelo dono: **09/12/2026 18h30 → reel do SIGNUM** (feito fora da rotina); **10/12/2026 18h30 → reel do NETURE** (P01, aprovado 09/12).
 - Tema: primeiro `[ ]` de `automacao/bergvann/ideias.md` que não esteja em `automacao/bergvann/publicados.md`.
   **Fila PRIORIDADE (09/12/2026)**: um reel por produto pedido pelo dono, roteiros em
   `automacao/bergvann/roteiros_produtos.md`, com a **embalagem do produto desenhada em 2D** (o Gustavo mostra para o Zé e o

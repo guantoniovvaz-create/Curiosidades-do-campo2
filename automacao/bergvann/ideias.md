@@ -19,7 +19,7 @@ hortaliças, frutíferas, citros, trigo, algodão, cana).
 Roteiros COMPLETOS fala a fala em `episodios/bergvann-produtos/ROTEIROS.md` (já copiados para `episodios/bergvann-<slug>/lines.tsv`). Roteiros-base em `roteiros_produtos.md` (história, mecanismo, fonte a conferir, produto em cena com a embalagem
 animada). A rotina usa esta seção ANTES do resto da fila, na ordem. Item com ⏳ fica parado até o dono mandar a
 informação; pule para o próximo.
-- [ ] P01 [PRODUTO · milho] NETURE — "O mosquito do milho"
+- [x] P01 [PRODUTO · milho] NETURE — "O mosquito do milho"
 - [ ] P02 [PRODUTO · soja] REVERB — "A chave copiada"
 - [ ] P03 [PRODUTO · morango/frutíferas] MC EXTRA — "A flor que cai"
 - [ ] P04 [PRODUTO · milho] BIOSIXX — "A gripe que só pega lagarta" (baculovírus da lagarta-do-cartucho)
