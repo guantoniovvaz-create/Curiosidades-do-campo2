@@ -33,6 +33,18 @@ Toda ação com objeto (subir escada, martelar, capinar com enxada, pintar, carr
   proporção (ver `scSide` em `CausoCoruja.tsx`) para o objeto não cortar o boneco.
 - Confira em **quadros de teste** o começo, o meio e o golpe/contato da ação antes do render.
 
+### Erros de imagem que o dono viu (11/12/2026) — evite em todo episódio
+- **Chão piscando** = dois planos na mesma altura (piso do interior em y=0 sobre a grama do mundo, terreiro/estrada a
+  poucos mm da grama). Piso de interior com o topo ≥ 1,5 cm acima do chão do mundo; decalques de chão (terreiro,
+  estrada, poças) ≥ 2 cm acima e com `polygonOffset`; `cam.near` ≥ 0,08 fora de plano macro (near 0,02 com far 1500
+  perde precisão de profundidade e o chão briga ao longe).
+- **Tremor de câmera** suave (~4 Hz, amplitude ≤ 2 cm): tremor de 11 Hz vira vibração quadro a quadro em 30 fps.
+- **Bicho/objeto apoiado em algo** (coruja no poleiro, filhote, gato no saco): pés EXATAMENTE em cima da superfície;
+  calcule a altura do pé no desenho (pixel do pé no canvas → metros) e confira o tamanho relativo (coruja menor que a
+  casinha).
+- **Animação dos bonecos**: fase de passo/subida arredondada em 16 por ciclo (8 fica "travado", quadro a quadro).
+- Rode `scripts/flicker_qa.py` no vídeo final; segundo acima de 1,5% fora de efeito planejado = conserte antes de postar.
+
 ## Cenário e cor
 - Mundo 3D pintado com textura, contorno preto, cores saturadas; dia azul limpo, noite azul-violeta, interiores quentes.
 - Luz com cara de cinema: feixes de luz, brilho (bloom) em lâmpadas/velas, vinheta e fundo desfocado nos closes.

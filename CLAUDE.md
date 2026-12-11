@@ -137,7 +137,8 @@ e "teimoso que tinha razão" (modelo `src/videos/causoCoruja`, legenda em blocos
    -13 dB sob a fala, efeitos -30 LUFS, mix final -14,5 LUFS e teto -1 dBFS).
 7. **Render + QA**: `npx remotion render src/index.ts <Comp> out/render/video.mp4 --codec h264 --crf 16 --gl=swangle
    --concurrency=4 --browser-executable=<chrome acima>` (≈2 h), junte o `audio/mix.wav` com ffmpeg (aac 192k,
-   `-movflags +faststart`), rode `python3 scripts/short_qa.py <mp4> out/qa <shots.json>` e confira as folhas de
+   `-movflags +faststart`), rode `python3 scripts/short_qa.py <mp4> out/qa <shots.json>` e
+   `python3 scripts/flicker_qa.py <mp4> out/qa` (chão/parede piscando, tremor quadro a quadro) e confira as folhas de
    quadros. Não poste vídeo com quadro preto/congelado, buraco de silêncio ou fala errada.
 8. **Subir no Upload-Post** (perfil `default`):
    - `create_media_upload` → PUT do mp4 → `complete_media_upload` → `upload_video` com `platforms: ["tiktok","youtube"]`,

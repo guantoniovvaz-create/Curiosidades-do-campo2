@@ -111,7 +111,7 @@ const owlBox = () => {
   g.add(M(box(0.42, 0.42, 0.34), wood, 0, 0, 0));
   for (const s of [-1, 1]) { const r = M(box(0.28, 0.035, 0.42), mapMat(grainTex("#6a4632"), 1, 1), s * 0.12, 0.26, 0.02); r.rotation.z = -s * 0.6; g.add(r); }
   const h = new THREE.Mesh(new THREE.CircleGeometry(0.085, 24), dark); h.position.set(0, 0.04, 0.172); g.add(h);
-  g.add(M(box(0.3, 0.03, 0.1), wood, 0, -0.2, 0.2)); // poleiro
+  g.add(M(box(0.44, 0.03, 0.14), wood, 0, -0.2, 0.2)); // poleiro (a coruja e os filhotes pisam nele)
   return g;
 };
 /** escada encostada embaixo da casinha: z do degrau na altura y (o topo inclina para a parede) */
@@ -181,9 +181,9 @@ export class CorujaWorld {
     const grassM = texToon(grassTex2("#6aa84a", "rgba(50,120,45,.28)", "rgba(175,215,100,.3)", "rgba(45,105,40,.5)", "rgba(175,220,110,.5)", 7, 40));
     const gr = new THREE.Mesh(new THREE.PlaneGeometry(260, 260).rotateX(-Math.PI / 2), grassM); gr.receiveShadow = true; R.add(gr);
     const dirt = canvasTex(512, 512, (g) => { g.fillStyle = "#b08a5e"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 900; i++) { g.fillStyle = ["#9a7448", "#c49e70", "#8a6440", "#d0ac80"][i % 4]; g.beginPath(); g.arc(rnd(i + 3) * 512, rnd(i + 5) * 512, 1 + rnd(i) * 4, 0, 7); g.fill(); } }, [20, 1]);
-    const road = new THREE.Mesh(new THREE.PlaneGeometry(90, 1.8).rotateX(-Math.PI / 2), texToon(dirt)); road.position.set(0, 0.006, ROAD_Z); road.receiveShadow = true; R.add(road);
+    const road = new THREE.Mesh(new THREE.PlaneGeometry(90, 1.8).rotateX(-Math.PI / 2), texToon(dirt)); road.position.set(0, 0.03, ROAD_Z); (road.material as THREE.Material).polygonOffset = true; (road.material as THREE.Material).polygonOffsetFactor = -2; (road.material as THREE.Material).polygonOffsetUnits = -4; road.receiveShadow = true; R.add(road);
     const yardT = canvasTex(512, 512, (g) => { g.fillStyle = "#a8845a"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 700; i++) { g.fillStyle = ["#94703e", "#bc9a6c", "#7c5e3a"][i % 3]; g.beginPath(); g.arc(rnd(i + 30) * 512, rnd(i + 31) * 512, 1 + rnd(i) * 3, 0, 7); g.fill(); } for (let i = 0; i < 40; i++) { const x = rnd(i + 70) * 512, y = rnd(i + 71) * 512, r = 30 + rnd(i) * 50; const gg = g.createRadialGradient(x, y, 0, x, y, r); gg.addColorStop(0, "rgba(90,150,60,.5)"); gg.addColorStop(1, "rgba(90,150,60,0)"); g.fillStyle = gg; g.fillRect(x - r, y - r, 2 * r, 2 * r); } }, [3, 3]);
-    for (const [x, z, sx, sz] of [[-3, -0.2, 7, 3.4], [5.6, -0.9, 6, 3.2]] as number[][]) { const y = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2), texToon(yardT)); y.scale.set(sx / 2, 1, sz / 2); y.position.set(x, 0.004, z); y.receiveShadow = true; R.add(y); }
+    for (const [x, z, sx, sz] of [[-3, -0.2, 7, 3.4], [5.6, -0.9, 6, 3.2]] as number[][]) { const y = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2), texToon(yardT)); y.scale.set(sx / 2, 1, sz / 2); y.position.set(x, 0.02, z); y.receiveShadow = true; const ym = y.material as THREE.Material; ym.polygonOffset = true; ym.polygonOffsetFactor = -1; ym.polygonOffsetUnits = -2; R.add(y); }
 
     // ---- paiol do Zé (vermelho) com a casinha da coruja e a escada
     { const b = barn("#b8392e"); b.scale.setScalar(0.7); b.rotation.y = Math.PI / 2; b.position.copy(ZP); R.add(b);
@@ -233,7 +233,7 @@ export class CorujaWorld {
     for (const [P, gnawed] of [[INT_Z, false], [INT_T, true]] as [THREE.Vector3, boolean][]) {
       const g = new THREE.Group(); g.position.copy(P); R.add(g);
       const plank = mapMat(grainTex(gnawed ? "#8a6a4a" : "#9a7650"), 4, 3), wall = mapMat(grainTex(gnawed ? "#5a7a96" : "#a8443a"), 5, 2);
-      g.add(M(box(6, 0.1, 5), plank, 0, -0.05, 0)); g.add(M(box(6, 3.2, 0.1), wall, 0, 1.6, -2.4)); for (const s of [-1, 1]) g.add(M(box(0.1, 3.2, 5), wall, s * 3, 1.6, 0));
+      g.add(M(box(6, 0.1, 5), plank, 0, -0.035, 0)); // piso 1,5 cm acima da grama: sem briga de profundidade com o chão de fora g.add(M(box(6, 3.2, 0.1), wall, 0, 1.6, -2.4)); for (const s of [-1, 1]) g.add(M(box(0.1, 3.2, 5), wall, s * 3, 1.6, 0));
       g.add(M(box(6.2, 0.1, 5.2), plank, 0, 3.2, 0));
       for (let k = 0; k < 5; k++) g.add(M(box(0.12, 0.12, 5), mapMat(grainTex("#6a4a32"), 1, 3), -2.4 + k * 1.2, 3.05, 0));
       const sh = lightShafts(4, 5, 3.1, gnawed ? 7 : 3); sh.position.set(0, 0, -0.6); g.add(sh); this.shafts.push(sh);
@@ -283,7 +283,9 @@ export class CorujaWorld {
       m.position.set(b.x, b.y, b.z); face(m); m.scale.set((b.flip ? -1 : 1) * (b.s ?? 1), b.s ?? 1, 1);
     };
     put(this.owls[0], s.owl, this.owlTex[s.owl?.f ?? 0]); put(this.owls[1], s.owl2, this.owlTex[s.owl2?.f ?? 0]);
-    this.chicks.forEach((m, i) => put(m, i < s.chicks ? { x: HOLE.x - 0.15 + i * 0.075, y: OWLBOX.y - 0.15 + (i % 2) * 0.015, z: OWLBOX.z + 0.24 + (i % 2) * 0.02, f: 0, s: 0.55 + (i % 3) * 0.06 } : null, this.chickTex[s.hiss && Math.floor(s.t * 6 + i * 1.7) % 2 ? 1 : 0]));
+    // filhotes: 4 em pé no poleiro, dos dois lados da mãe, e 1 espiando no buraco
+    const CH = [[-0.17, 0.215, 0.62], [-0.095, 0.235, 0.56], [0.095, 0.235, 0.58], [0.17, 0.215, 0.64]];
+    this.chicks.forEach((m, i) => put(m, i < s.chicks ? (i < 4 ? { x: HOLE.x + CH[i][0], y: OWLBOX.y - 0.185, z: OWLBOX.z + CH[i][1], f: 0, s: CH[i][2] } : { x: HOLE.x, y: HOLE.y - 0.06, z: HOLE.z + 0.006, f: 0, s: 0.5 }) : null, this.chickTex[s.hiss && Math.floor(s.t * 6 + i * 1.7) % 2 ? 1 : 0]));
     this.rats.forEach((m, i) => { const b = s.rats[i]; put(m, b, this.ratTex[b ? b.f : 0]); });
     this.cat.visible = s.cat; face(this.cat); (this.cat.material as THREE.MeshBasicMaterial).color.setRGB(...tint);
     // lampião

@@ -47,13 +47,13 @@ export type LightKey = "day" | "golden" | "dusk" | "night";
 export type Seg = { a: number; b: number; light: LightKey; int?: number; cam: (u: number, t: number) => Cam; actors: (t: number) => ActorPose[]; blur: number; focus: (t: number, cam: Cam) => THREE.Vector3 };
 const face = (x: number, z: number, y = 1.45) => () => V(x, y, z);
 const lookPt = (_t: number, c: Cam) => c.look.clone();
-const PERCH = V(HOLE.x, OWLBOX.y - 0.135, OWLBOX.z + 0.25);
+const PERCH = V(HOLE.x, OWLBOX.y - 0.185, OWLBOX.z + 0.22); // pés da coruja em cima da tábua do poleiro
 /** Zé de perfil na escada: pés nos degraus (degrau a cada 0,287 m na vertical), mãos no montante; martelando no topo */
 const LAD_TOP = 0.526;
 const zeLadder = (t: number, y = LAD_TOP, ham = true, phase?: number) =>
   on("ze", OWLBOX.x, ladderZ(y) + 0.07, 1, "stern", { y, phase, side: true, hammer: ham ? hammerAt(t) : undefined });
 /** subida: a fase anda 0,72 ciclo/s (meio ciclo = um degrau) e a altura sai da MESMA fase arredondada, para o pé não escorregar */
-const zeClimb = (t: number) => { const p = Math.round(Math.min(1, Math.max(0, (t - 16.72) * 0.72)) * 8) / 8;
+const zeClimb = (t: number) => { const p = Math.round(Math.min(1, Math.max(0, (t - 16.72) * 0.72)) * 16) / 16;
   return p >= 1 ? zeLadder(t, LAD_TOP, false) : zeLadder(t, Math.max(0, 0.574 * p - 0.05), false, p); };
 
 export const SEGS: Seg[] = [
@@ -116,7 +116,7 @@ export const SEGS: Seg[] = [
     actors: (t) => [on("v1", -4.9, 4.3, 1, t < 28.9 ? "nervous" : "shock", { emote: t > 28.9 ? "shock" : undefined, take: 28.9 })] },
   // ---- L07 a lenda: grita em cima da casa, alguém morre
   { a: 30.0, b: 33.62, light: "night", blur: 3, focus: () => V(HOUSE.x, 3.2, HOUSE.z),
-    cam: (u) => glide(u, [HOUSE.x - 1.5, 0.7, HOUSE.z + 12.5], [HOUSE.x, 3.6, HOUSE.z], 42, [HOUSE.x - 1.2, 0.9, HOUSE.z + 9.8], [HOUSE.x, 3.95, HOUSE.z], 28),
+    cam: (u) => glide(u, [HOUSE.x - 1.5, 0.9, HOUSE.z + 12.5], [HOUSE.x, 3.6, HOUSE.z], 42, [HOUSE.x + 0.1, 3.2, HOUSE.z + 5.6], [HOUSE.x + 0.4, 4.35, HOUSE.z], 26), // empurra até a coruja no telhado
     actors: () => [] },
   // ---- L08 o Tonho benze a cerca; as vizinhas mudam de calçada
   { a: 33.62, b: 35.35, light: "day", blur: 4, focus: face(BLESS[0], BLESS[1], 1.3),
@@ -211,7 +211,7 @@ export const segAt = (t: number) => SEGS.find((s) => t >= s.a && t < s.b) ?? SEG
 // ---------------- a coruja, os filhotes e os ratos
 const fly = (t: number) => (Math.floor(t * 8) % 2 ? 3 : 4);
 type OwlPose = { p: THREE.Vector3; f: number; s: number; flip?: boolean };
-const perch = (f: number, s = 0.75): OwlPose => ({ p: PERCH.clone(), f, s });
+const perch = (f: number, s = 0.6): OwlPose => ({ p: PERCH.clone(), f, s });
 const path = (t: number, a: number, b: number, p0: number[], p1: number[], arc: number, f?: number, s = 0.75): OwlPose => {
   const k = sm((t - a) / (b - a)); const p = lv(p0, p1, k); p.y += Math.sin(k * Math.PI) * arc; return { p, f: f ?? fly(t), s, flip: p1[0] < p0[0] };
 };
@@ -229,7 +229,7 @@ export const owlAt = (t: number): OwlPose | null => {
   if (t >= 76.3 && t < 78.45) { const k = ((t - 76.3) / 1.05) % 1, out = Math.floor((t - 76.3) / 1.05) % 2 === 0; const far = [3.5, 3.6, -6];
     return out ? path(76.3 + k, 76.3, 77.3, PA, far, 0.4, undefined, 1.1) : path(76.3 + k, 76.3, 77.3, far, PA, 0.4, 5, 1.1); }
   if (t >= 78.45 && t < 80.75) return perch(0);
-  if (t >= wordT("pros", 86) - 0.06) return perch(t > 87.55 && t < 87.8 ? 1 : 0, 0.75);
+  if (t >= wordT("pros", 86) - 0.06) return perch(t > 87.55 && t < 87.8 ? 1 : 0);
   return null;
 };
 export const owl2At = (t: number): OwlPose | null => {
@@ -259,7 +259,7 @@ export const ratsAt = (t: number): Bill[] => {
 export const WHIPS = [3.1, 5.59, 11.72, 21.07, 26.5, 30.0, 39.0, 55.86, 69.0, 80.75];
 export const BLACKS: [number, number][] = [[20.85, 21.3], [55.6, 56.1]];
 export const SHAKES: [number, number, number][] = [[wordT("assombra") + 0.05, 0.6, 0.03], [41.0, 1.6, 0.03], [28.95, 0.3, 0.02], [wordT("grita", 30), 0.6, 0.015], [wordT("rato", 60) - 0.04, 0.3, 0.02], [wordT("pros", 86), 0.3, 0.015]];
-export const shakeAt = (t: number) => { let x = 0, y = 0; for (const [a, d, s] of SHAKES) { const k = t - a; if (k >= 0 && k < d) { const e = s * (1 - k / d); x += e * Math.sin(k * 71 + a); y += e * Math.cos(k * 53 + a * 2); } } return [x, y]; };
+export const shakeAt = (t: number) => { let x = 0, y = 0; for (const [a, d, s] of SHAKES) { const k = t - a; if (k >= 0 && k < d) { const e = s * (1 - k / d); x += 0.6 * e * Math.sin(k * 26 + a); y += 0.6 * e * Math.cos(k * 21 + a * 2); /* tremor suave (~4 Hz), sem vibrar quadro a quadro */ } } return [x, y]; };
 
 // ---------------- luz
 export const lightAt = (t: number): LightState => LIGHTS[segAt(t).light];

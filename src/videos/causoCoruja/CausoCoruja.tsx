@@ -101,7 +101,7 @@ const Inner: React.FC = () => {
   if (seg.blur >= 9) { c.pos.sub(c.look).multiplyScalar(1.45).add(c.look); c.look.y -= 0.24; } // close: rosto acima do meio, legenda no peito
   cam.position.copy(c.pos); cam.up.set(0, 1, 0); cam.lookAt(c.look); cam.rotateZ(c.roll ?? 0);
   { const [sx, sy] = shakeAt(t); const r = tmp.set(1, 0, 0).applyQuaternion(cam.quaternion), up = v3.set(0, 1, 0).applyQuaternion(cam.quaternion); cam.position.addScaledVector(r, sx).addScaledVector(up, sy); }
-  cam.fov = c.fov; cam.near = 0.02; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); cam.layers.enable(NOINK);
+  cam.fov = c.fov; cam.near = 0.08; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); cam.layers.enable(NOINK);
   const L = lightAt(t), night = nightAt(t), lamp = lampAt(t);
   const bill = (o: ReturnType<typeof owlAt>) => (o ? { x: o.p.x, y: o.p.y, z: o.p.z, f: o.f, s: o.s, flip: o.flip } : null);
   world.update(cam, c.look, scene, L, { night, t, owl: bill(owlAt(t)), owl2: bill(owl2At(t)), chicks: chicksAt(t), hiss: hissAt(t), rats: ratsAt(t), cat: true,
@@ -130,7 +130,7 @@ const Inner: React.FC = () => {
     const d = cam.position.distanceTo(v3.set(P.x, y0 + 1.2, P.z));
     const [w, h, k] = d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : [600, 1000, 1.0];
     const blink = blinkAt(t, WHO.indexOf(key) + 1), wv = P.wave === undefined ? undefined : Math.round(P.wave * 4) / 4;
-    const ph = P.phase === undefined ? undefined : Math.round(P.phase * 8) / 8, hm = P.hammer === undefined ? undefined : Math.round(P.hammer * 4) / 4;
+    const ph = P.phase === undefined ? undefined : Math.round(P.phase * 16) / 16, hm = P.hammer === undefined ? undefined : Math.round(P.hammer * 6) / 6;
     const outfit = key === "tonho" && P.hatOff ? TONHO_BARE : OUT[key];
     const rkey = `${key}|${expr}|${P.facing}|${blink}|${P.mode ?? "stand"}|${wv ?? "-"}|${P.headTilt ?? 0}|${ph ?? "-"}|${hm ?? "-"}|${P.hatOff ? 1 : 0}|${P.side ? "side" : ""}`;
     cd.req = pool.req(rkey, w, h, k, (pen: Pen) => P.side
