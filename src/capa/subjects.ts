@@ -49,4 +49,25 @@ export const SUBJECTS: Record<string, SubjectDraw> = {
     g.fillStyle = "#2238b8"; g.beginPath(); g.moveTo(x + w, y + h * 0.78); g.lineTo(x + w + d * 0.8, y + h * 0.78 - d * 0.6); g.lineTo(x + w + d * 0.8, y + h * 0.91 - d * 0.6); g.lineTo(x + w, y + h * 0.91); g.closePath(); g.fill(); g.stroke();
     drawNetureFront(g, x, y, w, h, 9);
   },
+  // Causos do Zé C14: saúva de lado carregando um pedaço de folha (cabeça à direita; use flip para pôr à esquerda)
+  sauva: (g) => {
+    g.lineCap = "round"; g.lineJoin = "round";
+    const ink = (w = 10) => { g.lineWidth = w; g.strokeStyle = "#15101c"; g.stroke(); };
+    // folha (erguida pelas mandíbulas, por cima do corpo)
+    g.beginPath(); g.moveTo(330, 250); g.lineTo(250, 40); g.quadraticCurveTo(340, 10, 450, 70); g.lineTo(480, 190); g.closePath();
+    g.fillStyle = "#5cc05a"; g.fill(); ink();
+    g.beginPath(); g.moveTo(320, 220); g.lineTo(420, 80); g.strokeStyle = "#3a8a3a"; g.lineWidth = 6; g.stroke();
+    for (const k of [0, 1, 2]) { g.beginPath(); g.moveTo(350 + k * 25, 175 - k * 35); g.lineTo(300 + k * 25, 130 - k * 35); g.stroke(); }
+    // pernas
+    for (const [x0, x1, x2] of [[230, 180, 150], [270, 260, 250], [300, 350, 390]]) { g.beginPath(); g.moveTo(x0, 360); g.lineTo(x1, 420); g.lineTo(x2, 500); g.lineWidth = 16; g.strokeStyle = "#15101c"; g.stroke(); g.lineWidth = 8; g.strokeStyle = "#7a2a12"; g.stroke(); }
+    // corpo: abdômen, tórax com espinhos, cabeça grande
+    const blob = (x: number, y: number, rx: number, ry: number, c: string) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fillStyle = c; g.fill(); ink(); };
+    blob(140, 340, 95, 75, "#9a3a1a"); blob(255, 335, 55, 42, "#a8401c");
+    for (const x of [235, 270]) { g.beginPath(); g.moveTo(x, 300); g.lineTo(x - 6, 270); ink(8); }
+    blob(355, 300, 72, 66, "#b44820");
+    g.beginPath(); g.arc(380, 285, 16, 0, Math.PI * 2); g.fillStyle = "#15101c"; g.fill(); g.beginPath(); g.arc(386, 279, 6, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill();
+    g.beginPath(); g.moveTo(395, 250); g.quadraticCurveTo(430, 180, 470, 170); ink(8);
+    g.beginPath(); g.moveTo(410, 325); g.lineTo(445, 300); g.lineTo(420, 285); ink(9);
+    g.beginPath(); g.ellipse(120, 320, 40, 18, -0.3, 0, Math.PI * 2); g.fillStyle = "rgba(255,255,255,.3)"; g.fill();
+  },
 };
