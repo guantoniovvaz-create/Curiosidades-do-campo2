@@ -98,7 +98,7 @@ const Inner: React.FC = () => {
   cam.position.copy(c.pos); cam.up.set(0, 1, 0); cam.lookAt(c.look); cam.rotateZ(c.roll ?? 0);
   { const [sx, sy] = shakeAt(t); const r = tmp.set(1, 0, 0).applyQuaternion(cam.quaternion), up = v3.set(0, 1, 0).applyQuaternion(cam.quaternion); cam.position.addScaledVector(r, sx).addScaledVector(up, sy); }
   const under = cam.position.y < -0.005;
-  cam.fov = c.fov; cam.near = 0.02; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); cam.layers.enable(NOINK);
+  cam.fov = c.fov; cam.near = 0.05; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); cam.layers.enable(NOINK);
   const L = lightAt(t), night = nightAt(t), lamp = lampAt(t), torch = torchAt(t);
   world.update(cam, c.look, scene, L, { night, owlOn: night > 0.5, lantern: lamp.i, lanternPos: lamp.p, torch: torch.on, torchPos: torch.p, torchAim: torch.aim,
     river: riverAt(t), t, shutter: shutterAt(t), houseLit: houseLitAt(t), under, section: seg.sec ?? 0.6, owl: t > wordT("calou", 42) });

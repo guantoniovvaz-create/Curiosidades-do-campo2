@@ -187,7 +187,7 @@ export const BLACKS: [number, number][] = [[40.75, 41.25], [95.55, 96.0]];
 export const SHAKES: [number, number, number][] = [[4.62, 0.9, 0.05], [24.95, 0.35, 0.02], [48.88, 0.2, 0.012], [49.64, 0.2, 0.012], [49.99, 0.25, 0.015], [51.35, 0.3, 0.015], [54.2, 0.5, 0.035], [54.8, 0.9, 0.05], [62.95, 0.4, 0.025], [97.95, 0.3, 0.015]];
 export const shakeAt = (t: number) => {
   let x = 0, y = 0;
-  for (const [a, d, s] of SHAKES) { const k = t - a; if (k >= 0 && k < d) { const e = s * (1 - k / d); x += e * Math.sin(k * 71 + a); y += e * Math.cos(k * 53 + a * 2); } }
+  for (const [a, d, s] of SHAKES) { const k = t - a; if (k >= 0 && k < d) { const e = s * (1 - k / d); x += 0.6 * e * Math.sin(k * 26 + a); y += 0.6 * e * Math.cos(k * 21 + a * 2); /* tremor suave (~4 Hz), sem vibrar quadro a quadro */ } }
   return [x, y];
 };
 

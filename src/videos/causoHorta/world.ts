@@ -207,13 +207,13 @@ export class HortaWorld {
     const gf = new THREE.Mesh(new THREE.PlaneGeometry(240, 60).rotateX(-Math.PI / 2), grassM.clone()); gf.position.set(0, 0, SZ + 30); gf.receiveShadow = true; F.add(gf);
     // pasto (capim mais alto e escuro) do outro lado da cerca de arame
     const pastoM = texToon(grassTex2("#5e9a40", "rgba(40,100,35,.35)", "rgba(160,200,90,.3)", "rgba(40,95,35,.55)", "rgba(165,205,100,.5)", 9, 30));
-    const pa = new THREE.Mesh(new THREE.PlaneGeometry(14, 30).rotateX(-Math.PI / 2), pastoM); pa.position.set(10.4, 0.004, SZ - 15); pa.receiveShadow = true; R.add(pa);
+    const pa = new THREE.Mesh(new THREE.PlaneGeometry(14, 30).rotateX(-Math.PI / 2), pastoM); pa.position.set(10.4, 0.02, SZ - 15); Object.assign(pastoM, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }); /* sem piscar contra a grama */ pa.receiveShadow = true; R.add(pa);
     // canteiros da horta (terra fofa elevada)
     const dirtM = texToon(dirtTex(false)), wetM = texToon(dirtTex(true));
     for (const b of [BED_A, BED_B]) { R.add(M(box(b.x1 - b.x0, 0.16, b.z1 - b.z0), dirtM, (b.x0 + b.x1) / 2, 0.08, (b.z0 + b.z1) / 2)); const wood = mapMat(grainTex("#7a5232"), 2, 1);
       for (const s of [-1, 1]) { R.add(M(box(b.x1 - b.x0 + 0.08, 0.2, 0.05), wood, (b.x0 + b.x1) / 2, 0.1, s > 0 ? b.z1 + 0.02 : b.z0 - 0.02)); R.add(M(box(0.05, 0.2, b.z1 - b.z0), wood, s > 0 ? b.x1 + 0.02 : b.x0 - 0.02, 0.1, (b.z0 + b.z1) / 2)); } }
     // barro liso na frente dos canteiros (sem pegada nenhuma)
-    { const mud = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2), wetM); mud.scale.set(2.6, 1, 0.9); mud.position.set(0, 0.006, 2.25); mud.receiveShadow = true; R.add(mud); }
+    { const mud = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2), wetM); mud.scale.set(2.6, 1, 0.9); mud.position.set(0, 0.025, 2.25); Object.assign(wetM, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }); mud.receiveShadow = true; R.add(mud); }
     // couve pelada no canteiro A, couve inteira no B
     for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const k = bareKale(i * 4 + j); k.position.set(BED_A.x0 + 0.3 + i * 0.55, 0.16, BED_A.z0 + 0.35 + j * 0.7); R.add(k); }
     for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) { const k = kale(i * 4 + j + 30); k.scale.setScalar(1.25); k.position.set(BED_B.x0 + 0.35 + i * 0.65, 0.16, BED_B.z0 + 0.35 + j * 0.7); R.add(k); }
