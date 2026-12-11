@@ -227,7 +227,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "angry" | "angry_talk" | "talk" | "talk_wide" | "smile_talk" | "happy_talk" | "nervous_talk";
+  | "pained" | "smile" | "smile_closed" | "lick" | "angry" | "angry_talk" | "talk" | "talk_wide" | "smile_talk" | "happy_talk" | "nervous_talk" | "shock_shut" | "neutral_talk";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -251,6 +251,8 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   angry_talk: { eye: ["lid", "lid"], brow: [6, -3], mouth: "teeth" },
   talk: { eye: ["dot", "dot"], brow: [-1, -1], mouth: "o" },
   talk_wide: { eye: ["dot", "dot"], brow: [-2, -2], mouth: "O" },
+  shock_shut: { eye: ["shock", "shock"], brow: [-7, -6], mouth: "wave" },
+  neutral_talk: { eye: ["lid", "lid"], brow: [0, -1], mouth: "o" },
   smile_talk: { eye: ["dot", "dot"], brow: [-1, -2], mouth: "grin" },
   // fala com os MESMOS olhos da expressão de base (só a boca mexe; olho trocando a cada sílaba parece piscar)
   happy_talk: { eye: ["happy", "happy"], brow: [-3, -3], mouth: "O" },
