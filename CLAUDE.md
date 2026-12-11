@@ -65,9 +65,11 @@ de `src/videos/palha2d` (pasta `src/videos/causo<Slug>`, composição `Causo<Slu
 entre as no máximo 5 hashtags; primeiro comentário termina com "Siga para mais Causos do Zé."; `scheduledDate` =
 20h45 (se já passou das 20h15, 20h45 do dia seguinte). Ao usar o último roteiro pronto de causo, escreva os 2
 seguintes no mesmo formato. Registre em `automacao/publicados.md` com "Causos do Zé" no nome do episódio.
-**Reservado pelo dono (11/12/2026): o Causos do Zé de 11/12 20h45 é o PILOTO do conto de suspense, feito fora da rotina
-(`episodios/causo-14-horta/`, C14). A rotina das 13h37 de 11/12 NÃO faz causo: registre "dia já ocupado" e encerre.**
-Depois do piloto, o modelo de animação do Causos passa a ser `src/videos/causoHorta` (kit de suspense) em vez de `palha2d`.
+**Reservado pelo dono (11/12/2026), feitos fora da rotina e enviados ao dono antes de agendar: 11/12 20h45 = TESTE do
+formato "teimoso que tinha razão" (`episodios/causo-16-coruja/`, C16); 12/12 20h45 = PILOTO do conto de suspense
+(`episodios/causo-14-horta/`, C14). Nesses dois dias a rotina das 13h37 NÃO faz causo: registre "dia já ocupado" e encerre.**
+Depois disso os Causos **alternam os dois sabores** (regras em `ESTILO_2D.md`): suspense (modelo `src/videos/causoHorta`)
+e "teimoso que tinha razão" (modelo `src/videos/causoCoruja`, legenda em blocos de 1–2 palavras).
 
 1. **Preparar a máquina** (container novo a cada execução):
    - `npm ci` (ou `npm install`) e `pip install scipy numpy pillow`

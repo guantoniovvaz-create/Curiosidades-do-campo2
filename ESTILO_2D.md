@@ -123,6 +123,28 @@ música só onde ajuda (caixinha de música desafinada, cordas graves). Funçõe
 - A história é inventada; a ciência é de verdade, com fonte no `SCRIPT.md`. Bicho doente = "chama o veterinário";
   nada de tratamento caseiro.
 
+### Causos do Zé — formato "TEIMOSO QUE TINHA RAZÃO" (pedido do dono, 11/12/2026)
+Segundo sabor dos Causos, inspirado em dois shorts que o dono mandou ("Por que o prefeito odiava esta estrada" e "A casa
+rosa que protegia uma estrada"). **Alterne**: um causo de suspense, um "teimoso que tinha razão". Teste:
+`episodios/causo-16-coruja/` + `src/videos/causoCoruja/` (composição `CausoCoruja`) + `audio_causo_coruja/`.
+**Batidas** (75–95 s, 230–300 palavras, 16–20 falas):
+1. **Ação estranha na 1ª frase** ("O Seu Zé pregou uma casinha no alto do paiol... e convidou uma assombração pra morar
+   nela.") — cria o "por quê?". Corpo inteiro, em ação, já no 1º quadro.
+2. **"Veja bem:"** — o contexto em 1–2 frases (o problema de verdade).
+3. **O jeito "de sempre"** do vizinho (Tonho), rápido e confiante.
+4. **O teimoso insiste** com detalhes concretos/absurdos (onde pregou, pra que lado virou o buraco).
+5. **A zombaria** — de preferência a **lenda do folclore** (rasga-mortalha, Saci, Boitatá, Mãe-d'água): a vila tem
+   medo/ri; o vizinho debocha (a fala dele sai na voz do narrador, a boca do boneco acompanha o narrador).
+6. **O preço**: o teimoso aguenta o incômodo (o grito, o cheiro, o barulho) com um detalhe engraçado.
+7. **Salto de tempo visível** ("4 MESES DEPOIS") → o jeito de sempre falhou, o do teimoso deu certo.
+8. **A ciência é a virada** (o porquê, com 1–2 números de fonte), dentro da cena — sem aula.
+9. **Fecho de uma linha**, seco e irônico, na voz do Zé ("Agouro ela é mesmo, Tonho. Pros ratos!").
+A dica prática e a pergunta vão no texto do post e no primeiro comentário, não na voz.
+**Animação**: muito plano aberto de corpo inteiro com ação (subir escada, martelar, andar, atravessar a rua), closes só
+nas reações; carimbo de salto de tempo (`SKIPS`); dia/entardecer/noite/colheita dourada; legenda em **blocos de 1 a 2
+palavras** (até ~13 letras, quebra na pontuação; a palavra ainda não falada fica meio apagada). Música leve e curiosa
+(baião de violão, triângulo, caixinha de música) com só 1–2 respiros sombrios; sem drone o tempo todo.
+
 ### Conto na varanda (variante dos Causos, pedido do dono 07/12/2026)
 Mais ou menos **1 a cada 3 causos** (os marcados "conto" em `automacao/causos.md`): em vez do narrador contar o causo
 direto, o **Zé conta a história na varanda** — à noite, lampião aceso, cadeira de balanço — para uma plateia, e a

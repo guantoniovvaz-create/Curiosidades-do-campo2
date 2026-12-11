@@ -70,4 +70,26 @@ export const SUBJECTS: Record<string, SubjectDraw> = {
     g.beginPath(); g.moveTo(410, 325); g.lineTo(445, 300); g.lineTo(420, 285); ink(9);
     g.beginPath(); g.ellipse(120, 320, 40, 18, -0.3, 0, Math.PI * 2); g.fillStyle = "rgba(255,255,255,.3)"; g.fill();
   },
+  coruja: (g) => { // suindara (rasga-mortalha) com rosto de coração, segurando um rato
+    g.lineCap = "round"; g.lineJoin = "round";
+    const ink = (w = 10) => { g.lineWidth = w; g.strokeStyle = "#15101c"; g.stroke(); };
+    const egg = (x: number, y: number, rx: number, ry: number) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); };
+    const cx = 270;
+    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * 60, 230); g.quadraticCurveTo(cx + s * 140, 230, cx + s * 135, 380); g.quadraticCurveTo(cx + s * 100, 400, cx + s * 70, 380); g.closePath(); g.fillStyle = "#c98f4a"; g.fill(); ink(9); }
+    egg(cx, 330, 100, 140); g.fillStyle = "#d9a560"; g.fill(); ink(11);
+    egg(cx, 352, 70, 108); g.fillStyle = "#fbf6ec"; g.fill();
+    for (let i = 0; i < 16; i++) { g.beginPath(); g.arc(cx - 42 + (i % 4) * 28 + (Math.floor(i / 4) % 2) * 12, 300 + Math.floor(i / 4) * 32, 4, 0, 7); g.fillStyle = "#8a6a4a"; g.fill(); }
+    // rato pendurado pelo rabo no pé
+    g.save(); g.translate(150, 440); g.rotate(-0.5); egg(0, 0, 44, 24); g.fillStyle = "#7c6e66"; g.fill(); ink(8); egg(-40, -6, 20, 15); g.fill(); ink(7);
+    g.beginPath(); g.arc(-48, -10, 4, 0, 7); g.fillStyle = "#111"; g.fill(); g.beginPath(); g.moveTo(-58, -6); g.lineTo(-66, -2); ink(4); g.restore();
+    g.beginPath(); g.moveTo(190, 430); g.quadraticCurveTo(220, 470, cx - 20, 480); g.strokeStyle = "#e3a3a3"; g.lineWidth = 6; g.stroke();
+    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * 24, 462); g.lineTo(cx + s * 30, 500); ink(14); g.strokeStyle = "#d8c8b0"; g.lineWidth = 8; g.stroke(); }
+    g.save(); g.translate(cx, 170);
+    egg(0, 0, 108, 96); g.fillStyle = "#d9a560"; g.fill(); ink(11);
+    g.beginPath(); g.moveTo(0, -52); g.bezierCurveTo(-33, -100, -112, -76, -94, -4); g.bezierCurveTo(-83, 50, -28, 76, 0, 100); g.bezierCurveTo(28, 76, 83, 50, 94, -4); g.bezierCurveTo(112, -76, 33, -100, 0, -52); g.closePath();
+    g.fillStyle = "#fffdf6"; g.fill(); ink(8);
+    for (const s of [-1, 1]) { egg(s * 42, -2, 21, 25); g.fillStyle = "#120c10"; g.fill(); g.beginPath(); g.arc(s * 42 + 7, -10, 7, 0, 7); g.fillStyle = "#fff"; g.fill(); }
+    g.beginPath(); g.moveTo(-10, 24); g.lineTo(10, 24); g.lineTo(0, 54); g.closePath(); g.fillStyle = "#e8c8a0"; g.fill(); ink(5);
+    g.restore();
+  },
 };

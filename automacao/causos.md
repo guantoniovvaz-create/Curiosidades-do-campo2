@@ -39,6 +39,16 @@ Mantenha ~1 conto a cada 3 causos.
 - [ ] C15 **[conto · vizinhos · lenda dos EUA]** Johnny Appleseed, o homem das sementes de maçã — maçã plantada da
   semente não sai igual à mãe; por isso pomar se faz com enxerto (fato a conferir: universidade/extensão rural)
 
+- [ ] C16 **[TESTE do "teimoso que tinha razão", 11/12 — episodios/causo-16-coruja/]** A rasga-mortalha no paiol — a
+  suindara (coruja-das-torres) come sobretudo roedores; ~170 por filhote, ~3 mil por família/ano (fontes no SCRIPT.md)
+- [ ] C17 **[teimoso · folclore BR]** O Zé e o redemoinho do Saci — o Zé deixa uma faixa de mato sem roçar no meio do
+  pasto e a vila diz que é casa do Saci; na seca, a faixa segura a terra e a água (quebra-vento/faixa de vegetação)
+  (fato a conferir: Embrapa, faixas de vegetação e quebra-ventos)
+- [ ] C18 **[teimoso · folclore BR]** O fogo do Boitatá no brejo — o Zé não drena o brejo "assombrado" das luzes; o
+  brejo segura água e a nascente não seca (fato a conferir: fogo-fátuo = gás do brejo; áreas úmidas e nascentes, Embrapa/ANA)
+- [ ] C19 **[teimoso · folclore BR]** A Mãe-d'água da nascente — o Zé cerca a nascente e planta mata em volta, a vila
+  ri ("vai prender a Iara?"); a nascente volta a correr na seca (fato a conferir: APP de nascente, Embrapa)
+
 ### Reserva de contos (folclore) para os próximos slots de "conto"
 - O Curupira e o caçador perdido — gente perdida na mata sem referência anda em círculos (fato a conferir: Souman
   et al., 2009, Current Biology)
