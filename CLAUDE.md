@@ -7,8 +7,9 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
 
 **Dois formatos por dia (pedido do dono, 07/12/2026):**
 - **12h10 — explicativo**: molde curto com loop (30 a 40 s), tema de `automacao/ideias.md`. Modelos: joaninha e porco.
-- **20h45 — "Causos do Zé"**: uma história da fazenda (45 a 55 s) contada pelo narrador, com começo, meio, fim e piada
-  no final; a curiosidade de verdade é o motivo da história. Tema de `automacao/causos.md` (agenda dia a dia: `automacao/agenda.md`); regras na seção
+- **20h45 — "Causos do Zé"**: **conto de suspense** (pedido do dono, 11/12/2026): história da fazenda de **60 a 120 s**,
+  tensa do começo ao fim (cena fria no momento mais tenso, escalada, vigília, revelação científica dentro da cena, fecho
+  arrepiante ou piada seca); a curiosidade de verdade é a revelação do mistério. Tema de `automacao/causos.md` (agenda dia a dia: `automacao/agenda.md`); regras na seção
   "Causos do Zé" de `ESTILO_2D.md`; modelo de animação `src/videos/palha2d` (formato história).
   Cerca de 1 a cada 3 causos é um **"conto na varanda"**: o Zé conta a história (causo ou **lenda do folclore**,
   brasileiro ou de outros países) à noite na varanda para os netos Juca e Nina, os vizinhos ou o Doutor Gustavo,
@@ -57,13 +58,16 @@ O dono autorizou (03/12): gerar o episódio sozinho, commitar e dar push direto 
 
 **Quando a tarefa pedir "faça o Causos do Zé de hoje"** (rotina das 13h37), siga os mesmos passos abaixo com estas
 trocas: tema = primeiro `[ ]` de `automacao/causos.md` que não esteja publicado nem agendado (use o
-`episodios/causo-*/SCRIPT.md` "ROTEIRO PRONTO" quando houver); roteiro de **45 a 55 s (150 a 200 palavras em 12 a
-16 falas)** no formato "Causos do Zé" de `ESTILO_2D.md` (sem as batidas do molde curto e sem loop); animação a partir
+`episodios/causo-*/SCRIPT.md` "ROTEIRO PRONTO" quando houver); roteiro de **60 a 120 s (200 a 360 palavras em 18 a
+30 falas)** no formato "Causos do Zé — conto de suspense" de `ESTILO_2D.md` (sem as batidas do molde curto e sem loop); animação a partir
 de `src/videos/palha2d` (pasta `src/videos/causo<Slug>`, composição `Causo<Slug>`), com a plaquinha "CAUSOS DO ZÉ" no
 1º segundo e meio; som a partir de `audio_palha/build.py`; capa com `--tag "CAUSOS DO ZÉ"`; título com `#causosdoze`
 entre as no máximo 5 hashtags; primeiro comentário termina com "Siga para mais Causos do Zé."; `scheduledDate` =
 20h45 (se já passou das 20h15, 20h45 do dia seguinte). Ao usar o último roteiro pronto de causo, escreva os 2
 seguintes no mesmo formato. Registre em `automacao/publicados.md` com "Causos do Zé" no nome do episódio.
+**Reservado pelo dono (11/12/2026): o Causos do Zé de 11/12 20h45 é o PILOTO do conto de suspense, feito fora da rotina
+(`episodios/causo-14-horta/`, C14). A rotina das 13h37 de 11/12 NÃO faz causo: registre "dia já ocupado" e encerre.**
+Depois do piloto, o modelo de animação do Causos passa a ser `src/videos/causoHorta` (kit de suspense) em vez de `palha2d`.
 
 1. **Preparar a máquina** (container novo a cada execução):
    - `npm ci` (ou `npm install`) e `pip install scipy numpy pillow`

@@ -72,20 +72,54 @@ Tirado da análise dos shorts que mais retêm (curiosidade/ciência animada, 30�
   folga e mire na cabeça dele, nunca no meio do corpo. O último quadro de cada plano tem de mostrar o assunto —
   confira o começo, o meio e o fim de cada plano nos quadros de teste.
 
-## Causos do Zé (07/12/2026 — série de histórias, post das 20h45)
-Pedido do dono: um vídeo por dia explicativo (molde curto, 12h10) e outro contando histórias (20h45), com a marca
-"Causos do Zé". Parte do formato história (`src/videos/palha2d`), mais curto e com gancho mais rápido:
-- **45 a 55 s**, 150 a 200 palavras em 12 a 16 falas; narrador conta (~3,7 palavras/s) e cita o vizinho; Zé 1–3 falas,
-  Gustavo 2–5 (a explicação "Veja só:" é dele).
-- **Gancho no 1º segundo**: frase de suspense na voz do narrador sobre algo que parece doido ou perigoso ("O Seu Zé
-  ligou o aspersor na noite mais fria do ano…"), com o momento mais forte da história já no 1º quadro (capa).
-- **Marca da série**: plaquinha "CAUSOS DO ZÉ" (TagCard) de 0 a 1,5 s, e `--tag "CAUSOS DO ZÉ"` na capa.
-- Batidas: gancho → situação → o Zé (ou o vizinho Tonho) faz o que parece certo → o Doutor Gustavo propõe o
-  esquisito → clímax com troca de luz (noite, chuva, geada, tempestade) → resultado de manhã → "Veja só:" em corte
-  opaco/estúdio com a ciência em imagem e comparação do dia a dia → virada final engraçada (fim na piada, sem loop e
-  sem "siga" na voz).
-- 3–5 plaquinhas (fora a da marca) e 6–10 palavras-chave amarelas, como no molde curto. Câmera, legenda, zoom,
-  closes de bicho e regras de rosto/chapéu: as mesmas do molde curto.
+## Causos do Zé — CONTO DE SUSPENSE (pedido do dono, 11/12/2026; substitui o formato de 07/12)
+Pedido do dono: "a história do começo ao fim prendendo o telespectador; pode ser mais pesada, contada como história de
+terror ou conto mais profundo, com clima tenso; nem que demore mais o vídeo — se precisa, conta toda a história".
+Análise que motivou a mudança (11/12): `automacao/analise_causos_2026-12-11.md`. Piloto: `episodios/causo-14-horta/`.
+
+**Duração**: a que a história pedir, **60 a 120 s** (200 a 360 palavras, 18 a 30 falas). Nada de cortar a história
+para caber; corte só o que não aumenta a tensão.
+
+**Tom**: conto de fogueira / terror de roça — medo, mistério, silêncio, noite, barulho que ninguém explica. Sem sangue,
+sem morte de gente, sem bicho sofrendo na tela; público geral. A ciência é a REVELAÇÃO do mistério (e às vezes é mais
+assustadora que a lenda: "Não é assombração. É bem maior que isso."). O fim pode ser arrepiante (eco do medo) ou
+com uma piada seca — nunca um fim "de aula".
+
+**Estrutura (batidas)**:
+1. **Cena fria (0–4 s)**: começa NO momento mais tenso da história (o barulho no escuro, o grito, o chão andando),
+   com a frase do narrador que cria a pergunta. Depois: "Tudo começou…" e a história volta ao início.
+2. **Normalidade quebrada**: a primeira coisa estranha, com 2–3 detalhes concretos que não fecham ("nenhuma pegada",
+   "o cachorro não latiu").
+3. **Escalada em 3 degraus**: cada dia/noite pior que o outro; o vizinho (Tonho, Dona Cida) dá a explicação do medo
+   (assombração, praga, castigo) — contada pelo narrador.
+4. **Pista**: um detalhe que o público pode notar antes do Zé.
+5. **A vigília / o confronto**: noite, lampião, silêncio, o susto (pausa de som antes, estalo depois).
+6. **Revelação**: o Doutor Gustavo explica DENTRO da cena (a câmera atravessa o chão, a parede, a pele…), com uma
+   comparação forte do dia a dia ("é uma horta debaixo da sua horta"). Sem corte para "aula", sem tela branca.
+7. **Dica prática** em 1 frase (o que fazer se acontecer com você).
+8. **Fecho**: eco da cena fria virado (arrepio ou piada seca). Sem "siga" na voz.
+
+**Vozes**: N, Z, G fixas. Os outros (Tonho, netos, Dona Cida) falam pela boca do narrador. Narrador mais lento e grave
+(atempo 1,06–1,10; pausas de suspense de 0,35–0,6 s antes do susto). Tags da Fish Audio: `(whispering)`, `(scared)`,
+`(shouting)` — no máximo 1 por fala.
+
+**Animação (o que os virais fazem e o nosso não fazia)**:
+- **Boca pelo volume da voz** (`mouth.json`, como nos reels da Bergvann) — nunca o ciclo fixo.
+- **Corpo atuando**: toda fala tem uma pose (apontar, mão na cabeça, agachar, encostar o ouvido no chão, recuar) e
+  todo susto tem um **"take"**: o corpo encolhe e estica (squash & stretch 0,15 s), olhos saltam, emote de susto.
+- **Planos de 1 a 2,5 s** (máx. 3,5 s num plano de clima). **Zoom rápido** (crash zoom) no susto e na revelação,
+  **tremida de câmera** no impacto, **chicote** (whip) entre lugares. Câmera nunca parada.
+- **Luz de suspense**: noite azul-escura, lampião quente com halo, sombras longas, vinheta, névoa baixa; o "monstro"
+  aparece primeiro só como som e silhueta.
+- **Legenda "pop"**: cada palavra entra com um pulinho (escala 1,25 → 1 em 0,12 s); palavras-chave amarelas; palavra
+  de medo pode tremer.
+- Plaquinha "CAUSOS DO ZÉ" só de 0 a 1,5 s; depois só 2–4 plaquinhas de fato (números) na revelação.
+- Objetos do tema bem desenhados (nada de cone cru); conferir em quadro de teste.
+
+**Som**: cama de tensão (drone grave + vento), batida de coração na escalada, **silêncio total de 0,3–0,5 s antes do
+susto** e estalo/"stinger" no susto, efeitos de foley (passos no barro, lampião, porta, folha), coruja/grilos à noite;
+música só onde ajuda (caixinha de música desafinada, cordas graves). Funções prontas: `audio_causo/tension.py`.
+
 - A história é inventada; a ciência é de verdade, com fonte no `SCRIPT.md`. Bicho doente = "chama o veterinário";
   nada de tratamento caseiro.
 
@@ -111,5 +145,5 @@ maior) e guarde os outfits num lugar reaproveitável para os próximos contos.
 - **Visual**: gancho com close do Zé no lampião e o elemento da lenda já no 1º quadro; flashback em tom de lembrança
   (cor quente desbotada + vinheta + grão leve, o Zé menino sem bigode quando for lembrança dele); corte de volta à
   varanda nas reações da plateia; fim na piada com a plateia (ou com o próprio Zé) — sem loop.
-- Personagens da lenda são desenhos novos e simpáticos do canal, sem copiar a versão de nenhuma obra (livro,
-  novela, desenho ou jogo). Nada de cena de terror: suspense de fogueira, de rir no fim.
+- Personagens da lenda são desenhos novos do canal, sem copiar a versão de nenhuma obra (livro, novela, desenho ou
+  jogo). Clima de terror de fogueira (ver "Conto de suspense" acima), sem sangue e sem nada impróprio para o público geral.
