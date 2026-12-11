@@ -92,12 +92,13 @@ const ratTex = (f: number) => canvasTex(256, 128, (g) => {
 });
 /** gato gordo dormindo (deitado, enrolado) com os "zzz" */
 const fatCatTex = canvasTex(512, 256, (g) => {
-  g.clearRect(0, 0, 512, 256); const C = "#e08a3a", D = "#b8662a";
+  g.clearRect(0, 0, 512, 256); const C = "#9a9a9e", D = "#6c6c72"; /* o mesmo gato cinza rajado da porta do Tonho */
   egg(g, 250, 170, 190, 78); g.fillStyle = C; g.fill(); ink(g, 10);
   for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(140 + k * 50, 100); g.quadraticCurveTo(150 + k * 50, 130, 140 + k * 50, 150); g.strokeStyle = D; g.lineWidth = 10; g.stroke(); }
   g.beginPath(); g.moveTo(80, 200); g.bezierCurveTo(60, 250, 300, 260, 330, 230); ink(g, 26); g.strokeStyle = C; g.lineWidth = 16; g.stroke();
   egg(g, 400, 150, 72, 60); g.fillStyle = C; g.fill(); ink(g, 9);
   for (const s of [-1, 1]) { g.beginPath(); g.moveTo(400 + s * 26, 104); g.lineTo(400 + s * 52, 70); g.lineTo(400 + s * 58, 118); g.closePath(); g.fillStyle = C; g.fill(); ink(g, 7); }
+  for (const s of [-1, 1]) { g.beginPath(); g.moveTo(400 + s * 32, 106); g.lineTo(400 + s * 49, 82); g.lineTo(400 + s * 52, 112); g.closePath(); g.fillStyle = "#f2a9b6"; g.fill(); }
   for (const s of [-1, 1]) { g.beginPath(); g.moveTo(400 + s * 34, 148); g.quadraticCurveTo(400 + s * 22, 160, 400 + s * 10, 148); ink(g, 6); }
   egg(g, 400, 172, 8, 6); g.fillStyle = "#e86e78"; g.fill();
   g.font = "900 54px sans-serif"; g.fillStyle = "#fff"; g.strokeStyle = INK; g.lineWidth = 8; for (const [x, y, s] of [[440, 60, 1], [480, 24, 0.75]]) { g.save(); g.translate(x, y); g.scale(s, s); g.strokeText("z", 0, 0); g.fillText("z", 0, 0); g.restore(); }
@@ -233,7 +234,8 @@ export class CorujaWorld {
     for (const [P, gnawed] of [[INT_Z, false], [INT_T, true]] as [THREE.Vector3, boolean][]) {
       const g = new THREE.Group(); g.position.copy(P); R.add(g);
       const plank = mapMat(grainTex(gnawed ? "#8a6a4a" : "#9a7650"), 4, 3), wall = mapMat(grainTex(gnawed ? "#5a7a96" : "#a8443a"), 5, 2);
-      g.add(M(box(6, 0.1, 5), plank, 0, -0.035, 0)); // piso 1,5 cm acima da grama: sem briga de profundidade com o chão de fora g.add(M(box(6, 3.2, 0.1), wall, 0, 1.6, -2.4)); for (const s of [-1, 1]) g.add(M(box(0.1, 3.2, 5), wall, s * 3, 1.6, 0));
+      g.add(M(box(6, 0.1, 5), plank, 0, -0.035, 0)); /* piso 1,5 cm acima da grama: sem briga de profundidade com o chão de fora */
+      g.add(M(box(6, 3.2, 0.1), wall, 0, 1.6, -2.4)); for (const s of [-1, 1]) g.add(M(box(0.1, 3.2, 5), wall, s * 3, 1.6, 0));
       g.add(M(box(6.2, 0.1, 5.2), plank, 0, 3.2, 0));
       for (let k = 0; k < 5; k++) g.add(M(box(0.12, 0.12, 5), mapMat(grainTex("#6a4a32"), 1, 3), -2.4 + k * 1.2, 3.05, 0));
       const sh = lightShafts(4, 5, 3.1, gnawed ? 7 : 3); sh.position.set(0, 0, -0.6); g.add(sh); this.shafts.push(sh);
@@ -252,7 +254,9 @@ export class CorujaWorld {
     }
     // gato gordo dormindo em cima de um saco no paiol do Tonho
     this.cat = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.45).translate(0, 0.2, 0), new THREE.MeshBasicMaterial({ map: fatCatTex, alphaTest: 0.5, side: THREE.DoubleSide }));
-    this.cat.position.set(INT_T.x + 0.42, 0.62, INT_T.z - 0.9); this.cat.layers.set(NOINK); this.cat.renderOrder = 1; R.add(this.cat);
+    this.cat.position.set(INT_T.x + 0.42, 0.25, INT_T.z - 0.62);
+    { /* saco deitado, achatado, servindo de cama: o gato fica com a barriga encostada nele, não no ar */
+      const bed = M(new THREE.SphereGeometry(0.3, 16, 10), toon("#c8b088"), INT_T.x + 0.42, 0.13, INT_T.z - 0.72); bed.scale.set(1.55, 0.55, 1.1); R.add(bed); } this.cat.layers.set(NOINK); this.cat.renderOrder = 1; R.add(this.cat);
 
     // ---- cartões animados: 2 corujas, 5 filhotes, 24 ratos
     const card = (w: number, h: number, ty: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h).translate(0, ty, 0), new THREE.MeshBasicMaterial({ alphaTest: 0.5, side: THREE.DoubleSide })); m.layers.set(NOINK); m.renderOrder = 2; m.visible = false; R.add(m); return m; };

@@ -164,8 +164,8 @@ export const SEGS: Seg[] = [
   { a: 59.4, b: 62.2, light: "golden", int: 0.6, blur: 4, focus: () => V(INT_T.x + 0.3, 0.2, INT_T.z + 0.2),
     cam: (u, t) => crash(glide(u, A(INT_T, 1.2, 0.5, 2.4), A(INT_T, 0.2, 0.15, 0), 46, A(INT_T, 0.3, 0.42, 1.7), A(INT_T, -0.3, 0.15, -0.2), 42), t, wordT("rato", 60) - 0.04, 32),
     actors: () => [] },
-  { a: 62.2, b: 65.2, light: "golden", int: 0.6, blur: 5, focus: () => V(INT_T.x + 0.42, 0.75, INT_T.z - 0.9),
-    cam: (u) => glide(u, A(INT_T, 1.2, 1.15, 1.5), A(INT_T, 0.42, 0.7, -0.9), 38, A(INT_T, 1.0, 1.1, 1.15), A(INT_T, 0.42, 0.7, -0.9), 34),
+  { a: 62.2, b: 65.2, light: "golden", int: 0.6, blur: 5, focus: () => V(INT_T.x + 0.42, 0.45, INT_T.z - 0.62),
+    cam: (u) => glide(u, A(INT_T, 1.2, 0.95, 1.6), A(INT_T, 0.42, 0.42, -0.62), 38, A(INT_T, 1.0, 0.9, 1.3), A(INT_T, 0.42, 0.42, -0.62), 34),
     actors: () => [] },
   // ---- L14 o paiol do Zé: saco inteiro, nenhum rato
   { a: 65.2, b: 66.55, light: "golden", blur: 3, focus: () => V(ZP.x + 0.9, 1.2, ZP_FRONT + 0.6),
@@ -220,20 +220,20 @@ export const owlAt = (t: number): OwlPose | null => {
   if (t >= 3.1 && t < 5.59) return t > wordT("assombra") + 0.05 ? { p: V(HOLE.x, HOLE.y - 0.414 * 0.62 * 0.4, HOLE.z + 0.012), f: 6, s: 0.4 } : null;
   if (t >= 21.07 && t < 23.25) return t < 22.95 ? path(t, 21.07, 22.95, [0.4, 3.0, 0.6], PA, 0.3) : perch(0);
   if (t >= 23.25 && t < 26.5) return perch(t > 25.2 && t < 25.45 ? 1 : t > 25.45 ? (t > 26.0 ? 1 : 0) : 0);
-  if (t >= 30.0 && t < 33.62) return { p: V(HOUSE.x + 0.4, 4.1, HOUSE.z), f: t > wordT("grita", 30) && t < wordT("grita", 30) + 1.0 ? 2 : 0, s: 1.0 };
+  if (t >= 30.0 && t < 33.62) return { p: V(HOUSE.x + 0.4, 4.24, HOUSE.z) /* pés em cima da cumeeira (4,2), não dentro do telhado */, f: t > wordT("grita", 30) && t < wordT("grita", 30) + 1.0 ? 2 : 0, s: 1.0 };
   if (t >= 39.0 && t < 43.4) return perch(t > wordT("grito", 39) - 0.05 ? 2 : 0);
   if (t >= 43.4 && t < 47.95) return t < 45 ? null : perch(0);
   if (t >= 69.0 && t < 70.9) return perch(Math.floor(t * 0.9) % 3 === 2 ? 1 : 0);
   if (t >= 70.9 && t < 73.05) { const g = 71.75; return t < g ? path(t, 70.9, g, [-1.8, 2.2, -0.4], [0.9, 0.15, 1.6], 0.1) : path(t, g, 73.05, [0.9, 0.15, 1.6], [-0.4, 2.6, -0.2], 0.2, fly(t) === 3 ? 5 : 5); }
   if (t >= 73.05 && t < 76.3) return t < 73.9 ? path(t, 73.05, 73.9, [PERCH.x + 1.4, PERCH.y + 0.8, PERCH.z + 0.8], PA, 0.1, 5) : perch(5 === 5 && t < 74.6 ? 0 : 0);
-  if (t >= 76.3 && t < 78.45) { const k = ((t - 76.3) / 1.05) % 1, out = Math.floor((t - 76.3) / 1.05) % 2 === 0; const far = [3.5, 3.6, -6];
+  if (t >= 76.3 && t < 78.45) { const k = ((t - 76.3) / 1.05) % 1, out = Math.floor((t - 76.3) / 1.05) % 2 === 0; const far = [3.4, 4.6, 1.6]; /* sai pela frente e por cima, sem atravessar o paiol */
     return out ? path(76.3 + k, 76.3, 77.3, PA, far, 0.4, undefined, 1.1) : path(76.3 + k, 76.3, 77.3, far, PA, 0.4, 5, 1.1); }
   if (t >= 78.45 && t < 80.75) return perch(0);
   if (t >= wordT("pros", 86) - 0.06) return perch(t > 87.55 && t < 87.8 ? 1 : 0);
   return null;
 };
 export const owl2At = (t: number): OwlPose | null => {
-  if (t >= 76.3 && t < 78.45) { const k = ((t - 76.8) / 1.05 + 10) % 1, out = Math.floor((t - 76.8) / 1.05 + 10) % 2 === 0; const far = [-7, 4.2, -5];
+  if (t >= 76.3 && t < 78.45) { const k = ((t - 76.8) / 1.05 + 10) % 1, out = Math.floor((t - 76.8) / 1.05 + 10) % 2 === 0; const far = [-6.6, 4.8, 1.2];
     return out ? path(76.3 + k, 76.3, 77.3, PA, far, 0.5, undefined, 1.1) : path(76.3 + k, 76.3, 77.3, far, PA, 0.5, 5, 1.1); }
   if (t >= 78.45 && t < 80.75) return { p: PERCH.clone().add(V(-0.36, 0.06, -0.02)), f: Math.floor(t) % 3 === 1 ? 1 : 0, s: 0.72 };
   return null;
