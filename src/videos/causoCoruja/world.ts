@@ -114,6 +114,9 @@ const owlBox = () => {
   g.add(M(box(0.3, 0.03, 0.1), wood, 0, -0.2, 0.2)); // poleiro
   return g;
 };
+/** escada encostada embaixo da casinha: z do degrau na altura y (o topo inclina para a parede) */
+export const LADDER_Z0 = ZP_FRONT + 0.62, LADDER_TILT = 0.3;
+export const ladderZ = (y: number) => LADDER_Z0 - Math.tan(LADDER_TILT) * y;
 const ladder = (h: number) => {
   const g = new THREE.Group(), w = mapMat(grainTex("#9a7048"), 1, 2);
   for (const s of [-1, 1]) g.add(M(box(0.05, h, 0.05), w, s * 0.2, h / 2, 0));
@@ -185,7 +188,7 @@ export class CorujaWorld {
     // ---- paiol do Zé (vermelho) com a casinha da coruja e a escada
     { const b = barn("#b8392e"); b.scale.setScalar(0.7); b.rotation.y = Math.PI / 2; b.position.copy(ZP); R.add(b);
       const ob = owlBox(); ob.position.copy(OWLBOX); R.add(ob);
-      const la = ladder(2.1); la.position.set(OWLBOX.x + 0.02, 0, ZP_FRONT + 0.62); la.rotation.x = -0.36; R.add(la);
+      const la = ladder(1.75); la.position.set(OWLBOX.x, 0, LADDER_Z0); la.rotation.x = -LADDER_TILT; R.add(la);
       R.add(sack().translateX(-4.6).translateZ(-0.7), sack("#cdb68a").translateX(-4.2).translateZ(-0.55), crate(0.45).translateX(-0.4).translateZ(-0.9));
       R.add(hayBale().translateX(-5.6).translateZ(-0.2)); }
     // ---- paiol do Tonho (azul), ratoeira e veneno na porta

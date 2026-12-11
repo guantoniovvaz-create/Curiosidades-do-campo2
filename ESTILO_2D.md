@@ -17,6 +17,22 @@ Material de estudo apenas: não copiar roteiro, bonecos nem cenas, não citar o 
 - Corpo de feijão colorido com detalhes (botões, listras, colete); braços e pernas = traços grossos com bolinha na ponta.
 - Efeitos desenhados: gota de suor, nuvem de raiva, linhas de vibração, boneco muda de cor quando fica furioso.
 
+### Personagem mexendo em objeto (pedido do dono, 11/12/2026 — vale para todo episódio)
+Toda ação com objeto (subir escada, martelar, capinar com enxada, pintar, carregar balde, abrir porteira…) tem que
+"dar certo" com o boneco: nada de boneco parado de frente ao lado do objeto, flutuando ou atravessando ele.
+- Use uma **pose própria da ação**, de perfil quando a ação é de lado: `bodySide` em `src/videos/pisa/toon.ts` tem
+  `march`, `stand`, `swing`, `push` e **`climb`** (subir escada: um pé no degrau desce em relação ao quadril enquanto o
+  outro sobe ao próximo, mãos no montante alternando; com `hammer` fica parado no degrau e martela à frente do rosto).
+  Ação que ainda não existe (enxada, pincel…): crie o modo novo no `bodySide`/`bodyFront` antes de usar.
+- **Contato**: pés no chão/degrau, mãos na ferramenta/corrimão, a ferramenta encostando no alvo no quadro do golpe.
+  Altura do boneco amarrada à mesma fase da animação (ex.: `zeClimb` em `src/videos/causoCoruja/story.ts`: um degrau
+  por meio ciclo), para o pé não escorregar.
+- **Câmera do lado da ação** (perfil a até ~30°), plano aberto o bastante para ver mão + ferramenta + alvo; o golpe
+  sincronizado com o som (`hammerAt`/`HITS`).
+- Cartão de perfil perto de objeto 3D: puxe o cartão alguns centímetros na direção da câmera e encolha na mesma
+  proporção (ver `scSide` em `CausoCoruja.tsx`) para o objeto não cortar o boneco.
+- Confira em **quadros de teste** o começo, o meio e o golpe/contato da ação antes do render.
+
 ## Cenário e cor
 - Mundo 3D pintado com textura, contorno preto, cores saturadas; dia azul limpo, noite azul-violeta, interiores quentes.
 - Luz com cara de cinema: feixes de luz, brilho (bloom) em lâmpadas/velas, vinheta e fundo desfocado nos closes.

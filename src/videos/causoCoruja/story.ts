@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import CAPS from "./captions.json";
 import MOUTH from "./mouth.json";
-import { LIGHTS, mixLight, LightState, Bill, ZP, TP, HOUSE, ZP_FRONT, TP_FRONT, OWLBOX, HOLE, ROAD_Z, INT_Z, INT_T } from "./world";
+import { LIGHTS, mixLight, LightState, Bill, ZP, TP, HOUSE, ZP_FRONT, TP_FRONT, OWLBOX, HOLE, ROAD_Z, INT_Z, INT_T, ladderZ } from "./world";
 
 export const FPS = 30, TOTAL_S = 88.7, TOTAL = Math.ceil(TOTAL_S * FPS);
 export type Cap = { w: string; s: number; e: number; who: "N" | "Z" | "G"; line: string };
@@ -28,7 +28,9 @@ const A = (p: THREE.Vector3, dx: number, dy: number, dz: number) => [p.x + dx, p
 export type Who = "ze" | "tonho" | "v1" | "v2";
 export type Emote = "sweat" | "steam" | "anger" | "sparkle" | "laugh" | "shock";
 export type ActorPose = { who: Who; x: number; z: number; y?: number; facing: -1 | 0 | 1; expr: string; talkExpr?: string; lip?: "N" | "Z";
-  mode?: "stand" | "sit" | "stroll"; phase?: number; scale?: number; emote?: Emote; wave?: number; headTilt?: number; take?: number; hammer?: number; hatOff?: boolean; cotton?: boolean };
+  mode?: "stand" | "sit" | "stroll"; phase?: number; scale?: number; emote?: Emote; wave?: number; headTilt?: number; take?: number; hammer?: number; hatOff?: boolean; cotton?: boolean;
+  /** boneco de perfil subindo a escada (bodySide "climb"); com hammer, martelando lá em cima */
+  side?: boolean };
 const on = (who: Who, x: number, z: number, facing: -1 | 0 | 1, expr: string, more: Partial<ActorPose> = {}): ActorPose => ({ who, x, z, y: 0, facing, expr, ...more });
 
 /** marcas */
@@ -46,16 +48,22 @@ export type Seg = { a: number; b: number; light: LightKey; int?: number; cam: (u
 const face = (x: number, z: number, y = 1.45) => () => V(x, y, z);
 const lookPt = (_t: number, c: Cam) => c.look.clone();
 const PERCH = V(HOLE.x, OWLBOX.y - 0.135, OWLBOX.z + 0.25);
-const zeLadder = (t: number, y = 0.9, ham = true) => on("ze", LAD[0], LAD[1], -1, "stern", { y, hammer: ham ? hammerAt(t) : undefined });
+/** Zé de perfil na escada: pés nos degraus (degrau a cada 0,287 m na vertical), mãos no montante; martelando no topo */
+const LAD_TOP = 0.526;
+const zeLadder = (t: number, y = LAD_TOP, ham = true, phase?: number) =>
+  on("ze", OWLBOX.x, ladderZ(y) + 0.07, 1, "stern", { y, phase, side: true, hammer: ham ? hammerAt(t) : undefined });
+/** subida: a fase anda 0,72 ciclo/s (meio ciclo = um degrau) e a altura sai da MESMA fase arredondada, para o pé não escorregar */
+const zeClimb = (t: number) => { const p = Math.round(Math.min(1, Math.max(0, (t - 16.72) * 0.72)) * 8) / 8;
+  return p >= 1 ? zeLadder(t, LAD_TOP, false) : zeLadder(t, Math.max(0, 0.574 * p - 0.05), false, p); };
 
 export const SEGS: Seg[] = [
   // ---- L01 gancho: o Zé pregando a casinha... e a assombração
-  { a: 0, b: 1.8, light: "day", blur: 4, focus: () => V(LAD[0], 1.9, LAD[1]),
-    cam: (u) => glide(u, [1.2, 1.2, 4.2], [-1.6, 1.7, -0.8], 42, [0.7, 1.35, 3.4], [-1.65, 1.75, -0.8], 38),
+  { a: 0, b: 1.8, light: "day", blur: 4, focus: () => V(OWLBOX.x, 1.9, ladderZ(1.9) + 0.07),
+    cam: (u) => glide(u, [1.05, 1.75, 0.85], [-1.9, 1.75, -0.95], 40, [0.65, 1.8, 0.6], [-1.9, 1.8, -0.95], 36),
     actors: (t) => [zeLadder(t)] },
-  { a: 1.8, b: 3.1, light: "day", blur: 9, focus: () => V(LAD[0], 2.3, LAD[1]),
-    cam: (u) => glide(u, [-0.85, 2.45, 0.75], [-1.65, 2.25, -0.75], 34, [-0.95, 2.4, 0.55], [-1.65, 2.25, -0.75], 30),
-    actors: (t) => [zeLadder(t, 0.9)] },
+  { a: 1.8, b: 3.1, light: "day", blur: 3, focus: () => V(OWLBOX.x + 0.3, 1.9, -0.9),
+    cam: (u) => glide(u, [0.35, 2.0, -0.45], [-1.9, 1.9, -0.95], 36, [0.15, 2.05, -0.55], [-1.9, 1.92, -0.95], 33),
+    actors: (t) => [zeLadder(t)] },
   { a: 3.1, b: 5.59, light: "night", blur: 5, focus: () => HOLE.clone(),
     cam: (u, t) => crash(glide(u, A(HOLE, 0.35, -0.1, 1.6), [HOLE.x, HOLE.y, HOLE.z], 34, A(HOLE, 0.18, -0.05, 1.0), [HOLE.x, HOLE.y, HOLE.z], 30), t, wordT("assombra") + 0.05, 16),
     actors: () => [] },
@@ -80,15 +88,15 @@ export const SEGS: Seg[] = [
     cam: (u) => glide(u, [TP.x + 0.6, 0.45, TP_FRONT + 2.2], [TP.x + 0.5, 0.3, TP_FRONT + 0.75], 34, [TP.x + 0.58, 0.42, TP_FRONT + 1.85], [TP.x + 0.5, 0.3, TP_FRONT + 0.75], 30),
     actors: () => [] },
   // ---- L04 o Zé sobe e prega a casinha
-  { a: 16.62, b: 18.3, light: "day", blur: 3, focus: () => V(LAD[0], 1.4, LAD[1]),
-    cam: (u) => glide(u, [-3.6, 1.0, 4.4], [-1.6, 1.3, -0.7], 44, [-3.2, 1.3, 4.0], [-1.6, 1.6, -0.7], 42),
-    actors: (t) => [zeLadder(t, 0.9 * sm((t - 16.7) / 1.4), false)] },
-  { a: 18.3, b: 19.45, light: "day", blur: 9, focus: () => V(LAD[0], 2.3, LAD[1]),
-    cam: (u) => glide(u, [-2.35, 2.4, 0.6], [-1.6, 2.25, -0.75], 32, [-2.2, 2.4, 0.42], [-1.6, 2.25, -0.75], 29),
-    actors: (t) => [zeLadder(t, 0.9)] },
+  { a: 16.62, b: 18.3, light: "day", blur: 3, focus: () => V(OWLBOX.x, 1.3, ladderZ(1.3) + 0.07),
+    cam: (u) => glide(u, [1.35, 1.15, 0.45], [-1.9, 1.0, -0.85], 42, [1.1, 1.45, 0.3], [-1.9, 1.45, -0.9], 40),
+    actors: (t) => [zeClimb(t)] },
+  { a: 18.3, b: 19.45, light: "day", blur: 3, focus: () => V(OWLBOX.x + 0.3, 1.9, -0.9),
+    cam: (u) => glide(u, [0.45, 1.95, -0.35], [-1.9, 1.9, -0.95], 37, [0.25, 2.0, -0.5], [-1.9, 1.92, -0.95], 34),
+    actors: (t) => [zeLadder(t)] },
   { a: 19.45, b: 21.07, light: "day", blur: 3, focus: lookPt,
     cam: (u) => glide(u, A(HOLE, 0.0, 0.05, 0.75), [HOLE.x, HOLE.y, HOLE.z], 38, A(HOLE, -0.2, 0.1, 0.4), [HOLE.x - 6, 0.6, HOLE.z + 16], 46),
-    actors: (t) => [zeLadder(t, 0.9, false)] },
+    actors: () => [] },
   // ---- L05 uma semana depois: chega a suindara
   { a: 21.07, b: 23.25, light: "dusk", blur: 3, focus: (t) => owlAt(t)?.p ?? HOLE.clone(),
     cam: (u, t) => { const c = glide(u, [1.8, 1.0, 4.6], [-1.6, 1.9, -0.9], 46, [1.2, 1.1, 3.8], [-1.8, 1.95, -0.9], 42); const o = owlAt(t); if (o) c.look.lerp(o.p, 0.75); return c; },

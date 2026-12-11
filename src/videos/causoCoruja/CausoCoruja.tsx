@@ -11,7 +11,7 @@ import { BlendFunction, BloomEffect, EffectComposer, EffectPass, RenderPass, Ton
 import { InkPass, noInkFallback, NOINK } from "../pisa/ink";
 import { LensBlur } from "../pisa/lensblur";
 import { GradeEffect, GRADES, gradeFor } from "../pisa/grade";
-import { Pen, bodyFront, INK, Outfit, Expr } from "../pisa/toon";
+import { Pen, bodyFront, bodySide, INK, Outfit, Expr } from "../pisa/toon";
 import { Pool } from "../pisa/cast";
 import { Zoo } from "../formigas/animals";
 import { softShadows } from "../formigas/realism";
@@ -132,15 +132,21 @@ const Inner: React.FC = () => {
     const blink = blinkAt(t, WHO.indexOf(key) + 1), wv = P.wave === undefined ? undefined : Math.round(P.wave * 4) / 4;
     const ph = P.phase === undefined ? undefined : Math.round(P.phase * 8) / 8, hm = P.hammer === undefined ? undefined : Math.round(P.hammer * 4) / 4;
     const outfit = key === "tonho" && P.hatOff ? TONHO_BARE : OUT[key];
-    const rkey = `${key}|${expr}|${P.facing}|${blink}|${P.mode ?? "stand"}|${wv ?? "-"}|${P.headTilt ?? 0}|${ph ?? "-"}|${hm ?? "-"}|${P.hatOff ? 1 : 0}`;
-    cd.req = pool.req(rkey, w, h, k, (pen: Pen) => bodyFront(pen, outfit, { expr, mode: P.mode ?? "stand", facing: P.facing, blink, seed: WHO.indexOf(key) * 2 + 3, look: P.facing * 0.6, wave: wv, headTilt: P.headTilt ?? 0,
+    const rkey = `${key}|${expr}|${P.facing}|${blink}|${P.mode ?? "stand"}|${wv ?? "-"}|${P.headTilt ?? 0}|${ph ?? "-"}|${hm ?? "-"}|${P.hatOff ? 1 : 0}|${P.side ? "side" : ""}`;
+    cd.req = pool.req(rkey, w, h, k, (pen: Pen) => P.side
+      ? bodySide(pen, outfit, { expr, mode: "climb", phase: ph ?? 0, blink, seed: WHO.indexOf(key) * 2 + 3, hammer: hm })
+      : bodyFront(pen, outfit, { expr, mode: P.mode ?? "stand", facing: P.facing, blink, seed: WHO.indexOf(key) * 2 + 3, look: P.facing * 0.6, wave: wv, headTilt: P.headTilt ?? 0,
       phase: ph, prop: hm === undefined ? null : ["hammer", hm] }));
     cd.mesh.position.set(P.x, y0, P.z);
+    // perfil na escada: o cartão vai 0,32 m para a frente na direção da câmera (fica na frente da casinha e dos
+    // montantes) e encolhe na mesma proporção, para os pés continuarem em cima do degrau na tela
+    let scSide = 1;
+    if (P.side) { const dir = v3.copy(cam.position).sub(cd.mesh.position), dd = dir.length(); cd.mesh.position.addScaledVector(dir.normalize(), 0.32); scSide = (dd - 0.32) / dd; }
     const yaw = Math.atan2(cam.position.x - P.x, cam.position.z - P.z);
     const [tx, ty] = takeScale(t, P.take), breathe = 1 + 0.008 * Math.sin(t * 2.4 + WHO.indexOf(key));
-    cd.mesh.rotation.set(0, yaw, 0); cd.mesh.scale.set(sc * tx, sc * ty * breathe, 1);
+    cd.mesh.rotation.set(0, yaw, 0); cd.mesh.scale.set(sc * tx * scSide, sc * ty * breathe * scSide, 1);
     cd.mat.color.setRGB(...warm(P.x, y0 + 1.2, P.z));
-    cd.shadow.position.set(P.x, 0.02 + Math.max(0, y0), P.z); cd.shadow.scale.set(0.32 * sc / SCALE, 1, 0.16); cd.shadow.visible = y0 > -0.1;
+    cd.shadow.position.set(P.x, 0.02 + Math.max(0, y0), P.z); cd.shadow.scale.set(0.32 * sc / SCALE, 1, 0.16); cd.shadow.visible = y0 > -0.1 && !(P.side && y0 > 0.05);
     if (P.cotton) { const hy = y0 + (P.mode === "sit" ? 0.68 : 1.24) * sc / SCALE; cd.cotton.forEach((m, i) => { m.visible = true; m.position.set(P.x, hy, P.z).addScaledVector(right, (i ? 1 : -1) * 0.2 * sc); m.position.z += 0.02; }); }
     if (P.emote) {
       const head = v3.set(P.x, y0 + (P.mode === "sit" ? 1.25 : 1.62) * sc / SCALE, P.z);

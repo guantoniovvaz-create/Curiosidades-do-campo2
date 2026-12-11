@@ -120,6 +120,8 @@ e "teimoso que tinha razão" (modelo `src/videos/causoCoruja`, legenda em blocos
    de lugar, legenda palavra a palavra (Nunito Black, `public/fonts`). Registre a composição em `src/Root.tsx` e
    acrescente a pasta em `tsconfig.json`.
    Regras que o dono pediu e que valem para todo episódio:
+   - Personagem mexendo em objeto (escada, enxada, martelo, pincel…) usa pose animada da ação, com pés/mãos no objeto e
+     câmera de lado; nunca boneco parado ao lado do objeto (regras em `ESTILO_2D.md` → "Personagem mexendo em objeto").
    - Close de bicho pequeno: foco cravado no bicho (veja `antSubject`/`focusAt`) e desfoque baixo (`blurAt` 2–6).
    - Rosto nunca recebe sombra do chapéu/cabelo (`head.receiveShadow = false`); chapéu assentado na cabeça, cabelo em
      calota inteira escondida na copa (sem fresta nem "risca" entre cabelo e chapéu).

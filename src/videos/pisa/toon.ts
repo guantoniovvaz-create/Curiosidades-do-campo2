@@ -625,7 +625,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
 };
 
 export type SideOpts = {
-  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push"; blink?: boolean | number; stomp?: number; pose?: number;
+  phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push" | "climb"; blink?: boolean | number; stomp?: number; pose?: number;
+  /** climb mode: hammer swing 0 (raised) .. 1 (struck) — feet stay on two rungs, the far hand holds the rail */
+  hammer?: number;
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */
   stride?: number; light?: number; seed?: number;
   /** push mode: where the hands land at pose 1, in final canvas units (e.g. the swing kid's back) */
@@ -674,6 +676,22 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     hipY = ankY - 0.87 * legLen;
     legs.push({ ank: [300 - 0.5 * legLen, ankY], pitch: rad(-8), near: false }, { ank: [300 + 0.32 * legLen, ankY], pitch: 0, near: true });
     lean = 14 * pose;
+  } else if (mode === "climb") {
+    // subindo escada (vista de lado, escada à direita): um pé fica no degrau e desce em relação ao quadril enquanto o
+    // corpo sobe; o outro sobe ao degrau seguinte com o joelho dobrando para a frente. Degrau mais alto = mais à frente.
+    const S = 120, slope = 0.31;
+    hipY = ankY - 0.9 * legLen;
+    const foot = (ph: number) => {
+      if (opts.hammer !== undefined) return ph === 0 ? { h: S * 0.95, sw: 0 } : { h: 0, sw: 0 };
+      const c = (((phase + ph) % 1) + 1) % 1;
+      if (c < 0.5) return { h: S - S * (c / 0.5), sw: 0 };
+      const k = (c - 0.5) / 0.5; return { h: S * k, sw: Math.sin(Math.PI * k) };
+    };
+    for (const [ph, near] of [[0.5, false], [0, true]] as const) {
+      const f = foot(ph);
+      legs.push({ ank: [300 + 14 * u + slope * f.h - 16 * u * f.sw, ankY - f.h - 10 * u * f.sw], pitch: rad(-6 * f.sw), near });
+    }
+    lean = 13;
   } else if (mode === "swing") {
     hipY = SWING_HIP;
     const a = rad(60 * pose);
@@ -720,6 +738,18 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     }
     near = [S, [(S[0] + hN[0]) / 2, (S[1] + hN[1]) / 2 + 0.06 * HH], hN];
     far = [S, [(S[0] + hN[0]) / 2 - 4 * u, (S[1] + hN[1]) / 2 - 0.02 * HH], [hN[0] - 6 * u, hN[1] - 0.08 * HH]];
+  } else if (mode === "climb") {
+    // mãos nos montantes da escada, alternando a pegada; com martelo: a mão de trás segura, a da frente bate
+    const grip = (ph: number): P2 => { const c = (((phase + ph) % 1) + 1) % 1, up = c < 0.5 ? 0 : Math.sin(Math.PI * (c - 0.5) / 0.5);
+      return [S[0] + 0.62 * HH, S[1] - 0.12 * HH - 0.22 * HH * (opts.hammer !== undefined ? 0 : (c < 0.5 ? 1 - c / 0.5 : (c - 0.5) / 0.5)) - 0.06 * HH * up]; };
+    const elbow = (h: P2, out: number): P2 => [(S[0] + h[0]) / 2 + out * u, (S[1] + h[1]) / 2 + 0.1 * HH];
+    const gF = grip(0.5); far = [S, elbow(gF, -4), gF];
+    if (opts.hammer !== undefined) {
+      const k = clamp(opts.hammer, 0, 1);
+      // erguido: mão acima da aba, na frente do rosto; batido: mão estendida na altura dos olhos, à frente do nariz
+      const hN = lerp2([S[0] + 0.45 * HH, S[1] - 1.05 * HH], [S[0] + 0.5 * HH, S[1] - 0.72 * HH], k);
+      near = [S, lerp2([S[0] + 0.42 * HH, S[1] - 0.35 * HH], [S[0] + 0.55 * HH, S[1] - 0.05 * HH], k), hN];
+    } else { const gN = grip(0); near = [S, elbow(gN, 6), gN]; }
   } else if (rifle) { near = [S, [S[0] - 4 * u, S[1] + 0.42 * HH], B0]; far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0); }
   else { near = swingArm(rad(-30) * nearFwd); far = mode === "march" ? swingArm(rad(30) * nearFwd) : null; }
   if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }
@@ -735,6 +765,13 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     p.band([lerp2(B0, B1, 0.6), B1], "#8d949c", 2.4 * u, 1.2 * u, "round");
   }
   p.stroke(curve(near[0], near[1], near[2]), 5.2 * u, armCol); p.dot(near[2][0], near[2][1], 5.5 * u);
+  if (mode === "climb" && opts.hammer !== undefined) { // martelo na mão da frente: cabo de pé (erguido) até deitado para a frente (batido)
+    const [hx, hy] = near[2], ang = rad(-15 + 75 * clamp(opts.hammer, 0, 1));
+    const m = 1.05 * u, Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
+    p.band(Rh([[hx, hy + 12 * m], [hx, hy - 44 * m]]), "#8a5a34", 5 * m, 1.5 * u, "round");
+    p.poly(Rh([[hx - 12 * m, hy - 58 * m], [hx + 20 * m, hy - 58 * m], [hx + 20 * m, hy - 42 * m], [hx - 12 * m, hy - 42 * m]]), "#7d848c", 2.2 * u);
+    p.dot(hx, hy, 6 * u);
+  }
   // ---- head ----
   const hx = 300 + 4 * u;
   hatBehind(p, o, H, hx, hc, light, thick, ow, true);
