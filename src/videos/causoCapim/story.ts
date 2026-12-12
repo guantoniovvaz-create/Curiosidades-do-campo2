@@ -230,9 +230,9 @@ export const waspAt = (t: number): Bill[] => {
 };
 export const mothAt = (t: number): Bill[] => {
   if (t >= 21.35 && t < 23.35) return [0, 1, 2].map((i) => ({ x: 3.0 + i * 1.6 + Math.sin(t * 2 + i) * 0.4, y: 1.9 + Math.sin(t * 3 + i * 2) * 0.2 - (t - 21.35) * 0.15, z: -2.5 - i * 0.8, f: flap(t, i), s: 0.6 }));
-  if (t >= 55.8 && t < 58.1) { const k = sm((t - 55.8) / 2.3); return [{ x: lerp(-1.7, -2.65, k), y: lerp(1.75, 1.3, k), z: lerp(-0.4, -3.0, k), f: flap(t), s: 0.5 }]; }
+  if (t >= 55.8 && t < 58.1) { const k = sm((t - 55.8) / 2.3); return [{ x: lerp(-1.7, -2.65, k), y: lerp(1.75, 1.3, k), z: lerp(-0.4, -3.0, k), f: flap(t), s: 0.8 }]; }
   if (t >= 58.1 && t < 59.85) return [{ x: -2.65, y: 1.25 + Math.sin(t * 5) * 0.02, z: -3.0, f: t > T("sente", 58) ? 2 : flap(t), s: 0.32 }];
-  if (t >= 59.85 && t < 61.45) { const k = sm((t - 59.85) / 1.5); return [{ x: lerp(-2.4, 0.2, k), y: lerp(1.3, 2.1, k), z: lerp(-3.0, -1.6, k), f: k < 0.15 ? 2 : flap(t), s: 0.6 }]; }
+  if (t >= 59.85 && t < 61.45) { const k = sm((t - 59.85) / 1.5); return [{ x: lerp(-2.4, -0.7, k), y: lerp(1.3, 2.0, k), z: lerp(-3.0, 0.2, k), f: k < 0.15 ? 2 : flap(t), s: 0.7 }]; }
   if (t >= 61.45 && t < 63.4) { const k = sm((t - 61.45) / 1.95); return [{ x: lerp(-1.2, -3.45, k), y: lerp(1.6, 1.0, k), z: lerp(1.0, BORDER_Z + 0.1, k), f: flap(t), s: 0.32 }]; }
   if (t >= 63.4 && t < 65.0) return [{ x: -3.5, y: 0.98, z: BORDER_Z + 0.1, f: 3, s: 0.26 }];
   if (t >= 65.0 && t < 66.6) return [{ x: -3.5 + (t - 65) * 0.2, y: 0.98 + (t - 65) * 0.35, z: BORDER_Z + 0.12, f: flap(t), s: 0.24 }];
