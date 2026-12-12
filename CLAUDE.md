@@ -7,6 +7,9 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
 
 **Dois formatos por dia (pedido do dono, 07/12/2026):**
 - **12h10 — explicativo**: molde curto com loop (30 a 40 s), tema de `automacao/ideias.md`. Modelos: joaninha e porco.
+  **Decidido pelo dono (12/12/2026):** o post das 12h10 vai **alternar dia sim, dia não** entre o "você sabia" (este
+  molde) e um formato novo **"como fazer"** (passo a passo: chiqueiro, galinheiro, horta…). O formato "como fazer" ainda
+  NÃO existe: o dono vai mostrar um modelo. Até ele ser aprovado, a rotina das 7h37 segue só com o "você sabia".
 - **20h45 — "Causos do Zé"**: **conto de suspense** (pedido do dono, 11/12/2026): história da fazenda de **60 a 120 s**,
   tensa do começo ao fim (cena fria no momento mais tenso, escalada, vigília, revelação científica dentro da cena, fecho
   arrepiante ou piada seca); a curiosidade de verdade é a revelação do mistério. Tema de `automacao/causos.md` (agenda dia a dia: `automacao/agenda.md`); regras na seção
