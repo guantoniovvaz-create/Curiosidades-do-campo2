@@ -34,7 +34,7 @@ Mantenha ~1 conto a cada 3 causos.
   farinha (fato a conferir: Embrapa Mandioca e Fruticultura)
 - [ ] C13 A mangueira preguiçosa — a manga que carrega muito num ano e quase nada no outro (alternância de safra)
   (fato a conferir: Embrapa Semiárido, alternância de produção)
-- [ ] C14 **[PILOTO do conto de suspense, 11/12 — episodios/causo-14-horta/]** O mistério da horta cortada numa noite — saúvas cortam folha de noite e levam pro formigueiro
+- [x] C14 **[PILOTO do conto de suspense, 11/12 — episodios/causo-14-horta/]** O mistério da horta cortada numa noite — saúvas cortam folha de noite e levam pro formigueiro
   (fato a conferir: Embrapa, comportamento de forrageamento das saúvas)
 - [ ] C15 **[conto · vizinhos · lenda dos EUA]** Johnny Appleseed, o homem das sementes de maçã — maçã plantada da
   semente não sai igual à mãe; por isso pomar se faz com enxerto (fato a conferir: universidade/extensão rural)
