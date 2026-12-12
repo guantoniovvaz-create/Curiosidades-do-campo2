@@ -10,6 +10,7 @@ import { Vaca2D, VACA2D_FRAMES } from "./videos/vaca2d/Vaca2D";
 import { Palha2D, PALHA2D_FRAMES } from "./videos/palha2d/Palha2D";
 import { CausoHorta, CAUSO_HORTA_FRAMES } from "./videos/causoHorta/CausoHorta";
 import { CausoCoruja, CAUSO_CORUJA_FRAMES } from "./videos/causoCoruja/CausoCoruja";
+import { ComoGalinheiro, COMO_GALINHEIRO_FRAMES } from "./videos/comoGalinheiro/ComoGalinheiro";
 import { Joaninha2D, JOANINHA2D_FRAMES } from "./videos/joaninha2d/Joaninha2D";
 import { BergvannInoculacao, BERGVANN_INOC_FRAMES } from "./videos/bergvann/BergvannInoculacao";
 import { BergvannSignum, BERGVANN_SIGNUM_FRAMES } from "./videos/bergvannSignum/BergvannSignum";
@@ -24,6 +25,7 @@ export const Root: React.FC = () => (
     <Composition id="BergvannNeture" component={BergvannNeture} durationInFrames={BERGVANN_NETURE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Palha2D" component={Palha2D} durationInFrames={PALHA2D_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CausoHorta" component={CausoHorta} durationInFrames={CAUSO_HORTA_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ComoGalinheiro" component={ComoGalinheiro} durationInFrames={COMO_GALINHEIRO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CausoCoruja" component={CausoCoruja} durationInFrames={CAUSO_CORUJA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PisaShort" component={PisaShort} durationInFrames={PISA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Vaca2D" component={Vaca2D} durationInFrames={VACA2D_FRAMES} fps={30} width={1080} height={1920} />

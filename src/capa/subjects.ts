@@ -6,6 +6,29 @@ import { drawNetureFront } from "../videos/bergvannNeture/pkg";
 export type SubjectDraw = (g: CanvasRenderingContext2D) => void;
 
 export const SUBJECTS: Record<string, SubjectDraw> = {
+  galinheiro: (g) => { // galinheiro pronto (mureta de tijolo, tela, telhado vermelho) com uma galinha na frente
+    g.lineCap = "round"; g.lineJoin = "round";
+    const ink = (w = 10) => { g.lineWidth = w; g.strokeStyle = "#15101c"; g.stroke(); };
+    const rect = (x: number, y: number, w: number, h: number, c: string, lw = 10) => { g.beginPath(); g.rect(x, y, w, h); g.fillStyle = c; g.fill(); ink(lw); };
+    rect(40, 190, 432, 250, "#cfe3d0");                                                  // fundo claro atrás da tela
+    g.save(); g.beginPath(); g.rect(40, 190, 432, 250); g.clip(); g.strokeStyle = "#8a96a0"; g.lineWidth = 4;
+    for (let i = -300; i < 600; i += 34) { g.beginPath(); g.moveTo(i, 190); g.lineTo(i + 250, 440); g.stroke(); g.beginPath(); g.moveTo(i + 250, 190); g.lineTo(i, 440); g.stroke(); } g.restore();
+    for (const x of [40, 248, 448]) rect(x, 180, 24, 270, "#8a5a34", 8);                   // esteios
+    rect(36, 400, 440, 60, "#b8603e"); g.strokeStyle = "#7a3a24"; g.lineWidth = 4;        // mureta
+    for (let r = 0; r < 3; r++) { g.beginPath(); g.moveTo(36, 420 + r * 20); g.lineTo(476, 420 + r * 20); g.stroke(); for (let x = 36 + (r % 2) * 25; x < 476; x += 50) { g.beginPath(); g.moveTo(x, 400 + r * 20); g.lineTo(x, 420 + r * 20); g.stroke(); } }
+    g.beginPath(); g.moveTo(10, 200); g.lineTo(80, 110); g.lineTo(432, 110); g.lineTo(502, 200); g.closePath(); g.fillStyle = "#c0473a"; g.fill(); ink(12); // telhado
+    g.strokeStyle = "#8f2e24"; g.lineWidth = 5; for (let x = 60; x < 470; x += 34) { g.beginPath(); g.moveTo(x, 116); g.lineTo(x - 22 + (x - 256) * 0.12, 196); g.stroke(); }
+    // galinha branca na frente (cabeça para a esquerda)
+    g.beginPath(); g.ellipse(300, 430, 92, 64, 0, 0, Math.PI * 2); g.fillStyle = "#fbf6ec"; g.fill(); ink(10);
+    g.beginPath(); g.moveTo(380, 420); g.quadraticCurveTo(440, 340, 410, 330); g.quadraticCurveTo(400, 380, 372, 395); g.fillStyle = "#fbf6ec"; g.fill(); ink(9);
+    g.beginPath(); g.arc(225, 360, 44, 0, Math.PI * 2); g.fillStyle = "#fbf6ec"; g.fill(); ink(10);
+    g.beginPath(); g.moveTo(205, 322); g.quadraticCurveTo(212, 296, 226, 318); g.quadraticCurveTo(236, 292, 246, 320); g.fillStyle = "#e8333a"; g.fill(); ink(6);
+    g.beginPath(); g.moveTo(186, 356); g.lineTo(158, 366); g.lineTo(186, 376); g.closePath(); g.fillStyle = "#f2b32a"; g.fill(); ink(6);
+    g.beginPath(); g.ellipse(196, 388, 9, 13, 0, 0, Math.PI * 2); g.fillStyle = "#e8333a"; g.fill();
+    g.beginPath(); g.arc(214, 352, 8, 0, Math.PI * 2); g.fillStyle = "#15101c"; g.fill(); g.beginPath(); g.arc(217, 349, 3, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill();
+    for (const x of [280, 320]) { g.beginPath(); g.moveTo(x, 490); g.lineTo(x, 500); g.lineTo(x - 14, 500); ink(8); }
+    g.beginPath(); g.moveTo(290, 420); g.quadraticCurveTo(330, 445, 360, 420); ink(6);
+  },
   larva: (g) => drawBug(g, "larva", 0),
   joaninha: (g) => drawBug(g, "ladybug", 0),
   pulgao: (g) => drawBug(g, "aphid", 0),
