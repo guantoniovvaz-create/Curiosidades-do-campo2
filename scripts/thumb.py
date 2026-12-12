@@ -138,6 +138,7 @@ def main():
     ap.add_argument("--art", action="store_true",
                     help="--img é a arte do molde de capa (composição Capa): sem escurecer nem vinheta")
     ap.add_argument("--brand", default="CURIOSIDADES DO CAMPO", help="marca no rodapé ('' para tirar)")
+    ap.add_argument("--ypos", type=float, default=None, help="altura do título (fração da capa); ex.: 0.54 para o título embaixo, logo acima da marca")
     a = ap.parse_args()
 
     img = cover(Image.open(a.img).convert("RGB"))
@@ -150,7 +151,8 @@ def main():
         img = ring(img, cx, cy, r)
     lines = [t.strip().upper() for t in a.text.split("|") if t.strip()]
     blk = text_block(lines)
-    img.alpha_composite(blk, ((W - blk.width) // 2, int(H * (0.15 if a.tag else 0.1))))
+    y0 = a.ypos if a.ypos is not None else (0.15 if a.tag else 0.1)
+    img.alpha_composite(blk, ((W - blk.width) // 2, int(H * y0)))
     if a.tag:
         img = tag(img, a.tag.upper())
     if a.brand:

@@ -444,7 +444,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | ["hammer", number];
+export type Prop = null | "icecream" | "shako" | ["hammer", number] | ["hoe", number] | ["spray", number];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -543,6 +543,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else if (prop === "icecream") {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.45 * HH], [tcx + 0.5 * T.a, S[1] + 0.4 * HH]], front: true });
+    } else if (Array.isArray(prop) && prop[0] === "spray") {
+      const S = sh(1), k = clamp(prop[1], 0, 1);
+      arms.push({ pts: [S, [tcx + 1.15 * T.a + 12 * u, S[1] + 0.12 * HH], [tcx + 1.4 * T.a + 24 * u, S[1] + (0.1 - 0.08 * k) * HH]], front: true });
     } else if (Array.isArray(prop)) {
       const S = sh(1), k = clamp(prop[1], 0, 1);
       const E = lerp2([tcx + 1.1 * T.a + 10 * u, S[1] - 0.15 * HH], [tcx + 1.2 * T.a + 10 * u, S[1] + 0.3 * HH], k);
@@ -552,6 +555,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
   // behind the body: rifle, sword, arms
+  if (Array.isArray(prop) && prop[0] === "spray") { // tanque do pulverizador nas costas: aparece pelos lados e por cima dos ombros
+    const y0 = sh(1)[1] - 0.12 * HH, y1 = sh(1)[1] + 0.62 * HH, w = 1.22 * T.a;
+    p.poly([[tcx - w, y0 + 8 * u], [tcx - w + 10 * u, y0], [tcx + w - 10 * u, y0], [tcx + w, y0 + 8 * u], [tcx + w, y1], [tcx - w, y1]], "#d23a2e", 2.6 * u);
+    p.poly([[tcx - 14 * u, y0 - 12 * u], [tcx + 14 * u, y0 - 12 * u], [tcx + 14 * u, y0], [tcx - 14 * u, y0]], "#2d2f36", 2 * u);
+  }
   if (rifle) {
     p.band([R0, R1], "#7a4b2a", 5 * u, 1.5 * u, "round");
     p.band([lerp2(R0, R1, 0.6), R1], "#8d949c", 2.4 * u, 1.2 * u, "round");
@@ -596,6 +604,18 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (prop === "icecream") {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
       p.ell(hx, hy - 19 * u, 11 * u, 10 * u, "#f7c6d9", 2.2 * u);
+      p.dot(hx, hy, 5.5 * u);
+    } else if (Array.isArray(prop) && prop[0] === "spray") { // lança do pulverizador costal, bico para baixo e para fora
+      const ang = rad(-10 + 14 * clamp(prop[1], 0, 1)), Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
+      p.band(Rh([[hx - 6 * u, hy], [hx + 70 * u, hy + 18 * u]]), "#8d949c", 2.6 * u, 1.2 * u, "round");
+      p.poly(Rh([[hx + 66 * u, hy + 12 * u], [hx + 80 * u, hy + 16 * u], [hx + 78 * u, hy + 28 * u], [hx + 64 * u, hy + 24 * u]]), "#2d2f36", 1.6 * u);
+      p.band([[hx, hy], [hx - 30 * u, hy - 0.25 * HH]], "#2d2f36", 2 * u, 1 * u, "round");
+      p.dot(hx, hy, 5.5 * u);
+    } else if (Array.isArray(prop) && prop[0] === "hoe") { // enxada: cabo comprido, lâmina larga na ponta
+      const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));
+      const Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
+      p.band(Rh([[hx, hy + 16 * u], [hx, hy - 92 * u]]), "#9a6a3e", 4.6 * u, 1.5 * u, "round");
+      p.poly(Rh([[hx - 4 * u, hy - 94 * u], [hx + 34 * u, hy - 96 * u], [hx + 38 * u, hy - 76 * u], [hx - 2 * u, hy - 80 * u]]), "#7d848c", 2.2 * u);
       p.dot(hx, hy, 5.5 * u);
     } else if (Array.isArray(prop)) {
       const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));
