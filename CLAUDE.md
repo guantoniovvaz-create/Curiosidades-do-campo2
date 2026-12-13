@@ -13,6 +13,10 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
   **Galinheiro V2 REPROVADO (13/12/2026):** o dono não gostou do esquema "o Zé vai errar tudo" + rebobinar a cada passo.
   Quer tema VIRAL que prenda (fato absurdo e verdadeiro, estilo dos reels de referência: "40 FRUTAS NUM PÉ?!",
   "LEITE NA ROÇA?!") e a animação no estilo novo (piloto `src/videos/causoCapim`). Não use mais o rebobinar.
+  **MODELO NOVO APROVADO (13/12/2026):** o dono gostou da história e do modelo do piloto "CAPIM NO MILHO?!"
+  (`src/videos/causoCapim` + `audio_capim_milho/` + `episodios/piloto-capim-milho/`, receita em `SCRIPT.md`): gancho com
+  fato absurdo e verdadeiro, aposta com o vizinho Tonho, o teimoso perde, ciência com número e fonte, CTA engraçado no meio,
+  piada no fim; cortes de 1–2 s, zoom macro, plaquinhas penduradas, calendário, botões, capa 3D por IA com título gigante.
 - **20h45 — "Causos do Zé"**: **conto de suspense** (pedido do dono, 11/12/2026): história da fazenda de **60 a 120 s**,
   tensa do começo ao fim (cena fria no momento mais tenso, escalada, vigília, revelação científica dentro da cena, fecho
   arrepiante ou piada seca); a curiosidade de verdade é a revelação do mistério. Tema de `automacao/causos.md` (agenda dia a dia: `automacao/agenda.md`); regras na seção
