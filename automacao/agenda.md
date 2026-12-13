@@ -12,16 +12,15 @@ confirmar, a rotina descarta o tema e puxa o seguinte, e as datas andam. Atualiz
 | 10/12 (qui) | V12 A vaca não tem os dentes da frente de cima | C03 **[conto · netos]** A cobra de fogo do brejo (Boitatá) — roteiro pronto |
 | 11/12 (sex) | Feijão e soja "fabricam" adubo (rizóbios) | C04 O dia que as abelhas sumiram |
 | 12/12 (sáb) | As abelhas dançam para mostrar as flores | C05 A cobra no paiol |
-| 13/12 (dom) | O cupinzeiro tem "ar-condicionado" | C06 **[conto · vizinhos]** O Saci do redemoinho |
-| 14/12 (seg) | Vagalume: a luz fria | C07 O raio na árvore do pasto |
-| 15/12 (ter) | Galinha não precisa de galo para botar ovo | C08 A galinha do ovo mole |
-| 16/12 (qua) | A casa do joão-de-barro | C09 **[conto · Gustavo]** O pastor Kaldi e o café (Etiópia) |
-| 17/12 (qui) | Girassol jovem acompanha o sol | C10 O cachorro que mordeu o sapo |
-| 18/12 (sex) | Coruja vira a cabeça ~270° | C11 A queimada que voltou contra o Zé |
-| 19/12 (sáb) | Morcegos polinizam e espalham sementes | C12 **[conto · netos]** A menina Mani e a mandioca (lenda tupi) |
-| 20/12 (dom) | Cheiro de terra molhada (geosmina) | C13 A mangueira preguiçosa |
-| 21/12 (seg) | O tatu-bola fecha em bola | C14 O mistério da horta cortada numa noite (saúvas) |
-| 22/12 (ter) | Bicho-pau e louva-a-deus: camuflagem | C15 **[conto · vizinhos]** Johnny Appleseed e as maçãs (EUA) |
+| 13/12 (dom) | O cupinzeiro tem "ar-condicionado" | H01 A Guerra dos Emus (Austrália, 1932) |
+| 14/12 (seg) | Vagalume: a luz fria | H02 O dia que a China matou os pardais (1958) |
+| 15/12 (ter) | Galinha não precisa de galo para botar ovo | H03 Os 102 sapos que viraram milhões (Austrália) |
+| 16/12 (qua) | A casa do joão-de-barro | H04 As sementes que levaram a borracha do Brasil (1876) |
+| 17/12 (qui) | Girassol jovem acompanha o sol | H05 O café que chegou num buquê (1727) |
+| 18/12 (sex) | Coruja vira a cabeça ~270° | H06 O pastor Kaldi e as cabras (lenda, Etiópia) |
+| 19/12 (sáb) | Morcegos polinizam e espalham sementes | H07 A fome da batata (Irlanda, 1845) |
+| 20/12 (dom) | Cheiro de terra molhada (geosmina) | H08 A batata vigiada por soldados (França) |
+| 21/12 (seg) | O tatu-bola fecha em bola | H09 A flor que valia uma casa (Holanda, 1637) |
+| 22/12 (ter) | Bicho-pau e louva-a-deus: camuflagem | H10 As tempestades de poeira (EUA, anos 1930) |
 
-Depois de 22/12: explicativos seguem a ordem de `ideias.md`; causos seguem a reserva de contos de `causos.md`
-(Curupira, boto, guaraná, vitória-régia, cigarra e formiga, lenda do chá) intercalada com causos novos de roça.
+Depois de 22/12: explicativos seguem a ordem de `ideias.md`; causos seguem a fila H de `causos.md` (contos antigos reais, pedido do dono em 13/12/2026).
