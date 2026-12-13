@@ -10,6 +10,9 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
   **Decidido pelo dono (12/12/2026):** o post das 12h10 vai **alternar dia sim, dia não** entre o "você sabia" (este
   molde) e um formato novo **"como fazer"** (passo a passo: chiqueiro, galinheiro, horta…). O formato "como fazer" ainda
   NÃO existe: o dono vai mostrar um modelo. Até ele ser aprovado, a rotina das 7h37 segue só com o "você sabia".
+  **Galinheiro V2 REPROVADO (13/12/2026):** o dono não gostou do esquema "o Zé vai errar tudo" + rebobinar a cada passo.
+  Quer tema VIRAL que prenda (fato absurdo e verdadeiro, estilo dos reels de referência: "40 FRUTAS NUM PÉ?!",
+  "LEITE NA ROÇA?!") e a animação no estilo novo (piloto `src/videos/causoCapim`). Não use mais o rebobinar.
 - **20h45 — "Causos do Zé"**: **conto de suspense** (pedido do dono, 11/12/2026): história da fazenda de **60 a 120 s**,
   tensa do começo ao fim (cena fria no momento mais tenso, escalada, vigília, revelação científica dentro da cena, fecho
   arrepiante ou piada seca); a curiosidade de verdade é a revelação do mistério. Tema de `automacao/causos.md` (agenda dia a dia: `automacao/agenda.md`); regras na seção
