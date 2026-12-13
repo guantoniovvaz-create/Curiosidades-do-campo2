@@ -17,6 +17,14 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
   (`src/videos/causoCapim` + `audio_capim_milho/` + `episodios/piloto-capim-milho/`, receita em `SCRIPT.md`): gancho com
   fato absurdo e verdadeiro, aposta com o vizinho Tonho, o teimoso perde, ciência com número e fonte, CTA engraçado no meio,
   piada no fim; cortes de 1–2 s, zoom macro, plaquinhas penduradas, calendário, botões, capa 3D por IA com título gigante.
+  **Decidido pelo dono (13/12/2026): esse modelo passa a valer NOS DOIS HORÁRIOS.** 12h10 e 20h45 viram vídeos de
+  **60 a 90 s** nesse estilo (história, animação, som e capa do piloto; copie `src/videos/causoCapim` e
+  `audio_capim_milho/`): o 12h10 alterna dia sim, dia não "você sabia" e "como fazer" (passo a passo dentro da
+  história, sem rebobinar), o 20h45 segue com os Causos do Zé. Isso substitui o "molde curto com loop" de 30–40 s e o
+  conto de suspense onde as regras abaixo disserem outra coisa. A capa é a capa 3D por IA (vidIQ `image_generate`) +
+  `scripts/thumb.py --art --ypos`, título gigante em forma de pergunta.
+  **Reservado: 13/12/2026 12h10 = piloto "CAPIM NO MILHO?!" (já agendado). Nesse dia a rotina das 7h37 NÃO faz vídeo:
+  registre "dia já ocupado" e encerre.**
 - **20h45 — "Causos do Zé"**: **conto de suspense** (pedido do dono, 11/12/2026): história da fazenda de **60 a 120 s**,
   tensa do começo ao fim (cena fria no momento mais tenso, escalada, vigília, revelação científica dentro da cena, fecho
   arrepiante ou piada seca); a curiosidade de verdade é a revelação do mistério. Tema de `automacao/causos.md` (agenda dia a dia: `automacao/agenda.md`); regras na seção
