@@ -1,13 +1,57 @@
 # Causos do Zé — fila de histórias (post das 20h45)
 
-Série de histórias do canal (aprovada pelo dono em 07/12/2026): o vídeo das **20h45** conta um causo da fazenda; o das
-12h10 continua explicativo (molde curto com loop). Regras do formato: seção "Causos do Zé" de `ESTILO_2D.md` e
-passo 3 do `CLAUDE.md`. A história é inventada, a ciência é de verdade: a rotina CONFERE o fato em fonte confiável
-antes de produzir e descarta o tema se não confirmar. Marque [x] quando publicar. Pode acrescentar temas no fim
-(causos de roça: bicho, planta, clima, comida, ferramenta; ou lendas do folclore), com o "fato a conferir".
-**[conto]** = variante "Conto na varanda" (o Zé conta na varanda para netos/vizinhos/Gustavo; ver `ESTILO_2D.md`).
-Mantenha ~1 conto a cada 3 causos.
+## NOVA FILA (pedido do dono, 13/12/2026): "CONTOS ANTIGOS DO SEU ZÉ"
+O dono quer **histórias antigas que existem de verdade no mundo**: fatos históricos reais ligados à roça e lendas/fábulas
+tradicionais registradas (com país e povo de origem). O Seu Zé conta a história; ela é recontada em flashback no lugar e
+na época dela, **no modelo aprovado do piloto "CAPIM NO MILHO?!"** (`src/videos/causoCapim`, 60 a 90 s): gancho com o fato
+mais absurdo em 3 s → contexto → teimosia/conflito e escalada → CTA engraçado no meio (~40 s) → virada → a ciência ou o
+registro histórico com número e fonte → o que isso ensina na roça do Zé → piada no fim (o Tonho). Capa 3D por IA com
+título gigante em forma de pergunta.
+Regras de verdade: fato histórico = só o que a fonte confirma (datas, números, nomes); lenda = dizer na voz que "é lenda"
+ou "contam que", com o povo/país de origem. Se não confirmar em fonte confiável (universidade, enciclopédia, museu,
+artigo, Embrapa), marque `[descartada: motivo]` e pegue a próxima. Não inventar nome nem número.
 
+- [ ] H01 **[história real · Austrália, 1932]** A GUERRA DOS EMUS — o exército australiano foi com metralhadoras contra
+  os emus que comiam o trigo... e os emus ganharam (fato a conferir: registros do Parlamento australiano/ Museu de
+  Guerra; quantos emus, quantas balas, quanto tempo)
+- [ ] H02 **[história real · China, 1958]** O DIA QUE A CHINA MATOU OS PARDAIS — a campanha das "Quatro Pragas" mandou
+  matar os pardais por comerem grão; sem eles, os gafanhotos explodiram (fato a conferir: historiadores/ enciclopédia;
+  papel do pardal como predador de insetos)
+- [ ] H03 **[história real · Austrália, 1935]** OS 102 SAPOS QUE VIRARAM MILHÕES — soltaram sapo-cururu para comer o
+  besouro da cana; o sapo não comeu o besouro e virou praga (fato a conferir: CSIRO/ governo australiano; números)
+- [ ] H04 **[história real · Brasil→Inglaterra, 1876]** AS SEMENTES QUE LEVARAM A BORRACHA DO BRASIL — Henry Wickham
+  levou ~70 mil sementes de seringueira da Amazônia; a borracha da Ásia acabou com o ciclo da borracha (fato a conferir:
+  Kew Gardens/ historiadores; número de sementes, quantas germinaram)
+- [ ] H05 **[história registrada · Brasil, 1727]** O CAFÉ QUE CHEGOU NUM BUQUÊ DE FLORES — contam que Francisco de Melo
+  Palheta trouxe as primeiras mudas de café da Guiana Francesa escondidas num buquê (fato a conferir: Embrapa Café/
+  historiadores; dizer "conta a história" onde for tradição)
+- [ ] H06 **[lenda · Etiópia]** O PASTOR KALDI E AS CABRAS QUE NÃO DORMIAM — a lenda da descoberta do café; a cafeína
+  bloqueia a adenosina, que dá sono (fato a conferir: lenda registrada por Nairon em 1671; fonte médica)
+- [ ] H07 **[história real · Irlanda, 1845]** A FOME DA BATATA — a Irlanda plantava quase só uma variedade de batata;
+  a requeima chegou e acabou com tudo (fato a conferir: historiadores/ universidade; Phytophthora infestans; números)
+- [ ] H08 **[história contada · França, séc. XVIII]** A BATATA VIGIADA POR SOLDADOS — contam que Parmentier pôs guardas
+  num campo de batata de dia e tirou de noite, para o povo "roubar" e plantar (fato a conferir: enciclopédia; dizer
+  "contam que", parte é anedota)
+- [ ] H09 **[história real · Holanda, 1637]** A FLOR QUE VALIA UMA CASA — a mania das tulipas; a tulipa rajada mais cara
+  era doente de vírus (fato a conferir: historiadores; tulip breaking virus, transmitido por pulgão)
+- [ ] H10 **[história real · EUA, anos 1930]** AS TEMPESTADES DE POEIRA — o "Dust Bowl": a terra arada demais voou com o
+  vento e escureceu o céu; nasceu a conservação do solo (fato a conferir: USDA/ NRCS; datas e números)
+- [ ] H11 **[história real · EUA, séc. XIX]** JOHNNY APPLESEED, O HOMEM DAS SEMENTES — John Chapman plantou macieiras
+  pelo país; maçã de semente não sai igual à mãe, por isso pomar se faz com enxerto (fato a conferir: universidade/
+  extensão rural)
+- [ ] H12 **[história real · Inglaterra, 1881]** O LIVRO DE DARWIN SOBRE MINHOCAS — o último livro de Darwin foi sobre
+  minhocas e quanta terra elas reviram (fato a conferir: livro de 1881; números de terra revirada por hectare)
+- [ ] H13 **[lenda · China]** O IMPERADOR E A FOLHA NO CHÁ — lenda de Shennong; chá verde, preto e branco vêm da mesma
+  planta, Camellia sinensis (fato a conferir: universidade/ botânica)
+- [ ] H14 **[lenda · povo tupi, Brasil]** MANI E A MANDIOCA — lenda da origem da mandioca; a mandioca brava tem veneno
+  que vira cianeto e sai ralando, espremendo e cozinhando (fato a conferir: Embrapa Mandioca e Fruticultura)
+- [ ] H15 **[lenda · povo Sateré-Mawé, Brasil]** O OLHO DO GUARANÁ — lenda do guaraná; a semente tem mais cafeína que o
+  café (fato a conferir: Embrapa Amazônia Ocidental)
+- [ ] H16 **[fábula · Grécia, Esopo]** A CIGARRA E A FORMIGA — a cigarra de verdade passa anos debaixo da terra como
+  ninfa, sugando raiz (fato a conferir: entomologia/ Embrapa)
+Pode acrescentar mais no fim no mesmo padrão (história real de roça no mundo ou lenda tradicional registrada).
+
+## Fila antiga (substituída em 13/12/2026 — não usar)
 - [ ] C01 A noite da geada — o Zé molha a horta no frio de gelar e salva os morangos — **roteiro pronto: episodios/causo-01-geada/**
 - [ ] C02 A vaca que achou o paiol aberto — milho demais de uma vez vira emergência — **roteiro pronto: episodios/causo-02-paiol/**
 - [ ] C03 **[conto · netos · folclore BR]** A cobra de fogo do brejo — o Boitatá e o fogo-fátuo (gás do brejo que
