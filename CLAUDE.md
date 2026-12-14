@@ -186,6 +186,13 @@ e "teimoso que tinha razão" (modelo `src/videos/causoCoruja`, legenda em blocos
      2. Baixe a imagem, redimensione para 1080x1920 e rode
         `python3 scripts/thumb.py --img <arte_1080.jpg> --art --text "LINHA 1|LINHA 2?!" --ypos 0.53 --out out/thumb.jpg`
         (Bergvann: + `--brand "BERGVANN"`). Título gigante de 2 a 4 palavras em forma de PERGUNTA ("CAPIM NO|MILHO?!").
+     **VARIAR SEMPRE (pedido do dono, 14/12/2026):** o prompt acima é só a base; nunca repita a capa anterior. A cada
+     vídeo troque: o **cenário** (lugar, hora do dia, clima, estação, época da história); as **emoções e fisionomias**
+     (espanto, gargalhada, raiva, medo, desconfiança, orgulho, choro de rir, cara de nojo, olhar de esperto…); **quem
+     aparece** (Zé, Tonho, Gustavo, netos, bichos, personagens da história/lenda — 1, 2 ou 3 pessoas) e a **composição**
+     (close de rosto, corpo inteiro, de baixo pra cima, um na frente e outro ao fundo, o assunto gigante em primeiro plano).
+     Antes de gerar, leia as 5 últimas linhas de `automacao/capas.md` e escolha combinações diferentes; depois acrescente
+     uma linha (data, conta, título, cenário, quem, emoções, composição).
      3. Olhe a capa antes de usar: rostos inteiros, título sem cobrir rosto, nada de letra torta gerada pela IA.
         Se ficar ruim, gere de novo uma vez; se ainda falhar, use o molde `Capa` abaixo.
      4. Suba o jpg (`create_media_upload` → PUT → `complete_media_upload`) por ÚLTIMO, logo antes do `upload_video`,
