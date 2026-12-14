@@ -171,7 +171,29 @@ e "teimoso que tinha razão" (modelo `src/videos/causoCoruja`, legenda em blocos
      `platformOptions: { tiktokPostMode: "DIRECT_POST", tiktokPrivacyLevel: "PUBLIC_TO_EVERYONE", youtubePrivacyStatus: "public", tiktokIsAiGenerated: true,
      youtubeContainsSyntheticMedia: true, youtubeSelfDeclaredMadeForKids: false, youtubeDefaultLanguage: "pt-BR",
      youtubeDefaultAudioLanguage: "pt-BR" }`.
-   - **Capa (thumbnail) no molde do canal** (pedido do dono, 05/12/2026 — modelo: capa da joaninha): cartaz desenhado,
+   - **CAPA 3D POR IA — vale para as 3 contas (pedido do dono, 13/12/2026; modelo: capa do piloto "CAPIM NO MILHO?!",
+     `out/capim/thumb.jpg`)**: 12h10, 20h45 (TikTok + YouTube) e o reel da Bergvann (Instagram) usam esta capa; o
+     molde `Capa` abaixo só fica de reserva se a geração falhar.
+     1. `vidiq_image_generate` (1 imagem, retrato 9:16) com um prompt em inglês neste padrão (o do piloto):
+        "Vertical 3D cartoon render, Pixar-like but simple, bright saturated colors. <lugar e hora do tema>. Left: an old
+        farmer with a thick dark mustache, straw hat, orange button shirt, <fazendo a coisa absurda do gancho>, confident
+        grin. Right: <o outro personagem: o vizinho Tonho — chubby, red cap, blue button shirt, mustache — ou o Doutor
+        Gustavo — no mustache, no glasses, green cap, khaki polo>, huge round eyes, jaw dropped in shock, pointing at
+        <o assunto>. Big expressive eyes, round heads, soft lighting, <fundo detalhado do tema>. Characters in the upper
+        two thirds; leave the lower third of the image as simple <chão do tema> with no important details. No text, no
+        letters, no logos." Nos contos antigos, troque o fundo pelo lugar e época da história (o Zé pode aparecer com
+        os personagens dela). Na Bergvann, Zé e Gustavo com a planta/sintoma do tema (sem desenhar embalagem nem texto).
+     2. Baixe a imagem, redimensione para 1080x1920 e rode
+        `python3 scripts/thumb.py --img <arte_1080.jpg> --art --text "LINHA 1|LINHA 2?!" --ypos 0.53 --out out/thumb.jpg`
+        (Bergvann: + `--brand "BERGVANN"`). Título gigante de 2 a 4 palavras em forma de PERGUNTA ("CAPIM NO|MILHO?!").
+     3. Olhe a capa antes de usar: rostos inteiros, título sem cobrir rosto, nada de letra torta gerada pela IA.
+        Se ficar ruim, gere de novo uma vez; se ainda falhar, use o molde `Capa` abaixo.
+     4. Suba o jpg (`create_media_upload` → PUT → `complete_media_upload`) por ÚLTIMO, logo antes do `upload_video`,
+        e passe o `media_url` em `youtubeThumbnailUrl` + `tiktokCoverImageUrl` (Bergvann: `instagramCoverUrl`).
+   - **Melhorias pedidas pelo dono (pedido de 13/12/2026):** toda vez que o dono pedir uma mudança num vídeo, faça a
+     mudança e PERGUNTE se é para salvar como regra para os próximos vídeos; só grave aqui (ou no arquivo de regras da
+     conta) o que ele disser que é para salvar.
+   - **Capa (thumbnail) RESERVA: molde antigo** (pedido do dono, 05/12/2026 — modelo: capa da joaninha): cartaz desenhado,
      não um quadro do vídeo. Composição `Capa` (`src/capa/Capa.tsx`): fundo de cor chapada com raios (`bg`:
      amarelo, vermelho, azul, verde ou roxo — alterne a cor a cada vídeo), o **bicho/objeto do tema bem grande** dentro
      de um círculo vermelho e o **Zé (ou o Gustavo) em close com emoção forte** (`expr`: `shock`, `angry`, `laugh`…)
@@ -232,8 +254,8 @@ shorts (ela tem o Upload-Post); quando roda depois das 20h00, faz o reel da Berg
   Fatos, registro, alvos e números com fonte de cada produto: `automacao/bergvann/pesquisa_produtos.md` (use só o que
   estiver marcado ✅; ⚠️ = dado do fabricante; ❌ = não usar).
 - Regras de conteúdo, estrutura, visual e legenda do post: `automacao/bergvann/roteiros.md`.
-- Capa, título, descrição e tags: mesmas regras do passo 8 da rotina diária (capa no molde `Capa` + `scripts/thumb.py
-  --art --brand "BERGVANN"` em `instagramCoverUrl`; título de 2–4 palavras em MAIÚSCULAS com no máximo 5 hashtags — no Instagram sem #shorts;
+- Capa, título, descrição e tags: mesmas regras do passo 8 da rotina diária (**capa 3D por IA** + `scripts/thumb.py
+  --art --ypos 0.53 --brand "BERGVANN"` em `instagramCoverUrl`; título de 2–4 palavras em MAIÚSCULAS com no máximo 5 hashtags — no Instagram sem #shorts;
   descrição com frase curta + 5–6 palavras-chave).
 - **Modelo aprovado pelo dono (08/12/2026): o reel da inoculação V2** — `src/videos/bergvann` (composição `BergvannInoculacao`)
   + `audio_bergvann_inoc2/` + `episodios/bergvann-inoculacao/ROTEIRO_V2.md`. Formato: **causo do Zé de 60 a 90 s na linha
