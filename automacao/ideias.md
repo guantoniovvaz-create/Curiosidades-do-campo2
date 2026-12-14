@@ -23,6 +23,16 @@ Roteiro-base de cada um em `automacao/roteiros.md` (gancho, história do Zé e d
 - [ ] V11 Ovo branco ou marrom: a cor vem da raça da galinha, não do valor nutritivo
 - [ ] V12 A vaca não tem os dentes da frente de cima (tem uma almofada dura no lugar)
 
+## COMO FAZER — fila do 12h10 nos dias de "como fazer" (decisão do dono 12/12 e 13/12/2026)
+No MODELO DO CANAL (piloto do capim): título-pergunta com fato que parece mentira; o passo a passo aparece dentro da
+história (o Zé faz certo, o Tonho duvida e faz do jeito dele); sem rebobinar. Confira cada fato antes de fazer.
+- [ ] F01 TOMATE E BATATA NO MESMO PÉ?! — enxertia de tomate sobre batata, passo a passo (fato a conferir: universidade/ Embrapa Hortaliças, enxertia em solanáceas)
+- [ ] F02 3 FRUTAS NUM PÉ SÓ?! — enxertar limão, laranja e mexerica no mesmo pé de citros (fato a conferir: Embrapa Mandioca e Fruticultura, enxertia de citros)
+- [ ] F03 CHIQUEIRO QUE NÃO FEDE?! — cama sobreposta (maravalha/palha) para porcos (fato a conferir: Embrapa Suínos e Aves)
+- [ ] F04 GALINHA QUE ADUBA A HORTA SOZINHA?! — galinheiro móvel que passeia pela horta (fato a conferir: extensão rural/ universidade)
+- [ ] F05 LUZ QUE FAZ A GALINHA BOTAR NO INVERNO?! — fotoperíodo de ~14–16 h de luz e postura (fato a conferir: Embrapa Suínos e Aves)
+Pode acrescentar mais no fim no mesmo padrão.
+
 ## Lista geral
 - [x] Saúvas não comem as folhas: elas cultivam fungo (episódio 01, já feito)
 - [x] Por que a vaca rumina: os 4 compartimentos do estômago e os micróbios que digerem o capim (postado 02/12)
