@@ -7,6 +7,11 @@ Cada ideia abaixo é só o ponto de partida: a rotina CONFERE o fato em fonte co
 livro de referência) antes de escrever o roteiro, e descarta a ideia se não achar fonte. Marque [x] quando publicar.
 A rotina pode acrescentar ideias novas no fim (sempre do mesmo universo: roça, bichos, plantas, clima, comida do campo).
 
+## REGRA DE ESCOLHA DE TEMA (estudo de virais, 15/12/2026)
+Escolha primeiro MITO/FATO DE MASSA que todo brasileiro já ouviu (manga com leite, ovo, leite, galinha, porco, cachorro,
+vaca, cobra, mel, feijão, banana, café, lua, chuva). Pule temas de nicho (rizóbio, cupinzeiro, suindara, pardais, emu:
+floparam). Título sem nome científico. Pode acrescentar ideias novas desse tipo no fim e fazê-las antes da fila.
+
 ## PRIORIDADE — temas com mais chance de viralizar (pesquisa de 03/12; faça nesta ordem)
 Roteiro-base de cada um em `automacao/roteiros.md` (gancho, história do Zé e do Gustavo, cenário, fato a conferir).
 
@@ -64,3 +69,12 @@ Pode acrescentar mais no fim no mesmo padrão.
 - [ ] A soja no Cerrado: como a pesquisa brasileira fez a soja crescer onde antes não crescia
 - [ ] Polinização: sem abelha, quanto cai a produção de café, maçã e melão
 - [ ] Minhocas: aram e adubam a terra; cada uma passa toneladas de solo pelo corpo ao longo dos anos (movida pro fim: minhoca acabou de sair em 07/12)
+
+## MITOS DE MASSA (regra viral de 15/12/2026 — fazer antes da fila antiga)
+- [ ] M01 MANGA COM LEITE MATA?! — mito; manga com leite é vitamina (Secretaria Municipal da Saúde de SP; UFLA). Origem
+  contada como "contam que" (Brasil colonial, para os escravizados não beberem o leite da fazenda; sem documento).
+- [ ] M02 OVO AUMENTA O COLESTEROL? (mito em parte; conferir em fonte de saúde)
+- [ ] M03 COBRA MAMA NA VACA?! (mito; conferir Instituto Butantan)
+- [ ] M04 COMER BANANA COM LEITE / DEPOIS DE MANGA DÁ CONGESTÃO? (mito; conferir)
+- [ ] M05 GALINHA PRETA DÁ AZAR? / OVO DE DUAS GEMAS (conferir)
+- [ ] M06 CACHORRO VÊ EM PRETO E BRANCO?! (mito; vê azul e amarelo — conferir)

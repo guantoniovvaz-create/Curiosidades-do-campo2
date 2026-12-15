@@ -5,6 +5,22 @@ bonecos 2D chapados (cartões virados para a câmera) dentro de um mundo 3D muit
 closes grandes de rosto, narração rápida e **legenda palavra a palavra** (é a "dublagem" em português).
 Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-animado`.
 
+**REGRAS VIRAIS (pedido do dono, 15/12/2026, a partir do estudo `automacao/estudo_virais_2026-12-15.md`).
+Valem em TODO vídeo dos dois horários e da série, e ganham de qualquer regra de duração/estrutura mais abaixo:**
+1. **Duração 40–60 s** (causo e episódio da série até ~65 s, só se for denso). Nossos vídeos de 38–63 s seguram 88–97%;
+   os de 84–105 s caem para 46–49% e morrem com ~1 mil views.
+2. **Tema de massa**: mito ou fato do dia a dia que todo brasileiro já ouviu (ovo, leite, manga, galinha, porco, cachorro,
+   vaca, cobra, mel, feijão, banana, café, chuva, lua). Nada de nome científico nem bicho/assunto de nicho no título.
+3. **1º segundo = ação com perigo + PERGUNTA GIGANTE escrita na tela** (a mesma da capa). Nunca abrir com o narrador
+   se apresentando ou "hoje eu vou contar". Gancho falando com quem assiste ("Você já…", "Se você…").
+4. **Corte a cada 1,5–2 s**; nenhum plano parado mais de 3 s (troca de ângulo, crash zoom, take de cara).
+5. **Ciência em 1 frase + 1 imagem exagerada** (5–8 s no máximo). A FONTE vai só na descrição, nunca na voz.
+6. **Regra de 3**: três escaladas (ex.: 1 hora → 1 noite → 1 semana) com contador/relógio/calendário mexendo na tela e
+   onomatopeia escrita (TUM!, GLUP!, CRÉC!).
+7. **Fim em loop**: a última fala emenda na primeira (quem chega ao fim vê o começo de novo sem perceber).
+8. **Sem CTA no meio parando a história**: no máximo um balãozinho de 1 s em cima da cena. "Segue/comenta" só no fim,
+   numa frase que já faz parte da piada, ou no primeiro comentário.
+
 **Dois formatos por dia (pedido do dono, 07/12/2026):**
 - **12h10 — explicativo**: molde curto com loop (30 a 40 s), tema de `automacao/ideias.md`. Modelos: joaninha e porco.
   **Decidido pelo dono (12/12/2026):** o post das 12h10 vai **alternar dia sim, dia não** entre o "você sabia" (este
@@ -17,8 +33,7 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
   (`src/videos/causoCapim` + `audio_capim_milho/` + `episodios/piloto-capim-milho/`, receita em `SCRIPT.md`): gancho com
   fato absurdo e verdadeiro, aposta com o vizinho Tonho, o teimoso perde, ciência com número e fonte, CTA engraçado no meio,
   piada no fim; cortes de 1–2 s, zoom macro, plaquinhas penduradas, calendário, botões, capa 3D por IA com título gigante.
-  **Decidido pelo dono (13/12/2026): esse modelo passa a valer NOS DOIS HORÁRIOS.** 12h10 e 20h45 viram vídeos de
-  **60 a 90 s** nesse estilo (história, animação, som e capa do piloto; copie `src/videos/causoCapim` e
+  **Decidido pelo dono (13/12/2026): esse modelo passa a valer NOS DOIS HORÁRIOS.** 12h10 e 20h45 viram vídeos nesse estilo (**duração agora 40–60 s, ver REGRAS VIRAIS acima**) (história, animação, som e capa do piloto; copie `src/videos/causoCapim` e
   `audio_capim_milho/`): o 12h10 alterna dia sim, dia não "você sabia" e "como fazer" (passo a passo dentro da
   história, sem rebobinar), o 20h45 segue com os Causos do Zé. Isso substitui o "molde curto com loop" de 30–40 s e o
   conto de suspense onde as regras abaixo disserem outra coisa.

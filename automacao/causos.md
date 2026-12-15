@@ -6,7 +6,7 @@ tradicionais registradas (com país e povo de origem). **FORMATO APROVADO (dono,
 `audio_sapos/` + `episodios/causo-sapos/`): SÓ A HISTÓRIA, sem ensinamento e sem explicar/desvendar o porquê.**
 O Seu Zé conta na varanda, à noite, para o Tonho; a história é recontada em flashback com cara de filme antigo (sépia,
 riscos, poeira) no lugar e na época dela, com o bisavô (ou outro parente) do Tonho metido nela como o teimoso.
-Estrutura (70 a 95 s, ~300 palavras em ~21 falas): Zé abre com o gancho absurdo ("hoje eu vou te contar a história de…")
+**ATUALIZADO 15/12/2026 (REGRAS VIRAIS do CLAUDE.md): 50 a 65 s, ~170 palavras em ~14 falas; o 1º segundo já é a cena mais absurda do flashback com a pergunta gigante na tela (o Zé fala por cima, sem "hoje eu vou te contar"); sem CTA no meio; fim que emenda no começo.** Estrutura antiga, encurte cada parte (era 70 a 95 s, ~300 palavras em ~21 falas): Zé abre com o gancho absurdo ("hoje eu vou te contar a história de…")
 → lugar e ano (calendário) → o problema → a ideia "genial" → números do fato em plaquinhas → CTA engraçado no meio
 (~35–40 s: "marca o amigo que… e segue, que agora a história desanda") → a virada contada como cena, sem explicação
 científica → como tudo terminou (mapa/número de hoje) → volta para a varanda: Zé pergunta sobre o parente teimoso →

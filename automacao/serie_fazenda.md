@@ -24,6 +24,7 @@ publicado/agendado, alterne dia sim, dia não: se o último 12h10 foi "você sab
 - Roteiro: `episodios/fazenda-01-galinheiro/lines.tsv` → `episodios/fazenda-NN-<obra>/` (SCRIPT.md com fatos e fontes + lines.tsv).
 
 ## Receita do episódio (a do EP01, 70–80 s, ~20 falas)
+**ATUALIZADO 15/12/2026 (REGRAS VIRAIS do CLAUDE.md): do EP02 em diante, 50–60 s e ~14 falas: 4 passos no máximo, abre já no perigo da obra (bicho atacando, chuva, cerca caindo) com a pergunta gigante na tela, um corte a cada 1,5–2 s, sem CTA no meio, fonte só na descrição, fim que emenda no começo.**
 1. 0–2 s: vista do alto da fazenda com tudo que já existe + plaquinha "A FAZENDA DO ZÉ / Episódio N: <obra>" e o lote
    novo piscando no chão.
 2. Zé anuncia a obra (crash zoom na palavra da obra); Tonho (voz do narrador) debocha; Gustavo explica onde fazer.
