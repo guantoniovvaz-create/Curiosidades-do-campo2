@@ -25,7 +25,8 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
   `scripts/thumb.py --art --ypos`, título gigante em forma de pergunta.
   **Causos do Zé = "CONTOS ANTIGOS DO SEU ZÉ" (pedido do dono, 13/12/2026):** histórias antigas que existem de verdade
   no mundo (fatos históricos de roça e lendas/fábulas tradicionais registradas), contadas pelo Zé em flashback, no modelo
-  do capim. Fila nova (H01…) e regras no topo de `automacao/causos.md`; a fila antiga (C01…) e os formatos "suspense",
+  do capim. **Formato aprovado (15/12/2026): SÓ A HISTÓRIA, sem ensinamento e sem explicar o porquê** (modelo
+  `src/videos/causoSapos` + `audio_sapos/`, varanda à noite + flashback sépia). Fila nova (H01…) e regras no topo de `automacao/causos.md`; a fila antiga (C01…) e os formatos "suspense",
   "teimoso" e "conto na varanda" abaixo ficam substituídos.
   **Reservado: 13/12/2026 12h10 = piloto "CAPIM NO MILHO?!" (já agendado). Nesse dia a rotina das 7h37 NÃO faz vídeo:
   registre "dia já ocupado" e encerre.**

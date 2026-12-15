@@ -2,7 +2,7 @@
 
 Pedido do dono (14/12/2026): "Faz um teste para mim ver" / "Eu tava pensando em só uma história sem ensinamento nem
 desvendando a história". Contos antigos do Seu Zé (fila H, `automacao/causos.md`, H03 reservado para este teste).
-**Status: teste enviado ao dono; NÃO agendar sem aprovação.**
+**Status: teste APROVADO pelo dono em 15/12/2026 como modelo dos Contos do Seu Zé (não publicado).**
 
 Formato: o Zé conta à noite, no pé da varanda, para o Tonho → flashback em "filme antigo" (sépia, poeira, riscos) com o
 bisavô do Tonho (teimoso igual ao bisneto) → a história do começo ao fim, sem lição e sem explicação científica →

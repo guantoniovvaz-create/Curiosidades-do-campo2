@@ -2,11 +2,17 @@
 
 ## NOVA FILA (pedido do dono, 13/12/2026): "CONTOS ANTIGOS DO SEU ZÉ"
 O dono quer **histórias antigas que existem de verdade no mundo**: fatos históricos reais ligados à roça e lendas/fábulas
-tradicionais registradas (com país e povo de origem). O Seu Zé conta a história; ela é recontada em flashback no lugar e
-na época dela, **no modelo aprovado do piloto "CAPIM NO MILHO?!"** (`src/videos/causoCapim`, 60 a 90 s): gancho com o fato
-mais absurdo em 3 s → contexto → teimosia/conflito e escalada → CTA engraçado no meio (~40 s) → virada → a ciência ou o
-registro histórico com número e fonte → o que isso ensina na roça do Zé → piada no fim (o Tonho). Capa 3D por IA com
-título gigante em forma de pergunta.
+tradicionais registradas (com país e povo de origem). **FORMATO APROVADO (dono, 15/12/2026 — modelo: teste "SAPOS TOMARAM UM PAÍS?!", `src/videos/causoSapos` +
+`audio_sapos/` + `episodios/causo-sapos/`): SÓ A HISTÓRIA, sem ensinamento e sem explicar/desvendar o porquê.**
+O Seu Zé conta na varanda, à noite, para o Tonho; a história é recontada em flashback com cara de filme antigo (sépia,
+riscos, poeira) no lugar e na época dela, com o bisavô (ou outro parente) do Tonho metido nela como o teimoso.
+Estrutura (70 a 95 s, ~300 palavras em ~21 falas): Zé abre com o gancho absurdo ("hoje eu vou te contar a história de…")
+→ lugar e ano (calendário) → o problema → a ideia "genial" → números do fato em plaquinhas → CTA engraçado no meio
+(~35–40 s: "marca o amigo que… e segue, que agora a história desanda") → a virada contada como cena, sem explicação
+científica → como tudo terminou (mapa/número de hoje) → volta para a varanda: Zé pergunta sobre o parente teimoso →
+piada no fim (algo da história aparece na varanda). NÃO pôr "Veja só", lição de moral, dica prática nem explicação do
+porquê. Os fatos (datas, números, nomes) continuam tendo que ser verdadeiros. Capa 3D por IA com título gigante em
+forma de pergunta.
 Regras de verdade: fato histórico = só o que a fonte confirma (datas, números, nomes); lenda = dizer na voz que "é lenda"
 ou "contam que", com o povo/país de origem. Se não confirmar em fonte confiável (universidade, enciclopédia, museu,
 artigo, Embrapa), marque `[descartada: motivo]` e pegue a próxima. Não inventar nome nem número.
@@ -17,7 +23,7 @@ artigo, Embrapa), marque `[descartada: motivo]` e pegue a próxima. Não inventa
 - [ ] H02 **[história real · China, 1958]** O DIA QUE A CHINA MATOU OS PARDAIS — a campanha das "Quatro Pragas" mandou
   matar os pardais por comerem grão; sem eles, os gafanhotos explodiram (fato a conferir: historiadores/ enciclopédia;
   papel do pardal como predador de insetos)
-- [ ] H03 **[RESERVADO pelo dono 15/12/2026: teste do formato "só a história", feito fora da rotina — a rotina PULA este]** **[história real · Austrália, 1935]** OS 102 SAPOS QUE VIRARAM MILHÕES — soltaram sapo-cururu para comer o
+- [x] H03 **[FEITO 15/12/2026: teste aprovado do formato "só a história" (não publicado) — a rotina PULA este]** **[história real · Austrália, 1935]** OS 102 SAPOS QUE VIRARAM MILHÕES — soltaram sapo-cururu para comer o
   besouro da cana; o sapo não comeu o besouro e virou praga (fato a conferir: CSIRO/ governo australiano; números)
 - [ ] H04 **[história real · Brasil→Inglaterra, 1876]** AS SEMENTES QUE LEVARAM A BORRACHA DO BRASIL — Henry Wickham
   levou ~70 mil sementes de seringueira da Amazônia; a borracha da Ásia acabou com o ciclo da borracha (fato a conferir:
