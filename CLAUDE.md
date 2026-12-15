@@ -34,6 +34,8 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
   do capim. **Formato aprovado (15/12/2026): SÓ A HISTÓRIA, sem ensinamento e sem explicar o porquê** (modelo
   `src/videos/causoSapos` + `audio_sapos/`, varanda à noite + flashback sépia). Fila nova (H01…) e regras no topo de `automacao/causos.md`; a fila antiga (C01…) e os formatos "suspense",
   "teimoso" e "conto na varanda" abaixo ficam substituídos.
+  **Reservado: 16/12/2026 12h10 = EP01 da "A Fazenda do Zé" (galinheiro, já agendado pelo dono). Nesse dia a rotina das
+  7h37 NÃO faz vídeo: registre "dia já ocupado" e encerre. Em 17/12 o 12h10 é "você sabia" e daí alterna.**
   **Reservado: 13/12/2026 12h10 = piloto "CAPIM NO MILHO?!" (já agendado). Nesse dia a rotina das 7h37 NÃO faz vídeo:
   registre "dia já ocupado" e encerre.**
 - **20h45 — "Causos do Zé"**: **conto de suspense** (pedido do dono, 11/12/2026): história da fazenda de **60 a 120 s**,

@@ -5,7 +5,7 @@ melhorar a fazenda (galinheiro, lugar para os peixes, divisão de pasto, ordenha
 construir, e cada construção fica salva para os episódios seguintes.
 
 **Status: EP01 (Galinheiro) APROVADO pelo dono em 15/12/2026 como MODELO DA SÉRIE.**
-O EP01 já está pronto (feito fora da rotina) e vai ao ar no horário que o dono escolher. **Enquanto o EP01 não estiver
+O EP01 foi feito fora da rotina e está AGENDADO para 16/12/2026 12h10 (TikTok + YouTube, request_id 57414710f6f946c1b1d9bf0d2380edcf). Próximo da série: EP02. **Enquanto o EP01 não estiver
 em `automacao/publicados.md` (nem em `list_scheduled`), a rotina faz só "você sabia" no 12h10.** Depois que ele estiver
 publicado/agendado, alterne dia sim, dia não: se o último 12h10 foi "você sabia", faça o próximo `[ ]` desta fila.
 
