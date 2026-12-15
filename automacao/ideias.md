@@ -23,7 +23,7 @@ Roteiro-base de cada um em `automacao/roteiros.md` (gancho, história do Zé e d
 - [ ] V11 Ovo branco ou marrom: a cor vem da raça da galinha, não do valor nutritivo
 - [ ] V12 A vaca não tem os dentes da frente de cima (tem uma almofada dura no lugar)
 
-## COMO FAZER — fila do 12h10 nos dias de "como fazer" (decisão do dono 12/12 e 13/12/2026)
+## COMO FAZER — SUBSTITUÍDA em 15/12/2026 pela série "A FAZENDA DO ZÉ" (automacao/serie_fazenda.md); não usar
 No MODELO DO CANAL (piloto do capim): título-pergunta com fato que parece mentira; o passo a passo aparece dentro da
 história (o Zé faz certo, o Tonho duvida e faz do jeito dele); sem rebobinar. Confira cada fato antes de fazer.
 - [ ] F01 TOMATE E BATATA NO MESMO PÉ?! — enxertia de tomate sobre batata, passo a passo (fato a conferir: universidade/ Embrapa Hortaliças, enxertia em solanáceas)

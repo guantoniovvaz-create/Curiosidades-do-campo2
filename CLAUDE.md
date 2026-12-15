@@ -21,7 +21,13 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
   **60 a 90 s** nesse estilo (história, animação, som e capa do piloto; copie `src/videos/causoCapim` e
   `audio_capim_milho/`): o 12h10 alterna dia sim, dia não "você sabia" e "como fazer" (passo a passo dentro da
   história, sem rebobinar), o 20h45 segue com os Causos do Zé. Isso substitui o "molde curto com loop" de 30–40 s e o
-  conto de suspense onde as regras abaixo disserem outra coisa. A capa é a capa 3D por IA (vidIQ `image_generate`) +
+  conto de suspense onde as regras abaixo disserem outra coisa.
+  **"COMO FAZER" SAI DA ROTINA (dono, 15/12/2026) → entra a série "A FAZENDA DO ZÉ"** no lugar dele, alternando dia
+  sim, dia não com o "você sabia" no 12h10: uma área fixa da fazenda com a casa; a cada episódio o Zé (com o Doutor
+  Gustavo, o Tonho dando palpite) constrói uma coisa nova ensinando o passo a passo de verdade (galinheiro, tanque de
+  peixe, divisão de pasto, ordenha…), e tudo que já foi construído continua no cenário dos episódios seguintes. Regras e
+  fila em `automacao/serie_fazenda.md`. **Até o dono aprovar o episódio 1 (teste enviado a ele antes), a rotina faz só
+  "você sabia" no 12h10.** A fila "COMO FAZER" (F01…) de `automacao/ideias.md` não é mais usada. A capa é a capa 3D por IA (vidIQ `image_generate`) +
   `scripts/thumb.py --art --ypos`, título gigante em forma de pergunta.
   **Causos do Zé = "CONTOS ANTIGOS DO SEU ZÉ" (pedido do dono, 13/12/2026):** histórias antigas que existem de verdade
   no mundo (fatos históricos de roça e lendas/fábulas tradicionais registradas), contadas pelo Zé em flashback, no modelo
