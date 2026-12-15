@@ -71,7 +71,7 @@ Pode acrescentar mais no fim no mesmo padrão.
 - [ ] Minhocas: aram e adubam a terra; cada uma passa toneladas de solo pelo corpo ao longo dos anos (movida pro fim: minhoca acabou de sair em 07/12)
 
 ## MITOS DE MASSA (regra viral de 15/12/2026 — fazer antes da fila antiga)
-- [ ] M01 MANGA COM LEITE MATA?! — mito; manga com leite é vitamina (Secretaria Municipal da Saúde de SP; UFLA). Origem
+- [x] M01 MANGA COM LEITE MATA?! — mito; manga com leite é vitamina (Secretaria Municipal da Saúde de SP; UFLA). Origem
   contada como "contam que" (Brasil colonial, para os escravizados não beberem o leite da fazenda; sem documento).
 - [ ] M02 OVO AUMENTA O COLESTEROL? (mito em parte; conferir em fonte de saúde)
 - [ ] M03 COBRA MAMA NA VACA?! (mito; conferir Instituto Butantan)
