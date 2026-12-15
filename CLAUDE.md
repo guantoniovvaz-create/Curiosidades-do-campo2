@@ -26,8 +26,8 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
   sim, dia não com o "você sabia" no 12h10: uma área fixa da fazenda com a casa; a cada episódio o Zé (com o Doutor
   Gustavo, o Tonho dando palpite) constrói uma coisa nova ensinando o passo a passo de verdade (galinheiro, tanque de
   peixe, divisão de pasto, ordenha…), e tudo que já foi construído continua no cenário dos episódios seguintes. Regras e
-  fila em `automacao/serie_fazenda.md`. **Até o dono aprovar o episódio 1 (teste enviado a ele antes), a rotina faz só
-  "você sabia" no 12h10.** A fila "COMO FAZER" (F01…) de `automacao/ideias.md` não é mais usada. A capa é a capa 3D por IA (vidIQ `image_generate`) +
+  fila em `automacao/serie_fazenda.md`. **EP01 (galinheiro) APROVADO como modelo da série (15/12/2026)**: `src/videos/fazendaEp01` + `audio_fazenda01/`.
+  A rotina só começa a alternar depois que o EP01 estiver publicado/agendado (ver o status no topo de `serie_fazenda.md`). A fila "COMO FAZER" (F01…) de `automacao/ideias.md` não é mais usada. A capa é a capa 3D por IA (vidIQ `image_generate`) +
   `scripts/thumb.py --art --ypos`, título gigante em forma de pergunta.
   **Causos do Zé = "CONTOS ANTIGOS DO SEU ZÉ" (pedido do dono, 13/12/2026):** histórias antigas que existem de verdade
   no mundo (fatos históricos de roça e lendas/fábulas tradicionais registradas), contadas pelo Zé em flashback, no modelo

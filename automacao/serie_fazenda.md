@@ -4,10 +4,44 @@ Ideia do dono: uma área fixa da fazenda, já com a casa. A cada episódio a gen
 melhorar a fazenda (galinheiro, lugar para os peixes, divisão de pasto, ordenha…), com o passo a passo ensinando a
 construir, e cada construção fica salva para os episódios seguintes.
 
-**Status: em desenho. Episódio 1 ainda NÃO aprovado — até lá a rotina faz só "você sabia" no 12h10.**
+**Status: EP01 (Galinheiro) APROVADO pelo dono em 15/12/2026 como MODELO DA SÉRIE.**
+O EP01 já está pronto (feito fora da rotina) e vai ao ar no horário que o dono escolher. **Enquanto o EP01 não estiver
+em `automacao/publicados.md` (nem em `list_scheduled`), a rotina faz só "você sabia" no 12h10.** Depois que ele estiver
+publicado/agendado, alterne dia sim, dia não: se o último 12h10 foi "você sabia", faça o próximo `[ ]` desta fila.
+
+## Modelo aprovado (copie sempre)
+- Animação: `src/videos/fazendaEp01/` (composição `FazendaEp01`: `story.ts` com SEGS/TAGS/CALS/CTA/WHIPS e a linha do
+  tempo da obra; `FazendaEp01.tsx`). Copie para `src/videos/fazendaEpNN/` (composição `FazendaEpNN`), registre em
+  `src/Root.tsx` e em `tsconfig.json`.
+- A fazenda é ÚNICA e fica em `src/videos/fazenda/` (`farm.ts` = terreno, casa do Zé, celeiro, córrego, casa e
+  galinheiro do Tonho do outro lado do córrego; `LOT` = onde cada obra fica). NUNCA copie nem mude a fazenda por
+  episódio: a obra nova vira um módulo novo ao lado de `coop.ts` (ex.: `tanque.ts`) com progresso 0..1 por etapa
+  (`XxxBuild`, `XXX_DONE`, `XXX_NONE`), ganha um lote novo em `LOT` num lugar livre (sem tampar casa, celeiro,
+  galinheiro nem o caminho das câmeras) e é desenhada em `FarmWorld.update`. Ao aprovar/publicar o episódio,
+  acrescente o id em `PieceId` e em `BUILT` (`src/videos/fazenda/built.ts`) e a linha em "Já construído" abaixo: daí
+  pra frente ela aparece pronta em todo episódio.
+- Som: `audio_fazenda01/` (gen.py, align.py, assemble.py, caps.py, build.py) → `audio_fazendaNN/`.
+- Roteiro: `episodios/fazenda-01-galinheiro/lines.tsv` → `episodios/fazenda-NN-<obra>/` (SCRIPT.md com fatos e fontes + lines.tsv).
+
+## Receita do episódio (a do EP01, 70–80 s, ~20 falas)
+1. 0–2 s: vista do alto da fazenda com tudo que já existe + plaquinha "A FAZENDA DO ZÉ / Episódio N: <obra>" e o lote
+   novo piscando no chão.
+2. Zé anuncia a obra (crash zoom na palavra da obra); Tonho (voz do narrador) debocha; Gustavo explica onde fazer.
+3. 5 a 7 PASSOS, cada um com plaquinha "PASSO N: …" + medida e a fonte no subtítulo (Embrapa, Sebrae, universidade);
+   a peça aparece/monta na tela no momento falado; bonecos com pose de trabalho (martelo etc.) e som da ferramenta.
+4. ~35–40 s: o Tonho faz a dele do jeito errado do outro lado do córrego + CTA engraçado ("@ MARCA ELE" / "SEGUIR").
+5. A prova: calendário "NAQUELA NOITE" / "NO OUTRO DIA" — a obra do Zé funciona, a do Tonho dá errado (piada, sem
+   rebobinar, sem "o Zé vai errar tudo").
+6. Fim: piada do Tonho pedindo ajuda/emprestado ao Zé, câmera subindo sobre a fazenda com a obra nova pronta e a
+   plaquinha "QUAL A PRÓXIMA OBRA? / comenta aí". A mesma pergunta no primeiro comentário.
+- Câmera: cortes de 1,5–3 s, closes de rosto com crash zoom, chicote nas trocas de lugar; luz pode passar por dia →
+  fim de tarde → noite → manhã → dourada.
+- Revisar quadros de teste de TODOS os planos (bonecos dentro do quadro, nada tampando a obra) antes do render.
+- Capa: capa 3D por IA (variar, ver `automacao/capas.md`), título-pergunta (EP01: "GAMBÁ NÃO|ENTRA?!", `--ypos 0.6`).
+- Título do post: 2–4 palavras + no máximo 5 hashtags incluindo `#afazendadoze`.
 
 ## Fila (proposta, ordem pode mudar)
-- [ ] EP01 Galinheiro
+- [x] EP01 Galinheiro — APROVADO 15/12/2026 (modelo da série; `src/videos/fazendaEp01`, `audio_fazenda01`)
 - [ ] EP02 Horta
 - [ ] EP03 Tanque de peixe
 - [ ] EP04 Divisão de pasto (piquetes)
@@ -17,3 +51,4 @@ construir, e cada construção fica salva para os episódios seguintes.
 
 ## Já construído na fazenda (cada episódio acrescenta a sua linha)
 - casa (sempre)
+- galinheiro (EP01) — lote `LOT.galinheiro`, no alto do morrinho
