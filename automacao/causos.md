@@ -17,7 +17,7 @@ artigo, Embrapa), marque `[descartada: motivo]` e pegue a próxima. Não inventa
 - [ ] H02 **[história real · China, 1958]** O DIA QUE A CHINA MATOU OS PARDAIS — a campanha das "Quatro Pragas" mandou
   matar os pardais por comerem grão; sem eles, os gafanhotos explodiram (fato a conferir: historiadores/ enciclopédia;
   papel do pardal como predador de insetos)
-- [ ] H03 **[história real · Austrália, 1935]** OS 102 SAPOS QUE VIRARAM MILHÕES — soltaram sapo-cururu para comer o
+- [ ] H03 **[RESERVADO pelo dono 15/12/2026: teste do formato "só a história", feito fora da rotina — a rotina PULA este]** **[história real · Austrália, 1935]** OS 102 SAPOS QUE VIRARAM MILHÕES — soltaram sapo-cururu para comer o
   besouro da cana; o sapo não comeu o besouro e virou praga (fato a conferir: CSIRO/ governo australiano; números)
 - [ ] H04 **[história real · Brasil→Inglaterra, 1876]** AS SEMENTES QUE LEVARAM A BORRACHA DO BRASIL — Henry Wickham
   levou ~70 mil sementes de seringueira da Amazônia; a borracha da Ásia acabou com o ciclo da borracha (fato a conferir:
