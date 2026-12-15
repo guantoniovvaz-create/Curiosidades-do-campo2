@@ -5,6 +5,10 @@ bonecos 2D chapados (cartões virados para a câmera) dentro de um mundo 3D muit
 closes grandes de rosto, narração rápida e **legenda palavra a palavra** (é a "dublagem" em português).
 Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-animado`.
 
+**NOME DO CANAL (decisão do dono, 15/12/2026): "ROÇA CLIPS"** (YouTube + TikTok do canal; a Bergvann no Instagram não muda).
+A marca no rodapé das capas é "ROÇA CLIPS" (padrão de `scripts/thumb.py`); primeiro comentário termina com
+"Siga o Roça Clips para mais curiosidades do campo." (nos causos: "Siga o Roça Clips para mais Causos do Zé.").
+
 **REGRAS VIRAIS (pedido do dono, 15/12/2026, a partir do estudo `automacao/estudo_virais_2026-12-15.md`).
 Valem em TODO vídeo dos dois horários e da série, e ganham de qualquer regra de duração/estrutura mais abaixo:**
 1. **Duração 40–60 s** (causo e episódio da série até ~65 s, só se for denso). Nossos vídeos de 38–63 s seguram 88–97%;
@@ -233,8 +237,7 @@ e "teimoso que tinha razão" (modelo `src/videos/causoCoruja`, legenda em blocos
      do personagem). Passos:
      `npx remotion still src/index.ts Capa out/capa_art.png --props='{"subject":"<chave>","who":"ze","expr":"shock","bg":"amarelo","flip":true}' --gl=swangle --browser-executable=<chrome>`
      e `python3 scripts/thumb.py --img out/capa_art.png --art --text "LINHA 1|LINHA 2" --tag "VOCÊ SABIA?" --out out/thumb.jpg`
-     (2 a 4 palavras em MAIÚSCULAS, a 2ª linha amarela, um título diferente da legenda; a marca "CURIOSIDADES DO
-     CAMPO" entra sozinha no rodapé). Olhe a capa antes de usar: assunto inteiro e nítido, rosto inteiro, nada por
+     (2 a 4 palavras em MAIÚSCULAS, a 2ª linha amarela, um título diferente da legenda; a marca "ROÇA CLIPS" entra sozinha no rodapé). Olhe a capa antes de usar: assunto inteiro e nítido, rosto inteiro, nada por
      cima do título. Suba o jpg com `create_media_upload` → PUT → `complete_media_upload` e passe o `media_url` em
      `youtubeThumbnailUrl` e em `tiktokCoverImageUrl` (a conta TikTok tem `cover_image`). Se a plataforma recusar a
      capa, o post segue e você registra o aviso.
@@ -248,7 +251,7 @@ e "teimoso que tinha razão" (modelo `src/videos/causoCoruja`, legenda em blocos
      descrição (as mesmas no máximo 5 hashtags).
    - **Tags** (`youtubeTags`): 10–15 termos do tema do vídeo primeiro (ex.: palhada, plantio direto, erosão, chuva
      forte, solo), depois os do nicho (roça, fazenda, agro, curiosidades, você sabia, ciência, desenho animado).
-   - **Primeiro comentário** (`firstComment`): a pergunta que puxa conversa + "Siga para mais curiosidades do campo."
+   - **Primeiro comentário** (`firstComment`): a pergunta que puxa conversa + "Siga o Roça Clips para mais curiosidades do campo."
    - Antes de subir, confira no vídeo final que a **legenda palavra a palavra** (dublagem) aparece do começo ao fim,
      sem palavra faltando nem atrasada.
    - Acompanhe com `get_status` até concluir. Se falhar, registre o erro; não repita o upload em loop.

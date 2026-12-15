@@ -137,7 +137,7 @@ def main():
     ap.add_argument("--tag", help="selo pequeno acima do texto, ex.: VOCÊ SABIA?")
     ap.add_argument("--art", action="store_true",
                     help="--img é a arte do molde de capa (composição Capa): sem escurecer nem vinheta")
-    ap.add_argument("--brand", default="CURIOSIDADES DO CAMPO", help="marca no rodapé ('' para tirar)")
+    ap.add_argument("--brand", default="ROÇA CLIPS", help="marca no rodapé ('' para tirar)")
     ap.add_argument("--ypos", type=float, default=None, help="altura do título (fração da capa); ex.: 0.54 para o título embaixo, logo acima da marca")
     a = ap.parse_args()
 
