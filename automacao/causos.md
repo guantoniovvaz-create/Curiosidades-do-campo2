@@ -25,7 +25,7 @@ artigo, Embrapa), marque `[descartada: motivo]` e pegue a próxima. Não inventa
   papel do pardal como predador de insetos)
 - [x] H03 **[FEITO 15/12/2026: teste aprovado do formato "só a história" (não publicado) — a rotina PULA este]** **[história real · Austrália, 1935]** OS 102 SAPOS QUE VIRARAM MILHÕES — soltaram sapo-cururu para comer o
   besouro da cana; o sapo não comeu o besouro e virou praga (fato a conferir: CSIRO/ governo australiano; números)
-- [ ] H04 **[história real · Brasil→Inglaterra, 1876]** AS SEMENTES QUE LEVARAM A BORRACHA DO BRASIL — Henry Wickham
+- [ ] H04 **PRÓXIMO (dono, 16/12/2026): o vídeo de 15/12 foi cancelado e se perdeu (código não foi salvo). REFAZER no primeiro 20h45 vazio.** **[história real · Brasil→Inglaterra, 1876]** AS SEMENTES QUE LEVARAM A BORRACHA DO BRASIL — Henry Wickham
   levou ~70 mil sementes de seringueira da Amazônia; a borracha da Ásia acabou com o ciclo da borracha (fato a conferir:
   Kew Gardens/ historiadores; número de sementes, quantas germinaram)
 - [ ] H05 **[história registrada · Brasil, 1727]** O CAFÉ QUE CHEGOU NUM BUQUÊ DE FLORES — contam que Francisco de Melo
