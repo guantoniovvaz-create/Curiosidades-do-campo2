@@ -52,7 +52,7 @@ const sprayCam: CamFn = (u) => glide(u, [-0.1, 2.05, 2.9], [-0.8, 1.45, -1.45], 
 /** de cima, a barra passando por cima do milho fechado */
 const sprayHigh: CamFn = (u) => glide(u, [1.6, 3.1, 1.4], [0.2, 1.9, -1.6], 44, [0.9, 3.0, 1.1], [-0.3, 1.9, -1.6], 41, -0.02);
 /** rente aos bicos, olhando a garoa sair */
-const nozzleCam: CamFn = (u) => glide(u, [-0.2, 2.1, 0.2], [-0.9, 1.7, -1.45], 46, [-0.5, 2.05, 0.05], [-1.1, 1.65, -1.45], 42);
+const nozzleCam: CamFn = (u) => glide(u, [-0.1, 2.85, 0.6], [-0.9, 1.95, -1.45], 46, [-0.4, 2.8, 0.35], [-1.1, 1.95, -1.45], 42);
 const ze = (expr: string, more: Partial<ActorPose> = {}) => on("ze", ZE[0], ZE[1], 1, expr, more);
 const gus = (expr: string, more: Partial<ActorPose> = {}) => on("gus", GUS[0], GUS[1], -1, expr, more);
 const zeTank = (expr: string, more: Partial<ActorPose> = {}) => on("ze", TANK.x + 0.45, TANK.z - 0.15, 1, expr, more);
