@@ -1,5 +1,33 @@
 # Reels da Bergvann — regras e roteiros-base
 
+## REGRAS VIRAIS NA BERGVANN (pedido do dono, 17/12/2026: "joga as melhorias dos vídeos do canal para o Instagram")
+Valem para TODO reel novo e ganham das regras mais abaixo (duração 60–90 s, ritmo de 2–4 s, hashtags) onde elas
+disserem outra coisa. O modelo de causo aprovado (inoculação V2: Zé erra → Gustavo explica no raio-X → número com
+fonte → produto do catálogo → regra prática) continua, só que mais curto e mais rápido:
+1. **Duração 45–60 s** (≈ 150–200 palavras em 13–18 falas). Mais longo só se o tema for denso, até ~65 s.
+2. **Tema que todo produtor já viu** (lagarta no milho, ferrugem na soja, mato que rebrota, chuva logo depois de
+   aplicar, ureia que "some", formiga no plantio). Título e pergunta em linguagem de roça, sem nome científico
+   (nome técnico/ingrediente ativo só dentro do vídeo, numa plaquinha).
+3. **1º segundo = o Zé fazendo o erro, com perigo, + PERGUNTA GIGANTE escrita na tela** (a mesma da capa, ex.:
+   "CHUVA LAVOU O VENENO?!"). Nada de "hoje vamos falar de…". Gancho falando com quem assiste ("Você já…?").
+4. **Corte a cada 1,5–2 s**, nenhum plano parado mais de 3 s (crash zoom, chicote, take de cara do Zé).
+5. **Mecanismo em 1 frase + 1 imagem exagerada** no raio-X (5–8 s no máximo). O número da pesquisa aparece numa
+   plaquinha com a fonte curta (ex.: "EMBRAPA"); a fonte completa vai só na legenda do post.
+6. **Regra de 3** com relógio/contador/calendário mexendo (0h → 1h → 24h, DIA 0 → DIA 7 → DIA 14) e
+   **onomatopeia escrita** (GLUP!, CRÉC!, TUM!, CHHH!).
+7. **Produto como saída da história, não como anúncio**: entra depois da virada, em 1–2 falas, com a embalagem 2D.
+8. **Sem CTA no meio.** Fim: regra prática em 1 linha que emenda no gancho (loop) → fecho obrigatório "Consulte
+   sempre o rótulo, a bula e um engenheiro agrônomo." → cartão da logo curto (1,5–2 s).
+Recursos prontos para copiar: overlays do modelo viral `src/videos/viralManga` (pergunta gigante, onomatopeias,
+folhinha/relógio das 3 escaladas, carimbo) e o som de `audio_manga/build.py` (baião, glup, tique-taque, carimbo).
+**Capa**: capa 3D por IA variando sempre (cenário, emoções, quem aparece, composição; ver `automacao/capas.md`),
+título = a mesma pergunta do 1º segundo, `--brand "BERGVANN"`.
+**Legenda do post**: linha 1 = a PERGUNTA do título; depois o resto das regras de "Post no Instagram" abaixo;
+pergunta de comentário com duas opções ("Comenta: aplica antes ou depois da chuva?").
+**Hashtags (pesquisa de 16/12, `automacao/hashtags.md`) — no máximo 5:** #Bergvann + 1 do ASSUNTO
+(#lagartadocartucho, #ferrugemasiatica…) + 1 da CULTURA (#milho, #soja…) + #agro + #vocesabia. Sem #shorts,
+#fyp ou #viral.
+
 ## Linha editorial NOVA (pedido do dono, 08/12/2026) — referência: reels da @arquivoagro
 O dono pediu: "conteúdo igual" ao reel https://www.instagram.com/reel/DgqZgVwgoHj/ ("Seca rápido e rebrota?",
 glifosato + diquat na touceira, 2 min) e "na mesma linha dessa conta". O que a conta faz (12 reels de 27/11 a
@@ -108,7 +136,7 @@ Fila em `ideias.md` (rodízio dos pilares [DOENÇA] [APLICAÇÃO/BICO] [MANEJO] 
   - "Seu Zé e o Doutor Gustavo são personagens; a agronomia é de verdade."
   - "⚠️ Consulte sempre o rótulo, a bula e um engenheiro agrônomo."
   - Pergunta para comentário ("Já viu isso na sua lavoura? Conta aqui 👇").
-  - **No máximo 5 hashtags**: #Bergvann #agro #agronomia + 2 do tema (no Instagram não use #shorts).
+  - **No máximo 5 hashtags**: fórmula nova do topo (REGRAS VIRAIS NA BERGVANN): #Bergvann + assunto + cultura + #agro + #vocesabia.
 
 ## Roteiros-base
 - **B01 Fósforo preso:** Zé jogou adubo e o milho está com folha arroxeada. G: em solo ácido e argiloso o fósforo

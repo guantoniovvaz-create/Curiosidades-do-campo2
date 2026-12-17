@@ -291,6 +291,11 @@ shorts (ela tem o Upload-Post); quando roda depois das 20h00, faz o reel da Berg
 - Capa, título, descrição e tags: mesmas regras do passo 8 da rotina diária (**capa 3D por IA** + `scripts/thumb.py
   --art --ypos 0.53 --brand "BERGVANN"` em `instagramCoverUrl`; título de 2–4 palavras em MAIÚSCULAS com no máximo 5 hashtags — no Instagram sem #shorts;
   descrição com frase curta + 5–6 palavras-chave).
+- **REGRAS VIRAIS TAMBÉM NA BERGVANN (pedido do dono, 17/12/2026)**: 45–60 s, pergunta gigante no 1º segundo, corte a
+  cada 1,5–2 s, regra de 3 com contador e onomatopeia, mecanismo em 1 frase + imagem exagerada, sem CTA no meio, regra
+  prática que emenda no gancho antes do fecho do rótulo e da logo curta, hashtags #Bergvann + assunto + cultura + #agro +
+  #vocesabia. Detalhes no topo de `automacao/bergvann/roteiros.md` ("REGRAS VIRAIS NA BERGVANN"); valem por cima do
+  "60 a 90 s" logo abaixo.
 - **Modelo aprovado pelo dono (08/12/2026): o reel da inoculação V2** — `src/videos/bergvann` (composição `BergvannInoculacao`)
   + `audio_bergvann_inoc2/` + `episodios/bergvann-inoculacao/ROTEIRO_V2.md`. Formato: **causo do Zé de 60 a 90 s na linha
   @arquivoagro** (o Zé erra de um jeito concreto → o Gustavo explica o mecanismo no quadro "raio-X" com comparação do dia a
