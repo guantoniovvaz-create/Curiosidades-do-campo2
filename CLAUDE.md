@@ -11,12 +11,17 @@ A marca no rodapé das capas é "ROÇA CLIPS" (padrão de `scripts/thumb.py`); p
 
 **REGRAS VIRAIS (pedido do dono, 15/12/2026, a partir do estudo `automacao/estudo_virais_2026-12-15.md`).
 Valem em TODO vídeo dos dois horários e da série, e ganham de qualquer regra de duração/estrutura mais abaixo:**
-1. **Duração 40–60 s** (causo e episódio da série até ~65 s, só se for denso). Nossos vídeos de 38–63 s seguram 88–97%;
-   os de 84–105 s caem para 46–49% e morrem com ~1 mil views.
+1. **Duração 40–62 s** (alvo ~60 s, como o piloto aprovado "Manga com leite", 60,6 s; causo e episódio da série até
+   ~65 s, só se for denso). Nossos vídeos de 38–63 s seguram 88–97%; os de 84–105 s caem para 46–49% e morrem com ~1 mil
+   views. (Alterada pelo dono em 21/12/2026.)
 2. **Tema de massa**: mito ou fato do dia a dia que todo brasileiro já ouviu (ovo, leite, manga, galinha, porco, cachorro,
    vaca, cobra, mel, feijão, banana, café, chuva, lua). Nada de nome científico nem bicho/assunto de nicho no título.
-3. **1º segundo = ação com perigo + PERGUNTA GIGANTE escrita na tela** (a mesma da capa). Nunca abrir com o narrador
-   se apresentando ou "hoje eu vou contar". Gancho falando com quem assiste ("Você já…", "Se você…").
+3. **1º segundo = gancho paradoxal na voz, já com a ação na tela** (alterada pelo dono em 21/12/2026, no lugar da
+   antiga "pergunta gigante escrita na tela"): o narrador abre com o fato absurdo numa frase ("Ele bebeu uma jarra
+   inteira de manga com leite… e a vila inteira veio ver ele morrer.") e o 1º quadro já mostra a ação acontecendo.
+   **Nada de texto gigante por cima da imagem**: o texto na tela fica só na legenda e em placas/letreiros que fazem
+   parte do cenário (placa "MANGA COM LEITE MATA!", quadro-negro da padaria). A pergunta gigante fica só na capa.
+   Nunca abrir com o narrador se apresentando ou "hoje eu vou contar".
 4. **Corte a cada 1,5–2 s**; nenhum plano parado mais de 3 s (troca de ângulo, crash zoom, take de cara).
 5. **Ciência em 1 frase + 1 imagem exagerada** (5–8 s no máximo). A FONTE vai só na descrição, nunca na voz.
 6. **Regra de 3**: três escaladas (ex.: 1 hora → 1 noite → 1 semana) com contador/relógio/calendário mexendo na tela e
@@ -24,6 +29,21 @@ Valem em TODO vídeo dos dois horários e da série, e ganham de qualquer regra 
 7. **Fim em loop**: a última fala emenda na primeira (quem chega ao fim vê o começo de novo sem perceber).
 8. **Sem CTA no meio parando a história**: no máximo um balãozinho de 1 s em cima da cena. "Segue/comenta" só no fim,
    numa frase que já faz parte da piada, ou no primeiro comentário.
+
+**MODELO NOVO APROVADO (dono, 21/12/2026): piloto "Manga com leite"** — `src/videos/viralManga3` (composição
+`ViralManga3`) + `audio_manga3/` + `episodios/piloto-manga3/ROTEIRO.md`. É o padrão de qualidade dos próximos vídeos:
+- **História na fórmula dos vídeos de referência**: narrador único (Fish Audio "Voz 1", `85c87275502b4c86908117ae6832079e`,
+  atempo 1.28), ~165–180 palavras em ~60 s, terceira pessoa. Gancho paradoxal → "Veja bem:" + contexto → aposta do Zé com
+  o Tonho → escalada em três batidas (vela → dez da noite → meia-noite) com zombaria → "Então…" (virada) → segundo
+  "Veja bem:" com o mecanismo numa comparação do dia a dia → desfecho com espetáculo, terminando na última palavra.
+  Cada substantivo da narração aparece na tela no segundo em que é dito.
+- **Cenários ricos e luz de cinema**: vários lugares por vídeo (quarto à noite com velas e relógio, quintal com estrelas,
+  padaria de dia, flashback em sépia), cheios de detalhe (colcha de retalhos, cortina de chita, santinho, azulejo,
+  prateleiras, bichos, figurantes), luz quente de vela/lampião contra noite azul, troca de luz noite → manhã.
+- **Ações certas e sem atravessar cenário**: beber (jarra/copo/garrafa na mão e na boca), sentar, deitar na cama,
+  entregar a corda da vaca de mão em mão; personagem nunca dentro de parede, cama ou móvel. Confira em quadros de teste
+  antes do render completo.
+- Personagens são os nossos (Zé, Tonho, vizinhos); nunca os do canal de referência.
 
 **Dois formatos por dia (pedido do dono, 07/12/2026):**
 - **12h10 — explicativo**: molde curto com loop (30 a 40 s), tema de `automacao/ideias.md`. Modelos: joaninha e porco.
@@ -37,7 +57,7 @@ Valem em TODO vídeo dos dois horários e da série, e ganham de qualquer regra 
   (`src/videos/causoCapim` + `audio_capim_milho/` + `episodios/piloto-capim-milho/`, receita em `SCRIPT.md`): gancho com
   fato absurdo e verdadeiro, aposta com o vizinho Tonho, o teimoso perde, ciência com número e fonte, CTA engraçado no meio,
   piada no fim; cortes de 1–2 s, zoom macro, plaquinhas penduradas, calendário, botões, capa 3D por IA com título gigante.
-  **Decidido pelo dono (13/12/2026): esse modelo passa a valer NOS DOIS HORÁRIOS.** 12h10 e 20h45 viram vídeos nesse estilo (**duração agora 40–60 s, ver REGRAS VIRAIS acima**) (história, animação, som e capa do piloto; copie `src/videos/causoCapim` e
+  **Decidido pelo dono (13/12/2026): esse modelo passa a valer NOS DOIS HORÁRIOS.** 12h10 e 20h45 viram vídeos nesse estilo (**duração agora 40–62 s, ver REGRAS VIRAIS acima**) (história, animação, som e capa do piloto; copie `src/videos/causoCapim` e
   `audio_capim_milho/`): o 12h10 alterna dia sim, dia não "você sabia" e "como fazer" (passo a passo dentro da
   história, sem rebobinar), o 20h45 segue com os Causos do Zé. Isso substitui o "molde curto com loop" de 30–40 s e o
   conto de suspense onde as regras abaixo disserem outra coisa.

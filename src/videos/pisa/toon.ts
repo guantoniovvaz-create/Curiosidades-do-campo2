@@ -444,7 +444,9 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | ["hammer", number] | ["hoe", number] | ["spray", number];
+export type Prop = null | "icecream" | "shako" | ["hammer", number] | ["hoe", number] | ["spray", number]
+  /** jarra de vidro na mão direita: k 0 = no peito, 1 = na boca virando; fill 0..1 = vitamina dentro; kind jar|glass|candle */
+  | ["drink", number, number, ("jar" | "glass" | "candle" | "tape" | "milk" | "rope" | "bucket" | "mango")?];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -457,6 +459,10 @@ export type FrontOpts = {
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
+  /** mode "sit": altura do assento acima da sola, em unidades do desenho (0 = sentado no chão, padrão 0,2 HH) */
+  seat?: number;
+  /** recebe a posição da mão da frente (unidades do desenho) quando ela segura algo: para prender objetos 3D na mão */
+  onHand?: (x: number, y: number) => void;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -466,20 +472,26 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, seat, onHand } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
   // body bob 5 % (march) / 3 % (stroll) of the height, lowest at contact (phase 0 and 0.5)
   const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
-  const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
+  const torsoBot = mode === "sit" ? sole - (seat ?? 0.2 * HH) : sole - Bd.legs * HH + bob;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
   const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
   const legW = 5.8 * u, footW = 7.5 * u;
   // ---- legs + feet (not rotated) ----
   p.rot = null;
-  if (mode === "sit") {
+  if (mode === "sit" && seat !== undefined) { // sentado numa cadeira: coxa vindo para a câmera (curta), canela descendo até o chão
+    for (const side of [-1, 1]) {
+      const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 26 * u, hipY + 0.07 * HH], f: P2 = [300 + side * 27 * u, sole - 6 * u];
+      p.stroke([h, k], legW * 1.15, legCol); p.stroke(curve(k, [300 + side * 28 * u, (k[1] + f[1]) / 2], f), legW, legCol);
+      footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] + u], footW, footCol);
+    }
+  } else if (mode === "sit") {
     for (const side of [-1, 1]) {
       const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 36 * u, hipY + 0.2 * HH], f: P2 = [300 + side * 44 * u, sole - 8 * u];
       p.stroke(curve(h, k, f), legW, legCol);
@@ -530,7 +542,17 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
   type Arm = { pts: [P2, P2, P2]; front: boolean };
   const arms: Arm[] = [];
-  if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
+  const drink = Array.isArray(prop) && prop[0] === "drink" ? prop : null;
+  if (drink) { // braço esquerdo solto; o direito leva a jarra do peito (k 0) até a boca (k 1)
+    const S = sh(1), k = clamp(drink[1], 0, 1), side = facing || 1;
+    const mouthP: P2 = [300 + 8 * u * facing, hc + 20 * u];
+    const Hc: P2 = [tcx + 0.45 * T.a, S[1] + 0.32 * HH], Hm: P2 = [mouthP[0] + 22 * u * side, mouthP[1] + 8 * u];
+    const lowHand = drink[3] === "bucket" || drink[3] === "rope"; // balde/corda: braço esticado para baixo, mão ao lado do quadril
+    const Hd: P2 = lowHand ? [tcx + 1.25 * T.a + 14 * u, torsoBot - (drink[3] === "rope" ? 0.12 : 0.02) * HH] : lerp2(Hc, Hm, k);
+    const E: P2 = lowHand ? [tcx + 1.2 * T.a + 12 * u, (S[1] + Hd[1]) / 2] : [tcx + 1.15 * T.a + 8 * u, S[1] + (0.38 - 0.2 * k) * HH];
+    arms.push({ pts: mode === "sit" ? [sh(-1), [tcx - (1.1 * T.a + 6 * u), sh(-1)[1] + 0.4 * HH], [tcx - (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]] : hang(-1, 0), front: false });
+    arms.push({ pts: [S, E, Hd], front: true });
+  } else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
@@ -598,10 +620,50 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.inkRing(tp, ow, thick);
   }
   // in front of the body: hands holding props
-  for (const a of arms) if (a.front) {
+  const drawFront = (a: Arm) => {
     drawArm(a);
     const [hx, hy] = a.pts[2];
-    if (prop === "icecream") {
+    if (drink) { // jarra/copo de vidro com vitamina de manga, ou vela; inclina até a boca
+      const k = clamp(drink[1], 0, 1), fill = clamp(drink[2], 0, 1), kind = drink[3] ?? "jar", side = facing || 1;
+      if (kind === "tape") { // trena de coveiro: caixinha amarela na mão (a fita sai em 3D)
+        p.poly([[hx - 9 * u, hy - 9 * u], [hx + 9 * u, hy - 9 * u], [hx + 9 * u, hy + 9 * u], [hx - 9 * u, hy + 9 * u]], "#f2c230", 2 * u);
+        p.ell(hx, hy, 4 * u, 4 * u, "#3a3030", 1.2 * u);
+      } else if (kind === "rope") { // ponta da corda da vaca enrolada na mão (a corda sai em 3D)
+        p.stroke(Array.from({ length: 25 }, (_, i) => [hx + 9 * u * Math.cos((i / 24) * 6.2832), hy + 10 * u + 14 * u * Math.sin((i / 24) * 6.2832)] as P2), 4 * u, "#b38e55");
+        p.stroke(curve([hx, hy], [hx + 6 * u, hy + 30 * u], [hx - 2 * u, hy + 52 * u]), 4 * u, "#b38e55");
+      } else if (kind === "bucket") { // balde de leite pendurado pela alça
+        p.stroke(curve([hx - 22 * u, hy + 22 * u], [hx, hy - 6 * u], [hx + 22 * u, hy + 22 * u]), 2.4 * u, INK);
+        p.poly([[hx - 24 * u, hy + 20 * u], [hx + 24 * u, hy + 20 * u], [hx + 19 * u, hy + 64 * u], [hx - 19 * u, hy + 64 * u]], "#9fb2bc", 2.4 * u);
+        p.ell(hx, hy + 21 * u, 23 * u, 5 * u, "#fbfaf6", 2 * u);
+        p.stroke([[hx - 21 * u, hy + 38 * u], [hx + 21 * u, hy + 38 * u]], 1.6 * u, "#6f8290");
+      } else if (kind === "mango") { // manga mordida na mão, sobe até a boca
+        p.ell(hx + 2 * u, hy - 16 * u, 15 * u, 20 * u, "#f6a623", 2.4 * u);
+        p.ell(hx - 4 * u, hy - 22 * u, 7 * u, 9 * u, "#e85a3a", 0);
+        p.ell(hx + 10 * u, hy - 30 * u, 6 * u, 5 * u, "#ffd06a", 1.4 * u);
+        p.stroke([[hx + 2 * u, hy - 36 * u], [hx + 6 * u, hy - 44 * u]], 2.4 * u, "#4a5a2a");
+      } else if (kind === "candle") {
+        p.poly([[hx - 5 * u, hy - 34 * u], [hx + 5 * u, hy - 34 * u], [hx + 5 * u, hy + 4 * u], [hx - 5 * u, hy + 4 * u]], "#f6eed8", 1.6 * u);
+        p.stroke([[hx, hy - 34 * u], [hx, hy - 39 * u]], 1.4 * u, INK);
+        p.poly(curve([hx, hy - 58 * u], [hx + 9 * u, hy - 42 * u], [hx, hy - 36 * u]).concat(curve([hx, hy - 36 * u], [hx - 9 * u, hy - 42 * u], [hx, hy - 58 * u])), "#ffd75a", 0);
+        p.ell(hx, hy - 42 * u, 3 * u, 4 * u, "#fff6d0", 0);
+        p.ell(hx, hy + 6 * u, 11 * u, 3.5 * u, "#c9a24a", 1.4 * u);
+      } else {
+        const big = kind === "jar", milk = kind === "milk", w = big ? 15 : milk ? 11 : 10, h = big ? 40 : milk ? 36 : 24, ang = rad(-side * 115 * k), Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
+        const y0 = hy + (big ? 14 : 10) * u, y1 = y0 - h * u; // fundo e boca da jarra (em pé)
+        const body: P2[] = [[hx - w * u, y0], [hx + w * u, y0], [hx + (w + 1.5) * u, y1], [hx - (w + 1.5) * u, y1]];
+        p.poly(Rh(body), "#eaf6ff", 2.2 * u);
+        if (fill > 0.01) { // o líquido fica na horizontal (não gira com a jarra): recorta pela linha d'água
+          const lvl = y0 - h * u * fill * (1 - 0.45 * k);
+          p.clip(Rh(body), () => p.poly([[hx - 60 * u, lvl], [hx + 60 * u, lvl], [hx + 60 * u, hy + 80 * u], [hx - 60 * u, hy + 80 * u]], kind === "milk" ? "#fbfaf6" : "#ffae2a", 0));
+          p.stroke(Rh([[hx - w * u, y0], [hx + w * u, y0], [hx + (w + 1.5) * u, y1], [hx - (w + 1.5) * u, y1], [hx - w * u, y0]]), 2.2 * u, INK);
+        }
+        p.stroke(Rh([[hx - (w - 4) * u, y0 - 6 * u], [hx - (w - 3) * u, y1 + 6 * u]]), 2.4 * u, "#ffffff");
+        if (milk) p.poly(Rh([[hx - (w + 2.5) * u, y1 + 1 * u], [hx + (w + 2.5) * u, y1 + 1 * u], [hx + (w + 2.5) * u, y1 - 6 * u], [hx - (w + 2.5) * u, y1 - 6 * u]]), "#2f63a8", 1.8 * u); // tampinha azul da garrafa de leite
+        if (big) p.stroke(Rh(curve([hx + (w + 1) * u, y1 + 8 * u], [hx + (w + 13) * u, y1 + 18 * u], [hx + (w + 0.5) * u, y0 - 10 * u])), 3.4 * u, INK);
+      }
+      p.dot(hx, hy, 5.5 * u);
+      onHand?.(hx, hy);
+    } else if (prop === "icecream") {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
       p.ell(hx, hy - 19 * u, 11 * u, 10 * u, "#f7c6d9", 2.2 * u);
       p.dot(hx, hy, 5.5 * u);
@@ -624,7 +686,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);
       p.dot(hx, hy, 5.5 * u);
     }
-  }
+  };
+  const drinkLate = !!drink && drink[1] > 0.5; // na boca: a jarra passa na frente do rosto
+  for (const a of arms) if (a.front && !drinkLate) drawFront(a);
   if (prop === "shako") { // carried by the left hand
     const [hx, hy] = arms[0].pts[2];
     p.poly([[hx - 14 * u, hy + 3 * u], [hx + 14 * u, hy + 3 * u], [hx + 16 * u, hy + 30 * u], [hx - 16 * u, hy + 30 * u]], "#3a3d47", 2.2 * u);
@@ -641,6 +705,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  if (drinkLate) { p.rot = A ? [rad(A), 300, hipY] : null; for (const a of arms) if (a.front) drawFront(a); }
   p.rot = null;
 };
 

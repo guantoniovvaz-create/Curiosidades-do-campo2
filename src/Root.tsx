@@ -15,6 +15,8 @@ import { ComoGalinheiro2, COMO_GALINHEIRO2_FRAMES } from "./videos/comoGalinheir
 import { CausoCapim, CAUSO_CAPIM_FRAMES } from "./videos/causoCapim/CausoCapim";
 import { FazendaEp01, FAZENDA_EP01_FRAMES } from "./videos/fazendaEp01/FazendaEp01";
 import { ViralManga, VIRAL_MANGA_FRAMES } from "./videos/viralManga/ViralManga";
+import { ViralManga2, VIRAL_MANGA2_FRAMES } from "./videos/viralManga2/ViralManga2";
+import { ViralManga3, VIRAL_MANGA3_FRAMES } from "./videos/viralManga3/ViralManga3";
 import { CausoSapos, CAUSO_SAPOS_FRAMES } from "./videos/causoSapos/CausoSapos";
 import { Joaninha2D, JOANINHA2D_FRAMES } from "./videos/joaninha2d/Joaninha2D";
 import { BergvannInoculacao, BERGVANN_INOC_FRAMES } from "./videos/bergvann/BergvannInoculacao";
@@ -37,6 +39,8 @@ export const Root: React.FC = () => (
     <Composition id="CausoCapim" component={CausoCapim} durationInFrames={CAUSO_CAPIM_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="FazendaEp01" component={FazendaEp01} durationInFrames={FAZENDA_EP01_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ViralManga" component={ViralManga} durationInFrames={VIRAL_MANGA_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ViralManga2" component={ViralManga2} durationInFrames={VIRAL_MANGA2_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ViralManga3" component={ViralManga3} durationInFrames={VIRAL_MANGA3_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CausoSapos" component={CausoSapos} durationInFrames={CAUSO_SAPOS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CausoCoruja" component={CausoCoruja} durationInFrames={CAUSO_CORUJA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PisaShort" component={PisaShort} durationInFrames={PISA_FRAMES} fps={30} width={1080} height={1920} />
