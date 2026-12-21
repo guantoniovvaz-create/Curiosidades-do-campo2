@@ -23,3 +23,26 @@ nichos "vida na roça" e "animação/curiosidades") + estudos Metricool 2026.
 3. 1 tag de formato: #curiosidades (você sabia) · #historias (contos do Zé) · #afazendadoze (série)
 4. #animação
 5. TikTok: #vocesabia (você sabia) ou #aprendanotiktok · YouTube: #shorts
+
+# Pesquisa semanal (21/12/2026)
+
+Fonte: vidIQ, TikTok Brasil, posts de 21/11 a 21/12/2026 que mais passaram da média do criador
+(buscas "vida na roça / fazenda / animais da roça" e "animação curiosidades mitos você sabia"; 10 créditos).
+
+## O que está em alta
+- Roça: vaca e ordenha (8,5 mi), boi/vaca com cara engraçada ("boi que ronca" 3 mi; "soninho pesado" 768 mil),
+  galo/pintinho (2,4 mi; 951 mil com pergunta no título "É seguro…?"), tatu comendo milho (666 mil), bicho
+  atacando o gado (747 mil). Bicho com NOME próprio (Bastião, Suely, cabra Luísa) puxa muito.
+- Animação: novelinha em capítulos/partes ("Parte 1", "Capítulo 01", "No episódio anterior") com 1–5 mi;
+  curiosidade com pergunta para quem assiste ("O que o seu sobrenome queria dizer?" 2,1 mi; "Você nasceu entre…?";
+  "E se…?"), lendas do folclore por estado (690 mil, pergunta no fim "Qual te dava mais medo?").
+
+## Hashtags que mais aparecem
+- Roça: #pecuaria, #agro, #fazenda, #agricultura (de novo poucas tags, 0–5).
+- Animação/curiosidade: #curiosidades (a mais repetida), #animacao, #historia, #novela/#novelinha, #folclore,
+  #lendas + 1 tag do ASSUNTO.
+- #foryoupage/#viral continuam aparecendo, mas não são o que separa os que estouraram.
+
+## O que muda
+- A fórmula de 16/12 continua valendo. Reforço: título em forma de pergunta e bicho com nome próprio.
+- Temas novos na fila MITOS DE MASSA: M07 (vaca e bezerro), M08 (tatu e os 4 gêmeos), M09 (galinha sem galo).

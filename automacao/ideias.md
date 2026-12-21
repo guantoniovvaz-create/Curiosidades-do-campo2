@@ -84,3 +84,9 @@ Pode acrescentar mais no fim no mesmo padrão.
 - [ ] M04 COMER BANANA COM LEITE / DEPOIS DE MANGA DÁ CONGESTÃO? (mito; conferir)
 - [ ] M05 GALINHA PRETA DÁ AZAR? / OVO DE DUAS GEMAS (conferir)
 - [ ] M06 CACHORRO VÊ EM PRETO E BRANCO?! (mito; vê azul e amarelo — conferir)
+- [ ] M07 VACA DÁ LEITE SEM TER BEZERRO?! (pesquisa 21/12: vídeos de ordenha estouraram; fato: a vaca só começa a dar
+  leite depois de parir — conferir Embrapa Gado de Leite)
+- [ ] M08 TATU NASCE SEMPRE EM 4 GÊMEOS?! (pesquisa 21/12: tatu comendo milho estourou; fato: o tatu-galinha tem
+  quadrigêmeos idênticos de um só óvulo, poliembrionia — conferir em fonte científica)
+- [ ] M09 GALINHA BOTA OVO SEM GALO?! (pesquisa 21/12: galo/pintinho em alta; fato: bota, o galo só faz o ovo virar
+  pintinho — conferir Embrapa Suínos e Aves)
