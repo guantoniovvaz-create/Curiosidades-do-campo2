@@ -1,5 +1,11 @@
 # Ideias de episódios — "Curiosidades do campo" com Seu Zé e Doutor Gustavo
 
+> **ESTILO NOVO (dono, 21/12/2026) — vale por cima de tudo abaixo:** O "você sabia" segue o bloco "ESTILO NOVO EM TODOS OS
+> VÍDEOS" do `CLAUDE.md` (modelo `src/videos/viralManga3` + `audio_manga3/`): só o narrador "Voz 1", fórmula das
+> referências (gancho paradoxal → "Veja bem:" → aposta → 3 escaladas → "Então…" → segundo "Veja bem:" → desfecho na
+> última palavra), ~60 s, cenários ricos com luz de cinema, ações certas, sem pergunta gigante/onomatopeia/plaquinha
+> escrita na tela (texto só na legenda e em objetos do cenário), sem loop.
+
 Formato fixo: Seu Zé dá de cara com um problema/mistério na fazenda, fica bravo ou assustado, corre até o Doutor
 Gustavo (engenheiro agrônomo que ajuda na fazenda), que explica com calma o fato científico/agronômico por trás. Fecha com pergunta pros comentários + "Siga para mais curiosidades do campo."
 

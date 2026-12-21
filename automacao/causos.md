@@ -1,5 +1,12 @@
 # Causos do Zé — fila de histórias (post das 20h45)
 
+> **ESTILO NOVO (dono, 21/12/2026) — vale por cima de tudo abaixo:** O Conto antigo segue o bloco "ESTILO NOVO EM TODOS OS
+> VÍDEOS" do `CLAUDE.md` (modelo `src/videos/viralManga3` + `audio_manga3/`): só o narrador "Voz 1", fórmula das
+> referências (gancho paradoxal → "Veja bem:" → aposta → 3 escaladas → "Então…" → segundo "Veja bem:" → desfecho na
+> última palavra), ~60 s, cenários ricos com luz de cinema, ações certas, sem pergunta gigante/onomatopeia/plaquinha
+> escrita na tela (texto só na legenda e em objetos do cenário), sem loop.
+> Nos Contos: o narrador conta a história no lugar e na época dela, sem a moldura da varanda; o segundo "Veja bem:" diz o que a história causou, sem lição de moral.
+
 ## NOVA FILA (pedido do dono, 13/12/2026): "CONTOS ANTIGOS DO SEU ZÉ"
 O dono quer **histórias antigas que existem de verdade no mundo**: fatos históricos reais ligados à roça e lendas/fábulas
 tradicionais registradas (com país e povo de origem). **FORMATO APROVADO (dono, 15/12/2026 — modelo: teste "SAPOS TOMARAM UM PAÍS?!", `src/videos/causoSapos` +

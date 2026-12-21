@@ -1,5 +1,12 @@
 # Reels da Bergvann — regras e roteiros-base
 
+> **ESTILO NOVO (dono, 21/12/2026) — vale por cima de tudo abaixo:** Todo reel da Bergvann segue o bloco "ESTILO NOVO EM TODOS OS
+> VÍDEOS" do `CLAUDE.md` (modelo `src/videos/viralManga3` + `audio_manga3/`): só o narrador "Voz 1", fórmula das
+> referências (gancho paradoxal → "Veja bem:" → aposta → 3 escaladas → "Então…" → segundo "Veja bem:" → desfecho na
+> última palavra), ~60 s, cenários ricos com luz de cinema, ações certas, sem pergunta gigante/onomatopeia/plaquinha
+> escrita na tela (texto só na legenda e em objetos do cenário), sem loop.
+> Na Bergvann: o erro do Zé é o gancho, o número da pesquisa aparece num objeto do cenário (quadro, placa, rótulo), o produto entra como saída da história em 1–2 falas, e o fim continua com "Consulte sempre o rótulo, a bula e um engenheiro agrônomo." + cartão curto da logo. Os itens 3, 6 e 8 (pergunta gigante, onomatopeia escrita, loop) abaixo ficam substituídos.
+
 ## REGRAS VIRAIS NA BERGVANN (pedido do dono, 17/12/2026: "joga as melhorias dos vídeos do canal para o Instagram")
 Valem para TODO reel novo e ganham das regras mais abaixo (duração 60–90 s, ritmo de 2–4 s, hashtags) onde elas
 disserem outra coisa. O modelo de causo aprovado (inoculação V2: Zé erra → Gustavo explica no raio-X → número com

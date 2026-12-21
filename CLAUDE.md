@@ -24,9 +24,11 @@ Valem em TODO vídeo dos dois horários e da série, e ganham de qualquer regra 
    Nunca abrir com o narrador se apresentando ou "hoje eu vou contar".
 4. **Corte a cada 1,5–2 s**; nenhum plano parado mais de 3 s (troca de ângulo, crash zoom, take de cara).
 5. **Ciência em 1 frase + 1 imagem exagerada** (5–8 s no máximo). A FONTE vai só na descrição, nunca na voz.
-6. **Regra de 3**: três escaladas (ex.: 1 hora → 1 noite → 1 semana) com contador/relógio/calendário mexendo na tela e
-   onomatopeia escrita (TUM!, GLUP!, CRÉC!).
-7. **Fim em loop**: a última fala emenda na primeira (quem chega ao fim vê o começo de novo sem perceber).
+6. **Regra de 3**: três escaladas (ex.: a vela → dez da noite → meia-noite), cada uma maior que a anterior, mostradas
+   DENTRO da cena (relógio de parede, vela, calendário de folhinha na parede, gente chegando). Onomatopeia só no som,
+   nunca escrita na tela. (Alterada pelo dono em 21/12/2026.)
+7. **Fim no espetáculo**: o vídeo termina na última palavra do desfecho (a virada final em imagem grande), sem loop e
+   sem "segue". (Alterada pelo dono em 21/12/2026; antes era fim em loop.)
 8. **Sem CTA no meio parando a história**: no máximo um balãozinho de 1 s em cima da cena. "Segue/comenta" só no fim,
    numa frase que já faz parte da piada, ou no primeiro comentário.
 
@@ -44,6 +46,30 @@ Valem em TODO vídeo dos dois horários e da série, e ganham de qualquer regra 
   entregar a corda da vaca de mão em mão; personagem nunca dentro de parede, cama ou móvel. Confira em quadros de teste
   antes do render completo.
 - Personagens são os nossos (Zé, Tonho, vizinhos); nunca os do canal de referência.
+
+**ESTILO NOVO EM TODOS OS VÍDEOS (dono, 21/12/2026: "os próximos vídeos da agenda já desse jeito, para Insta, TikTok e
+YouTube").** Vale para o 12h10 ("você sabia" e a série "A Fazenda do Zé"), para o 20h45 (Contos antigos do Seu Zé) e para
+o reel da Bergvann no Instagram, e ganha de toda regra mais abaixo (e dos arquivos de `automacao/`) que disser outra coisa:
+- **Copie o piloto aprovado** `src/videos/viralManga3` (cenários prontos para reaproveitar e ampliar: `set.ts` = casa por
+  dentro com quarto, velas, relógio e oratório; `yard.ts` = quintal e vila à noite/dia, padaria, fazenda em sépia) e o
+  som/voz de `audio_manga3/` (gen.py, align.py, assemble.py, caps.py, build.py). Pasta nova `src/videos/<slug>`.
+- **Voz: só o narrador**, Fish Audio "Voz 1" `85c87275502b4c86908117ae6832079e` (atempo 1.28), ~165–180 palavras em
+  ~15 falas, terceira pessoa. Zé, Tonho, Gustavo e os outros não falam com voz própria: atuam (boca e rosto pelo
+  `mouth.json` só quando o narrador cita uma fala deles). As vozes N/Z/G antigas não são mais usadas nesses vídeos.
+- **Roteiro na fórmula**: gancho paradoxal → "Veja bem:" + contexto com número → aposta/teimosia (Tonho) → três
+  escaladas → zombaria → "Então…" (virada) → segundo "Veja bem:" (o porquê numa comparação do dia a dia; nos Contos,
+  o que a história causou, sem lição de moral) → desfecho com espetáculo, terminando na última palavra.
+- **Nada de texto por cima da imagem** além da legenda palavra a palavra: nada de pergunta gigante, onomatopeia escrita,
+  plaquinha flutuante ou carimbo. Número e nome entram em objetos do cenário (placa, quadro-negro, calendário, rótulo).
+- **Cenários ricos e luz de cinema, ações certas, ninguém atravessando nada**; quadros de teste de cada cena revisados
+  antes do render completo (o piloto levou ~2 h de render para 60 s com `--gl=swangle`: comece o render cedo).
+- **Por formato:** *você sabia* = o mito/fato de massa contado como a história do Zé; *A Fazenda do Zé* = a obra vira a
+  aposta (o Tonho duvida), as 3 escaladas são os passos reais da construção feitos com as mãos na obra, na fazenda fixa
+  de `src/videos/fazenda`; *Contos antigos* = a história real/lenda contada pelo narrador no lugar e na época dela
+  (pode ter flashback em sépia), sem a moldura da varanda; *Bergvann* = o erro do Zé é o gancho, o produto do catálogo
+  entra como saída da história em 1–2 falas, e o fim continua com "Consulte sempre o rótulo, a bula e um engenheiro
+  agrônomo." + cartão curto da logo.
+- **Capa** continua a capa 3D por IA com título gigante em forma de pergunta (a pergunta fica só na capa).
 
 **Dois formatos por dia (pedido do dono, 07/12/2026):**
 - **12h10 — explicativo**: molde curto com loop (30 a 40 s), tema de `automacao/ideias.md`. Modelos: joaninha e porco.

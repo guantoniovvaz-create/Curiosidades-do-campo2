@@ -1,5 +1,12 @@
 # Série "A FAZENDA DO ZÉ" (12h10, dia sim dia não com o "você sabia") — pedido do dono, 15/12/2026
 
+> **ESTILO NOVO (dono, 21/12/2026) — vale por cima de tudo abaixo:** Todo episódio da série segue o bloco "ESTILO NOVO EM TODOS OS
+> VÍDEOS" do `CLAUDE.md` (modelo `src/videos/viralManga3` + `audio_manga3/`): só o narrador "Voz 1", fórmula das
+> referências (gancho paradoxal → "Veja bem:" → aposta → 3 escaladas → "Então…" → segundo "Veja bem:" → desfecho na
+> última palavra), ~60 s, cenários ricos com luz de cinema, ações certas, sem pergunta gigante/onomatopeia/plaquinha
+> escrita na tela (texto só na legenda e em objetos do cenário), sem loop.
+> Na série: a obra vira a aposta (o Tonho duvida) e as 3 escaladas são os passos reais da construção, feitos com as mãos na obra, na fazenda fixa de `src/videos/fazenda`.
+
 Ideia do dono: uma área fixa da fazenda, já com a casa. A cada episódio a gente constrói alguma coisa para ajudar ou
 melhorar a fazenda (galinheiro, lugar para os peixes, divisão de pasto, ordenha…), com o passo a passo ensinando a
 construir, e cada construção fica salva para os episódios seguintes.
