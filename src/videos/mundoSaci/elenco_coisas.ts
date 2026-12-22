@@ -1,0 +1,73 @@
+// Coisas que os bonecos seguram, no mesmo traço: lampião, colher, trança, peneira, garrafa com rolha.
+import { INK, Pen, mix, shade } from "../pisa/toon";
+import { Sprite, V3 } from "./contrato";
+import { P2, curva, elipse, gira, rad } from "./elenco_corpo";
+
+/** lampião pendurado na mão (h = mão) */
+export const lampiao = (p: Pen, h: P2, bal = 0) => {
+  const G = (pts: P2[]) => pts.map((q) => gira(q, rad(bal), h)), [x, y] = h;
+  p.stroke(G(elipse(x, y + 26, 24, 30, 180, 360)), 4.5);
+  p.poly(G([[x - 20, y + 24], [x + 20, y + 24], [x + 28, y + 40], [x - 28, y + 40]]), "#7c4a2c", 5);
+  p.poly(G([[x - 23, y + 40], [x + 23, y + 40], [x + 27, y + 92], [x - 27, y + 92]]), "#ffe9a8", 5);
+  p.poly(G([[x, y + 48], [x + 12, y + 70], [x + 7, y + 86], [x - 7, y + 86], [x - 12, y + 70]]), "#ff9d2e", 0); p.poly(G([[x, y + 62], [x + 6, y + 76], [x, y + 86], [x - 6, y + 76]]), "#fff8dc", 0);
+  p.stroke(G([[x - 9, y + 42], [x - 11, y + 90]]), 2.5); p.stroke(G([[x + 9, y + 42], [x + 11, y + 90]]), 2.5);
+  p.poly(G([[x - 31, y + 92], [x + 31, y + 92], [x + 27, y + 110], [x - 27, y + 110]]), "#7c4a2c", 5); p.dot(x, y, 13.4);
+};
+/** colher de pau chamuscada, em pé na mão */
+export const colher = (p: Pen, h: P2, ang: number) => {
+  const G = (pts: P2[]) => pts.map((q) => gira(q, rad(ang), h)), [x, y] = h;
+  p.band(G([[x, y + 34], [x, y - 86]]), "#a8713f", 11, 4, "round"); p.poly(G(elipse(x, y - 112, 24, 32)), "#a8713f", 5.5); p.poly(G(elipse(x, y - 112, 15, 22)), "#4a3226", 0);
+  p.poly(G(elipse(x - 2, y - 126, 23, 16, 150, 390)), "#3a2d2c", 0); p.dot(x, y, 13.4);
+};
+export const CRINA = "#f3dfae", CRINA_ESC = "#cfa865";
+/** trança firme seguindo uma linha; termina num nó com tufinho. w = largura */
+export const tranca = (p: Pen, pts: P2[], w: number, no = true, laco = "#c23b2e") => {
+  const seg: number[] = [0]; for (let i = 1; i < pts.length; i++) seg.push(seg[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const L = seg[seg.length - 1], at = (s: number): [P2, number] => { let i = 1; while (i < pts.length - 1 && seg[i] < s) i++; const k = (s - seg[i - 1]) / Math.max(1e-3, seg[i] - seg[i - 1]); return [[pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k], Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0])]; };
+  p.stroke(pts, w * 1.18 + 7, INK); p.stroke(pts, w * 1.05, CRINA_ESC);
+  const passo = w * 0.62, n = Math.max(2, Math.floor(L / passo));
+  for (let i = 0; i < n; i++) { const s = i % 2 ? 1 : -1, [c, a] = at(((i + 0.5) / n) * L), q: P2 = [c[0] - Math.sin(a) * s * w * 0.2, c[1] + Math.cos(a) * s * w * 0.2]; p.poly(elipse(q[0], q[1], w * 0.62, w * 0.36, 0, 360, (a * 180) / Math.PI - s * 34, 20), CRINA, Math.max(2.4, w * 0.12)); p.stroke([[q[0] - Math.cos(a - s * 0.6) * w * 0.3, q[1] - Math.sin(a - s * 0.6) * w * 0.3], [q[0] + Math.cos(a - s * 0.6) * w * 0.28, q[1] + Math.sin(a - s * 0.6) * w * 0.28]], Math.max(1.2, w * 0.05), CRINA_ESC); }
+  if (!no) return;
+  const [e, a] = at(L), d: P2 = [Math.cos(a), Math.sin(a)], nx: P2 = [-d[1], d[0]];
+  p.poly([[e[0] + nx[0] * w * 0.3, e[1] + nx[1] * w * 0.3], [e[0] + d[0] * w * 1.7 + nx[0] * w * 0.6, e[1] + d[1] * w * 1.7 + nx[1] * w * 0.6], [e[0] + d[0] * w * 1.35, e[1] + d[1] * w * 1.35], [e[0] + d[0] * w * 1.75 - nx[0] * w * 0.5, e[1] + d[1] * w * 1.75 - nx[1] * w * 0.5], [e[0] - nx[0] * w * 0.3, e[1] - nx[1] * w * 0.3]], CRINA, Math.max(2.4, w * 0.12));
+  p.poly(elipse(e[0] + d[0] * w * 0.12, e[1] + d[1] * w * 0.12, w * 0.42, w * 0.62, 0, 360, (a * 180) / Math.PI, 20), laco, Math.max(2.4, w * 0.13));
+};
+/** trança esticada entre dois pontos do mundo (A = crina, B = mão), num cartão próprio */
+export const trancaEntre = (A: V3, B: V3, un: number, folga: number, w: number, fase = 0, no = true): Sprite => {
+  const r = (v: number) => Math.round(v / 6) * 6, dx = r((B[0] - A[0]) / un), dy = r((A[1] - B[1]) / un), S = 1000;
+  return { id: "tranca", key: `${dx}|${dy}|${folga}|${w}|${fase}`, w: S, h: S, pe: [S / 2, S / 2], un, pos: A, draw: (p) => { const m: P2 = [S / 2 + dx / 2 + fase * 5, S / 2 + dy / 2 + folga]; tranca(p, curva([S / 2, S / 2], m, [S / 2 + dx, S / 2 + dy], 18), w, no); } };
+};
+export const PEN_R = 0.34;
+/** peneira de palha vista de frente (r em unidades); ex = achatamento (1 = de frente) */
+export const peneiraMao = (p: Pen, c: P2, r: number, ex = 1, giro = 0) => {
+  const E = (k: number) => elipse(c[0], c[1], r * k * ex, r * k, 0, 360, giro);
+  p.poly(E(1), "#a8713f", 7);
+  p.poly(E(0.86), "#e8cf92", 4);
+  p.clip(E(0.85), () => { for (let i = -7; i <= 7; i++) { const d = (i / 7.5) * r; for (const s of [-1, 1]) { const a = rad(45 * s + giro), n: P2 = [-Math.sin(a), Math.cos(a)], v: P2 = [Math.cos(a), Math.sin(a)]; p.stroke([[c[0] + (n[0] * d - v[0] * r) * ex, c[1] + n[1] * d - v[1] * r], [c[0] + (n[0] * d + v[0] * r) * ex, c[1] + n[1] * d + v[1] * r]], s < 0 ? 5 : 3.6, s < 0 ? "#c79d56" : "#b0823f"); } } });
+  p.poly(E(0.86), null, 3.5);
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, q = gira([c[0] + Math.cos(a) * r * 0.93 * ex, c[1] + Math.sin(a) * r * 0.93], rad(giro), c); p.dot(q[0], q[1], 4, "#5a3a22"); }
+};
+/** garrafa com o ventinho preso: c = meio do corpo, ang em graus, rolha 0 (fora) .. 1 (enfiada), fase do rodopio 0..7 */
+export const garrafaMao = (p: Pen, c: P2, s: number, ang: number, rolha: number, fase: number) => {
+  const G = (pts: P2[]) => pts.map((q) => gira([c[0] + q[0] * s, c[1] + q[1] * s], rad(ang), c));
+  const corpo: P2[] = [[-34, 78], [34, 78], [40, 70], [40, -28], [34, -46], [14, -62], [13, -104], [-13, -104], [-14, -62], [-34, -46], [-40, -28], [-40, 70]];
+  if (rolha > 0) p.poly(G([[-10, -98], [10, -98], [13, -126 - 26 * (1 - rolha)], [-13, -126 - 26 * (1 - rolha)]]), "#c99a63", 4.5);
+  p.poly(G(corpo), "#a9d4c4", 6);
+  p.clip(G(corpo), () => {
+    p.poly(G(elipse(0, 20, 34, 52)), "#8dbfb4", 0);
+    for (let i = 0; i < 4; i++) { const y = 56 - i * 26, r = 12 + i * 6, a = fase * 45 + i * 80; p.stroke(G(elipse(0, y, r, 7, a, a + 230)), 4.2 * s, "#7a5a3a"); }
+    for (let i = 0; i < 7; i++) { const a = rad(fase * 45 + i * 53), y = 58 - i * 15; const [q] = G([[Math.cos(a) * (10 + i * 3.4), y + Math.sin(a) * 5]]); p.dot(q[0], q[1], (2.6 + (i % 3)) * s, i % 2 ? "#5a3f28" : "#f3dfae"); }
+    p.stroke(G([[-27, -20], [-28, 54]]), 6 * s, "#eafaf2"); p.stroke(G([[-7, -96], [-8, -64]]), 4 * s, "#eafaf2"); p.stroke(G([[28, 20], [27, 52]]), 3.4 * s, "#eafaf2");
+  });
+  p.poly(G(corpo), null, 6); p.poly(G([[-17, -108], [17, -108], [17, -96], [-17, -96]]), "#bfe2d4", 5);
+};
+/** braço de perto (s37): manga laranja entrando da esquerda e a mão de verdade, com dedos, empurrando o fundo da garrafa */
+export const bracoZe = (p: Pen, aperto: number, pele = "#f3cfa6", manga = "#d6553a") => {
+  p.poly([[-30, 34], [150, 64], [300, 86], [322, 128], [318, 196], [300, 214], [150, 216], [-30, 238]], manga, 9);
+  p.clip([[-30, 34], [150, 64], [300, 86], [322, 128], [318, 196], [300, 214], [150, 216], [-30, 238]], () => { p.poly([[-30, 170], [330, 168], [330, 240], [-30, 260]], shade(manga, 0.72), 0); p.stroke([[70, 70], [96, 120], [88, 160]], 5, shade(manga, 0.6)); p.stroke([[190, 86], [206, 130], [196, 180]], 5, shade(manga, 0.6)); });
+  p.poly([[294, 80], [330, 84], [338, 128], [334, 200], [296, 218], [306, 150]], shade(manga, 0.86), 8);
+  p.poly([[326, 98], [372, 84], [430, 88], [462, 110], [470, 150], [456, 196], [410, 214], [352, 208], [328, 190]], pele, 9);
+  for (let i = 0; i < 4; i++) { const y = 100 + i * 28; p.line([[430, y + 4], [478 + aperto * 5 - i * 3, y + 6], [500 + aperto * 6 - i * 5, y + 10]], i % 2 ? mix(pele, "#d9a578", 0.25) : pele, 22); }
+  p.line([[384, 96], [430, 62 - aperto * 4], [472 + aperto * 6, 64]], pele, 25); p.stroke([[466 + aperto * 6, 58], [480 + aperto * 6, 60]], 4, "#d9a578");
+  p.stroke([[402, 128], [410, 160]], 4, "#d9a578"); p.stroke([[352, 120], [348, 176]], 3.5, "#d9a578");
+};

@@ -31,7 +31,7 @@ const OFF: Record<SetId, V3> = { terreiro: [0, 0, 0], bambuzal: [900, 0, 0], coz
 const KICKS = [7.35, 16.17, 37.86, 50.95];
 const kickAt = (t: number) => { let k = 0; for (const a of KICKS) { const d = (t - a) * FPS; if (d >= 0 && d < 7) k += (Math.round(d) % 2 ? -1 : 1) * 0.012 * (1 - d / 7); } return k; };
 /** escurecidas/clarões curtos nas trocas de lugar e de noite */
-const DIPS: { t: number; col: string; w: number }[] = [{ t: 2.72, col: "#04050c", w: 0.12 }, { t: 7.36, col: "#fff2c8", w: 0.1 }, { t: 10.95, col: "#04050c", w: 0.14 }, { t: 15.0, col: "#04050c", w: 0.12 }, { t: 17.68, col: "#fff0d8", w: 0.14 }, { t: 27.12, col: "#04050c", w: 0.16 }, { t: 42.95, col: "#04050c", w: 0.18 }];
+const DIPS: { t: number; col: string; w: number }[] = [{ t: 2.72, col: "#04050c", w: 0.08 }, { t: 7.36, col: "#fff2c8", w: 0.1 }, { t: 10.95, col: "#04050c", w: 0.14 }, { t: 15.0, col: "#04050c", w: 0.12 }, { t: 17.68, col: "#fff0d8", w: 0.14 }, { t: 27.12, col: "#04050c", w: 0.16 }, { t: 42.95, col: "#04050c", w: 0.18 }];
 
 const PLANE = new THREE.PlaneGeometry(1, 1);
 class Cartao {

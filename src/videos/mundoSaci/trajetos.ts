@@ -36,6 +36,6 @@ export const bone = (t: number): { pos: V3; rotZ: number } | null => {
   const k = (t - 34.55) / 1.85; return { pos: [mix(3.6, -4.2, k), 2.3 + 0.2 * Math.sin(t * 6), -2.4], rotZ: -t * 5 };
 };
 /** garrafa deitada entrando por baixo da peneira (s37); boca para +x */
-export const garrafaChao = (t: number): V3 | null => (t >= 39.95 && t < 41.6 ? [mix(-0.95, 0.02, ramp(t, 40.1, 41.35)), 0.055, 1.02] : null);
+export const garrafaChao = (t: number): V3 | null => (t >= 39.95 && t < 41.6 ? [mix(-0.62, 0.02, ramp(t, 40.05, 41.35)), 0.055, 1.02] : null);
 /** quantos nós do bambu já acenderam (0..7) */
 export const nosAcesos = (t: number) => (t < T.sete ? 0 : Math.min(7, 1 + Math.floor((t - T.sete) / 0.15)));
