@@ -221,7 +221,8 @@ export class Corte {
     const hole = new THREE.Path(); prof.forEach(([r, h], k) => (k ? hole.lineTo(r * S, h0 + h * S) : hole.moveTo(r * S, h0))); for (let k = prof.length - 1; k >= 0; k--) hole.lineTo(-prof[k][0] * S, h0 + prof[k][1] * S); face.holes.push(hole);
     const fg = new THREE.ShapeGeometry(face, 24); const uv = fg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) + W / 2) / W, uv.getY(i) / TOP);
     R.add(mesh(fg, lamb({ map: cutFaceTex() }), 0, 0, 0, false));
-    R.add(mesh(new THREE.PlaneGeometry(W, 2.4), lamb({ map: cutFaceTex() }), 0, -1.2, 0, false)); // terra continua para baixo (sem fundo preto)
+    { const H = 1.1, pg = new THREE.PlaneGeometry(W, H), u2 = pg.attributes.uv; for (let i = 0; i < u2.count; i++) u2.setY(i, ((1 - u2.getY(i)) * H) / TOP); // terra continua para baixo, espelhada na emenda (sem faixa)
+      R.add(mesh(pg, lamb({ map: cutFaceTex() }), 0, -H / 2, 0, false)); }
     // topo (terra com palha), laterais e o fundo da caixa de terra
     const topM = lamb({ map: rep(SOIL_ZE(), 2, 1) });
     R.add(mesh(new THREE.BoxGeometry(W, 0.06, D), topM, 0, TOP - 0.03, -D / 2));

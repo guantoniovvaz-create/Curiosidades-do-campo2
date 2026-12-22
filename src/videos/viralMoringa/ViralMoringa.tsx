@@ -222,7 +222,7 @@ const SHOTS: Shot[] = [
   },
   { // 22 "…a água do Tonho secava antes do almoço.": as poças sumindo, o Tonho com o regador vazio, suando
     a: 32.5, set: "yard", look: "noon",
-    cam: [{ pos: [4.15, 1.4, 5.7], look: [3.1, 0.3, 3.2], fov: 46 }, { pos: [4.05, 1.35, 5.35], look: [3.1, 0.3, 3.2], fov: 45 }], focus: [3.45, 0.7, 3.05], blur: 5,
+    cam: [{ pos: [4.25, 1.4, 6.3], look: [3.3, 0.72, 3.2], fov: 50 }, { pos: [4.15, 1.35, 5.95], look: [3.3, 0.72, 3.2], fov: 49 }], focus: [3.45, 0.7, 3.05], blur: 5,
     actors: () => [{ who: "tonho", x: 3.45, z: 3.05, expr: "nervous", facing: 1, prop: ["drink", 0, 0, "can"] }],
   },
   { // 23 "Em outubro,": a folhinha virou
@@ -361,7 +361,7 @@ const Inner: React.FC = () => {
     const sh = new THREE.Mesh(new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#140f24", transparent: true, opacity: 0.4, depthWrite: false })); sh.layers.set(NOINK); actorsG.add(sh);
     return { m, mat, sh, req: undefined as { tex?: THREE.Texture } | undefined };
   }, [actorsG]);
-  const rope = useMemo(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshLambertMaterial({ color: "#b38e55" })); m.castShadow = true; actorsG.add(m); return m; }, [actorsG]);
+  const rope = useMemo(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshLambertMaterial({ color: "#b38e55" })); m.castShadow = true; m.layers.set(NOINK); actorsG.add(m); return m; }, [actorsG]); // sem contorno: o traço aparecia por cima do focinho do leitão
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera), lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
     bloom: makeBloom(), tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }), grade: new GradeEffect(GRADES.golden, 1),
@@ -483,9 +483,9 @@ const Inner: React.FC = () => {
   rope.visible = false;
   const holder = S.pig?.rope?.(ctx);
   if (S.pig && holder) { const a = handWorld.get(holder); if (a) {
-    const hb = new THREE.Vector3((PIG_W * (PIG_COLLAR[0] - 300)) / 600, (PIG_H * (398 - PIG_COLLAR[1])) / 420, 0.01).applyMatrix4(pig.m.matrixWorld);
+    const hb = new THREE.Vector3((PIG_W * (PIG_COLLAR[0] - 300)) / 600, (PIG_H * (398 - PIG_COLLAR[1])) / 420, -0.05).applyMatrix4(pig.m.matrixWorld);
     const mid = a.clone().lerp(hb, 0.5); mid.y -= 0.12 + 0.08 * a.distanceTo(hb);
-    rope.geometry.dispose(); rope.geometry = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, hb), 24, 0.012, 6, false); rope.visible = true; } }
+    rope.geometry.dispose(); rope.geometry = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, hb), 24, 0.017, 6, false); rope.visible = true; } }
 
   // ---- foco
   cam.getWorldDirection(fwd);

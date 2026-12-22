@@ -669,20 +669,22 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.ell(hx, hy - 42 * u, 3 * u, 4 * u, "#fff6d0", 0);
         p.ell(hx, hy + 6 * u, 11 * u, 3.5 * u, "#c9a24a", 1.4 * u);
       } else {
-        const big = kind === "jar", milk = kind === "milk", w = big ? 15 : milk ? 11 : 10, h = big ? 40 : milk ? 36 : 24, ang = rad(-side * 115 * k), Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
+        const big = kind === "jar", milk = kind === "milk", w = big ? 15 : milk ? 11 : 10, h = big ? 40 : milk ? 36 : kind === "water" ? 32 : 24, ang = rad(-side * 115 * k), Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
         const y0 = hy + (big ? 14 : 10) * u, y1 = y0 - h * u; // fundo e boca da jarra (em pé)
-        const body: P2[] = [[hx - w * u, y0], [hx + w * u, y0], [hx + (w + 1.5) * u, y1], [hx - (w + 1.5) * u, y1]];
+        const water = kind === "water", wb = water ? 8 : w, wt = water ? 13 : w + 1.5; // copo d'água afunilado
+        const body: P2[] = [[hx - wb * u, y0], [hx + wb * u, y0], [hx + wt * u, y1], [hx - wt * u, y1]];
         p.poly(Rh(body), "#eaf6ff", 2.2 * u);
         if (fill > 0.01) { // o líquido fica na horizontal (não gira com a jarra): recorta pela linha d'água
           const lvl = y0 - h * u * fill * (1 - 0.45 * k);
-          p.clip(Rh(body), () => p.poly([[hx - 60 * u, lvl], [hx + 60 * u, lvl], [hx + 60 * u, hy + 80 * u], [hx - 60 * u, hy + 80 * u]], kind === "milk" ? "#fbfaf6" : kind === "water" ? "#bfe6ff" : "#ffae2a", 0));
-          p.stroke(Rh([[hx - w * u, y0], [hx + w * u, y0], [hx + (w + 1.5) * u, y1], [hx - (w + 1.5) * u, y1], [hx - w * u, y0]]), 2.2 * u, INK);
+          p.clip(Rh(body), () => p.poly([[hx - 60 * u, lvl], [hx + 60 * u, lvl], [hx + 60 * u, hy + 80 * u], [hx - 60 * u, hy + 80 * u]], kind === "milk" ? "#fbfaf6" : water ? "#6fc0f2" : "#ffae2a", 0));
+          p.stroke(Rh([...body, body[0]]), 2.2 * u, INK);
         }
         p.stroke(Rh([[hx - (w - 4) * u, y0 - 6 * u], [hx - (w - 3) * u, y1 + 6 * u]]), 2.4 * u, "#ffffff");
         if (milk) p.poly(Rh([[hx - (w + 2.5) * u, y1 + 1 * u], [hx + (w + 2.5) * u, y1 + 1 * u], [hx + (w + 2.5) * u, y1 - 6 * u], [hx - (w + 2.5) * u, y1 - 6 * u]]), "#2f63a8", 1.8 * u); // tampinha azul da garrafa de leite
         if (big) p.stroke(Rh(curve([hx + (w + 1) * u, y1 + 8 * u], [hx + (w + 13) * u, y1 + 18 * u], [hx + (w + 0.5) * u, y0 - 10 * u])), 3.4 * u, INK);
+        if (water) for (let i = 0; i < 3; i++) p.stroke(Rh([[hx + side * 11 * u, hy + (4 - i * 4.6) * u], [hx + side * 3 * u, hy + (4 - i * 4.6) * u]]), 3.6 * u, INK); // dedos em volta do copo
       }
-      p.dot(hx, hy, 5.5 * u);
+      if (kind === "water") p.dot(hx + side * 11 * u, hy, 5.5 * u); else p.dot(hx, hy, 5.5 * u);
       onHand?.(hx, hy);
     } else if (prop === "icecream") {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
