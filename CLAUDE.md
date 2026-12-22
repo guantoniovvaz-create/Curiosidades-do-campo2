@@ -9,6 +9,23 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
 A marca no rodapé das capas é "ROÇA CLIPS" (padrão de `scripts/thumb.py`); primeiro comentário termina com
 "Siga o Roça Clips para mais curiosidades do campo." (nos causos: "Siga o Roça Clips para mais Causos do Zé.").
 
+**DOIS AGENTES EM TODO CONTEÚDO (dono, 22/12/2026: "todo vez que for criar um conteúdo, você vai usar um agente para a
+tumbler. Outro agente para revisar todo o conteúdo para ver se não tem falhas, não pode passar nada!").** Vale para as 3
+contas, a rotina automática e todo pedido avulso (vídeo, reel, carrossel, arte). O dono pediu os agentes: use a ferramenta
+`Agent` (tipo `general-purpose`) mandando cada um ler e cumprir o seu arquivo:
+1. **Agente da capa** → `automacao/agentes/capa.md`. Chame quando o roteiro estiver fechado (pode trabalhar durante o render).
+2. **Agente revisor** → `automacao/agentes/revisor.md`, sempre um agente novo, que não participou da produção:
+   - **Rodada 1, antes do render** (roteiro, fatos, tema repetido e quadros de teste, incluindo o 1º quadro de cada cena):
+     erro achado aqui custa minutos; depois do render custa horas.
+   - **Rodada 2, com tudo pronto** (vídeo inteiro, legenda, som, capa e texto do post).
+- **Nada é agendado sem "APROVADO" do revisor na rodada 2.** REPROVADO: conserte tudo o que ele apontou e chame um revisor
+  novo. Se reprovar 3 vezes, **não agende**: deixe o horário vazio, registre o motivo e avise o dono. O revisor aprovar não
+  substitui o ok do dono nos testes, pilotos e formatos novos, que continuam indo para ele antes de agendar.
+- Confira você mesmo o que o revisor apontar antes de mexer, e conte no resumo ao dono o que ele achou e o que foi feito.
+- Os agentes nunca publicam, agendam, cancelam nem apagam nada; isso é só de quem conduz o trabalho.
+- **Tema repetido**: antes de escolher, compare com o `get_history` do Upload-Post, que é a lista de verdade (a fila do
+  repositório pode estar atrasada). A borracha saiu duas vezes, em 16/12 e 21/12, por causa disso.
+
 **REGRAS VIRAIS (pedido do dono, 15/12/2026, a partir do estudo `automacao/estudo_virais_2026-12-15.md`).
 Valem em TODO vídeo dos dois horários e da série, e ganham de qualquer regra de duração/estrutura mais abaixo:**
 1. **Duração 40–62 s** (alvo ~60 s, como o piloto aprovado "Manga com leite", 60,6 s; causo e episódio da série até
@@ -253,7 +270,7 @@ e "teimoso que tinha razão" (modelo `src/videos/causoCoruja`, legenda em blocos
    - Revise com quadros de teste (`scripts/bridge-stills.mjs`, GL=swangle) antes do render completo.
 6. **Som**: adapte `audio_joaninha/build.py` (molde curto: trilha que emenda no loop, sem batida final; trilha de baião original + efeitos sintetizados; música -26 LUFS com duck de
    -13 dB sob a fala, efeitos -30 LUFS, mix final -14,5 LUFS e teto -1 dBFS).
-7. **Render + QA**: `npx remotion render src/index.ts <Comp> out/render/video.mp4 --codec h264 --crf 16 --gl=swangle
+7. **Render + QA** (e depois o agente revisor, rodada 2 — ver "DOIS AGENTES EM TODO CONTEÚDO" no topo): `npx remotion render src/index.ts <Comp> out/render/video.mp4 --codec h264 --crf 16 --gl=swangle
    --concurrency=4 --browser-executable=<chrome acima>` (≈2 h), junte o `audio/mix.wav` com ffmpeg (aac 192k,
    `-movflags +faststart`), rode `python3 scripts/short_qa.py <mp4> out/qa <shots.json>` e
    `python3 scripts/flicker_qa.py <mp4> out/qa` (chão/parede piscando, tremor quadro a quadro) e confira as folhas de

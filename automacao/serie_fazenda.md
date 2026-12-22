@@ -50,8 +50,8 @@ publicado/agendado, alterne dia sim, dia não: se o último 12h10 foi "você sab
 
 ## Fila (proposta, ordem pode mudar)
 - [x] EP01 Galinheiro — APROVADO 15/12/2026 (modelo da série; `src/videos/fazendaEp01`, `audio_fazenda01`)
-- [ ] EP02 Horta
-- [ ] EP03 Tanque de peixe
+- [x] EP02 Horta — PUBLICADO 18/12 12h10 (código não salvo no repositório: a peça pronta não existe na fazenda)
+- [x] EP03 Tanque de peixe — PUBLICADO 20/12 12h10 (código não salvo no repositório: a peça pronta não existe na fazenda)
 - [ ] EP04 Divisão de pasto (piquetes)
 - [ ] EP05 Curral e ordenha
 - [ ] EP06 Chiqueiro

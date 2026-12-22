@@ -24,25 +24,25 @@ Regras de verdade: fato histórico = só o que a fonte confirma (datas, números
 ou "contam que", com o povo/país de origem. Se não confirmar em fonte confiável (universidade, enciclopédia, museu,
 artigo, Embrapa), marque `[descartada: motivo]` e pegue a próxima. Não inventar nome nem número.
 
-- [ ] H01 **[história real · Austrália, 1932]** A GUERRA DOS EMUS — o exército australiano foi com metralhadoras contra
+- [x] H01 **[PUBLICADO 13/12 20h45: NÃO fazer de novo]** **[história real · Austrália, 1932]** A GUERRA DOS EMUS — o exército australiano foi com metralhadoras contra
   os emus que comiam o trigo... e os emus ganharam (fato a conferir: registros do Parlamento australiano/ Museu de
   Guerra; quantos emus, quantas balas, quanto tempo)
-- [ ] H02 **[história real · China, 1958]** O DIA QUE A CHINA MATOU OS PARDAIS — a campanha das "Quatro Pragas" mandou
+- [x] H02 **[PUBLICADO 14/12 20h45: NÃO fazer de novo]** **[história real · China, 1958]** O DIA QUE A CHINA MATOU OS PARDAIS — a campanha das "Quatro Pragas" mandou
   matar os pardais por comerem grão; sem eles, os gafanhotos explodiram (fato a conferir: historiadores/ enciclopédia;
   papel do pardal como predador de insetos)
 - [x] H03 **[FEITO 15/12/2026: teste aprovado do formato "só a história" (não publicado) — a rotina PULA este]** **[história real · Austrália, 1935]** OS 102 SAPOS QUE VIRARAM MILHÕES — soltaram sapo-cururu para comer o
   besouro da cana; o sapo não comeu o besouro e virou praga (fato a conferir: CSIRO/ governo australiano; números)
-- [ ] H04 **PRÓXIMO (dono, 16/12/2026): o vídeo de 15/12 foi cancelado e se perdeu (código não foi salvo). REFAZER no primeiro 20h45 vazio.** **[história real · Brasil→Inglaterra, 1876]** AS SEMENTES QUE LEVARAM A BORRACHA DO BRASIL — Henry Wickham
+- [x] H04 **[PUBLICADO 16/12 20h45 e, repetido, 21/12 20h45: NÃO fazer de novo]** **[história real · Brasil→Inglaterra, 1876]** AS SEMENTES QUE LEVARAM A BORRACHA DO BRASIL — Henry Wickham
   levou ~70 mil sementes de seringueira da Amazônia; a borracha da Ásia acabou com o ciclo da borracha (fato a conferir:
   Kew Gardens/ historiadores; número de sementes, quantas germinaram)
-- [ ] H05 **[história registrada · Brasil, 1727]** O CAFÉ QUE CHEGOU NUM BUQUÊ DE FLORES — contam que Francisco de Melo
+- [x] H05 **[PUBLICADO 17/12 20h45]** **[história registrada · Brasil, 1727]** O CAFÉ QUE CHEGOU NUM BUQUÊ DE FLORES — contam que Francisco de Melo
   Palheta trouxe as primeiras mudas de café da Guiana Francesa escondidas num buquê (fato a conferir: Embrapa Café/
   historiadores; dizer "conta a história" onde for tradição)
-- [ ] H06 **[lenda · Etiópia]** O PASTOR KALDI E AS CABRAS QUE NÃO DORMIAM — a lenda da descoberta do café; a cafeína
+- [x] H06 **[PUBLICADO 18/12 20h45]** **[lenda · Etiópia]** O PASTOR KALDI E AS CABRAS QUE NÃO DORMIAM — a lenda da descoberta do café; a cafeína
   bloqueia a adenosina, que dá sono (fato a conferir: lenda registrada por Nairon em 1671; fonte médica)
-- [ ] H07 **[história real · Irlanda, 1845]** A FOME DA BATATA — a Irlanda plantava quase só uma variedade de batata;
+- [x] H07 **[PUBLICADO 20/12 20h45]** **[história real · Irlanda, 1845]** A FOME DA BATATA — a Irlanda plantava quase só uma variedade de batata;
   a requeima chegou e acabou com tudo (fato a conferir: historiadores/ universidade; Phytophthora infestans; números)
-- [ ] H08 **[história contada · França, séc. XVIII]** A BATATA VIGIADA POR SOLDADOS — contam que Parmentier pôs guardas
+- [ ] H08 **[só depois de 27/12: outra história de batata saiu em 20/12]** **[história contada · França, séc. XVIII]** A BATATA VIGIADA POR SOLDADOS — contam que Parmentier pôs guardas
   num campo de batata de dia e tirou de noite, para o povo "roubar" e plantar (fato a conferir: enciclopédia; dizer
   "contam que", parte é anedota)
 - [ ] H09 **[história real · Holanda, 1637]** A FLOR QUE VALIA UMA CASA — a mania das tulipas; a tulipa rajada mais cara

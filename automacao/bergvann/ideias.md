@@ -26,12 +26,12 @@ Roteiros COMPLETOS fala a fala em `episodios/bergvann-produtos/ROTEIROS.md` (já
 animada). A rotina alterna esta seção com o resto da fila (ver "Rodízio" acima), na ordem. Item com ⏳ fica parado até o dono mandar a
 informação; pule para o próximo.
 - [x] P01 [PRODUTO · milho] NETURE — "O mosquito do milho"
-- [ ] P02 [PRODUTO · soja] REVERB — "A chave copiada"
-- [ ] P03 [PRODUTO · morango/frutíferas] MC EXTRA — "A flor que cai"
-- [ ] P04 [PRODUTO · milho] BIOSIXX — "A gripe que só pega lagarta" (baculovírus da lagarta-do-cartucho)
-- [ ] P05 [PRODUTO · soja/milho] AVAKITT NEO — "A raiz emprestada"
-- [ ] P06 [PRODUTO · café/hortaliças] VIVA BR — "Muda no sol quente"
-- [ ] P07 [PRODUTO · soja] ALFANUTRITEK SOJA CoMo — "A peça que faltou na fábrica"
+- [x] P02 **[PUBLICADO 12/12]** [PRODUTO · soja] REVERB — "A chave copiada"
+- [x] P03 **[PUBLICADO 14/12]** [PRODUTO · morango/frutíferas] MC EXTRA — "A flor que cai"
+- [x] P04 **[PUBLICADO 16/12]** [PRODUTO · milho] BIOSIXX — "A gripe que só pega lagarta" (baculovírus da lagarta-do-cartucho)
+- [x] P05 **[PUBLICADO 18/12]** [PRODUTO · soja/milho] AVAKITT NEO — "A raiz emprestada"
+- [x] P06 **[PUBLICADO 20/12]** [PRODUTO · café/hortaliças] VIVA BR — "Muda no sol quente"
+- [x] P07 **[PUBLICADO agendado 22/12 18h30]** [PRODUTO · soja] ALFANUTRITEK SOJA CoMo — "A peça que faltou na fábrica"
 - [ ] P08 [PRODUTO · citros/soja] TRINADOR MZ + TRINADOR K MAX — "A tábua mais curta"
 - [ ] P09 [PRODUTO · milho/trigo] NUELLO AZO — "A bactéria que não faz nódulo"
 - [ ] P10 [PRODUTO · grandes culturas] OPIFOL VEGETATIVO + OPIFOL MATURAÇÃO — "Comida de criança e de atleta"
@@ -46,26 +46,26 @@ informação; pule para o próximo.
 - [x] B02 (virou P14) [DOENÇA · soja/feijão] Mofo-branco: escleródios no solo e flor em clima úmido e fresco; palhada, rotação,
   semente sadia e biológico → RIZODERMA (p.20, alvo *Sclerotinia sclerotiorum* — confirmar registro no Agrofit)
   (fato: Embrapa Soja, manejo do mofo-branco)
-- [ ] B03 [APLICAÇÃO/BICO] Tamanho de gota: gota fina cobre mais e deriva mais; gota grossa (bico com indução de ar)
+- [x] B03 **[PUBLICADO 11/12]** [APLICAÇÃO/BICO] Tamanho de gota: gota fina cobre mais e deriva mais; gota grossa (bico com indução de ar)
   deriva menos — o bico certo depende do alvo (fato: Embrapa/universidade, tecnologia de aplicação)
-- [ ] B04 [MANEJO] Hora certa de pulverizar: temperatura, umidade do ar e vento (e por que não aplicar no calor do
+- [x] B04 **[PUBLICADO 13/12]** [MANEJO] Hora certa de pulverizar: temperatura, umidade do ar e vento (e por que não aplicar no calor do
   meio-dia) → CONTROL DMP (p.47) no preparo da calda (fato: Embrapa/extensão, condições de aplicação)
 - [x] B05 [PRODUTO · soja] Inoculação: as bactérias que dão nitrogênio de graça, e como protegê-las na semente →
   RIZOLIQ LLI + PREMAX (pp.11–12, associação documentada) (fato: Embrapa Soja, FBN)
-- [ ] B06 [DOENÇA · soja] Ferrugem-asiática: vazio sanitário, semeadura no início da janela, monitoramento e
+- [x] B06 **[PUBLICADO 15/12]** [DOENÇA · soja] Ferrugem-asiática: vazio sanitário, semeadura no início da janela, monitoramento e
   fungicida registrado com rotação de modos de ação (sem produto do catálogo) (fato: Embrapa Soja / Consórcio
   Antiferrugem)
-- [ ] B07 [APLICAÇÃO/BICO] Bico leque × bico cone: qual usar para herbicida, fungicida e inseticida, e por quê
+- [x] B07 **[PUBLICADO 17/12]** [APLICAÇÃO/BICO] Bico leque × bico cone: qual usar para herbicida, fungicida e inseticida, e por quê
   (fato: universidade/fabricante de bicos, catálogo técnico)
 - [x] B08 (coberto pelo reel P09 NUELLO AZO) [PRODUTO · milho/trigo/pastagem] Azospirillum: a bactéria que ajuda a raiz a crescer (coinoculação na
   soja) → NUELLO AZO (p.14) (fato: Embrapa Soja, coinoculação)
 - [x] B09 (coberto pelo reel P01 NETURE) [DOENÇA · milho] Cigarrinha-do-milho e enfezamentos: milho tiguera, sincronia de plantio, híbridos
   tolerantes e controle no começo do ciclo (sem produto do catálogo) (fato: Embrapa Milho e Sorgo)
-- [ ] B10 [MANEJO] Calibração do pulverizador: medir a vazão dos bicos e trocar bico gasto (fato: Embrapa/extensão,
+- [x] B10 **[PUBLICADO 19/12]** [MANEJO] Calibração do pulverizador: medir a vazão dos bicos e trocar bico gasto (fato: Embrapa/extensão,
   calibração de pulverizadores)
 - [x] B11 (coberto pelo reel P11 MEGAFOL BR) [PRODUTO · grandes culturas] Granizo, geada, seca ou fitotoxidade: como a planta se recupera do estresse →
   MEGAFOL BR (p.24) (fato: fisiologia do estresse abiótico, universidade)
-- [ ] B12 [DOENÇA · feijão] Podridões de raiz (*Fusarium solani*, *Rhizoctonia solani*): sintomas, solo compactado
+- [x] B12 **[PUBLICADO 21/12]** [DOENÇA · feijão] Podridões de raiz (*Fusarium solani*, *Rhizoctonia solani*): sintomas, solo compactado
   e encharcado, rotação → RIZODERMA (p.20; eficácia comprovada no feijão segundo o catálogo) (fato: Embrapa Arroz e
   Feijão)
 - [ ] B13 [APLICAÇÃO/BICO] Drone na lavoura: o que muda (faixa, altura, volume de calda) e as regras do MAPA para
@@ -78,7 +78,7 @@ informação; pule para o próximo.
   (sem produto de controle do catálogo) (fato: Embrapa Café / Fundação Procafé)
 - [ ] B17 [APLICAÇÃO/BICO] Fertirrigação: adubo pela água da irrigação, parcelado; cuidado com entupimento e
   compatibilidade → MASTER 20.20.20 / VIVA BR (pp.08, 26) (fato: Embrapa Hortaliças, fertirrigação)
-- [ ] B18 [PRODUTO · hortaliças] Muda que murcha depois do transplante: a culpa é da raiz fina quebrada →
+- [x] B18 **[PUBLICADO 20/12, pelo reel P06]** [PRODUTO · hortaliças] Muda que murcha depois do transplante: a culpa é da raiz fina quebrada →
   RADIFARM (p.28) (fato: Embrapa Hortaliças, transplante)
 - [ ] B19 [DOENÇA · tomate/batata] Requeima: frio e umidade, mancha que "queima" a planta em dias; espaçamento,
   irrigação sem molhar a folha, fungicida registrado (fato: Embrapa Hortaliças)
@@ -92,7 +92,7 @@ informação; pule para o próximo.
   (sem produto do catálogo) (fato: Fundecitrus)
 - [x] B24 (coberto pelo reel P07 ALFANUTRITEK SOJA CoMo) [PRODUTO · soja] Cobalto e molibdênio: os "ajudantes" da nodulação → ALFANUTRITEK SOJA CoMo (p.44)
   (fato: Embrapa Soja, Co e Mo)
-- [ ] B25 [MANEJO] Deriva: o produto que vai parar no vizinho; vento, altura de barra, velocidade e bico
+- [ ] B25 **[RESERVADO: reel "VENENO NO VENTO?!" pronto, esperando o ok do dono — a rotina PULA]** [MANEJO] Deriva: o produto que vai parar no vizinho; vento, altura de barra, velocidade e bico
   (fato: Embrapa/universidade, deriva)
 - [ ] B26 [PRODUTO · hortaliças/frutíferas] Pouca água, muito calor: eficiência do uso da água → TALETE (p.27)
   (fato: fisiologia do estresse hídrico, universidade)

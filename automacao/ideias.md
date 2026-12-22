@@ -37,7 +37,7 @@ Roteiro-base de cada um em `automacao/roteiros.md` (gancho, história do Zé e d
 ## COMO FAZER — SUBSTITUÍDA em 15/12/2026 pela série "A FAZENDA DO ZÉ" (automacao/serie_fazenda.md); não usar
 No MODELO DO CANAL (piloto do capim): título-pergunta com fato que parece mentira; o passo a passo aparece dentro da
 história (o Zé faz certo, o Tonho duvida e faz do jeito dele); sem rebobinar. Confira cada fato antes de fazer.
-- [ ] F01 TOMATE E BATATA NO MESMO PÉ?! — enxertia de tomate sobre batata, passo a passo (fato a conferir: universidade/ Embrapa Hortaliças, enxertia em solanáceas)
+- [x] **[PUBLICADO 15/12 12h10]** F01 TOMATE E BATATA NO MESMO PÉ?! — enxertia de tomate sobre batata, passo a passo (fato a conferir: universidade/ Embrapa Hortaliças, enxertia em solanáceas)
 - [ ] F02 3 FRUTAS NUM PÉ SÓ?! — enxertar limão, laranja e mexerica no mesmo pé de citros (fato a conferir: Embrapa Mandioca e Fruticultura, enxertia de citros)
 - [ ] F03 CHIQUEIRO QUE NÃO FEDE?! — cama sobreposta (maravalha/palha) para porcos (fato a conferir: Embrapa Suínos e Aves)
 - [ ] F04 GALINHA QUE ADUBA A HORTA SOZINHA?! — galinheiro móvel que passeia pela horta (fato a conferir: extensão rural/ universidade)
@@ -48,9 +48,9 @@ Pode acrescentar mais no fim no mesmo padrão.
 - [x] Saúvas não comem as folhas: elas cultivam fungo (episódio 01, já feito)
 - [x] Por que a vaca rumina: os 4 compartimentos do estômago e os micróbios que digerem o capim (postado 02/12)
 - [x] O galo canta antes do sol nascer por causa do relógio biológico, não porque vê a luz (postado 02/12)
-- [ ] Feijão e soja "fabricam" adubo: bactérias nas raízes (rizóbios) tiram nitrogênio do ar
-- [ ] As abelhas dançam para contar às outras onde estão as flores (dança do requebrado)
-- [ ] O cupinzeiro tem "ar-condicionado": túneis que ventilam e controlam a temperatura
+- [x] **[PUBLICADO 11/12 12h10]** Feijão e soja "fabricam" adubo: bactérias nas raízes (rizóbios) tiram nitrogênio do ar
+- [x] **[PUBLICADO 12/12 12h10]** As abelhas dançam para contar às outras onde estão as flores (dança do requebrado)
+- [x] **[PUBLICADO 14/12 12h10]** O cupinzeiro tem "ar-condicionado": túneis que ventilam e controlam a temperatura
 - [ ] Vagalume: a luz fria é uma reação química (luciferina + luciferase) e serve para namorar
 - [ ] Galinha não precisa de galo para botar ovo (só para o ovo virar pintinho)
 - [ ] O joão-de-barro constrói a casa com barro e palha, com a porta protegida do vento e da chuva
@@ -79,9 +79,9 @@ Pode acrescentar mais no fim no mesmo padrão.
 ## MITOS DE MASSA (regra viral de 15/12/2026 — fazer antes da fila antiga)
 - [x] M01 MANGA COM LEITE MATA?! — mito; manga com leite é vitamina (Secretaria Municipal da Saúde de SP; UFLA). Origem
   contada como "contam que" (Brasil colonial, para os escravizados não beberem o leite da fazenda; sem documento).
-- [ ] M02 OVO AUMENTA O COLESTEROL? (mito em parte; conferir em fonte de saúde)
-- [ ] M03 COBRA MAMA NA VACA?! (mito; conferir Instituto Butantan)
-- [ ] M04 COMER BANANA COM LEITE / DEPOIS DE MANGA DÁ CONGESTÃO? (mito; conferir)
+- [x] M02 **[PUBLICADO 19/12 12h10]** OVO AUMENTA O COLESTEROL? (mito em parte; conferir em fonte de saúde)
+- [x] M03 **[PUBLICADO 17/12 12h10]** COBRA MAMA NA VACA?! (mito; conferir Instituto Butantan)
+- [x] M04 **[PUBLICADO 21/12 12h10, como "banho dá congestão"]** COMER BANANA COM LEITE / DEPOIS DE MANGA DÁ CONGESTÃO? (mito; conferir)
 - [ ] M05 GALINHA PRETA DÁ AZAR? / OVO DE DUAS GEMAS (conferir)
 - [ ] M06 CACHORRO VÊ EM PRETO E BRANCO?! (mito; vê azul e amarelo — conferir)
 - [ ] M07 VACA DÁ LEITE SEM TER BEZERRO?! (pesquisa 21/12: vídeos de ordenha estouraram; fato: a vaca só começa a dar
