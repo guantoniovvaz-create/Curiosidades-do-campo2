@@ -144,7 +144,7 @@ const SHOTS: Shot[] = [
   },
   { // 07 "Então o Tonho apostou o leitão:": no terreiro entre a casa e as hortas, o Tonho com o leitão na corda
     a: 9.05, set: "yard", look: "noon",
-    cam: [{ pos: [0.55, 1.3, -3.25], look: [0.55, 0.85, 0.7], fov: 62 }, { pos: [0.55, 1.27, -2.95], look: [0.55, 0.85, 0.7], fov: 60 }], focus: [0.55, 0.9, 0.7], blur: 4,
+    cam: [{ pos: [0.55, 1.29, -2.92], look: [0.55, 0.85, 0.7], fov: 65 }, { pos: [0.55, 1.27, -2.66], look: [0.55, 0.85, 0.7], fov: 63 }], focus: [0.55, 0.9, 0.7], blur: 4,
     actors: ({ t }) => bet(t), pig: { ...PIG_BET, rope: () => "tonho" },
   },
   { // 08 "…quem tivesse mais couve…": o leitão com a plaquinha APOSTA
