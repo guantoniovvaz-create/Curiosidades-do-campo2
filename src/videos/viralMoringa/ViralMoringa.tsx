@@ -204,7 +204,7 @@ const SHOTS: Shot[] = [
     a: 25.55, set: "yard", look: "noon",
     cam: [{ pos: [-3.6, 1.45, 14.6], look: [-3.6, 0.9, 8.0], fov: 66 }, { pos: [-3.6, 1.35, 13.9], look: [-3.6, 0.88, 8.0], fov: 65 }], focus: [-3.6, 0.8, 7.8], blur: 4,
     actors: ({ t }) => ([["lurdes", -4.35, 8.4], ["bento", -5.2, 8.6], ["cida", -2.85, 8.4], ["joao", -2.0, 8.6], ["rosa", -4.5, 9.7], ["chico", -2.7, 9.7]] as [Who, number, number][])
-      .map(([w, x, z], i): Actor => ({ who: w, x, z, expr: talk(t + i * 0.4, "laugh", "grin", 2.5), facing: x < -3.6 ? 1 : -1, wave: i % 2 ? 0.8 + 0.2 * Math.sin(t * 8 + i) : undefined })),
+      .map(([w, x, z], i): Actor => ({ who: w, x, z, expr: talk(t + i * 0.4, "laugh", "grin", 2.5), facing: x < -3.6 ? 1 : -1, wave: i === 1 || i === 3 ? 0.8 + 0.2 * Math.sin(t * 8 + i) : undefined })),
   },
   { // 19 "E na cozinha, a moringa do Zé vivia suada.": a moringa bem de perto, as gotas escorrendo
     a: 27.75, set: "room", look: "morning", clock: 15.0, noShaft: true,

@@ -73,6 +73,7 @@ const couve = (seed: number): Couve => {
 const WILT = new THREE.Color("#a8a040"), DEAD = new THREE.Color("#8a7038");
 /** w 0 = viçosa, 0.5 = caída e amarelando, 1 = deitada no chão, mole */
 const wilt = (c: Couve, w: number) => {
+  c.hinges.forEach(({ h }, k) => { h.parent!.position.y = 0.05 + (k > 6 ? 0.07 : 0) * (1 - 0.8 * ss(w * 1.5)) + k * 0.006; }); // murcha: a roda de cima desce e deita no talo, sem flutuar
   c.hinges.forEach(({ h, up }, k) => { h.rotation.x = -up * (1 - w) + w * (0.32 + 0.08 * Math.sin(k * 3.1)); });
   c.mats.forEach((m, k) => { m.color.copy(c.base[k]).lerp(WILT, ss(w * 1.6)).lerp(DEAD, ss((w - 0.55) * 2.2)); });
 };
@@ -179,7 +180,7 @@ export class Hortas {
     { const tex = signTex("hortaCemiterio", [["HORTA DO", 1, "#f4efe2"], ["CEMITÉRIO", 1.25, "#ff3a2a"]], { bg: "#5a4030", skull: true });
       const p = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.58), lamb({ map: tex, emissive: "#ffffff", emissiveMap: tex, emissiveIntensity: 0.2 })); p.position.z = 0.026; this.vilaSign.add(p);
       this.vilaSign.add(mesh(new THREE.BoxGeometry(1.26, 0.64, 0.04), lamb({ color: "#3a2418" })));
-      this.vilaSign.position.set(-3.6, 0.72, 7.76); this.vilaSign.rotation.set(0, 0, -0.05); R.add(this.vilaSign); }
+      this.vilaSign.position.set(-3.6, 0.72, 7.83); this.vilaSign.rotation.set(0, 0, -0.05); R.add(this.vilaSign); }
   }
   /** o estado das hortas no segundo t da história */
   update(t: number) {
@@ -198,7 +199,9 @@ export class Hortas {
     // poças: cheias de manhã; em setembro somem durante o plano (antes do almoço)
     const pk = t < T_SET ? 1 : t < T_SET + 3 ? 1 - ss((t - T_SET - 0.6) / 2.2) : 0;
     this.puddles.forEach((p) => { p.visible = pk > 0.02; p.scale.set(1.3 * Math.max(0.02, pk), 1, 0.8 * Math.max(0.02, pk)); });
-    this.vilaSign.visible = t >= T_VILA; this.spareCan.visible = t < 15.2; // um regador só quando o Tonho está regando
+    this.vilaSign.visible = t >= T_VILA;
+    // plano da vila: as quinas das estacas (de perfil para a lente) furavam a tábua em riscos claros de 1 px; a placa é pintada por cima da cerca
+    { const on = t > 25.5 && t < 27.8; this.vilaSign.children.forEach((o, k) => { const m = o as THREE.Mesh; m.renderOrder = on ? (k ? 0.5 : 0.6) : 0; (m.material as THREE.Material).depthFunc = on ? THREE.AlwaysDepth : THREE.LessEqualDepth; }); } this.spareCan.visible = t < 15.2; // um regador só quando o Tonho está regando
   }
 }
 
