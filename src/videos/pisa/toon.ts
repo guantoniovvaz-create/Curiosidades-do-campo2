@@ -551,7 +551,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const Hd: P2 = lowHand ? [tcx + 1.25 * T.a + 14 * u, torsoBot - (drink[3] === "rope" ? 0.12 : 0.02) * HH] : lerp2(Hc, Hm, k);
     const E: P2 = lowHand ? [tcx + 1.2 * T.a + 12 * u, (S[1] + Hd[1]) / 2] : [tcx + 1.15 * T.a + 8 * u, S[1] + (0.38 - 0.2 * k) * HH];
     arms.push({ pts: mode === "sit" ? [sh(-1), [tcx - (1.1 * T.a + 6 * u), sh(-1)[1] + 0.4 * HH], [tcx - (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]] : hang(-1, 0), front: false });
-    arms.push({ pts: [S, E, Hd], front: true });
+    if (drink[3] === "moringas2") { // uma moringa debaixo de cada braço: o braço dá a volta por fora e a mão segura por baixo
+      arms.length = 0; for (const s of [-1, 1]) arms.push({ pts: [sh(s), [tcx + s * (2.35 * T.a + 6 * u), S[1] + 0.34 * HH], [tcx + s * 1.3 * T.a, S[1] + 0.86 * HH]], front: true });
+    } else arms.push({ pts: [S, E, Hd], front: true });
   } else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {
@@ -620,7 +622,13 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.inkRing(tp, ow, thick);
   }
   // in front of the body: hands holding props
+  const potUnder = (s: number) => { // moringa entalada debaixo do braço, gargalo para cima
+    const x = tcx + s * 1.28 * T.a, y = sh(1)[1] + 0.5 * HH;
+    p.poly([[x - 7 * u, y - 24 * u], [x + 7 * u, y - 24 * u], [x + 6 * u, y - 40 * u], [x - 6 * u, y - 40 * u]], "#c06a3e", 2.2 * u); p.ell(x, y - 41 * u, 8.5 * u, 3 * u, "#a8562e", 1.8 * u);
+    p.ell(x, y, 23 * u, 26 * u, "#c06a3e", 2.6 * u); p.ell(x - 8 * u, y - 8 * u, 6.5 * u, 9 * u, "#e39a6e", 0); p.stroke([[x - 21 * u, y - 3 * u], [x + 21 * u, y - 3 * u]], 1.4 * u, "#8a4426");
+  };
   const drawFront = (a: Arm) => {
+    if (drink?.[3] === "moringas2") { potUnder(a.pts[0][0] < tcx ? -1 : 1); drawArm(a); return; }
     drawArm(a);
     const [hx, hy] = a.pts[2];
     if (drink) { // jarra/copo de vidro com vitamina de manga, ou vela; inclina até a boca
@@ -641,7 +649,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.ell(hx - 4 * u, hy - 22 * u, 7 * u, 9 * u, "#e85a3a", 0);
         p.ell(hx + 10 * u, hy - 30 * u, 6 * u, 5 * u, "#ffd06a", 1.4 * u);
         p.stroke([[hx + 2 * u, hy - 36 * u], [hx + 6 * u, hy - 44 * u]], 2.4 * u, "#4a5a2a");
-      } else if (kind === "moringa" || kind === "moringas2") { // moringa de barro segura pelo gargalo (moringas2: uma em cada mão, debaixo dos braços)
+      } else if (kind === "moringa") { // moringa de barro segura pelo gargalo
         const pot = (x: number, y: number) => {
           p.ell(x, y + 34 * u, 25 * u, 27 * u, "#c06a3e", 2.6 * u);
           p.ell(x - 9 * u, y + 26 * u, 7 * u, 10 * u, "#e39a6e", 0);
@@ -651,7 +659,6 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
           p.dot(x, y, 5.5 * u);
         };
         pot(hx, hy);
-        if (kind === "moringas2") { const L = arms[0].pts[2]; pot(L[0], L[1]); }
       } else if (kind === "can") { // regador de bico: k inclina; acima de 0,4 a água sai pelo bico
         const ang = rad(side * 38 * k), Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
         p.poly(Rh([[hx - 22 * u, hy + 8 * u], [hx + 22 * u, hy + 8 * u], [hx + 25 * u, hy + 52 * u], [hx - 25 * u, hy + 52 * u]]), "#3a8a5a", 2.4 * u);

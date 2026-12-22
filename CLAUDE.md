@@ -19,15 +19,25 @@ mudar o tema").** Não faça mais nenhum vídeo desse tema, nem use a fila `auto
 - **Reservado pelo dono: 20h45 de TODOS os dias, de 22/12/2026 até o piloto "Nesse mundo" ser aprovado e este aviso sair
   daqui. A rotina das 13h37 NÃO faz vídeo: registre "dia já ocupado" e encerre.**
 
-**DOIS AGENTES EM TODO CONTEÚDO (dono, 22/12/2026: "todo vez que for criar um conteúdo, você vai usar um agente para a
-tumbler. Outro agente para revisar todo o conteúdo para ver se não tem falhas, não pode passar nada!").** Vale para as 3
-contas, a rotina automática e todo pedido avulso (vídeo, reel, carrossel, arte). O dono pediu os agentes: use a ferramenta
-`Agent` (tipo `general-purpose`) mandando cada um ler e cumprir o seu arquivo:
-1. **Agente da capa** → `automacao/agentes/capa.md`. Chame quando o roteiro estiver fechado (pode trabalhar durante o render).
-2. **Agente revisor** → `automacao/agentes/revisor.md`, sempre um agente novo, que não participou da produção:
+**EQUIPE DE 5 AGENTES EM TODO CONTEÚDO (dono, 22/12/2026).** Primeiro pediu capa e revisor ("todo vez que for criar um
+conteúdo, você vai usar um agente para a tumbler. Outro agente para revisar todo o conteúdo para ver se não tem falhas, não
+pode passar nada!"); depois cenário, acabamento e personagens ("uma agente para fazer o design do cenário das animação, e
+outro para fazer o refinamento do cenário… Mais um agente para fazer os personagens"), **"essa equipe eu quero para todos os
+próximos vídeos"**. Vale para as 3 contas, a rotina automática e todo pedido avulso. O dono pediu os agentes: use a ferramenta
+`Agent` (tipo `general-purpose`) mandando cada um ler e cumprir o seu arquivo. Ordem de trabalho:
+0. **Quem conduz** fecha roteiro, fatos, voz e legenda, e escreve no `ROTEIRO.md` a lista de planos (segundo, o que a voz diz,
+   o que aparece) e o **contrato**: que arquivo é de quem, nomes, medidas e posições. Dois agentes nunca mexem no mesmo arquivo.
+1. **Cenário** → `automacao/agentes/cenario.md` e **Personagens** → `automacao/agentes/personagens.md`, ao mesmo tempo.
+2. **Acabamento** → `automacao/agentes/acabamento.md`, depois que o cenário entregar.
+3. **Capa** → `automacao/agentes/capa.md`, quando o roteiro estiver fechado (pode ser junto com o passo 1).
+4. Quem conduz junta tudo (câmera, planos, som), tira os quadros de teste e chama o **Revisor** →
+   `automacao/agentes/revisor.md`, sempre um agente novo, que não participou da produção:
    - **Rodada 1, antes do render** (roteiro, fatos, tema repetido e quadros de teste, incluindo o 1º quadro de cada cena):
      erro achado aqui custa minutos; depois do render custa horas.
    - **Rodada 2, com tudo pronto** (vídeo inteiro, legenda, som, capa e texto do post).
+- **Post sem animação** (carrossel, arte): só capa/arte e revisor. **Se a sessão não tiver a ferramenta `Agent`**, faça você
+  mesmo o papel de cada um, um por vez, cumprindo os arquivos, e avise no resumo.
+- **Prazo**: não corte o revisor para ganhar tempo. Se apertar, encolha o acabamento; se ainda não der, atrase o post.
 - **Nada é agendado sem "APROVADO" do revisor na rodada 2.** REPROVADO: conserte tudo o que ele apontou e chame um revisor
   novo. Se reprovar 3 vezes, **não agende**: deixe o horário vazio, registre o motivo e avise o dono. O revisor aprovar não
   substitui o ok do dono nos testes, pilotos e formatos novos, que continuam indo para ele antes de agendar.
@@ -280,7 +290,7 @@ e "teimoso que tinha razão" (modelo `src/videos/causoCoruja`, legenda em blocos
    - Revise com quadros de teste (`scripts/bridge-stills.mjs`, GL=swangle) antes do render completo.
 6. **Som**: adapte `audio_joaninha/build.py` (molde curto: trilha que emenda no loop, sem batida final; trilha de baião original + efeitos sintetizados; música -26 LUFS com duck de
    -13 dB sob a fala, efeitos -30 LUFS, mix final -14,5 LUFS e teto -1 dBFS).
-7. **Render + QA** (e depois o agente revisor, rodada 2 — ver "DOIS AGENTES EM TODO CONTEÚDO" no topo): `npx remotion render src/index.ts <Comp> out/render/video.mp4 --codec h264 --crf 16 --gl=swangle
+7. **Render + QA** (e depois o agente revisor, rodada 2 — ver "EQUIPE DE 5 AGENTES EM TODO CONTEÚDO" no topo): `npx remotion render src/index.ts <Comp> out/render/video.mp4 --codec h264 --crf 16 --gl=swangle
    --concurrency=4 --browser-executable=<chrome acima>` (≈2 h), junte o `audio/mix.wav` com ffmpeg (aac 192k,
    `-movflags +faststart`), rode `python3 scripts/short_qa.py <mp4> out/qa <shots.json>` e
    `python3 scripts/flicker_qa.py <mp4> out/qa` (chão/parede piscando, tremor quadro a quadro) e confira as folhas de

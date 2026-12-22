@@ -70,9 +70,9 @@ export const signTex = (key: string, lines: [string, number, string][], o: { bg?
       g.beginPath(); g.moveTo(cx, cy + s * 0.05); g.lineTo(cx - s * 0.12, cy + s * 0.3); g.lineTo(cx + s * 0.12, cy + s * 0.3); g.fill();
     }
     if (o.couve) { // maço de couve a giz
-      const cx = W * 0.5, cy = H * 0.78; g.strokeStyle = "#cfe8b0"; g.lineWidth = 6;
+      g.save(); g.translate(W * 0.5, H * 0.8); g.scale(0.72, 0.72); const cx = 0, cy = 20; g.strokeStyle = "#cfe8b0"; g.lineWidth = 6;
       for (let k = 0; k < 7; k++) { const a = -1.3 + k * 0.43; g.fillStyle = k % 2 ? "#5aa06a" : "#3f8a5a"; g.beginPath(); g.ellipse(cx + Math.sin(a) * 70, cy - 40 - Math.cos(a) * 60, 42, 78, a, 0, TAU); g.fill(); g.beginPath(); g.moveTo(cx, cy + 40); g.lineTo(cx + Math.sin(a) * 110, cy - 40 - Math.cos(a) * 110); g.stroke(); }
-      g.fillStyle = "#e8d8a0"; g.fillRect(cx - 30, cy + 10, 60, 30);
+      g.fillStyle = "#e8d8a0"; g.fillRect(cx - 30, cy + 10, 60, 30); g.restore();
     }
     if (o.mango) { // manga e copo de vitamina desenhados a giz
       const cx = W * 0.5, cy = H * 0.76; g.fillStyle = "#f6a623"; g.beginPath(); g.ellipse(cx - 90, cy, 70, 52, -0.4, 0, TAU); g.fill();

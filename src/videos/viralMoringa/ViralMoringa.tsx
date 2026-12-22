@@ -6,7 +6,7 @@
 // Sol a pino duro, câmera quase parada com empurrão curto, crash zoom no susto, tremida só no impacto, corte a cada ~1,6 s.
 import React, { useEffect, useMemo } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, getInputProps, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, getInputProps, staticFile, useCurrentFrame, continueRender, delayRender } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { BlendFunction, BloomEffect, EffectComposer, EffectPass, RenderPass, ToneMappingEffect, ToneMappingMode } from "postprocessing";
@@ -62,6 +62,7 @@ type Who = keyof typeof OUT;
 const WHO = Object.keys(OUT) as Who[];
 const SU = 0.00216, SCALE = 0.86;
 const BODY = (() => { const g = new THREE.PlaneGeometry(600 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();
+const BODY_WIDE = (() => { const g = new THREE.PlaneGeometry(900 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })(); // regador esticado não cabe no cartão normal
 const SEAT_H = 0.475;
 const PIG_GEO = (() => { const g = new THREE.PlaneGeometry(PIG_W, PIG_H); g.translate(0, PIG_H * (0.5 - 22 / 420), 0); return g; })();
 
@@ -134,12 +135,12 @@ const SHOTS: Shot[] = [
   },
   { // 05 "…três meses sem chuva.": o Zé na horta olhando o céu sem nuvem, mão na testa
     a: 6.35, set: "yard", look: "noon",
-    cam: [{ pos: [-1.2, 0.38, 7.45], look: [-1.95, 1.45, 5.3], fov: 58, roll: 0.03 }, { pos: [-1.25, 0.4, 7.3], look: [-1.95, 1.5, 5.3], fov: 56, roll: 0.04 }], focus: [-1.8, 1.4, 6.4], blur: 3,
-    actors: () => [{ who: "ze", x: -1.8, z: 6.45, expr: "nervous", facing: -1, wave: 1 }],
+    cam: [{ pos: [-1.15, 0.5, 7.5], look: [-1.78, 1.28, 5.6], fov: 52, roll: 0.03 }, { pos: [-1.2, 0.5, 7.35], look: [-1.78, 1.32, 5.6], fov: 52, roll: 0.04 }], focus: [-1.8, 1.4, 6.4], blur: 3,
+    actors: () => [{ who: "ze", x: -1.8, z: 5.6, expr: "nervous", facing: 1, wave: 0.2 }],
   },
   { // 06 "Couve na seca vale ouro.": a lousa da venda: COUVE, TÁ EM FALTA
     a: 7.55, set: "yard", look: "noon",
-    cam: [{ pos: [-14.75, 1.12, 1.65], look: [-14.0, 1.0, -0.72], fov: 46 }, { pos: [-14.6, 1.08, 1.1], look: [-14.0, 1.0, -0.72], fov: 45 }], focus: [-14.0, 1.0, -0.72], blur: 8,
+    cam: [{ pos: [-14.75, 1.1, 1.75], look: [-14.0, 0.82, -0.72], fov: 46 }, { pos: [-14.6, 1.06, 1.35], look: [-14.0, 0.82, -0.72], fov: 46 }], focus: [-14.0, 1.0, -0.72], blur: 8,
     actors: () => [{ who: "balconista", x: -16.95, z: -3.0, expr: "smile", facing: 1 }],
   },
   { // 07 "Então o Tonho apostou o leitão:": no terreiro entre a casa e as hortas, o Tonho com o leitão na corda
@@ -149,8 +150,8 @@ const SHOTS: Shot[] = [
   },
   { // 08 "…quem tivesse mais couve…": o leitão com a plaquinha APOSTA
     a: 10.95, set: "yard", look: "noon",
-    cam: [{ pos: [1.3, 0.55, -1.15], look: [1.6, 0.32, 0.4], fov: 44 }, { pos: [1.36, 0.52, -0.9], look: [1.6, 0.32, 0.4], fov: 42 }], focus: [1.6, 0.3, 0.4], blur: 6,
-    actors: ({ t }) => bet(t), pig: { ...PIG_BET, rope: () => "tonho" },
+    cam: [{ pos: [1.5, 0.62, -1.35], look: [1.56, 0.08, 0.4], fov: 46 }, { pos: [1.52, 0.6, -1.2], look: [1.56, 0.09, 0.4], fov: 45 }], focus: [1.6, 0.3, 0.4], blur: 6,
+    actors: ({ t }) => bet(t).filter((a) => a.who === "tonho"), pig: { ...PIG_BET, rope: () => "tonho" },
   },
   { // 09 "…no fim da seca, ganhava.": o Zé aceita, sorrisão; as moringas lá atrás
     a: 12.0, set: "yard", look: "noon",
@@ -170,7 +171,7 @@ const SHOTS: Shot[] = [
   },
   { // 12 "…regador de bico,": o Tonho regando a couve
     a: 15.2, set: "yard", look: "noon",
-    cam: [{ pos: [3.45, 1.2, 5.55], look: [2.65, 0.8, 2.85], fov: 46 }, { pos: [3.38, 1.15, 5.2], look: [2.65, 0.78, 2.85], fov: 44 }], focus: [2.6, 0.8, 2.95], blur: 5,
+    cam: [{ pos: [3.35, 1.2, 5.65], look: [2.78, 0.78, 2.85], fov: 47 }, { pos: [3.3, 1.15, 5.35], look: [2.78, 0.76, 2.85], fov: 45 }], focus: [2.6, 0.8, 2.95], blur: 5,
     actors: ({ t }) => [{ who: "tonho", x: 2.45, z: 2.95, expr: "smile_closed", facing: 1, prop: ["drink", ramp(t, 15.3, 15.65) * 0.9, 0, "can"] }],
   },
   { // 13 "…água duas vezes por dia.": de tarde, regando de novo, a horta brilhando de poça
@@ -190,14 +191,14 @@ const SHOTS: Shot[] = [
   },
   { // 16 "O Zé só encheu um copo na moringa da cozinha:": a moringa suando na mesa, o Zé enchendo o copo
     a: 21.7, set: "room", look: "morning", clock: 12.2, noShaft: true,
-    cam: [{ pos: [2.35, 1.15, 1.25], look: [1.55, 1.0, -0.05], fov: 52 }, { pos: [2.3, 1.13, 1.1], look: [1.55, 1.0, -0.05], fov: 50 }], focus: [1.55, 0.95, 0.4], blur: 6,
-    actors: ({ t }) => [{ who: "ze", x: 1.75, z: -0.45, expr: "smile_closed", facing: -1, prop: ["drink", 0.15, 0.15 + 0.7 * ramp(t, 22.1, 23.0), "water"] }],
+    cam: [{ pos: [2.62, 1.22, 2.2], look: [1.68, 0.98, 0.0], fov: 48 }, { pos: [2.55, 1.2, 2.0], look: [1.69, 0.98, 0.0], fov: 49 }], focus: [1.55, 0.95, 0.4], blur: 6,
+    actors: ({ t }) => [{ who: "ze", x: 1.75, z: -0.45, expr: "smile_closed", facing: -1, prop: ["drink", 0.15, 0.75 * ramp(t, 22.1, 23.0), "water"] }],
   },
   { // 17 "Prova. Tá geladinha.": o Tonho bebe e arregala o olho
     a: 23.45, set: "room", look: "morning", clock: 12.25, noShaft: true,
-    cam: [{ pos: [-0.15, 1.25, 2.65], look: [0.75, 1.1, 0.2], fov: 44 }, { pos: [-0.05, 1.22, 2.3], look: [0.75, 1.1, 0.2], fov: 42 }], focus: [0.4, 1.2, 0.9], blur: 5,
+    cam: [{ pos: [0.38, 1.25, 3.2], look: [0.71, 1.08, 0.2], fov: 50 }, { pos: [0.41, 1.22, 2.95], look: [0.71, 1.08, 0.2], fov: 50 }], focus: [0.4, 1.2, 0.9], blur: 5,
     actors: ({ t }) => [{ who: "tonho", x: 0.35, z: 0.95, expr: t < 24.55 ? "smile_closed" : "shock", facing: 1, prop: ["drink", ramp(t, 23.6, 23.95) * (1 - ramp(t, 24.6, 24.9)), 0.85 - 0.6 * ramp(t, 23.95, 24.6), "water"] },
-      { who: "ze", x: 1.3, z: -0.5, expr: quote(5, t, 23.45) ? "smile_talk" : "smile", facing: -1 }],
+      { who: "ze", x: 1.32, z: -0.45, expr: quote(5, t, 23.9) ? "smile_talk" : "smile", facing: -1 }],
   },
   { // 18 "A vila apelidou de horta do cemitério.": a vila rindo na cerca, a placa pendurada
     a: 25.55, set: "yard", look: "noon",
@@ -217,7 +218,7 @@ const SHOTS: Shot[] = [
   },
   { // 21 "Em setembro,": a folhinha da cozinha
     a: 31.7, set: "room", look: "morning", clock: 11.0, noShaft: true,
-    cam: [{ pos: [2.3, 1.52, -1.4], look: [2.32, 1.55, -2.47], fov: 44, roll: 0.02 }, { pos: [2.31, 1.54, -1.65], look: [2.32, 1.55, -2.47], fov: 42, roll: 0.03 }], focus: [2.32, 1.55, -2.47], blur: 6,
+    cam: [{ pos: [2.17, 1.5, -1.0], look: [2.19, 1.5, -2.47], fov: 44, roll: 0.02 }, { pos: [2.18, 1.5, -1.22], look: [2.19, 1.5, -2.47], fov: 44, roll: 0.03 }], focus: [2.19, 1.55, -2.47], blur: 6,
     actors: () => [],
   },
   { // 22 "…a água do Tonho secava antes do almoço.": as poças sumindo, o Tonho com o regador vazio, suando
@@ -227,7 +228,7 @@ const SHOTS: Shot[] = [
   },
   { // 23 "Em outubro,": a folhinha virou
     a: 34.6, set: "room", look: "morning", clock: 11.0, noShaft: true,
-    cam: [{ pos: [2.22, 1.58, -1.55], look: [2.32, 1.55, -2.47], fov: 42, roll: -0.04 }, { pos: [2.25, 1.57, -1.75], look: [2.32, 1.55, -2.47], fov: 40, roll: -0.05 }], focus: [2.32, 1.55, -2.47], blur: 6,
+    cam: [{ pos: [2.05, 1.56, -1.02], look: [2.19, 1.5, -2.47], fov: 44, roll: -0.03 }, { pos: [2.07, 1.55, -1.22], look: [2.19, 1.5, -2.47], fov: 44, roll: -0.04 }], focus: [2.19, 1.55, -2.47], blur: 6,
     actors: () => [],
   },
   { // 24 "…a terra dele rachou em quadradinhos.": de cima, a terra rachada e a couve caindo
@@ -237,7 +238,7 @@ const SHOTS: Shot[] = [
   },
   { // 25 "Em novembro,": a folhinha de novo
     a: 37.3, set: "room", look: "morning", clock: 11.0, noShaft: true,
-    cam: [{ pos: [2.4, 1.5, -1.5], look: [2.32, 1.55, -2.47], fov: 42, roll: 0.05 }, { pos: [2.37, 1.52, -1.75], look: [2.32, 1.55, -2.47], fov: 38, roll: 0.06 }], focus: [2.32, 1.55, -2.47], blur: 6,
+    cam: [{ pos: [2.31, 1.46, -1.02], look: [2.19, 1.5, -2.47], fov: 44, roll: 0.03 }, { pos: [2.29, 1.47, -1.22], look: [2.19, 1.5, -2.47], fov: 44, roll: 0.04 }], focus: [2.19, 1.55, -2.47], blur: 6,
     actors: () => [],
   },
   { // 26 "…a couve dele deitou no chão,": rente ao chão, a couve murcha; o Tonho chorando atrás
@@ -297,7 +298,7 @@ const SHOTS: Shot[] = [
   },
   { // 37 "O Tonho entregou o leitão…": a corda passa da mão do Tonho para a do Zé
     a: 54.75, set: "yard", look: "noon",
-    cam: [{ pos: [0.2, 1.3, -3.25], look: [0.2, 0.85, 0.7], fov: 62 }, { pos: [0.2, 1.27, -2.95], look: [0.2, 0.85, 0.7], fov: 60 }], focus: [0.2, 0.9, 0.7], blur: 4,
+    cam: [{ pos: [0.2, 1.25, -3.2], look: [0.2, 0.5, 0.7], fov: 60 }, { pos: [0.2, 1.22, -2.95], look: [0.2, 0.48, 0.7], fov: 58 }], focus: [0.2, 0.9, 0.7], blur: 4,
     actors: ({ t }) => { const given = t >= 55.85; return [
       { who: "ze", x: -0.55, z: 0.95, expr: given ? "laugh" : "grin", facing: 1, prop: given ? ["drink", 0, 0, "rope"] : null, wave: given ? undefined : 0 },
       { who: "tonho", x: 0.9, z: 0.6, expr: given ? "pained" : "nervous", facing: -1, prop: given ? null : ["drink", 0, 0, "rope"] }]; },
@@ -305,10 +306,10 @@ const SHOTS: Shot[] = [
   },
   { // 38 "…e voltou pra casa com uma moringa debaixo de cada braço.": o Tonho indo embora pela estrada, uma moringa em cada braço
     a: 56.45, set: "yard", look: "noon",
-    cam: [{ pos: [2.4, 1.25, 13.9], look: [2.5, 0.95, 8.5], fov: 54 }, { pos: [2.45, 1.22, 13.4], look: [2.55, 0.95, 8.5], fov: 52 }], focus: [2.6, 1.0, 9.1], blur: 4,
-    actors: ({ t }) => { const u = t - 56.45; return [{ who: "tonho", x: 2.15 + 0.5 * u, z: 9.1, expr: u < 1.2 ? "dazed" : "smile_closed", facing: 1, walk: u * 1.5, prop: ["drink", 0, 0, "moringas2"] },
+    cam: [{ pos: [2.1, 1.25, 13.7], look: [2.12, 0.92, 8.5], fov: 52 }, { pos: [2.05, 1.22, 13.0], look: [2.0, 0.92, 8.5], fov: 51 }], focus: [2.6, 1.0, 9.1], blur: 4,
+    actors: ({ t }) => { const u = t - 56.45; return [{ who: "tonho", x: 2.1 + 0.18 * u, z: 9.1, expr: u < 1.2 ? "dazed" : "smile_closed", facing: 1, walk: u * 1.5, prop: ["drink", 0, 0, "moringas2"] },
       { who: "ze", x: 1.4, z: 8.05, expr: "laugh", facing: 1, prop: ["drink", 0, 0, "rope"] }]; },
-    pig: { x: 1.0, z: 8.2, rope: () => "ze" },
+    pig: { x: 1.12, z: 8.2, rope: () => "ze" },
   },
 ];
 const shotIdx = (t: number) => { let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1].a) i++; return i; };
@@ -387,7 +388,7 @@ const Inner: React.FC = () => {
   if (S.set === "room") { if (room.look !== S.look) room.setLook(S.look as Look); const c = S.clock; room.setClock(typeof c === "function" ? c(ctx) : c ?? 21.5); }
   if (S.set === "yard" && yard.look !== S.look) yard.setLook(S.look as YLook);
   hortas.update(t);
-  room.setMonth(t < 34.6 ? 0 : t < 37.3 ? 1 : 2); room.sweat(t);
+  room.setMonth(t < 34.6 ? 0 : t < 37.3 ? 1 : 2); room.sweat(t); room.cupLid.visible = t < 21.7 || t > 25.55; room.chairR.visible = t < 21.7 || t > 23.45;
   corte.update(t, ramp(t, 49.3, 51.2));
 
   // ---- câmera: arranque com desaceleração (ease-out) e depois segura quase parada
@@ -445,8 +446,9 @@ const Inner: React.FC = () => {
     const wave = A.wave !== undefined ? Math.round(A.wave * 8) / 8 : undefined;
     const prop: Prop | null = !A.prop ? null : Array.isArray(A.prop) ? ((A.prop as unknown[]).map((x) => (typeof x === "number" ? Math.round(x * 24) / 24 : x)) as unknown as Prop) : A.prop;
     const rkey = `${A.who}|${A.expr}|${A.facing ?? 0}|${mode}|${phase}|${blink}|${wave}|${JSON.stringify(prop)}|${seatU?.toFixed(0) ?? "-"}`;
-    cd.req = pool.req(rkey, w, h, kk, (pen: Pen) => bodyFront(pen, OUT[A.who], { expr: A.expr, mode, phase, lift: 50, facing: A.facing ?? 0, blink, seed: WHO.indexOf(A.who) * 2 + 3,
-      look: (A.facing ?? 0) * 0.6, prop, seat: seatU, wave, onHand: (hx, hy) => { HAND.set(rkey, [hx, hy]); } }));
+    const wide = Array.isArray(prop) && prop[3] === "can" && (A.facing ?? 0) === 1; cd.mesh.geometry = wide ? BODY_WIDE : BODY;
+    cd.req = pool.req(rkey, wide ? w * 1.5 : w, h, kk, (pen: Pen) => { if (wide) pen.g.translate(150, 0); bodyFront(pen, OUT[A.who], { expr: A.expr, mode, phase, lift: 50, facing: A.facing ?? 0, blink, seed: WHO.indexOf(A.who) * 2 + 3,
+      look: (A.facing ?? 0) * 0.6, prop, seat: seatU, wave, onHand: (hx, hy) => { HAND.set(rkey, [hx, hy]); } }); });
     cd.mesh.position.copy(base); cd.mesh.quaternion.setFromRotationMatrix(basis);
     const breathe = 1 + 0.008 * Math.sin(t * 2.4 + WHO.indexOf(A.who));
     cd.mesh.scale.set(sc, sc * breathe, 1); cd.mesh.updateMatrixWorld();
@@ -460,7 +462,7 @@ const Inner: React.FC = () => {
     const bl = blinkAt(t, 40), mir = !!S.pig.mirror;
     pig.req = pool.req(`pig|${bl}|${mir}`, 1200, 840, 2, (pen: Pen) => drawPig((pen as unknown as { g: CanvasRenderingContext2D }).g, bl, true, mir));
     const b = new THREE.Vector3(S.pig.x, 0, S.pig.z).add(off), bob = Math.abs(Math.sin(t * 5)) * 0.01;
-    pig.m.position.copy(b).setY(b.y + bob); pig.m.rotation.set(0, Math.atan2(cam.position.x - b.x, cam.position.z - b.z), 0); pig.m.scale.set(mir ? -1 : 1, 1, 1); pig.m.updateMatrixWorld();
+    pig.m.position.copy(b).setY(b.y + bob - 0.028); pig.m.rotation.set(0, Math.atan2(cam.position.x - b.x, cam.position.z - b.z), 0); pig.m.scale.set(mir ? -1 : 1, 1, 1); pig.m.updateMatrixWorld();
     pig.mat.color.copy(tintAt(v3.set(b.x, 0.5, b.z)));
     pig.sh.position.set(b.x, 0.012, b.z); pig.sh.scale.set(0.42, 1, 0.16);
   }
@@ -523,18 +525,25 @@ const Caption: React.FC<{ t: number }> = ({ t }) => {
 const FONT = `@font-face { font-family: "NunitoBlack"; src: url("${staticFile("fonts/nunito-latin-900-normal.woff2")}") format("woff2"); font-weight: 900; }`;
 // passagens: escurecida na virada noite -> madrugada; flash branco entrando e saindo do flashback
 const DIPS: { t: number; col: string; w: number }[] = [{ t: 47.2, col: "#fff6e0", w: 0.14 }, { t: 54.75, col: "#fff6e0", w: 0.14 }];
+/** segura o quadro até a letra carregar: as placas e a folhinha são pintadas uma vez só, na criação do cenário */
+const useFontReady = () => {
+  const [ready, set] = React.useState(false), [h] = React.useState(() => delayRender("fonte NunitoBlack"));
+  useEffect(() => { document.fonts.load('900 64px "NunitoBlack"').catch(() => undefined).then(() => { set(true); continueRender(h); }); }, [h]);
+  return ready;
+};
 export const ViralMoringa: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS, S = SHOTS[shotIdx(t)];
+  const ready = useFontReady();
   const nocap = (getInputProps() as { nocap?: boolean }).nocap;
   let dip = 0, dipCol = "#000"; for (const d of DIPS) { const o = 1 - Math.abs(t - d.t) / d.w; if (o > dip) { dip = o; dipCol = d.col; } }
   return (
     <AbsoluteFill style={{ background: "#05070c" }}>
       <style>{FONT}</style>
       <AbsoluteFill>
-        <ThreeCanvas width={1080} height={1920} shadows gl={{ alpha: false, antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
+        {ready && <ThreeCanvas width={1080} height={1920} shadows gl={{ alpha: false, antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
           camera={{ fov: 40, near: 0.05, far: 700 }}>
           <Inner />
-        </ThreeCanvas>
+        </ThreeCanvas>}
       </AbsoluteFill>
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 66% at 50% 46%, rgba(0,0,0,0) 55%, rgba(4,3,10,0.3) 100%)` }} />
       {dip > 0 && <AbsoluteFill style={{ background: dipCol, opacity: Math.min(1, dip * 1.3) }} />}

@@ -46,6 +46,11 @@ const clothTex = () => ctex("panoPrato", 256, 256, (g) => {
   g.fillStyle = "rgba(160,30,25,0.9)"; for (let i = 0; i < 256; i += 32) for (let j = 0; j < 256; j += 32) g.fillRect(i, j, 12, 12);
 });
 
+const waterTop = () => ctex("bocaAgua", 256, 256, (g) => { // água na boca da moringa: azul, com borda escura e brilho do céu
+  const gr = g.createRadialGradient(128, 118, 20, 128, 128, 128); gr.addColorStop(0, "#8fd4f6"); gr.addColorStop(0.7, "#3f9ad8"); gr.addColorStop(1, "#1f5f94"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = "rgba(255,255,255,0.85)"; g.lineCap = "round"; g.lineWidth = 9; g.beginPath(); g.arc(128, 128, 82, 3.5, 4.7); g.stroke(); g.lineWidth = 5; g.beginPath(); g.arc(128, 128, 54, 0.4, 1.3); g.stroke();
+});
+
 // ---------------- couve que cresce e murcha
 const leafGeo = (() => { const g = new THREE.SphereGeometry(0.13, 14, 8, 0, TAU, 0, Math.PI / 2); g.scale(0.62, 0.22, 1.15); g.translate(0, 0, 0.14); return g; })();
 type Couve = { g: THREE.Group; hinges: { h: THREE.Group; up: number }[]; mats: THREE.MeshLambertMaterial[]; base: THREE.Color[] };
@@ -103,7 +108,7 @@ export class Hortas {
   root = new THREE.Group();
   zeCouve: Couve[] = []; tonhoCouve: Couve[] = [];
   lids: THREE.Mesh[] = []; openNeck: { lid: THREE.Mesh; water: THREE.Mesh; x: number; z: number };
-  tonhoSoil: THREE.MeshLambertMaterial; puddles: THREE.Mesh[] = []; vilaSign: THREE.Group; looseMoringa: THREE.Group;
+  tonhoSoil: THREE.MeshLambertMaterial; puddles: THREE.Mesh[] = []; vilaSign: THREE.Group; looseMoringa: THREE.Group; spareCan!: THREE.Group;
   static ZE = { x0: -6.4, x1: -0.8, z0: 1.7, z1: 7.2 };
   static TONHO = { x0: 1.2, x1: 6.8, z0: 1.7, z1: 7.2 };
   static FENCE_X = 0.2;
@@ -125,7 +130,7 @@ export class Hortas {
       const lid = mesh(stoneGeo, k % 2 ? stoneM : stoneM2, x, 0.195, z); lid.rotation.y = rnd(k) * 3; R.add(lid); this.lids.push(lid);
       const c = couve(k + 3); c.g.position.set(x + 0.24, 0.12, z + 0.05); c.g.rotation.y = rnd(k + 40) * 6; R.add(c.g); this.zeCouve.push(c);
       if (Math.abs(x - Hortas.HOLE.x) < 0.2 && Math.abs(z - Hortas.HOLE.z) < 0.2 && !first) {
-        const water = mesh(new THREE.CircleGeometry(0.05, 20).rotateX(-Math.PI / 2), new THREE.MeshPhongMaterial({ color: "#6ab0e0", emissive: "#1a4a6a", shininess: 120, specular: "#ffffff" }), x, 0.162, z, false);
+        const water = mesh(new THREE.CircleGeometry(0.047, 32).rotateX(-Math.PI / 2), new THREE.MeshPhongMaterial({ map: waterTop(), emissive: "#ffffff", emissiveMap: waterTop(), emissiveIntensity: 0.35, shininess: 140, specular: "#ffffff" }), x, 0.1725, z, false);
         R.add(water); first = { lid, water, x, z };
       }
     }
@@ -156,13 +161,17 @@ export class Hortas {
     const canM = lamb({ color: "#3a8a5a" }), can = new THREE.Group();
     can.add(mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.28, 18), canM, 0, 0.14, 0)); can.add(mesh(new THREE.CylinderGeometry(0.014, 0.024, 0.42, 8), canM, 0.22, 0.28, 0)).rotation.z = -0.9;
     can.add(mesh(new THREE.CylinderGeometry(0.045, 0.02, 0.05, 10), canM, 0.4, 0.42, 0)).rotation.z = -0.9; can.add(mesh(new THREE.TorusGeometry(0.1, 0.014, 6, 16, Math.PI), canM, 0, 0.3, 0));
-    can.position.set(2.0, 0, 1.3); can.rotation.y = 0.6; R.add(can);
+    can.position.set(2.0, 0, 1.3); can.rotation.y = 0.6; R.add(can); this.spareCan = can;
     // cercas: de estaca entre as duas hortas e na frente; o pano de prato pendurado na cerca do Tonho
     R.add(picketFence(Hortas.FENCE_X, 1.2, Hortas.FENCE_X, 7.7, 0.85, "#f4efe2"));
     R.add(picketFence(-6.7, 7.7, -0.6, 7.7, 0.85, "#f4efe2"), picketFence(1.0, 7.7, 7.1, 7.7, 0.85, "#e8dcc0"), picketFence(7.1, 1.2, 7.1, 7.7, 0.85, "#e8dcc0"), picketFence(-6.7, 1.2, -6.7, 7.7, 0.85, "#f4efe2"));
-    { const pano = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.5, 6, 6), lamb({ map: clothTex(), side: THREE.DoubleSide }));
-      const pp = pano.geometry.attributes.position; for (let i = 0; i < pp.count; i++) { const y = pp.getY(i); pp.setZ(i, Math.sin(pp.getX(i) * 14) * 0.02 * (0.25 - y)); } pano.geometry.computeVertexNormals();
-      pano.position.set(3.4, 0.62, 7.74); pano.castShadow = true; R.add(pano); }
+    { const pm = lamb({ map: clothTex(), side: THREE.DoubleSide }); // dobrado por cima da cerca, caindo mole dos dois lados
+      for (const [side, len] of [[-1, 0.56], [1, 0.4]] as const) {
+        const pg = new THREE.PlaneGeometry(0.5, len, 24, 20), pp = pg.attributes.position;
+        for (let i = 0; i < pp.count; i++) { const x = pp.getX(i), d = (len / 2 - pp.getY(i)) / len; // d 0 = na dobra, 1 = na barra
+          pp.setX(i, x * (1 - 0.22 * d) + 0.02 * Math.sin(d * 5)); pp.setZ(i, side * (0.085 + 0.02 * d + Math.sin(x * 34 + side) * 0.022 * d)); pp.setY(i, pp.getY(i) - 0.05 * d * Math.cos(x * 13)); }
+        pg.computeVertexNormals(); const pano = new THREE.Mesh(pg, pm); pano.position.set(3.45, 0.87 - len / 2, 7.7); pano.castShadow = true; R.add(pano); }
+      const top = mesh(new THREE.CylinderGeometry(0.086, 0.086, 0.5, 12, 1, true, 0, Math.PI).rotateZ(Math.PI / 2), pm, 3.45, 0.87, 7.7); top.rotation.x = -Math.PI / 2; R.add(top); }
     // placa que a vila pendurou na cerca do Zé
     this.vilaSign = new THREE.Group();
     { const tex = signTex("hortaCemiterio", [["HORTA DO", 1, "#f4efe2"], ["CEMITÉRIO", 1.25, "#ff3a2a"]], { bg: "#5a4030", skull: true });
@@ -187,7 +196,7 @@ export class Hortas {
     // poças: cheias de manhã; em setembro somem durante o plano (antes do almoço)
     const pk = t < T_SET ? 1 : t < T_SET + 3 ? 1 - ss((t - T_SET - 0.6) / 2.2) : 0;
     this.puddles.forEach((p) => { p.visible = pk > 0.02; p.scale.set(1.3 * Math.max(0.02, pk), 1, 0.8 * Math.max(0.02, pk)); });
-    this.vilaSign.visible = t >= T_VILA;
+    this.vilaSign.visible = t >= T_VILA; this.spareCan.visible = t < 15.2; // um regador só quando o Tonho está regando
   }
 }
 
@@ -215,10 +224,11 @@ export class Corte {
     const R = this.root, S = Corte.S, TOP = Corte.TOP, W = 3.2, D = 1.2;
     const h0 = TOP - 0.36 * S; // fundo da moringa
     const outP = (h: number) => morR(h) * S;
-    const prof: [number, number][] = []; for (let k = 0; k <= 36; k++) { const h = (k / 36) * 0.36; prof.push([h <= 0.28 ? morR(h) : 0.034, h]); }
+    const prof: [number, number][] = []; for (let k = 0; k <= 36; k++) { const h = (k / 36) * 0.36; prof.push([h <= 0.28 ? morR(Math.max(h, 0.0005)) : 0.034, h]); } // morR(0) dava 0/0 e quebrava todos os recortes
     // a face cortada da terra, com o buraco no formato da moringa
     const face = new THREE.Shape(); face.moveTo(-W / 2, 0); face.lineTo(W / 2, 0); face.lineTo(W / 2, TOP); face.lineTo(-W / 2, TOP); face.closePath();
-    const hole = new THREE.Path(); prof.forEach(([r, h], k) => (k ? hole.lineTo(r * S, h0 + h * S) : hole.moveTo(r * S, h0))); for (let k = prof.length - 1; k >= 0; k--) hole.lineTo(-prof[k][0] * S, h0 + prof[k][1] * S); face.holes.push(hole);
+    const right = prof.filter(([r]) => r > 0.02), hole = new THREE.Path(); // sem os pontos do eixo: ponto repetido quebrava o recorte
+    right.forEach(([r, h], k) => (k ? hole.lineTo(r * S, h0 + h * S) : hole.moveTo(r * S, h0 + h * S))); for (let k = right.length - 1; k >= 0; k--) hole.lineTo(-right[k][0] * S, h0 + right[k][1] * S); hole.closePath(); face.holes.push(hole);
     const fg = new THREE.ShapeGeometry(face, 24); const uv = fg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) + W / 2) / W, uv.getY(i) / TOP);
     R.add(mesh(fg, lamb({ map: cutFaceTex() }), 0, 0, 0, false));
     { const H = 1.1, pg = new THREE.PlaneGeometry(W, H), u2 = pg.attributes.uv; for (let i = 0; i < u2.count; i++) u2.setY(i, ((1 - u2.getY(i)) * H) / TOP); // terra continua para baixo, espelhada na emenda (sem faixa)
@@ -233,14 +243,16 @@ export class Corte {
     const sky = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.MeshBasicMaterial({ map: skyBand(), toneMapped: false, fog: false })); sky.position.set(0, TOP + 13, -24); sky.layers.set(NOINK); R.add(sky);
     // a moringa cortada: o lado de dentro (meia moringa de trás), a parede de barro cortada e a água
     const clay = lamb({ map: clayTex(), color: "#ffffff", side: THREE.DoubleSide });
-    const inner = new THREE.LatheGeometry(prof.map(([r, h]) => new THREE.Vector2(Math.max(0.001, r * S - 0.035), h0 + h * S)), 32, Math.PI / 2, Math.PI);
-    R.add(mesh(inner, new THREE.MeshBasicMaterial({ map: clayTex(), color: "#7a4a32", side: THREE.DoubleSide }), 0, 0, 0, false)); // por dentro, debaixo da terra: sem sol (o sol fazia brilho falso no fundo)
-    const wallS = new THREE.Shape(); prof.forEach(([r, h], k) => (k ? wallS.lineTo(r * S, h0 + h * S) : wallS.moveTo(0, h0))); for (let k = prof.length - 1; k >= 0; k--) wallS.lineTo(Math.max(0.001, prof[k][0] * S - 0.035), h0 + prof[k][1] * S + (k === 0 ? 0.035 : 0)); wallS.lineTo(0, h0 + 0.035);
+    const inner = new THREE.LatheGeometry(prof.map(([r, h]) => new THREE.Vector2(Math.max(0.001, r * S - 0.032), h0 + h * S)), 48, Math.PI / 2, Math.PI);
+    R.add(mesh(inner, new THREE.MeshBasicMaterial({ map: clayTex(), color: "#7a4a32", side: THREE.DoubleSide }), 0, 0, 0, false)).children[R.children.length - 1].layers.set(NOINK); // por dentro, debaixo da terra: sem sol (o sol fazia brilho falso no fundo)
+    const wallS = new THREE.Shape(); wallS.moveTo(0, h0); prof.forEach(([r, h]) => wallS.lineTo(r * S, h0 + h * S)); // parede cortada: por fora subindo, por dentro descendo
+    for (let k = prof.length - 1; k >= 0; k--) { const y = h0 + prof[k][1] * S; if (y > h0 + 0.032) wallS.lineTo(prof[k][0] * S - 0.03, y); }
+    wallS.lineTo(outP(0.03 / S) - 0.03, h0 + 0.03); wallS.lineTo(0, h0 + 0.03); wallS.closePath();
     for (const sx of [1, -1]) { const m = mesh(new THREE.ShapeGeometry(wallS), clay, 0, 0, 0.004, false); m.scale.x = sx; R.add(m); }
-    const lvl = h0 + 0.2 * S, waterS = new THREE.Shape(); waterS.moveTo(0, h0 + 0.035);
-    prof.filter(([, h]) => h0 + h * S <= lvl).forEach(([r, h]) => waterS.lineTo(r * S - 0.035, h0 + h * S + 0.035)); waterS.lineTo(outP(0.2) - 0.035, lvl); waterS.lineTo(-(outP(0.2) - 0.035), lvl);
-    prof.filter(([, h]) => h0 + h * S <= lvl).reverse().forEach(([r, h]) => waterS.lineTo(-(r * S - 0.035), h0 + h * S + 0.035));
-    const wm = new THREE.Mesh(new THREE.ShapeGeometry(waterS), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.35, 0.65, 1.05), transparent: true, opacity: 0.8, toneMapped: false, depthWrite: false })); wm.position.z = 0.003; wm.layers.set(NOINK); R.add(wm);
+    const lvl = h0 + 0.2 * S, waterS = new THREE.Shape(), TH = 0.03; // a água acompanha a parede de dentro, do fundo até o nível
+    const inW = (y: number) => Math.max(0.02, outP(Math.max(0.0005, (y - h0) / S)) - TH), ys = Array.from({ length: 41 }, (_, k) => h0 + TH + ((lvl - h0 - TH) * k) / 40);
+    ys.forEach((y, k) => (k ? waterS.lineTo(inW(y), y) : waterS.moveTo(inW(y), y))); [...ys].reverse().forEach((y) => waterS.lineTo(-inW(y), y)); waterS.closePath();
+    const wm = new THREE.Mesh(new THREE.ShapeGeometry(waterS), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.35, 0.65, 1.05), transparent: true, opacity: 0.93, toneMapped: false, depthWrite: false })); wm.position.z = 0.003; wm.layers.set(NOINK); R.add(wm);
     const wl = new THREE.Mesh(new THREE.PlaneGeometry(2 * (outP(0.2) - 0.035), 0.012), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.9, 2.2), toneMapped: false })); wl.position.set(0, lvl, 0.005); wl.layers.set(NOINK); R.add(wl);
     // gargalo saindo da terra e a pedra tampando
     R.add(mesh(new THREE.CylinderGeometry(0.034 * S + 0.01, 0.034 * S + 0.01, 0.1, 20, 1, true, Math.PI / 2, Math.PI), clay, 0, TOP + 0.02, 0));
@@ -254,7 +266,7 @@ export class Corte {
       const yEnd = h0 + (0.06 + 0.22 * rnd(k)) * S, xEnd = outP((yEnd - h0) / S) + 0.03 + 0.02 * rnd(k + 2), side = k % 4 === 3 ? -1 : 1;
       const p0 = new THREE.Vector3(Corte.COUVE.x, TOP - 0.02, 0.012), p1 = new THREE.Vector3(Corte.COUVE.x + (rnd(k + 5) - 0.3) * 0.4, TOP - 0.25 - 0.2 * rnd(k), 0.012), p2 = new THREE.Vector3(side * xEnd + 0.1 * side, (TOP + yEnd) / 2 - 0.1, 0.012), p3 = new THREE.Vector3(side * xEnd, yEnd, 0.012);
       R.add(mesh(new THREE.TubeGeometry(new THREE.CubicBezierCurve3(p0, p1, p2, p3), 30, 0.008 + 0.006 * rnd(k + 1), 6), rootM, 0, 0, 0, false));
-      for (let j = 0; j < 4; j++) { const a = j * 1.4 + k, q = p3.clone().add(new THREE.Vector3(Math.cos(a) * 0.05 * side * -1, Math.sin(a) * 0.06, 0)); R.add(mesh(new THREE.TubeGeometry(new THREE.LineCurve3(p3, q), 2, 0.003, 4), rootM, 0, 0, 0, false)); }
+      for (let j = 0; j < 4; j++) { const a = j * 1.4 + k, q = p3.clone().add(new THREE.Vector3(Math.cos(a) * 0.05 * side * -1, Math.sin(a) * 0.06, 0)); const tip = mesh(new THREE.TubeGeometry(new THREE.LineCurve3(p3, q), 2, 0.0035, 5), rootM, 0, 0, 0.002, false); tip.layers.set(NOINK); R.add(tip); }
     }
     // gotinhas d'água saindo pelos poros da parede e andando pela terra
     const sm = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.42, 0.68, 0.98), transparent: true, depthWrite: false });

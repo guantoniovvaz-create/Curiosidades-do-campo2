@@ -149,11 +149,17 @@ const folhinhaTex = (m: number) => ctex("folhinha" + m, 512, 720, (g, r) => {
   g.strokeStyle = "#c9b48a"; g.lineWidth = 3; for (let i = 0; i <= 7; i++) { g.beginPath(); g.moveTo(26 + i * 65.7, 250); g.lineTo(26 + i * 65.7, 690); g.stroke(); }
   for (let j = 0; j <= 5; j++) { g.beginPath(); g.moveTo(26, 250 + j * 88); g.lineTo(486, 250 + j * 88); g.stroke(); }
   g.font = "bold 34px DejaVu Sans, sans-serif"; g.fillStyle = "#3a2a1c";
-  const n = m === 1 ? 31 : 30, off = [1, 3, 6][m];
+  const n = m === 1 ? 31 : 30, off = [2, 4, 0][m];
   for (let i = 0; i < n; i++) { const c = (i + off) % 7, rr = Math.floor((i + off) / 7); if (rr > 4) continue; const x = 26 + c * 65.7, y = 250 + rr * 88;
     g.fillStyle = c === 0 ? "#c0302a" : "#3a2a1c"; g.fillText(String(i + 1), x + 33, y + 42);
     if (i < [24, 26, 22][m]) { g.strokeStyle = "rgba(200,40,30,0.85)"; g.lineWidth = 7; g.beginPath(); g.moveTo(x + 10 + U(r, -3, 3), y + 12); g.lineTo(x + 56, y + 76 + U(r, -4, 4)); g.moveTo(x + 56, y + 12); g.lineTo(x + 10, y + 76); g.stroke(); } }
   g.fillStyle = "rgba(120,90,50,0.15)"; g.fillRect(0, 700, 512, 20);
+});
+const dropTex = () => ctex("gota", 128, 176, (g) => {
+  const path = () => { g.beginPath(); g.moveTo(64, 8); g.bezierCurveTo(78, 54, 116, 74, 116, 116); g.bezierCurveTo(116, 152, 92, 168, 64, 168); g.bezierCurveTo(36, 168, 12, 152, 12, 116); g.bezierCurveTo(12, 74, 50, 54, 64, 8); g.closePath(); };
+  path(); const gr = g.createLinearGradient(0, 20, 0, 170); gr.addColorStop(0, "rgba(40,14,4,0.42)"); gr.addColorStop(0.45, "rgba(120,60,30,0.16)"); gr.addColorStop(1, "rgba(255,226,190,0.55)"); g.fillStyle = gr; g.fill();
+  g.lineWidth = 5; g.strokeStyle = "rgba(50,18,6,0.6)"; g.stroke();
+  g.fillStyle = "rgba(255,255,255,0.95)"; g.beginPath(); g.ellipse(42, 98, 9, 17, 0.35, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(86, 142, 6, 0, Math.PI * 2); g.fill();
 });
 const radioTex = () => ctex("radioFace", 512, 320, (g) => {
   g.fillStyle = "#7a4a28"; g.fillRect(0, 0, 512, 320);
@@ -249,7 +255,8 @@ export class Room {
   hourHand!: THREE.Mesh; minHand!: THREE.Mesh;
   folhinha!: THREE.Mesh; month = -1; drops: { m: THREE.Mesh; x: number; y0: number; a: number; sp: number; ph: number }[] = []; radioDial!: THREE.Mesh;
   static readonly MORINGA = { x: 1.15 + 0.4, z: 0.25 + 0.15, top: 0.78 };
-  static readonly FOLHINHA = { x: 2.32, y: 1.55, z: -2.47 };
+  cupLid!: THREE.Mesh; chairR!: THREE.Group;
+  static readonly FOLHINHA = { x: 2.19, y: 1.55, z: -2.47 };
   look: Look = "night";
   chairZe: THREE.Group;
   static readonly WIN = { x0: 0.45, x1: 1.45, y0: 1.0, y1: 2.05 };
@@ -462,10 +469,10 @@ export class Room {
         R.add(at(cyl(0.13, 0.11, 0.02, lamb({ color: "#b05a32" }), 24), M.x, M.top + 0.01, M.z));
         const mor = lathe([[0, 0], [0.07, 0], [0.11, 0.04], [0.125, 0.11], [0.115, 0.18], [0.07, 0.24], [0.035, 0.28], [0.032, 0.33], [0.042, 0.345], [0.03, 0.35]], clay, 28);
         R.add(at(mor, M.x, M.top + 0.02, M.z));
-        R.add(at(cyl(0.04, 0.032, 0.07, lamb({ color: "#c8ccd2" }), 16), M.x, M.top + 0.02 + 0.38, M.z)); // copo emborcado na boca
+        this.cupLid = cyl(0.04, 0.032, 0.07, lamb({ color: "#c8ccd2" }), 16); R.add(at(this.cupLid, M.x, M.top + 0.02 + 0.38, M.z)); // copo emborcado na boca (sai quando o Zé serve a água)
         const wet = new THREE.Mesh(new THREE.CircleGeometry(0.16, 24).rotateX(-Math.PI / 2), new THREE.MeshPhongMaterial({ color: "#7a5030", transparent: true, opacity: 0.35, shininess: 90, depthWrite: false })); R.add(at(wet, M.x, M.top + 0.022, M.z)); // pratinho molhado
-        const dropM = new THREE.MeshPhongMaterial({ color: "#cfe6f2", emissive: "#1a2830", shininess: 160, specular: "#ffffff", transparent: true, opacity: 0.55 });
-        for (let k = 0; k < 46; k++) { const a = rnd(k) * TAU, y0 = 0.05 + rnd(k + 9) * 0.17, d = sph(0.0032 + rnd(k + 3) * 0.0026, dropM); d.scale.set(1, 1.35, 0.6); d.castShadow = false; d.layers.set(NOINK); R.add(d);
+        const dropM = new THREE.MeshBasicMaterial({ map: dropTex(), transparent: true, depthWrite: false }); // gota transparente: brilho em cima, sombra e reflexo embaixo
+        for (let k = 0; k < 46; k++) { const a = rnd(k) * TAU, y0 = 0.05 + rnd(k + 9) * 0.17, q = 0.0085 + rnd(k + 3) * 0.006, d = new THREE.Mesh(new THREE.PlaneGeometry(q, q * 1.4), dropM); d.rotation.y = Math.PI / 2 - a; d.renderOrder = 2; d.layers.set(NOINK); R.add(d);
           this.drops.push({ m: d, x: M.x, y0: M.top + 0.02 + y0, a, sp: rnd(k + 5) > 0.7 ? 0.02 + rnd(k) * 0.03 : 0, ph: rnd(k + 7) }); }
         R.add(at(cyl(0.035, 0.03, 0.09, new THREE.MeshPhongMaterial({ color: "#c8ccd2", shininess: 80 }), 16), M.x - 0.2, T.top + 0.045, M.z + 0.08));
       }
@@ -474,7 +481,6 @@ export class Room {
         rg.add(wbox(-0.15, 0, -0.06, 0.15, 0.17, 0.06, wood, 1));
         const top = cyl(0.06, 0.06, 0.3, wood, 16); top.rotation.z = Math.PI / 2; top.scale.set(1, 1, 1); top.position.set(0, 0.17, 0); rg.add(top);
         const face = plane(0.29, 0.16, lamb({ map: radioTex() })); face.position.set(0, 0.09, 0.061); rg.add(face);
-        rg.add(at(cyl(0.003, 0.003, 0.3, lamb({ color: "#c8c8c8" }), 4), -0.1, 0.33, -0.03, 0, 0, 0.9)); // antena
         at(rg, T.x - 0.22, T.top, T.z - 0.12, 0.25); R.add(rg); }
       for (const [x, z] of [[-0.02, 0.22], [0.05, -0.25]]) R.add(at(cyl(0.045, 0.04, 0.09, lamb({ color: "#f0ece0" })), T.x + x, T.top + 0.045, T.z + z));
       R.add(at(cyl(0.045, 0.05, 0.09, lamb({ color: "#9aa0a8" })), T.x - 0.45, T.top + 0.045, T.z - 0.18)); // lamparina de lata
@@ -492,7 +498,7 @@ export class Room {
       return g; };
     this.chairZe = chair(); R.add(this.chairZe);
     R.add(at(chair(), T.x - 0.85, 0, T.z + 0.05, Math.PI / 2 + 0.2));
-    R.add(at(chair(), T.x + 0.85, 0, T.z + 0.05, -Math.PI / 2 - 0.2));
+    this.chairR = chair(); R.add(at(this.chairR, T.x + 0.85, 0, T.z + 0.05, -Math.PI / 2 - 0.2));
     // tapete trançado, sacos, vassoura, balde, latão de leite, baú com lampião debaixo da janela
     { const rug = new THREE.Mesh(new THREE.CircleGeometry(0.6, 48), lamb({ map: rugTex(), transparent: true, alphaTest: 0.3 })); rug.scale.set(1.5, 1, 1); rug.rotation.x = -Math.PI / 2; rug.position.set(-0.9, 0.006, 0.45); rug.receiveShadow = true; R.add(rug);
       const sackM = lamb({ color: "#d8c39a" });
