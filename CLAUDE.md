@@ -47,6 +47,22 @@ Valem em TODO vídeo dos dois horários e da série, e ganham de qualquer regra 
   antes do render completo.
 - Personagens são os nossos (Zé, Tonho, vizinhos); nunca os do canal de referência.
 
+**MODELO ATUAL DOS 3 CANAIS (dono, 22/12/2026: "Mude os estilos para os 3 canais. Insta, TikTok e YouTube"): piloto
+"O Zé enterrou 30 moringas"** — `src/videos/viralMoringa` (composição `ViralMoringa`) + `audio_moringa/` +
+`episodios/piloto-moringa/ROTEIRO.md`; estudo por trás em `automacao/estudo_metodo_viral.md`. Vale para o 12h10, o 20h45
+(TikTok + YouTube) e o reel da Bergvann (Instagram), e ganha do "Manga com leite" e de tudo abaixo que disser outra coisa:
+- **Formato "o doido que tinha razão"**: o Zé faz uma coisa que parece loucura (e é técnica de verdade), a vila ri, o
+  Tonho aposta (o leitão com plaquinha "APOSTA"), três escaladas no calendário de folhinha (setembro → outubro → novembro),
+  a virada, um corte que mostra o porquê por dentro (ex.: a terra cortada mostrando a água saindo pelo barro) com
+  comparação do dia a dia, e o fim no espetáculo (a vila rendida, o Tonho entregando a aposta), ~59 s.
+- **Visual**: mundo 3D de dia com luz de meio-dia, grade dourada só no amanhecer/noite, crash zoom nas viradas, 38 planos
+  em ~60 s (corte a cada ~1,5 s), atores pisando dentro dos canteiros (nunca afundando nem flutuando), mergulhos em branco
+  curtos para trocar de lugar, corte "raio-X" do chão sem fundo preto. Copie `horta.ts`, `set.ts` e `yard.ts`.
+- **Som**: `audio_moringa/build.py` (baião, drone na seca, caixinha de música no corte, efeitos em cada ação, riser e
+  stinger na virada, risada da vila), -14,5 LUFS, teto -1 dBFS. Voz: só o narrador "Voz 1" (atempo 1.28).
+- **Bergvann**: mesmo formato; a "loucura" do Zé é a prática agronômica certa e o produto do catálogo entra como parte da
+  solução em 1–2 falas, mantendo o fecho do rótulo + logo.
+
 **ESTILO NOVO EM TODOS OS VÍDEOS (dono, 21/12/2026: "os próximos vídeos da agenda já desse jeito, para Insta, TikTok e
 YouTube").** Vale para o 12h10 ("você sabia" e a série "A Fazenda do Zé"), para o 20h45 (Contos antigos do Seu Zé) e para
 o reel da Bergvann no Instagram, e ganha de toda regra mais abaixo (e dos arquivos de `automacao/`) que disser outra coisa:
