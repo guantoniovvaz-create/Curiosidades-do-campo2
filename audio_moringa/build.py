@@ -245,6 +245,8 @@ place(fx["hit"], pan(boing(0.22), 0.1), T_BRACO + 0.1)
 gap = np.ones(N)
 
 # ---------------- mixagem (metas do canal)
+def media(x, k):  # média móvel de k amostras (igual a np.convolve(..., "same"), mas em segundos; antes levava 12 min)
+    c = np.cumsum(np.concatenate([[0.0], np.pad(x, (k // 2, k - 1 - k // 2))])); return (c[k:] - c[:-k]) / k
 v, sr = read_wav(f"{D}/voice.wav"); voice = st(v[0])[:, :N]; voice = np.pad(voice, ((0, 0), (0, N - voice.shape[1])))
 ir = make_ir(1.4, 5)
 mu = sum(mus[k] * g for k, g in {"bass": 0.7, "guitar": 0.75, "banjo": 0.55, "tri": 0.5, "brush": 0.5, "pad": 0.55, "box": 0.5, "drone": 0.7}.items())
@@ -253,12 +255,12 @@ sfx = fx["amb"] * 0.7 + fx["foley"] * 0.95 + fx["bug"] * 1.0 + fx["hit"] * 1.0 +
 sfx = 0.88 * sfx + 0.15 * convolve_st(sfx, ir)[:, :N]
 g = np.zeros(N)
 for w in W["words"]: g[max(0, ns(w["s"] - 0.08)):min(N, ns(w["e"] + 0.15))] = 1
-k = ns(0.25); g = np.convolve(g, np.ones(k) / k, "same")
+k = ns(0.25); g = media(g, k)
 mu = mu * (dbg(-12.0) ** g)[None, :] * gap[None, :]; sfx = sfx * (dbg(-5.0) ** g)[None, :] * gap[None, :]
 def to(x, L): return x * dbg(L - integrated(x))
 mix = to(voice, -16) + to(mu, -25) + to(sfx, -26)
 a = np.abs(mix).max(0); gain = np.minimum(1.0, dbg(-1.2) / np.maximum(a, 1e-9)); win = ns(0.006)
-gain = -np.convolve(-np.minimum.reduce([np.roll(gain, s) for s in range(-win // 2, win // 2, 16)]), np.ones(win) / win, "same")
+gain = media(np.minimum.reduce([np.roll(gain, s) for s in range(-win // 2, win // 2, 16)]), win)
 mix = mix * np.minimum(gain, 1.0)[None, :]; mix = mix * dbg(-14.5 - integrated(mix)); mix = np.clip(mix, -dbg(-1.0), dbg(-1.0))
 f = ns(0.35); mix[:, -f:] *= np.cos(np.linspace(0, np.pi / 2, f))[None, :] ** 1.2  # fecho sem corte seco
 write_wav(f"{D}/mix.wav", mix); print(f"dur {N / SR:.2f}s  mix {integrated(mix):.1f} LUFS  pico {20 * np.log10(np.abs(mix).max()):.2f} dBFS")
