@@ -9,6 +9,16 @@ Medições do estilo: `ESTILO_2D.md`. Skill de apoio: `.claude/skills/desenho-an
 A marca no rodapé das capas é "ROÇA CLIPS" (padrão de `scripts/thumb.py`); primeiro comentário termina com
 "Siga o Roça Clips para mais curiosidades do campo." (nos causos: "Siga o Roça Clips para mais Causos do Zé.").
 
+**"CAUSOS DO ZÉ" / "CONTOS ANTIGOS DO SEU ZÉ" FORA DO AR (dono, 22/12/2026: "Vamos tirar o tema causos do seu Zé do ar. Vamos
+mudar o tema").** Não faça mais nenhum vídeo desse tema, nem use a fila `automacao/causos.md`, a tag #causosdoze ou o
+"Siga o Roça Clips para mais Causos do Zé.". Os vídeos já publicados continuam no canal (não apagar). Ganha de tudo abaixo.
+- **Formato novo das 20h45, EM PILOTO: "NESSE MUNDO"** (ideia do dono): o vídeo começa com as palavras "Nesse mundo…" e
+  conta, como mistério, um causo/lenda que existe de verdade na boca do povo, **sem dizer de quem é**; só a última fala
+  revela: "E aí? Você conhecia a história do Saci-Pererê?". Título, capa, hashtags, descrição e primeiro comentário também
+  não podem entregar o nome antes da hora.
+- **Reservado pelo dono: 20h45 de TODOS os dias, de 22/12/2026 até o piloto "Nesse mundo" ser aprovado e este aviso sair
+  daqui. A rotina das 13h37 NÃO faz vídeo: registre "dia já ocupado" e encerre.**
+
 **DOIS AGENTES EM TODO CONTEÚDO (dono, 22/12/2026: "todo vez que for criar um conteúdo, você vai usar um agente para a
 tumbler. Outro agente para revisar todo o conteúdo para ver se não tem falhas, não pode passar nada!").** Vale para as 3
 contas, a rotina automática e todo pedido avulso (vídeo, reel, carrossel, arte). O dono pediu os agentes: use a ferramenta

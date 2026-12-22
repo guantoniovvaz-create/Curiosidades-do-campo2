@@ -1,3 +1,5 @@
+> **FORA DO AR (dono, 22/12/2026): este tema acabou. Não faça mais vídeo desta fila. Veja "NESSE MUNDO" no topo do `CLAUDE.md`.**
+
 # Causos do Zé — fila de histórias (post das 20h45)
 
 > **ESTILO NOVO (dono, 21/12/2026) — vale por cima de tudo abaixo:** O Conto antigo segue o bloco "ESTILO NOVO EM TODOS OS
