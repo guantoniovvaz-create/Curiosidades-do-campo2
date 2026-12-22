@@ -109,7 +109,7 @@ const s39 = (t: number): Sprite[] => {
   const q = doze(t); if (t < T.acendeu - 0.35) return []; const k = Math.round(ramp(q, T.acendeu - 0.02, T.acendeu + 0.2) * 5) / 5, olho = q > 44.85 ? ((q > 45.2 && q < 45.29) ? 0.1 : cl((q - 44.85) * 6, 0.12, 1)) : 0, f = Math.floor(q * 9) % 3, dx = q > 45.3 ? 0 : 0.7;
   return [{ id: "vulto", key: `${k}|${olho.toFixed(1)}|${f}|${dx}`, w: 640, h: 1000, pe: [320, 962], un: UN, pos: [0, 0.05, 0], aceso: true, opac: ramp(t, T.acendeu - 0.35, T.acendeu), sy: 1 + 0.012 * Math.sin(t * 3), draw: (p) => {
     const g = p.g, e = g.getTransform().a, B: P2 = [208, 566], corpo = (c: string) => { p.poly(elipse(CX, 352, 112, 106), c, 0); p.poly(elipse(CX, 566, 92, 142), c, 0); p.stroke(curva([256, 486], [196, 540], [222, 592]), 40, c); p.stroke(curva([384, 486], [436, 560], [404, 640]), 40, c); };
-    g.save(); g.filter = `blur(${(7 * e).toFixed(1)}px)`; corpo("rgba(16,10,22,0.92)"); g.restore();
+    g.save(); g.filter = `blur(${(3.2 * e).toFixed(1)}px)`; corpo("rgba(16,10,22,0.92)"); g.restore();
     if (k > 0) { const L = g.createRadialGradient(B[0], B[1], 6, B[0], B[1], 250 + 14 * f); L.addColorStop(0, `rgba(255,150,40,${0.62 * k})`); L.addColorStop(0.35, `rgba(255,110,24,${0.26 * k})`); L.addColorStop(1, "rgba(255,90,10,0)"); g.fillStyle = L; g.fillRect(0, 250, 520, 600);
       g.save(); g.beginPath(); g.ellipse(CX, 352, 110, 104, 0, 0, 7); g.clip(); const R = g.createRadialGradient(236, 452, 8, 236, 452, 150); R.addColorStop(0, `rgba(255,150,60,${0.55 * k})`); R.addColorStop(1, "rgba(255,120,30,0)"); g.fillStyle = R; g.fillRect(180, 240, 300, 240); g.restore(); }
     if (k > 0) { p.poly(elipse(B[0], B[1], 17 * k + f, 12 * k + f * 0.6), "#ff7a1e", 0); p.poly(elipse(B[0], B[1], 10 * k, 7 * k), "#ffe07a", 0); }
