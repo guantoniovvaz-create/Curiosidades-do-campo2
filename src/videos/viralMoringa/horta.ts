@@ -233,7 +233,7 @@ export class Corte {
     // a moringa cortada: o lado de dentro (meia moringa de trás), a parede de barro cortada e a água
     const clay = lamb({ map: clayTex(), color: "#ffffff", side: THREE.DoubleSide });
     const inner = new THREE.LatheGeometry(prof.map(([r, h]) => new THREE.Vector2(Math.max(0.001, r * S - 0.035), h0 + h * S)), 32, Math.PI / 2, Math.PI);
-    R.add(mesh(inner, lamb({ map: clayTex(), color: "#b87a5a", side: THREE.DoubleSide }), 0, 0, 0, false));
+    R.add(mesh(inner, new THREE.MeshBasicMaterial({ map: clayTex(), color: "#7a4a32", side: THREE.DoubleSide }), 0, 0, 0, false)); // por dentro, debaixo da terra: sem sol (o sol fazia brilho falso no fundo)
     const wallS = new THREE.Shape(); prof.forEach(([r, h], k) => (k ? wallS.lineTo(r * S, h0 + h * S) : wallS.moveTo(0, h0))); for (let k = prof.length - 1; k >= 0; k--) wallS.lineTo(Math.max(0.001, prof[k][0] * S - 0.035), h0 + prof[k][1] * S + (k === 0 ? 0.035 : 0)); wallS.lineTo(0, h0 + 0.035);
     for (const sx of [1, -1]) { const m = mesh(new THREE.ShapeGeometry(wallS), clay, 0, 0, 0.004, false); m.scale.x = sx; R.add(m); }
     const lvl = h0 + 0.2 * S, waterS = new THREE.Shape(); waterS.moveTo(0, h0 + 0.035);
