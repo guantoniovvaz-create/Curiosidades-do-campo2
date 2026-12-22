@@ -94,7 +94,7 @@ por nós; o que copiamos é a técnica e a estrutura (genéricas).
 1. **Adotar o molde "o doido que tinha razão" como formato fixo** dos dois horários (piloto da moringa como prova).
 2. **Frequência**: os dois canais cresceram com 2–3 por dia sem falhar. Hoje fazemos 2 + 1 reel; manter, e não pular dia.
 3. **Duração**: os dois retêm bem em 60–90 s, mas cortam a cada 2–3 s. Nossa regra (40–62 s) segue; testar 65–75 s só
-   se o dono quiser.
+   se o dono quiser. **Dono liberou o teste de 60–75 s em 22/12/2026** (como fazer: regra 1 das REGRAS VIRAIS no `CLAUDE.md`).
 4. **Série numerada**: evitar "ep. N" no título (flopa nos dois). A "série" é o formato.
 5. **Esperar o gatilho**: os dois canais ficaram "parados" até UM vídeo estourar e depois repetiram o molde dele.
    Quando um nosso passar muito da média, os próximos copiam aquele roteiro.

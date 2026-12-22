@@ -14,6 +14,12 @@ Valem em TODO vídeo dos dois horários e da série, e ganham de qualquer regra 
 1. **Duração 40–62 s** (alvo ~60 s, como o piloto aprovado "Manga com leite", 60,6 s; causo e episódio da série até
    ~65 s, só se for denso). Nossos vídeos de 38–63 s seguram 88–97%; os de 84–105 s caem para 46–49% e morrem com ~1 mil
    views. (Alterada pelo dono em 21/12/2026.)
+   **TESTE DE DURAÇÃO 60–75 s (dono, 22/12/2026: "Pode testar vídeos de 60 a 75 s"), de 22/12/2026 a 04/01/2027, só no
+   post das 20h45 (TikTok + YouTube):** se o DIA DO POST for **par**, o vídeo tem **60–75 s** (alvo ~68 s, ~185–215
+   palavras); se for **ímpar**, fica na regra normal (40–62 s). O 12h10 e a Bergvann não entram no teste. O tempo a mais vai
+   para história (uma escalada ou zombaria melhor), nunca para explicação: o corte a cada 1,5–2 s e o resto das regras
+   continuam. Escreva "TESTE 60–75 s" ou "TESTE normal" na linha de `automacao/publicados.md`. Depois de 04/01, compare
+   retenção e views dos dois grupos, mostre ao dono e só mude a regra fixa se ele decidir.
 2. **Tema de massa**: mito ou fato do dia a dia que todo brasileiro já ouviu (ovo, leite, manga, galinha, porco, cachorro,
    vaca, cobra, mel, feijão, banana, café, chuva, lua). Nada de nome científico nem bicho/assunto de nicho no título.
 3. **1º segundo = gancho paradoxal na voz, já com a ação na tela** (alterada pelo dono em 21/12/2026, no lugar da
