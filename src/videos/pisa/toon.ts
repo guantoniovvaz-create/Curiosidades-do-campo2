@@ -446,7 +446,7 @@ export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
 export type Prop = null | "icecream" | "shako" | ["hammer", number] | ["hoe", number] | ["spray", number]
   /** jarra de vidro na mão direita: k 0 = no peito, 1 = na boca virando; fill 0..1 = vitamina dentro; kind jar|glass|candle */
-  | ["drink", number, number, ("jar" | "glass" | "candle" | "tape" | "milk" | "rope" | "bucket" | "mango")?];
+  | ["drink", number, number, ("jar" | "glass" | "candle" | "tape" | "milk" | "rope" | "bucket" | "mango" | "water" | "moringa" | "can" | "moringas2")?];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -547,7 +547,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const S = sh(1), k = clamp(drink[1], 0, 1), side = facing || 1;
     const mouthP: P2 = [300 + 8 * u * facing, hc + 20 * u];
     const Hc: P2 = [tcx + 0.45 * T.a, S[1] + 0.32 * HH], Hm: P2 = [mouthP[0] + 22 * u * side, mouthP[1] + 8 * u];
-    const lowHand = drink[3] === "bucket" || drink[3] === "rope"; // balde/corda: braço esticado para baixo, mão ao lado do quadril
+    const lowHand = drink[3] === "bucket" || drink[3] === "rope" || drink[3] === "can" || drink[3] === "moringas2"; // balde/corda: braço esticado para baixo, mão ao lado do quadril
     const Hd: P2 = lowHand ? [tcx + 1.25 * T.a + 14 * u, torsoBot - (drink[3] === "rope" ? 0.12 : 0.02) * HH] : lerp2(Hc, Hm, k);
     const E: P2 = lowHand ? [tcx + 1.2 * T.a + 12 * u, (S[1] + Hd[1]) / 2] : [tcx + 1.15 * T.a + 8 * u, S[1] + (0.38 - 0.2 * k) * HH];
     arms.push({ pts: mode === "sit" ? [sh(-1), [tcx - (1.1 * T.a + 6 * u), sh(-1)[1] + 0.4 * HH], [tcx - (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]] : hang(-1, 0), front: false });
@@ -641,6 +641,27 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.ell(hx - 4 * u, hy - 22 * u, 7 * u, 9 * u, "#e85a3a", 0);
         p.ell(hx + 10 * u, hy - 30 * u, 6 * u, 5 * u, "#ffd06a", 1.4 * u);
         p.stroke([[hx + 2 * u, hy - 36 * u], [hx + 6 * u, hy - 44 * u]], 2.4 * u, "#4a5a2a");
+      } else if (kind === "moringa" || kind === "moringas2") { // moringa de barro segura pelo gargalo (moringas2: uma em cada mão, debaixo dos braços)
+        const pot = (x: number, y: number) => {
+          p.ell(x, y + 34 * u, 25 * u, 27 * u, "#c06a3e", 2.6 * u);
+          p.ell(x - 9 * u, y + 26 * u, 7 * u, 10 * u, "#e39a6e", 0);
+          p.stroke([[x - 23 * u, y + 30 * u], [x + 23 * u, y + 30 * u]], 1.4 * u, "#8a4426");
+          p.poly([[x - 7 * u, y + 9 * u], [x + 7 * u, y + 9 * u], [x + 6 * u, y - 6 * u], [x - 6 * u, y - 6 * u]], "#c06a3e", 2.2 * u);
+          p.ell(x, y - 7 * u, 8.5 * u, 3 * u, "#a8562e", 1.8 * u);
+          p.dot(x, y, 5.5 * u);
+        };
+        pot(hx, hy);
+        if (kind === "moringas2") { const L = arms[0].pts[2]; pot(L[0], L[1]); }
+      } else if (kind === "can") { // regador de bico: k inclina; acima de 0,4 a água sai pelo bico
+        const ang = rad(side * 38 * k), Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
+        p.poly(Rh([[hx - 22 * u, hy + 8 * u], [hx + 22 * u, hy + 8 * u], [hx + 25 * u, hy + 52 * u], [hx - 25 * u, hy + 52 * u]]), "#3a8a5a", 2.4 * u);
+        p.stroke(Rh([[hx - 20 * u, hy + 22 * u], [hx + 20 * u, hy + 22 * u]]), 1.4 * u, "#2a6a44");
+        p.band(Rh([[hx + side * 22 * u, hy + 44 * u], [hx + side * 66 * u, hy + 4 * u]]), "#3a8a5a", 3.6 * u, 1.4 * u, "round");
+        const tip = Rh([[hx + side * 70 * u, hy]])[0];
+        p.ell(tip[0], tip[1], 7 * u, 7 * u, "#2a6a44", 1.6 * u);
+        p.stroke(Rh(curve([hx - 18 * u, hy + 10 * u], [hx, hy - 16 * u], [hx + 18 * u, hy + 10 * u])), 2.6 * u, INK);
+        if (k > 0.4) for (let i = 0; i < 5; i++) { const ox = (i - 2) * 3 * u; p.stroke([[tip[0] + ox + side * 4 * u, tip[1] + 6 * u], [tip[0] + ox * 2.4 + side * 14 * u, tip[1] + 70 * u]], 1.8 * u, "#9fd4ff"); }
+        p.dot(hx, hy, 5.5 * u);
       } else if (kind === "candle") {
         p.poly([[hx - 5 * u, hy - 34 * u], [hx + 5 * u, hy - 34 * u], [hx + 5 * u, hy + 4 * u], [hx - 5 * u, hy + 4 * u]], "#f6eed8", 1.6 * u);
         p.stroke([[hx, hy - 34 * u], [hx, hy - 39 * u]], 1.4 * u, INK);
@@ -654,7 +675,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.poly(Rh(body), "#eaf6ff", 2.2 * u);
         if (fill > 0.01) { // o líquido fica na horizontal (não gira com a jarra): recorta pela linha d'água
           const lvl = y0 - h * u * fill * (1 - 0.45 * k);
-          p.clip(Rh(body), () => p.poly([[hx - 60 * u, lvl], [hx + 60 * u, lvl], [hx + 60 * u, hy + 80 * u], [hx - 60 * u, hy + 80 * u]], kind === "milk" ? "#fbfaf6" : "#ffae2a", 0));
+          p.clip(Rh(body), () => p.poly([[hx - 60 * u, lvl], [hx + 60 * u, lvl], [hx + 60 * u, hy + 80 * u], [hx - 60 * u, hy + 80 * u]], kind === "milk" ? "#fbfaf6" : kind === "water" ? "#bfe6ff" : "#ffae2a", 0));
           p.stroke(Rh([[hx - w * u, y0], [hx + w * u, y0], [hx + (w + 1.5) * u, y1], [hx - (w + 1.5) * u, y1], [hx - w * u, y0]]), 2.2 * u, INK);
         }
         p.stroke(Rh([[hx - (w - 4) * u, y0 - 6 * u], [hx - (w - 3) * u, y1 + 6 * u]]), 2.4 * u, "#ffffff");
