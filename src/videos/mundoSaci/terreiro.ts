@@ -17,7 +17,7 @@ import { landscape } from "../formigas/landscape";
 import { ao } from "../formigas/realism";
 import { Luz, Mundo, V3, cl, eo, mix, ramp } from "./contrato";
 import { MOURAO, PENEIRA_CHAO, T, garrafaChao, peneira as peneiraVoo, vento } from "./trajetos";
-import { Corda, Nuvem, TAU, at, box, brilhoTex, ceuNoite, cylG, garrafinha, lamb, lampiao, madeira, mesh, nevoa, peneira, placaTex, rnd, semTinta, terraTex, folhaTex } from "./objetos";
+import { Corda, Nuvem, TAU, at, box, brilhoTex, haloTex, ceuNoite, cylG, garrafinha, lamb, lampiao, madeira, mesh, nevoa, peneira, placaTex, rnd, semTinta, terraTex, folhaTex } from "./objetos";
 import { FolhasNoChao, Rajada, Redemoinho, Sopro, raioFunil } from "./vento";
 
 const lavouraTex = (k: number) => ctex("saciLavoura" + k, 256, 256, (g) => {
@@ -57,6 +57,7 @@ const sitio = (parede: string, telha: string, sem: number) => {
   return g;
 };
 
+const _M = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
 export class Terreiro implements Mundo {
   root = new THREE.Group();
   private fog = new THREE.FogExp2("#33479c", 0.0125);
@@ -66,6 +67,7 @@ export class Terreiro implements Mundo {
   private corda = new Corda(620, 0.027, 8); private lp = lampiao(true); private lpCasa = lampiao(true); private prego = peneira(); private voo = new THREE.Group(); private vooIn = peneira();
   private gar = new THREE.Group(); private porteira = new THREE.Group(); private folhas: THREE.Group[] = []; private placa = new THREE.Group(); private janela = JANELA(); private halos: THREE.Mesh[] = [];
   private chao = new FolhasNoChao(54, -5.2, 5.6, -1.9, 3.4); private rajada = new Rajada(13, 3.6, 0.25, 2.7, -1.7, 0.1, { sem: 4, larg: 0.02 }); private puxa = new Rajada(9, 2.0, 0.35, 2.1, -0.4, 0.3, { sobe: true, sem: 9, larg: 0.02 });
+  /** poeirão atrás do funil quando a câmera entra nele (s26–s28): tapa a quina da casa e o traço dela */ private poeirao!: Nuvem; private tapa!: THREE.Mesh; private brilhoV!: THREE.Mesh; private varal!: THREE.InstancedMesh; private bichos!: THREE.Points; private bp: number[] = [];
   private puxao = new Redemoinho({ folhas: 34, semente: 52, tipos: [0, 1, 4, 2], leve: true, tamFolha: 0.8 }); private po: Nuvem; private folha: THREE.Mesh; private I = { lamp: 1, casa: 1, mao: 0 };
   constructor() {
     const R = this.root, add = <O extends THREE.Object3D>(o: O, x: number, z: number, ry = 0, s = 1) => { o.position.set(x, 0, z); o.rotation.y = ry; o.scale.setScalar(s); R.add(o); return o; };
@@ -103,11 +105,32 @@ export class Terreiro implements Mundo {
       P.add(cercaPau(-3.35, 8, -7.4, 6.6), cercaPau(-7.4, 6.6, -10.6, 3.2), cercaPau(-0.65, 8, 4.6, 8), cercaPau(4.6, 8, 11, 5));
       const lz = lampiao(true); lz.g.position.set(-3.15, 2.45, 8.24); P.add(lz.g); this.lpP = lz; R.add(P); }
     // ---- vizinhos (s08)
-    for (const [x, z, ry, a, b] of [[-11.2, -4.6, -0.35, "#f2d2b0", "#a8503a"], [-13.2, -21, 0.2, "#bcd6ea", "#9a4a38"], [-3.4, -23.5, -0.3, "#f4e8b4", "#a8503a"], [-7, -44, 0.1, "#f2c4b0", "#9a4a38"], [12, -42, -0.4, "#cfe2bc", "#a8503a"], [13.5, -25, -0.5, "#f1e6d2", "#9a4a38"], [-24, -40, 0.4, "#f4e8b4", "#a8503a"]] as [number, number, number, string, string][]) { const s = sitio(a, b, x + 40); s.position.set(x, 0, z); s.rotation.y = ry; this.vizinhos.add(s); } R.add(this.vizinhos);
+    for (const [x, z, ry, a, b] of [[-11.2, -4.6, -0.35, "#f2d2b0", "#a8503a"], [-13.2, -21, 0.2, "#bcd6ea", "#9a4a38"], [-3.4, -23.5, -0.3, "#f4e8b4", "#a8503a"], [-7, -44, 0.1, "#f2c4b0", "#9a4a38"], [12, -42, -0.4, "#cfe2bc", "#a8503a"], [13.5, -25, -0.5, "#f1e6d2", "#9a4a38"], [-24, -40, 0.4, "#f4e8b4", "#a8503a"]] as [number, number, number, string, string][]) { const s = sitio(a, b, x + 40); s.position.set(x, 0, z); s.rotation.y = ry; this.vizinhos.add(s); } R.add(this.vizinhos); this.quintais();
     for (const [x, z] of [[-19.4, -7], [-18.8, -14], [-19.6, -30], [-20.4, 7], [-6, -17]]) this.vizinhos.add(detailedTree(x, z, 0.95, "#4f9a3c", x + 30));
+    // ---- vaga-lumes no mato do fundo (longe dos rostos e da legenda) e bichinhos rodando o lampião do mourão: um desenho só
+    { const n = 40, g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3)); this.bichos = new THREE.Points(g, new THREE.PointsMaterial({ map: brilhoTex(), size: 0.13, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false })); this.bichos.frustumCulled = false; this.bichos.layers.set(NOINK); this.bichos.renderOrder = 1.2; R.add(this.bichos);
+      for (let i = 0; i < n; i++) this.bp.push(i < 28 ? (rnd(i + 0.2) > 0.4 ? 1.6 + rnd(i) * 7 : -4.5 - rnd(i) * 5) : 0.07 + 0.2 * rnd(i), i < 28 ? 0.35 + 1.7 * rnd(i + 0.6) : 1.36 + 0.3 * (rnd(i + 0.6) - 0.5), i < 28 ? -2.9 - 3.0 * rnd(i + 0.9) : 0, rnd(i + 4) * TAU); }
     // ---- vento, corda, folhas, poeira
-    R.add(this.vv.g, this.mini.g, this.corda.m, this.chao.g, this.rajada.g, this.puxa.g, this.puxao.g); this.po = new Nuvem(R, 26, 3.6);
+    R.add(this.vv.g, this.mini.g, this.corda.m, this.chao.g, this.rajada.g, this.puxa.g, this.puxao.g); this.po = new Nuvem(R, 26, 3.6); this.poeirao = new Nuvem(R, 9, 0.9);
+    this.tapa = new THREE.Mesh(new THREE.CircleGeometry(1, 36), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true, transparent: true })); this.tapa.position.set(0, 1.45, -2.0); this.tapa.scale.set(1.15, 1.75, 1); this.tapa.layers.set(NOINK); this.tapa.renderOrder = 60; R.add(this.tapa);
+    this.brilhoV = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: haloTex(), color: "#ffe6c0", transparent: true, opacity: 0.42, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false })); this.brilhoV.layers.set(NOINK); this.brilhoV.renderOrder = 1.9; R.add(this.brilhoV); // clarão macio em volta do vento no s08
     this.folha = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.15), lamb({ map: folhaTex(0), alphaTest: 0.5, side: THREE.DoubleSide, emissive: "#ffffff", emissiveMap: folhaTex(0), emissiveIntensity: 0.4 })); this.folha.layers.set(NOINK); R.add(this.folha);
+  }
+  /** s08: o sítio da beira da estrada ganha cerquinha caiada, varal, lenha, chaminé e quintal; os outros, cerca e janela. Tudo instanciado (3 desenhos). */
+  private quintais() {
+    const B: [number, number, number, number, number, number, number, string][] = [], c = (x: number, y: number, z: number, w: number, h: number, d: number, ry: number, cor: string) => B.push([x, y, z, w, h, d, ry, cor]);
+    const cerca = (x0: number, z0: number, x1: number, z1: number, cor: string, alt = 0.8) => { const L = Math.hypot(x1 - x0, z1 - z0), a = -Math.atan2(z1 - z0, x1 - x0), n = Math.round(L / 0.62); for (let k = 0; k <= n; k++) { const u = k / n; c(x0 + (x1 - x0) * u, alt / 2 + 0.03 * Math.sin(k * 2.3), z0 + (z1 - z0) * u, 0.26, alt * (k % 4 ? 1 : 1.2), 0.07, a, cor); } for (const y of [0.32, 0.72]) c((x0 + x1) / 2, alt * y, (z0 + z1) / 2, L, 0.09, 0.05, a, cor); };
+    cerca(-14.0, 0.4, -12.1, -0.3, "#e9ecf6"); cerca(-11.0, -0.7, -7.9, -1.8, "#e9ecf6"); cerca(-14.0, 0.4, -14.3, -4.2, "#dfe4f2"); cerca(-15.9 + 2.3, -18, -10.2, -18.6, "#d8dcec"); cerca(-6.2, -20.4, -1.2, -20.9, "#d8dcec");
+    // chaminé, lenha encostada, casinha do cachorro, mourões do varal
+    c(-9.75, 3.55, -4.95, 0.5, 1.3, 0.5, -0.35, "#c98a68"); c(-9.75, 4.22, -4.95, 0.64, 0.14, 0.64, -0.35, "#8a5a48"); c(-12.4, 3.5, -21.8, 0.5, 1.3, 0.5, 0.2, "#c98a68");
+    for (let k = 0; k < 9; k++) c(-8.35 + (k % 3) * 0.05, 0.14 + Math.floor(k / 3) * 0.24, -2.75 + (k % 3) * 0.25, 1.0, 0.21, 0.22, -0.35, ["#a8744a", "#c08a58", "#8c5e3c"][k % 3]);
+    c(-13.3, 0.32, -1.6, 0.8, 0.62, 0.7, 0.5, "#c8553c"); c(-13.3, 0.72, -1.6, 0.95, 0.12, 0.85, 0.5, "#7a3428");
+    const V0 = [-13.35, 3.0], V1 = [-10.3, 1.35], ry = -Math.atan2(V1[1] - V0[1], V1[0] - V0[0]); for (const [x, z] of [V0, V1]) c(x, 0.85, z, 0.11, 1.7, 0.11, ry, "#b08a62"); c((V0[0] + V1[0]) / 2, 1.6, (V0[1] + V1[1]) / 2, Math.hypot(V1[0] - V0[0], V1[1] - V0[1]), 0.025, 0.025, ry, "#d8d8e6");
+    const im = new THREE.InstancedMesh(box(1, 1, 1), lamb({ color: "#ffffff", emissive: "#7486d8", emissiveIntensity: 0.2 }), B.length), M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), k = new THREE.Color(); B.forEach(([x, y, z, w, h, d, a, cor], i) => { im.setMatrixAt(i, M.compose(new THREE.Vector3(x, y, z), q.setFromEuler(e.set(0, a, 0)), new THREE.Vector3(w, h, d))); im.setColorAt(i, k.set(cor)); }); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; im.layers.set(NOINK); this.vizinhos.add(im); // sem tinta: de longe o traço preto engolia a cerquinha
+    // roupa no varal (balança no update)
+    const N = 6, rp = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).translate(0, -0.5, 0), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), N); rp.layers.set(NOINK); for (let i = 0; i < N; i++) rp.setColorAt(i, k.set(["#c9d0f2", "#c24a44", "#d6a844", "#c9d0f2", "#3d68c4", "#c24a44"][i])); rp.frustumCulled = false; rp.castShadow = true; rp.userData.v = [V0, V1, ry]; this.varal = rp; this.vizinhos.add(rp);
+    // janelas acesas do lado de cá e a poça de luz delas no quintal
+    for (const [x, z, s] of [[-12.6, -1.1, 3.4], [-9.6, -2.1, 3.2]]) { const h = luzJanela(x, 0.06, z, s, 0.4); h.rotation.x = -Math.PI / 2; this.vizinhos.add(h); }
   }
   private lpP!: ReturnType<typeof lampiao>; private vizinhos = new THREE.Group();
   private anda = 0; private pasto = lamb({ map: rep(grassHD(), 120, 120), color: "#b8d0a8" });
@@ -137,15 +160,20 @@ export class Terreiro implements Mundo {
     const esc = 1 - 0.4 * ramp(t, 27.6, 28.4) * (1 - ramp(t, 38.1, 38.9)); this.lua.intensity = (alto ? 1.75 : 2.4) * esc; this.hemi.intensity = (alto ? 1.15 : 1.6) * esc; this.fog.color.set(alto ? "#2f4cb4" : "#33479c"); this.lua.color.set(alto ? "#8aa4ff" : "#a9bdff"); this.hemi.color.set(alto ? "#5c78f0" : "#7f97f2"); this.pasto.color.set(alto ? "#7f9fd0" : "#a8c4b0");
     // luzes: o lampião do mourão balança; as janelas da casa piscam e quase apagam enquanto o vento manda
     const pisca = t > 27 && t < 38.6 ? (t < 28.4 ? 0.15 + 0.85 * (rnd(Math.floor(t * 15)) > 0.45 ? 1 : 0.15) * (1 - ramp(t, 27.6, 28.4)) : 0.15 + 0.85 * ramp(t, 38.1, 38.6)) : 1; this.I.casa = pisca;
-    const sw = plano === "s09" ? 0.1 : 0.05 + 0.42 * f; this.lp.g.rotation.set(0.25 * sw * Math.sin(t * 4.1 + 1), 0, sw * Math.sin(t * 5.6)); const kl = this.lp.ch!.update(t, cam, 1, 1 - 0.18 * f * Math.abs(Math.sin(t * 19))); this.I.lamp = kl; this.pLamp.intensity = (plano === "s33" ? 3.2 : 7.5) * kl; // no s33 a peneira fica a um palmo da chama e estourava
+    const sw = plano === "s09" || plano === "s33" ? 0.1 : 0.05 + 0.42 * f; /* no s33 o lampião balançava na frente do rosto do Zé */ this.lp.g.rotation.set(0.25 * sw * Math.sin(t * 4.1 + 1), 0, sw * Math.sin(t * 5.6)); const kl = this.lp.ch!.update(t, cam, 1, 1 - 0.18 * f * Math.abs(Math.sin(t * 19))); this.I.lamp = kl; this.pLamp.intensity = (plano === "s33" ? 3.2 : 7.5) * kl; // no s33 a peneira fica a um palmo da chama e estourava
     this.lpCasa.g.rotation.z = 0.35 * f * Math.sin(t * 4.7); this.lpCasa.ch!.update(t, cam, 5, pisca); this.lpP.ch!.update(t, cam, 3); this.lpP.g.rotation.z = port ? 0.3 * Math.sin(t * 6) : 0; this.janela.color.setRGB(1.9 * pisca + 0.1, 1.15 * pisca + 0.1, 0.42 * pisca + 0.16); for (const h of this.halos) (h.material as THREE.MeshBasicMaterial).opacity = 0.5 * pisca;
     if (plano === "s10") { this.pCasa.position.set(-0.55, 1.35, -1.35); this.pCasa.intensity = 5; } else if (plano === "s09") { this.pCasa.position.set(-2.6, 2.2, 9.3); this.pCasa.intensity = 5.5; } else { this.pCasa.position.set(-1.75, 1.85, -4.35); this.pCasa.intensity = 6 * pisca; } this.I.mao = plano === "s10" ? 1 : 0;
     // ---- redemoinho
     const v = vento(t); let s: Sopro | null = null;
     if (v) { s = { ...v }; if (t < 2.72) { const ap = 0.42 + 0.05 * Math.sin(t * 21); s.cinto = [0.57, t < T.corda ? ap : ap * (1 - ramp(t, T.corda, T.corda + 0.22))]; if (t > T.corda) s.r *= 1 + 0.25 * Math.sin(Math.PI * cl((t - T.corda) / 0.5)); s.giro = 1.5; }
-      if (plano === "s27" || plano === "s28") s.olhos = plano === "s28" ? 1 : ramp(t, 29.35, 29.75); if (plano === "s28") { s.r *= 1 + 0.03 * Math.sin(t * 42); } if (t > 37.66 && t < 37.9) { const k = ramp(t, 37.66, T.emcima); s.alt *= 1 - 0.86 * k; s.r *= 1 + 0.15 * k; } }
+      if (plano === "s27" || plano === "s28") s.olhos = plano === "s28" ? 1 : ramp(t, 29.35, 29.75); if (plano === "s28") { s.r *= 1 + 0.03 * Math.sin(t * 42); } if (alto) { s.r *= 1.3; s.alt *= 1.35; s.claro = 1.45; } if (t > 37.66 && t < 37.9) { const k = ramp(t, 37.66, T.emcima); s.alt *= 1 - 0.86 * k; s.r *= 1 + 0.15 * k; } }
+    this.brilhoV.visible = alto && !!s; if (s && alto) { this.brilhoV.position.set(s.x, 1.7, s.z); this.brilhoV.scale.set(9, 9, 1); this.brilhoV.quaternion.copy(cam.quaternion); }
+    { const F = this.poeirao, k = plano === "s27" || plano === "s28" ? 1 : 0; F.inicio(); if (k) for (let i = 0; i < 9; i++) F.poe([-0.75, 0.75, 0, -0.95, 0.95, 0, -0.6, 0.65, 0][i] + 0.06 * Math.sin(t * 1.7 + i), [0.7, 0.75, 1.3, 1.6, 1.65, 2.2, 2.7, 2.75, 0.5][i], -1.9 - 0.01 * i, 2.5, 0.86, i * 2.1 - t * (0.5 + 0.1 * (i % 3)), i % 2 ? "#5c4664" : "#4c3c5e", cam); F.fim(); this.tapa.visible = !!k; }
     this.vv.update(t, cam, s); this.corda.m.visible = t < 2.75; if (this.corda.m.visible) this.laco(t, s ?? { x: 0, z: 2, r: 0.34, alt: 1.5, f: 1 });
-    this.chao.g.visible = !alto; this.chao.update(t, this.anda, f); this.rajada.update(t, t > 27.1 && t < 38.3 ? f * (plano === "s27" || plano === "s28" ? 0.4 : 1) : plano === "s09" ? 0 : 0); this.puxa.update(t, plano === "s30" ? 1 : 0); this.puxao.update(t, cam, plano === "s30" ? { x: 1.15, y: 0.1, z: 0.1, r: 0.5, alt: 2.9, f: 1, giro: 1.2 } : null);
+    this.chao.g.visible = !alto && plano !== "s37"; /* no s37 a câmera rente ao chão fazia das palhinhas um risco enorme */ this.chao.update(t, this.anda, f); this.rajada.update(t, t > 27.1 && t < 38.3 ? f * (plano === "s27" || plano === "s28" ? 0.4 : 1) : plano === "s09" ? 0 : 0); this.puxa.update(t, plano === "s30" ? 1 : 0); this.puxao.update(t, cam, plano === "s30" ? { x: 1.15, y: 0.1, z: 0.1, r: 0.5, alt: 2.9, f: 1, giro: 1.2 } : null);
+    { const g = this.bichos.geometry, p = g.attributes.position as THREE.BufferAttribute, c = g.attributes.color as THREE.BufferAttribute, B = this.bp; this.bichos.visible = !alto && plano !== "s27" && plano !== "s28"; if (this.bichos.visible) { for (let i = 0; i < 40; i++) { const x = B[i * 4], y = B[i * 4 + 1], z = B[i * 4 + 2], a = B[i * 4 + 3];
+        if (i < 28) { const l = Math.pow(0.5 + 0.5 * Math.sin(t * 2.1 + a * 5), 3) * (1 - 0.8 * f); p.setXYZ(i, x + 0.35 * Math.sin(t * 0.7 + a), y + 0.2 * Math.sin(t * 1.1 + a * 2), z); c.setXYZ(i, 1.5 * l, 1.7 * l, 0.4 * l); }
+        else { const w = t * (3.5 + 2 * rnd(i)) * (i % 2 ? 1 : -1) + a, l = 0.5 * (1 - f); p.setXYZ(i, MOURAO[0] + 0.27 + Math.cos(w) * x, y + 0.07 * Math.sin(t * 6 + a), MOURAO[2] + 0.05 + Math.sin(w) * x * 0.8); c.setXYZ(i, l, 0.85 * l, 0.6 * l); } } p.needsUpdate = c.needsUpdate = true; } }
     // ---- porteira: chacoalha, estoura para dentro e volta batendo
     if (port) { const chac = 0.05 * Math.sin(t * 55) * ramp(t, 9.0, 9.25) * (t < 9.3 ? 1 : 0), k = cl((t - 9.3) / 0.2), ab = t < 9.3 ? 0 : t < 9.5 ? 1.75 * k * k : 1.75 - 0.42 * Math.abs(Math.sin((t - 9.5) * 9)) * Math.exp(-(t - 9.5) * 4.2); this.folhas[0].rotation.y = chac + ab; this.folhas[1].rotation.y = -chac * 0.8 - ab * 0.96; const im = Math.exp(-Math.max(0, t - 9.3) * 1.5) * (t > 9.3 ? 1 : 0.15); this.placa.rotation.set(0.3 * im * Math.sin(t * 11), 0, 0.1 * im * Math.sin(t * 8)); }
     // ---- peneira
@@ -157,7 +185,9 @@ export class Terreiro implements Mundo {
     const P = this.po; P.inicio(); const cor = "#c4ad9a", anel = (x: number, y: number, z: number, d: number, dur: number, n: number, r0: number, r1: number, tam: number, op: number, sobe = 0.1) => { if (d < 0 || d > dur) return; const k = d / dur, e = eo(k); for (let i = 0; i < n; i++) { const an = (i / n) * TAU + rnd(i) * 0.5, rr = mix(r0, r1, e) * (0.8 + 0.4 * rnd(i + 3)); P.poe(x + Math.cos(an) * rr, y + sobe * e * (0.5 + rnd(i + 5)), z + Math.sin(an) * rr * 0.7, tam * (0.5 + 1.1 * e) * (0.7 + 0.6 * rnd(i + 7)), op * (1 - k) * Math.min(1, k * 14), an + k, cor, cam); } };
     if (t < 2.72) { anel(0.05, 0.06, 2, t - 1.72, 0.7, 12, 0.3, 0.75, 0.24, 0.5, 0.08); if (t > 1.5) for (let i = 0; i < 9; i++) { const tt = 1.5 + i * 0.09, q = vento(tt)!; const k = (t - tt) / 0.6; if (k > 0 && k < 1) P.poe(q.x + (rnd(i) - 0.5) * 0.3, 0.1 + 0.15 * k, q.z, 0.3 + 0.5 * k, 0.4 * (1 - k), i, cor, cam); } }
     if (plano === "s09") anel(-2, 0.1, 7.4, t - 9.42, 0.8, 14, 0.5, 1.5, 0.5, 0.45, 0.3);
-    if (alto) for (let i = 0; i < 12; i++) { const q = vento(Math.max(8.05, t - 0.05 - i * 0.05)); if (q) P.poe(q.x + (rnd(i) - 0.5), 0.3 + i * 0.05, q.z, 0.9 + i * 0.12, 0.34 * (1 - i / 12), i, cor, cam); }
+    if (alto) for (let i = 0; i < 12; i++) { const q = vento(Math.max(8.05, t - 0.05 - i * 0.05)); if (q) P.poe(q.x + (rnd(i) - 0.5), 0.3 + i * 0.05, q.z, 1.15 + i * 0.14, 0.5 * (1 - i / 12), i, "#e2cfb8", cam); }
+    if (alto) { for (let i = 0; i < 12; i++) { const u = (t * 0.32 + i / 6 + (i > 5 ? 0.09 : 0)) % 1, p = i < 6 ? [-9.75, 4.3, -4.95] : [-12.4, 4.2, -21.8]; P.poe(p[0] + 1.5 * u * u + 0.15 * Math.sin(u * 7 + i), p[1] + 2.6 * u, p[2], 0.45 + 1.15 * u, 0.5 * Math.sin(Math.PI * Math.min(1, u * 0.95 + 0.05)), i + u * 1.5, "#aebbe6", cam); }
+      const im = this.varal, [A, B, ry] = im.userData.v as [number[], number[], number]; for (let i = 0; i < 6; i++) { const u = (i + 0.7) / 6.4, l = [0.5, 0.36, 0.4, 0.55, 0.36, 0.4][i], h = [0.85, 0.7, 0.62, 0.9, 0.66, 0.74][i]; im.setMatrixAt(i, _M.compose(_v.set(mix(A[0], B[0], u), 1.6, mix(A[1], B[1], u)), _q.setFromEuler(_e.set(0.35 + 0.3 * Math.sin(t * 5 + i * 1.3), ry, 0, "YXZ")), _s.set(l, h, 1))); } im.instanceMatrix.needsUpdate = true; }
     if (t > 37 && t < 41.6) { const [x, , z] = PENEIRA_CHAO as V3; anel(x, 0.12, z, t - T.emcima, 1.25, 18, 0.32, 1.25, 0.5, 0.85, 0.35); for (let i = 0; i < 6; i++) { const t0 = 37.98 + i * 0.11, k = (t - t0) / 0.4; if (k > 0 && k < 1) { const an = i * 2.4; P.poe(x + Math.cos(an) * (0.34 + 0.3 * k), 0.05 + 0.08 * k, z + Math.abs(Math.sin(an)) * (0.3 + 0.2 * k), 0.12 + 0.24 * k, 0.6 * (1 - k), an, cor, cam); } } }
     P.fim();
     // ---- a última folha cai devagar no silêncio

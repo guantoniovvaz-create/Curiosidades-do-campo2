@@ -53,6 +53,8 @@ const waterTop = () => ctex("bocaAgua", 256, 256, (g) => { // água na boca da m
 
 // ---------------- couve que cresce e murcha
 const leafGeo = (() => { const g = new THREE.SphereGeometry(0.13, 14, 8, 0, TAU, 0, Math.PI / 2); g.scale(0.62, 0.22, 1.15); g.translate(0, 0, 0.14); return g; })();
+/** talo que acompanha a curva da folha e morre antes da ponta (reto, ele saía da folha como vareta) */
+const ribGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 13 }, (_, k) => { const z = 0.262 * (k / 12); return new THREE.Vector3(0, 0.0286 * Math.sqrt(Math.max(0, 1 - ((z - 0.14) / 0.1495) ** 2)) + 0.0008, z); })), 20, 0.0042, 6);
 type Couve = { g: THREE.Group; hinges: { h: THREE.Group; up: number }[]; mats: THREE.MeshLambertMaterial[]; base: THREE.Color[] };
 const couve = (seed: number): Couve => {
   const g = new THREE.Group(), hinges: Couve["hinges"] = [], mats: THREE.MeshLambertMaterial[] = [], base: THREE.Color[] = [];
@@ -62,7 +64,7 @@ const couve = (seed: number): Couve => {
     const h = new THREE.Group(); yaw.add(h); const up = 0.55 + (k > 6 ? 0.45 : 0) + rnd(seed + k) * 0.2; h.rotation.x = -up;
     const c = new THREE.Color(cols[k % 4]); const m = lamb({ color: c, side: THREE.DoubleSide }); mats.push(m); base.push(c.clone());
     const l = new THREE.Mesh(leafGeo, m); l.castShadow = true; l.receiveShadow = true; l.scale.setScalar(k > 6 ? 0.8 : 1); h.add(l);
-    const rib = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.006, 0.26), lamb({ color: "#cfe3b0" })); rib.position.set(0, 0.028, 0.14); h.add(rib);
+    const rib = new THREE.Mesh(ribGeo, lamb({ color: "#cfe3b0" })); rib.scale.copy(l.scale); h.add(rib);
     hinges.push({ h, up });
   }
   g.add(mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.1, 6), lamb({ color: "#9ab86a" }), 0, 0.05, 0));
@@ -249,6 +251,11 @@ export class Corte {
     for (let k = prof.length - 1; k >= 0; k--) { const y = h0 + prof[k][1] * S; if (y > h0 + 0.032) wallS.lineTo(prof[k][0] * S - 0.03, y); }
     wallS.lineTo(outP(0.03 / S) - 0.03, h0 + 0.03); wallS.lineTo(0, h0 + 0.03); wallS.closePath();
     for (const sx of [1, -1]) { const m = mesh(new THREE.ShapeGeometry(wallS), clay, 0, 0, 0.004, false); m.scale.x = sx; R.add(m); }
+    // os furinhos do barro: canaizinhos escuros atravessando a parede cortada
+    for (let k = 0; k < 26; k++) for (const sx of [1, -1]) {
+      const h = 0.02 + 0.0098 * k + 0.003 * rnd(k + 41), dr = (outP(h + 0.004) - outP(h - 0.004)) / (0.008 * S), a = Math.atan2(-dr, 1);
+      const f = new THREE.Mesh(new THREE.PlaneGeometry(0.025 + 0.003 * rnd(k), 0.0045 + 0.0035 * rnd(k + 9)), new THREE.MeshBasicMaterial({ color: "#5a2408" })); f.layers.set(NOINK);
+      f.position.set(sx * (outP(h) - 0.0145), h0 + h * S, 0.0062); f.rotation.z = sx * a; R.add(f); }
     const lvl = h0 + 0.2 * S, waterS = new THREE.Shape(), TH = 0.03; // a água acompanha a parede de dentro, do fundo até o nível
     const inW = (y: number) => Math.max(0.02, outP(Math.max(0.0005, (y - h0) / S)) - TH), ys = Array.from({ length: 41 }, (_, k) => h0 + TH + ((lvl - h0 - TH) * k) / 40);
     ys.forEach((y, k) => (k ? waterS.lineTo(inW(y), y) : waterS.moveTo(inW(y), y))); [...ys].reverse().forEach((y) => waterS.lineTo(-inW(y), y)); waterS.closePath();

@@ -53,13 +53,15 @@ const cordaTex = () => ctex("saciCorda", 128, 128, (g, r) => {
   for (let k = -1; k < 5; k++) { g.lineWidth = 9; g.strokeStyle = "#7a5626"; g.beginPath(); g.moveTo(-10, k * 42.67 + 60); g.lineTo(138, k * 42.67 - 25); g.stroke(); g.lineWidth = 6; g.strokeStyle = "#f2d79c"; g.beginPath(); g.moveTo(-10, k * 42.67 + 42); g.lineTo(138, k * 42.67 - 43); g.stroke(); }
   for (let i = 0; i < 260; i++) { const x = r() * 128, y = r() * 128; g.strokeStyle = r() > 0.5 ? "rgba(90,60,25,0.4)" : "rgba(255,240,200,0.45)"; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 9, y - 5); g.stroke(); }
 });
-const tramaTex = () => ctex("saciTrama", 512, 512, (g) => {
-  g.clearRect(0, 0, 512, 512); const n = 16, s = 512 / n;
-  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { // taquara trançada: uma por cima, outra por baixo, com furinho no encontro
-    const h = (i + j) % 2 === 0, x = i * s, y = j * s, p = 4;
-    g.fillStyle = h ? "#e6c184" : "#c99a56"; g.fillRect(x + (h ? 0 : p), y + (h ? p : 0), s - (h ? 0 : 2 * p), s - (h ? 2 * p : 0));
-    g.fillStyle = "rgba(255,244,210,0.55)"; if (h) g.fillRect(x, y + p + 2, s, 5); else g.fillRect(x + p + 2, y, 5, s);
-    g.strokeStyle = "rgba(80,48,20,0.8)"; g.lineWidth = 2.5; if (h) { g.beginPath(); g.moveTo(x, y + p); g.lineTo(x + s, y + p); g.moveTo(x, y + s - p); g.lineTo(x + s, y + s - p); g.stroke(); } else { g.beginPath(); g.moveTo(x + p, y); g.lineTo(x + p, y + s); g.moveTo(x + s - p, y); g.lineTo(x + s - p, y + s); g.stroke(); }
+const tramaTex = () => ctex("saciTrama", 512, 512, (g, r) => { // taquara clara trançada: uma por cima, outra por baixo, com sombra no encontro
+  g.fillStyle = "#6e4f2c"; g.fillRect(0, 0, 512, 512); const n = 14, s = 512 / n, p = 4.5;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const h = (i + j) % 2 === 0, x = i * s, y = j * s, v = Math.floor(U(r, -9, 9)), W = s - 2 * p;
+    g.save(); g.translate(x + s / 2, y + s / 2); if (!h) g.rotate(Math.PI / 2);
+    g.fillStyle = h ? `rgb(${246 + v},${231 + v},${190 + v})` : `rgb(${228 + v},${206 + v},${156 + v})`; g.fillRect(-s / 2, -W / 2, s, W);
+    g.fillStyle = "rgba(255,252,232,0.75)"; g.fillRect(-s / 2, -W / 2 + 3, s, 5); g.fillStyle = "rgba(150,112,58,0.35)"; g.fillRect(-s / 2, W / 2 - 7, s, 5);
+    const gr = g.createLinearGradient(-s / 2, 0, s / 2, 0); gr.addColorStop(0, "rgba(96,64,28,0.6)"); gr.addColorStop(0.2, "rgba(96,64,28,0)"); gr.addColorStop(0.8, "rgba(96,64,28,0)"); gr.addColorStop(1, "rgba(96,64,28,0.6)"); g.fillStyle = gr; g.fillRect(-s / 2, -W / 2, s, W);
+    g.strokeStyle = "rgba(74,48,22,0.95)"; g.lineWidth = 3; g.beginPath(); g.moveTo(-s / 2, -W / 2); g.lineTo(s / 2, -W / 2); g.moveTo(-s / 2, W / 2); g.lineTo(s / 2, W / 2); g.stroke(); g.restore();
   }
 });
 /** placa de tábua: letra inteira, centrada, com folga dos lados */
@@ -78,7 +80,7 @@ export const terraTex = () => ctex("saciTerra", 1024, 1024, (g, r) => {
   const wrap = (x: number, y: number, R: number, f: (x: number, y: number) => void) => { for (const dx of [0, 1024, -1024]) for (const dy of [0, 1024, -1024]) if (x + dx > -R && x + dx < 1024 + R && y + dy > -R && y + dy < 1024 + R) f(x + dx, y + dy); };
   for (let i = 0; i < 420; i++) { const R = U(r, 14, 90), c = r() > 0.5 ? "222,186,140" : "122,86,60"; wrap(r() * 1024, r() * 1024, R, (x, y) => { const gr = g.createRadialGradient(x, y, 0, x, y, R); gr.addColorStop(0, `rgba(${c},0.17)`); gr.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gr; g.fillRect(x - R, y - R, R * 2, R * 2); }); }
   for (let i = 0; i < 1500; i++) { const a = U(r, 1, 4), b = U(r, 1, 3), f = r() > 0.5 ? "rgba(88,58,40,0.5)" : "rgba(240,218,186,0.5)"; wrap(r() * 1024, r() * 1024, 5, (x, y) => { g.fillStyle = f; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, TAU); g.fill(); }); }
-  for (let i = 0; i < 90; i++) { const a = r() * TAU, L = U(r, 14, 40); wrap(r() * 1024, r() * 1024, 44, (x, y) => { g.strokeStyle = "rgba(232,200,130,0.55)"; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke(); }); } // fiapos de palha
+  for (let i = 0; i < 110; i++) { const a = r() * TAU, L = U(r, 6, 15); wrap(r() * 1024, r() * 1024, 44, (x, y) => { g.strokeStyle = "rgba(226,192,128,0.42)"; g.lineWidth = 1.1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke(); }); } // fiapos de palha
 });
 
 // ---------------- céu da noite (domo em shader): degradê azul, estrelas em dois tamanhos, lua com halo, nuvens finas
@@ -159,11 +161,11 @@ export class Corda {
 
 // ---------------- peneira de taquara: boca para +y, aro de -0,05 a +0,05, fundo trançado em -0,04
 export const peneira = (R = 0.34) => {
-  const g = new THREE.Group(), aro = lamb({ map: rep(beamHD(), 6, 0.4), color: "#d99a58", side: THREE.DoubleSide, emissive: "#6a3c18", emissiveIntensity: 0.18 }), esc = lamb({ color: "#b87a40", emissive: "#6a3c18", emissiveIntensity: 0.3 });
+  const g = new THREE.Group(), bt = rep(beamHD(), 6, 0.4), aro = lamb({ map: bt, color: "#5c5a5c", side: THREE.DoubleSide, emissive: "#f0cf96", emissiveMap: bt, emissiveIntensity: 0.62 }), esc = lamb({ color: "#4a3c30", emissive: "#a8743c", emissiveIntensity: 0.42 }); // pouca tinta e luz própria: o lampião a um palmo pintava tudo de laranja
   g.add(mesh(new THREE.CylinderGeometry(R, R, 0.1, 44, 1, true), aro), mesh(new THREE.CylinderGeometry(R * 0.955, R * 0.955, 0.1, 44, 1, true), aro));
   for (const [y, r] of [[0.05, 0.014], [-0.046, 0.012], [0.0, 0.007]]) g.add(mesh(new THREE.TorusGeometry(R * 0.985, r, 8, 48).rotateX(Math.PI / 2), y === 0 ? esc : aro, 0, y, 0));
-  const tr = tramaTex(), f = mesh(new THREE.CircleGeometry(R * 0.97, 44).rotateX(-Math.PI / 2), lamb({ map: tr, color: "#c8b294", alphaTest: 0.5, side: THREE.DoubleSide, emissive: "#ffffff", emissiveMap: tr, emissiveIntensity: 0.26 }), 0, -0.04, 0); f.layers.set(NOINK); g.add(f);
-  for (let k = 0; k < 4; k++) { const c = mesh(cylG(0.0045, 0.0045, R * 1.9, 6), esc, 0, -0.05, 0); c.rotation.set(0, (k / 4) * Math.PI, 0); c.rotateZ(Math.PI / 2); g.add(c); }
+  const tr = tramaTex(), f = mesh(new THREE.CircleGeometry(R * 0.97, 44).rotateX(-Math.PI / 2), lamb({ map: tr, color: "#4e525c", side: THREE.DoubleSide, emissive: "#ffffff", emissiveMap: tr, emissiveIntensity: 0.5 }), 0, -0.04, 0); f.layers.set(NOINK); g.add(f);
+  for (let k = 0; k < 2; k++) { const c = mesh(cylG(0.0042, 0.0042, R * 1.9, 6), aro, 0, -0.05, 0); c.rotation.set(0, (k / 2 + 0.12) * Math.PI, 0); c.rotateZ(Math.PI / 2); g.add(c); }
   for (let k = 0; k < 10; k++) { const a = (k / 10) * TAU, c = mesh(box(0.02, 0.11, 0.012), esc, Math.cos(a) * R * 1.01, 0, Math.sin(a) * R * 1.01); c.rotation.y = -a + Math.PI / 2; g.add(c); } // amarrilhos
   return g;
 };

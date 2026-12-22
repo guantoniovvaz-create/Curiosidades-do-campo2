@@ -82,9 +82,9 @@ type Actor = {
 type Cam = { pos: V3; look: V3; fov: number; roll?: number };
 type Ctx = { t: number; u: number };
 type Shot = {
-  a: number; set: SetId; look: Look | YLook; clock?: number | ((c: Ctx) => number); cam: [Cam, Cam?]; focus: V3; blur: number;
+  a: number; set: SetId; look: Look | YLook; clock?: number | ((c: Ctx) => number); cam: [Cam, Cam?]; focus: V3; blur: number; bloom?: number;
   actors: (c: Ctx) => Actor[];
-  pig?: { x: number; z: number; mirror?: boolean; rope?: (c: Ctx) => Who | null };
+  pig?: { x: number; z: number; mirror?: boolean; rope?: (c: Ctx) => Who | null; /** a corda vem do lado do focinho: passa por trás da cabeça */ atras?: boolean };
   /** crash zoom: no segundo `at` a lente fecha de uma vez para fov * k */
   crash?: { at: number; k: number };
   /** esconde o feixe de luz da janela (quando ele cruzaria o rosto de quem está perto da câmera) */
@@ -145,8 +145,8 @@ const SHOTS: Shot[] = [
   },
   { // 07 "Então o Tonho apostou o leitão:": no terreiro entre a casa e as hortas, o Tonho com o leitão na corda
     a: 9.05, set: "yard", look: "noon",
-    cam: [{ pos: [0.55, 1.29, -2.92], look: [0.55, 0.85, 0.7], fov: 65 }, { pos: [0.55, 1.27, -2.66], look: [0.55, 0.85, 0.7], fov: 63 }], focus: [0.55, 0.9, 0.7], blur: 4,
-    actors: ({ t }) => bet(t), pig: { ...PIG_BET, rope: () => "tonho" },
+    cam: [{ pos: [0.6, 1.29, -2.92], look: [0.6, 0.85, 0.7], fov: 71 }, { pos: [0.6, 1.27, -2.72], look: [0.6, 0.85, 0.7], fov: 70 }], focus: [0.55, 0.9, 0.7], blur: 4,
+    actors: ({ t }) => bet(t), pig: { ...PIG_BET, rope: () => "tonho", atras: true },
   },
   { // 08 "…quem tivesse mais couve…": o leitão com a plaquinha APOSTA
     a: 10.95, set: "yard", look: "noon",
@@ -192,7 +192,7 @@ const SHOTS: Shot[] = [
   { // 16 "O Zé só encheu um copo na moringa da cozinha:": a moringa suando na mesa, o Zé enchendo o copo
     a: 21.7, set: "room", look: "morning", clock: 12.2, noShaft: true,
     cam: [{ pos: [2.62, 1.22, 2.2], look: [1.68, 0.98, 0.0], fov: 48 }, { pos: [2.55, 1.2, 2.0], look: [1.69, 0.98, 0.0], fov: 49 }], focus: [1.55, 0.95, 0.4], blur: 6,
-    actors: ({ t }) => [{ who: "ze", x: 1.75, z: -0.45, expr: "smile_closed", facing: -1, prop: ["drink", 0.15, 0.75 * ramp(t, 22.1, 23.0), "water"] }],
+    actors: ({ t }) => [{ who: "ze", x: 1.75, z: -0.45, expr: "smile_closed", facing: -1, prop: ["drink", 0.02 + 0.1 * ramp(t, 21.85, 22.45), 0.8, "water"] }], // copo já servido, ele ergue
   },
   { // 17 "Prova. Tá geladinha.": o Tonho bebe e arregala o olho
     a: 23.45, set: "room", look: "morning", clock: 12.25, noShaft: true,
@@ -202,8 +202,8 @@ const SHOTS: Shot[] = [
   },
   { // 18 "A vila apelidou de horta do cemitério.": a vila rindo na cerca, a placa pendurada
     a: 25.55, set: "yard", look: "noon",
-    cam: [{ pos: [-3.6, 1.45, 14.6], look: [-3.6, 0.9, 8.0], fov: 58 }, { pos: [-3.6, 1.35, 13.9], look: [-3.6, 0.88, 8.0], fov: 56 }], focus: [-3.6, 0.8, 7.8], blur: 4,
-    actors: ({ t }) => ([["lurdes", -4.75, 8.4], ["bento", -5.3, 9.1], ["cida", -2.45, 8.4], ["joao", -1.9, 9.1], ["rosa", -5.0, 10.0], ["chico", -2.2, 9.9]] as [Who, number, number][])
+    cam: [{ pos: [-3.6, 1.45, 14.6], look: [-3.6, 0.9, 8.0], fov: 66 }, { pos: [-3.6, 1.35, 13.9], look: [-3.6, 0.88, 8.0], fov: 65 }], focus: [-3.6, 0.8, 7.8], blur: 4,
+    actors: ({ t }) => ([["lurdes", -4.35, 8.4], ["bento", -5.2, 8.6], ["cida", -2.85, 8.4], ["joao", -2.0, 8.6], ["rosa", -4.5, 9.7], ["chico", -2.7, 9.7]] as [Who, number, number][])
       .map(([w, x, z], i): Actor => ({ who: w, x, z, expr: talk(t + i * 0.4, "laugh", "grin", 2.5), facing: x < -3.6 ? 1 : -1, wave: i % 2 ? 0.8 + 0.2 * Math.sin(t * 8 + i) : undefined })),
   },
   { // 19 "E na cozinha, a moringa do Zé vivia suada.": a moringa bem de perto, as gotas escorrendo
@@ -257,7 +257,7 @@ const SHOTS: Shot[] = [
     actors: ({ t }) => { const k = ramp(t, 41.45, 42.25); return [{ who: "tonho", x: 1.0 - 1.6 * k, z: 4.6, y: 0.95 * Math.sin(Math.PI * k), jump: k > 0.05 && k < 0.95, expr: "nervous", facing: -1, walk: k <= 0.05 ? t * 1.8 : undefined }]; },
   },
   { // 29 "…e travou:": a cara do Tonho; crash zoom em "travou"
-    a: 42.4, set: "yard", look: "noon", crash: { at: 42.93, k: 0.6 },
+    a: 42.4, set: "yard", look: "noon", crash: { at: 42.93, k: 0.6 }, bloom: 0.25,
     cam: [{ pos: [-1.35, 1.2, 6.05], look: [-0.6, 1.2, 4.6], fov: 42 }, { pos: [-1.3, 1.2, 5.9], look: [-0.6, 1.22, 4.6], fov: 41 }], focus: [-0.6, 1.3, 4.6], blur: 7,
     actors: ({ t }) => [{ who: "tonho", x: -0.6, z: 4.6, expr: t < 42.85 ? "nervous" : "shock", facing: -1 }],
   },
@@ -306,7 +306,7 @@ const SHOTS: Shot[] = [
   },
   { // 38 "…e voltou pra casa com uma moringa debaixo de cada braço.": o Tonho indo embora pela estrada, uma moringa em cada braço
     a: 56.45, set: "yard", look: "noon",
-    cam: [{ pos: [2.1, 1.25, 13.7], look: [2.12, 0.92, 8.5], fov: 52 }, { pos: [2.05, 1.22, 13.0], look: [2.0, 0.92, 8.5], fov: 51 }], focus: [2.6, 1.0, 9.1], blur: 4,
+    cam: [{ pos: [2.1, 1.25, 13.7], look: [2.12, 0.92, 8.5], fov: 52 }, { pos: [2.05, 1.22, 13.0], look: [2.0, 0.92, 8.5], fov: 51 }], focus: [2.6, 1.0, 9.1], blur: 1, bloom: 0.18, // cerca branca atrás das pernas
     actors: ({ t }) => { const u = t - 56.45; return [{ who: "tonho", x: 2.1 + 0.18 * u, z: 9.1, expr: u < 1.2 ? "dazed" : "smile_closed", facing: 1, walk: u * 1.5, prop: ["drink", 0, 0, "moringas2"] },
       { who: "ze", x: 1.4, z: 8.05, expr: "laugh", facing: 1, prop: ["drink", 0, 0, "rope"] }]; },
     pig: { x: 1.12, z: 8.2, rope: () => "ze" },
@@ -487,12 +487,16 @@ const Inner: React.FC = () => {
   if (S.pig && holder) { const a = handWorld.get(holder); if (a) {
     const hb = new THREE.Vector3((PIG_W * (PIG_COLLAR[0] - 300)) / 600, (PIG_H * (398 - PIG_COLLAR[1])) / 420, -0.05).applyMatrix4(pig.m.matrixWorld);
     const mid = a.clone().lerp(hb, 0.5); mid.y -= 0.12 + 0.08 * a.distanceTo(hb);
-    rope.geometry.dispose(); rope.geometry = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, hb), 24, 0.017, 6, false); rope.visible = true; } }
+    let curva: THREE.Curve<THREE.Vector3> = new THREE.QuadraticBezierCurve3(a, mid, hb);
+    if (S.pig.atras) { // some atrás da nuca e reaparece só na coleira
+      const nuca = new THREE.Vector3((PIG_W * (540 - 300)) / 600, (PIG_H * (398 - 146)) / 420, -0.06).applyMatrix4(pig.m.matrixWorld);
+      const m2 = a.clone().lerp(nuca, 0.5); m2.y -= 0.1; const cp = new THREE.CurvePath<THREE.Vector3>(); cp.add(new THREE.QuadraticBezierCurve3(a, m2, nuca)); cp.add(new THREE.LineCurve3(nuca, hb)); curva = cp; }
+    rope.geometry.dispose(); rope.geometry = new THREE.TubeGeometry(curva, 24, 0.017, 6, false); rope.visible = true; } }
 
   // ---- foco
   cam.getWorldDirection(fwd);
   fx.lens.focus = Math.max(0.05, new THREE.Vector3(...S.focus).add(off).sub(cam.position).dot(fwd));
-  fx.lens.cInf = S.blur;
+  fx.lens.cInf = S.blur; fx.bloom.intensity = S.bloom ?? 0.85;
   gradeFor(fx.grade, S.look === "dawn" || S.look === "night" ? "golden" : "day");
   return <primitive object={world} dispose={null} />;
 };

@@ -9,9 +9,10 @@ import { Nuvem, TAU, brilhoTex, folhaTex, lamb, rnd } from "./objetos";
 
 /** oco escuro no meio do vento: escuro cheio no centro, some na beirada em espiral */
 const mioloTex = () => ctex("saciMiolo", 256, 256, (g) => { g.clearRect(0, 0, 256, 256); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 126); gr.addColorStop(0, "rgba(12,9,30,0.97)"); gr.addColorStop(0.5, "rgba(16,12,38,0.93)"); gr.addColorStop(0.78, "rgba(34,24,52,0.5)"); gr.addColorStop(1, "rgba(50,36,60,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); for (let k = 0; k < 5; k++) { g.strokeStyle = "rgba(150,120,130,0.16)"; g.lineWidth = 5; g.beginPath(); g.ellipse(128, 128, 62 + k * 13, 20 + k * 11, -0.12, 0.4 + k, 4.6 + k); g.stroke(); } });
-export type Sopro = { x: number; y?: number; z: number; r: number; alt: number; f: number; cinto?: [number, number]; olhos?: number; giro?: number };
-const FUNIL = `uniform float uT, uR, uAlt, uW; uniform vec2 uCinto;
-  vec3 funil(float h, float a, float k){ float R = uR*(0.42+0.35*h+1.15*h*h)*k; float d = (h*uAlt-uCinto.x)/0.15; R *= 1.0-uCinto.y*exp(-d*d);
+export type Sopro = { x: number; y?: number; z: number; r: number; alt: number; f: number; cinto?: [number, number]; olhos?: number; giro?: number; /** poeira mais clara (visto de longe) */ claro?: number };
+/** `uOnda` amassa o cone (giro de 2 e 3 lobos): sem isto a beirada do funil era uma reta em pé */
+const FUNIL = `uniform float uT, uR, uAlt, uW, uOnda; uniform vec2 uCinto;
+  vec3 funil(float h, float a, float k){ float R = uR*(0.42+0.35*h+1.15*h*h)*k; float d = (h*uAlt-uCinto.x)/0.15; R *= 1.0-uCinto.y*exp(-d*d); R *= 1.0+uOnda*(0.095*sin(a*2.0-h*9.0+uT*6.5)+0.055*sin(a*3.0+h*17.0+uT*9.0));
     float s = uR*(0.22+0.6*h)*h; return vec3(s*sin(uT*3.1+h*4.2)+cos(a)*R, h*uAlt, 0.7*s*cos(uT*2.7+h*3.6)+sin(a)*R); }`;
 /** o mesmo funil no JS (folhas, corda) */
 export const raioFunil = (h: number, s: Sopro) => { let R = s.r * (0.42 + 0.35 * h + 1.15 * h * h); if (s.cinto) { const d = (h * s.alt - s.cinto[0]) / 0.15; R *= 1 - s.cinto[1] * Math.exp(-d * d); } return R; };
@@ -19,7 +20,7 @@ const centro = (h: number, s: Sopro, t: number): [number, number] => { const k =
 
 export class Redemoinho {
   g = new THREE.Group();
-  private u = { uT: { value: 0 }, uR: { value: 0.3 }, uAlt: { value: 1.5 }, uW: { value: 1.25 }, uF: { value: 1 }, uCinto: { value: new THREE.Vector2(0, 0) }, uOlhos: { value: 0 }, uCla: { value: new THREE.Color("#f6e2bd") }, uEsc: { value: new THREE.Color("#7d5f55") }, uQ: { value: new THREE.Color("#ffd6a4") }, uFrio: { value: new THREE.Color("#a9bcf2") } };
+  private u = { uT: { value: 0 }, uR: { value: 0.3 }, uAlt: { value: 1.5 }, uW: { value: 1.25 }, uF: { value: 1 }, uCinto: { value: new THREE.Vector2(0, 0) }, uOlhos: { value: 0 }, uOnda: { value: 1 }, uCla: { value: new THREE.Color("#f6e2bd") }, uEsc: { value: new THREE.Color("#7d5f55") }, uQ: { value: new THREE.Color("#ffd6a4") }, uFrio: { value: new THREE.Color("#a9bcf2") } };
   private folhas: { im: THREE.InstancedMesh; d: { h: number; a: number; v: number; w: number; k: number; s: number; e: [number, number, number] }[] }[] = [];
   private base: Nuvem; private miolo: THREE.Mesh; private po: THREE.Points; private pd: number[][] = []; private n: number;
   constructor(o: { folhas?: number; semente?: number; tipos?: number[]; tamFolha?: number; poeira?: string; /** só fitas, folhas e pó (sem funil nem poeira na base) */ leve?: boolean } = {}) {
@@ -31,13 +32,13 @@ export class Redemoinho {
         fragmentShader: `uniform float uT, uW, uF, uK, uOp, uFre, uOlhos, uR; uniform vec3 uCla, uEsc, uQ, uFrio; varying float vA, vH; varying vec3 vP, vN, vV;
           float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
           float pn(vec2 p, float per){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); float x0 = mod(i.x,per), x1 = mod(i.x+1.0,per); return mix(mix(hs(vec2(x0,i.y)),hs(vec2(x1,i.y)),f.x), mix(hs(vec2(x0,i.y+1.0)),hs(vec2(x1,i.y+1.0)),f.x), f.y); }
-          void main(){ float u = vA + uT*uW*(1.15-0.35*uK) - vH*1.9; float o = uK*31.0;
+          void main(){ float u = vA - uT*uW*(1.15-0.35*uK) + vH*2.6; float o = uK*31.0;
             float n1 = pn(vec2(u*3.0, vH*11.0-uT*2.4+o), 3.0), n2 = pn(vec2(u*7.0, vH*26.0-uT*4.0+o), 7.0), n = n1*0.62+n2*0.38;
             float a = 0.4 + 0.2*(1.0-vH) + 0.6*smoothstep(0.38, 0.66, n); a *= smoothstep(0.0, 0.05, vH)*(1.0-smoothstep(0.62+0.3*n1, 1.0, vH));
-            float e = abs(dot(normalize(vN), normalize(vV))); a *= 0.12+0.88*smoothstep(0.02, 0.5, e);
+            float e = abs(dot(normalize(vN), normalize(vV))); a *= smoothstep(0.03, 0.62, e);
             float lz = 0.5+0.5*clamp((-vP.x*0.8+vP.z*0.5)/(uR*1.2),-1.0,1.0);
             vec3 c = mix(uEsc, uCla, smoothstep(0.34, 0.68, n)); c *= mix(uFrio*0.9, uQ*1.1, lz*0.8)*(0.8+0.3*vH); if (uFre < 0.5) c *= 0.72;
-            vec2 q = (vP.xy-vec2(0.0,1.22))/vec2(0.44,0.46); float q2 = dot(q,q); a *= 1.0-uOlhos*uFre*0.97*exp(-q2*q2);
+            vec2 q = (vP.xy-vec2(0.0,1.27))/vec2(0.47,0.54); float q2 = dot(q,q); a *= 1.0-uOlhos*uFre*0.97*exp(-q2*q2);
             gl_FragColor = vec4(c, clamp(a*uOp*uF, 0.0, 1.0));
             #include <colorspace_fragment>
           }` });
@@ -45,7 +46,7 @@ export class Redemoinho {
     };
     this.leve = !!o.leve; if (!o.leve) { casca(1, THREE.BackSide, 2, 0.92); casca(0.7, THREE.BackSide, 2.1, 0.85); casca(0.42, THREE.FrontSide, 2.2, 0.95); casca(0.75, THREE.FrontSide, 4, 0.7); casca(1, THREE.FrontSide, 4.1, 0.86); }
     if (!o.leve) { // casca invisível que só escreve profundidade, por último: tira o traço preto do fundo de cima do vento e o mantém em foco
-      const m = new THREE.ShaderMaterial({ transparent: true, colorWrite: false, depthWrite: true, side: THREE.DoubleSide, uniforms: this.u, vertexShader: `${FUNIL} varying float vH; void main(){ vH = uv.y; gl_Position = projectionMatrix*modelViewMatrix*vec4(funil(vH, -uv.x*6.283185, 0.93),1.0); }`, fragmentShader: "uniform float uF; varying float vH; void main(){ if (vH > 0.86 || uF < 0.5) discard; gl_FragColor = vec4(0.0); }" });
+      const m = new THREE.ShaderMaterial({ transparent: true, colorWrite: false, depthWrite: true, side: THREE.DoubleSide, uniforms: this.u, vertexShader: `${FUNIL} varying float vH; void main(){ vH = uv.y; gl_Position = projectionMatrix*modelViewMatrix*vec4(funil(vH, -uv.x*6.283185, 0.985),1.0); }`, fragmentShader: "uniform float uF; varying float vH; void main(){ if (vH > 0.86 || uF < 0.5) discard; gl_FragColor = vec4(0.0); }" });
       const x = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 40, 24), m); x.frustumCulled = false; x.layers.set(NOINK); x.renderOrder = 60; this.g.add(x);
     }
     { // fitas de vento em hélice
@@ -55,7 +56,7 @@ export class Redemoinho {
       const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide, uniforms: this.u,
         vertexShader: `${FUNIL} attribute vec4 aF; varying float vS, vO; varying vec3 vP; void main(){ float u = position.x, h0 = fract(position.z+uT*0.55*aF.z); float h = h0*0.95+u*0.13; float a = aF.x*6.2832+u*6.2832*aF.y+uT*uW*6.2832*0.9*aF.z*-1.0;
           vP = funil(min(h,1.05), -a*-1.0, 1.05); float w = uR*0.075*sin(3.1416*u)*(0.55+0.9*h)*aF.w; vP.y += position.y*w; vS = position.y; float fr = smoothstep(-0.25,0.35,sin(a)); vO = sin(3.1416*clamp(h0,0.0,1.0))*(0.28+0.72*fr); gl_Position = projectionMatrix*modelViewMatrix*vec4(vP,1.0); }`,
-        fragmentShader: `uniform float uF, uOlhos; uniform vec3 uCla; varying float vS, vO; varying vec3 vP; void main(){ vec3 c = vS > -0.25 ? vec3(1.0,0.93,0.78)*1.06 : vec3(0.70,0.62,0.66); vec2 q = (vP.xy-vec2(0.0,1.22))/vec2(0.5,0.42); float q2 = dot(q,q), a = vO*uF*0.92*(1.0-uOlhos*0.98*exp(-q2*q2)); gl_FragColor = vec4(c, a);
+        fragmentShader: `uniform float uF, uOlhos; uniform vec3 uCla; varying float vS, vO; varying vec3 vP; void main(){ vec3 c = vS > -0.25 ? vec3(1.0,0.93,0.78)*1.06 : vec3(0.70,0.62,0.66); vec2 q = (vP.xy-vec2(0.0,1.3))/vec2(0.6,0.52); float q2 = dot(q,q), a = vO*uF*0.92*(1.0-uOlhos*0.98*exp(-q2*q2)); gl_FragColor = vec4(c, a);
           #include <colorspace_fragment>
         }` });
       const x = new THREE.Mesh(g, m); x.frustumCulled = false; x.layers.set(NOINK); x.renderOrder = 5; this.g.add(x);
@@ -71,7 +72,7 @@ export class Redemoinho {
   /** null = some */
   update(t: number, cam: THREE.Camera, s: Sopro | null) {
     this.g.visible = !!s && s.f > 0.01; if (!s || !this.g.visible) return;
-    const u = this.u, W = s.giro ?? 1.25; this.g.position.set(s.x, s.y ?? 0, s.z); u.uT.value = t; u.uR.value = s.r; u.uAlt.value = s.alt; u.uF.value = Math.min(1, s.f * 1.2); u.uW.value = W; u.uCinto.value.set(s.cinto?.[0] ?? 0, s.cinto?.[1] ?? 0); u.uOlhos.value = s.olhos ?? 0;
+    const u = this.u, W = s.giro ?? 1.25; this.g.position.set(s.x, s.y ?? 0, s.z); u.uT.value = t; u.uR.value = s.r; u.uAlt.value = s.alt; u.uF.value = Math.min(1, s.f * 1.2); u.uW.value = W; u.uCinto.value.set(s.cinto?.[0] ?? 0, s.cinto?.[1] ?? 0); u.uOlhos.value = s.olhos ?? 0; u.uOnda.value = s.cinto ? 0.35 : 1; u.uCla.value.set("#f6e2bd").multiplyScalar(s.claro ?? 1); u.uEsc.value.set("#7d5f55").multiplyScalar(s.claro ?? 1);
     const M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), sc = new THREE.Vector3(), tf = 0.05 + 0.085 * Math.min(1, s.r / 0.5);
     for (const { im, d } of this.folhas) { d.forEach((f, i) => { const h = (f.h + t * f.v) % 1, a = f.a - t * W * TAU * f.w * (1.05 - 0.3 * h), R = raioFunil(h, s) * f.k + s.r * 0.12, [cx, cz] = centro(h, s, t); p.set(cx + Math.cos(a) * R, h * s.alt * 1.04 + 0.03, cz + Math.sin(a) * R);
         let k = f.s * tf * Math.min(1, h * 9) * Math.min(1, (1 - h) * 6) * (i / d.length < s.f ? 1 : 0); if (s.olhos && p.z > 0 && Math.abs(p.x) < 0.5 && Math.abs(p.y - 1.22) < 0.45) k *= 1 - s.olhos;
