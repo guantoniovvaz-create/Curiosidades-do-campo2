@@ -10,6 +10,9 @@ do roteiro, do vídeo, da capa e o texto do post. Se faltar um item que a rodada
 Regras do canal: topo do `CLAUDE.md` (REGRAS VIRAIS, MODELO ATUAL DOS 3 CANAIS, ESTILO NOVO) e, na Bergvann,
 `automacao/regras/bergvann.md` e `automacao/bergvann/roteiros.md`. Texto do post: `automacao/regras/publicar.md`.
 
+**Post das 12h10 de 26/12/2026 a 04/01/2027: use o molde de `automacao/molde_curto_12h10.md`** (35–42 s, um problema só, fim que emenda no
+começo) no lugar de "três escaladas", "fim no espetáculo" e "corte seco no fim", e faça as conferências que ele pede.
+
 ## Rodada 1 — antes do render (roteiro + quadros de teste)
 1. **Fatos**: abra as fontes de cada número, data, nome e afirmação do roteiro (WebFetch/WebSearch) e confira. Número que
    não bate, fonte que não abre ou fonte que não diz aquilo = GRAVE. Na Bergvann, confira o produto na página do catálogo

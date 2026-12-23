@@ -2,7 +2,7 @@
 
 Pedido do dono em 23/12/2026: "para o conteúdo de amanhã 24 e do dia 25, busque por história de natal, para todos os canais que está
 programado o vídeo". Nesses dois dias este arquivo **fura todas as filas** (série, você sabia, "Nesse mundo", rodízio da Bergvann).
-No dia 26 tudo volta ao normal, de onde parou: 12h10 = próximo episódio da série; 20h45 = N02 da fila de `nesse_mundo.md`; Bergvann = dia de
+No dia 26 tudo volta ao normal, de onde parou: 12h10 = próximo episódio da série, no MOLDE CURTO (`molde_curto_12h10.md`); 20h45 = N02 da fila de `nesse_mundo.md`; Bergvann = dia de
 PRODUTO (os dois reels de Natal contam como tema).
 
 | Post | Conta | Quem faz | História |

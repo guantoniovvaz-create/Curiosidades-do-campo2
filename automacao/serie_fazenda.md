@@ -5,6 +5,7 @@
 > referências (gancho paradoxal → "Veja bem:" → aposta → 3 escaladas → "Então…" → segundo "Veja bem:" → desfecho na
 > última palavra), ~60 s, cenários ricos com luz de cinema, ações certas, sem pergunta gigante/onomatopeia/plaquinha
 > escrita na tela (texto só na legenda e em objetos do cenário), sem loop.
+> **De 26/12/2026 a 04/01/2027 os episódios seguem o MOLDE CURTO (35–42 s, fim que emenda no começo): `automacao/molde_curto_12h10.md`.**
 > Na série: a obra vira a aposta (o Tonho duvida) e as 3 escaladas são os passos reais da construção, feitos com as mãos na obra, na fazenda fixa de `src/videos/fazenda`.
 
 Ideia do dono: uma área fixa da fazenda, já com a casa. A cada episódio a gente constrói alguma coisa para ajudar ou

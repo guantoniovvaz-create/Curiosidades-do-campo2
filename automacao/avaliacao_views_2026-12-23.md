@@ -2,7 +2,7 @@
 
 Pedido do dono. Dados lidos em 23/12 à tarde: YouTube (retenção até 20/12, views até 23/12), TikTok (43 posts) e
 Instagram (10 reels). Amostra pequena: o que segue mostra **o que anda junto**, não prova de causa.
-**Nada aqui é regra ainda.** Só vira regra quando o dono aprovar.
+**Decisão do dono em 23/12/2026: "Sim só no de 12"** → teste em `automacao/molde_curto_12h10.md`. O resto continua só como estudo.
 
 ## YouTube (Roça Clips, 355 inscritos, 213 mil views)
 - **Duas levas.** Quase todo vídeo recebe uma 1ª leva (~900–1.500 views). Só alguns ganham a 2ª, no dia seguinte

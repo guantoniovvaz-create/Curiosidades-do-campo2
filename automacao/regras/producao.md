@@ -15,6 +15,7 @@ Leia quando for produzir um vídeo. As regras de história e estilo estão no `C
 ## 3. Roteiro
 - `episodios/<slug>/ROTEIRO.md` (fatos + fontes + falas + lista de planos + contrato dos agentes) e `lines.tsv` (id, N, texto, e uma 4ª
   coluna opcional com o texto **falado**, quando a pronúncia pede outra grafia). ~165–180 palavras em ~15 falas; `(excited)` em até 2.
+  **12h10 de 26/12/2026 a 04/01/2027: ~100–120 palavras, 35–42 s, fim que emenda no começo — `automacao/molde_curto_12h10.md`.**
 - **Conferência antes de gravar** (inspirada na skill `viral-youtube-shorts`, MIT, adaptada às nossas regras; os números são deles, sem
   fonte, servem só de referência):
   - a 1ª frase cabe em ~1,5 s e já traz o absurdo? O 1º quadro mostra a ação, sem apresentação nem logo?

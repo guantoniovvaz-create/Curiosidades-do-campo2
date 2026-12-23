@@ -9,6 +9,7 @@ Este arquivo tem só o que vale em todo vídeo. O detalhe fica em arquivos à pa
 | Produzir um vídeo (preparo, voz, animação, som, render, QA, registro) | `automacao/regras/producao.md` (passos 1–7, 9 e 10) |
 | Fazer capa, texto do post, agendar | `automacao/regras/publicar.md` (é o "passo 8", com a CAPA 3D POR IA) |
 | Reel da Bergvann | `automacao/regras/bergvann.md` + `automacao/bergvann/roteiros.md` |
+| **Post das 12h10 de 26/12/2026 a 04/01/2027 (MOLDE CURTO)** | `automacao/molde_curto_12h10.md` |
 | Série "A Fazenda do Zé" | `automacao/serie_fazenda.md` |
 | "Nesse mundo" (20h45): receita e fila | `automacao/nesse_mundo.md` |
 | **Posts de 24 e 25/12/2026 (Natal)** | `automacao/natal_2026.md` |
@@ -36,6 +37,10 @@ ganha do resto do arquivo.
   de cada um e **fura todas as filas**. Vale também para a rotina das 22h37 de 23 e de 24/12. No dia 26 tudo volta ao normal.
 - **12h10**: alterna dia sim, dia não o "você sabia" e a série "A FAZENDA DO ZÉ". O "como fazer" (fila F01…) e o esquema de rebobinar
   saíram.
+- **TESTE DO MOLDE CURTO, SÓ NO 12h10, de 26/12/2026 a 04/01/2027 (dono, 23/12/2026: "Sim só no de 12"):** 35–42 s, 1ª frase que mexe com a
+  crença de quem assiste, um problema só e o fim emendando no começo (sem rebobinar). Receita, temas e frases em
+  `automacao/molde_curto_12h10.md`; nesses dias, no 12h10, ele ganha das regras virais 1, 6 e 7 e do "sem loop"/"~60 s" de qualquer outro
+  arquivo ou do texto da tarefa agendada. 20h45 e Bergvann não mudam. Escreva "MOLDE CURTO" em `automacao/publicados.md`.
 - **JEITO DE PRODUZIR FIXO (23/12/2026: "Vamos seguir agora tudo que acrescentamos para os próximos vídeos"):** vale em todo vídeo, das 3
   contas e da rotina: conferência do roteiro antes de gravar, render com `scripts/render_paralelo.sh`, junção com
   `scripts/junta_trechos.py`, os 4 exames (com `movimento_qa.py`) e agente da capa no modelo mais barato. Se o texto da tarefa agendada
@@ -63,7 +68,7 @@ tipos não aparecerem na sessão, use `general-purpose`. Ordem de trabalho:
 
 ## REGRAS VIRAIS (dono, 15/12/2026; alteradas em 21 e 22/12)
 1. **Duração 40–62 s** (alvo ~60 s; episódio da série até ~65 s se for denso). Nossos vídeos de 38–63 s seguram 88–97%; os de 84–105 s caem
-   para 46–49%. **TESTE DE DURAÇÃO, de 22/12/2026 a 04/01/2027, só no post das 20h45:** DIA DO POST **par** = 60–75 s (alvo ~68 s,
+   para 46–49%. **Exceção: 12h10 de 26/12/2026 a 04/01/2027 = 35–42 s (MOLDE CURTO).** **TESTE DE DURAÇÃO, de 22/12/2026 a 04/01/2027, só no post das 20h45:** DIA DO POST **par** = 60–75 s (alvo ~68 s,
    ~185–215 palavras); **ímpar** = 40–62 s. O tempo a mais vai para história, nunca para explicação. Escreva "TESTE 60–75 s" ou "TESTE
    normal" em `automacao/publicados.md`. Depois de 04/01 compare os dois grupos, mostre ao dono e só mude a regra se ele decidir.
 2. **Tema de massa**: mito ou fato que todo brasileiro já ouviu (ovo, leite, manga, galinha, porco, cachorro, vaca, cobra, mel, feijão,
@@ -73,7 +78,7 @@ tipos não aparecerem na sessão, use `general-purpose`. Ordem de trabalho:
 4. **Corte a cada 1,5–2 s**; nenhum plano parado mais de 3 s.
 5. **Ciência em 1 frase + 1 imagem exagerada** (5–8 s no máximo). A FONTE vai só na descrição, nunca na voz.
 6. **Regra de 3**: três escaladas, cada uma maior, mostradas DENTRO da cena (relógio, vela, folhinha, gente chegando).
-7. **Fim no espetáculo**: termina na última palavra do desfecho, sem loop e sem "segue".
+7. **Fim no espetáculo**: termina na última palavra do desfecho, sem loop e sem "segue". (Exceção: o teste do MOLDE CURTO no 12h10.)
 8. **Sem CTA parando a história.** "Segue/comenta" só no primeiro comentário.
 9. **Tema nunca repetido**: compare com o `get_history` do Upload-Post, que é a lista de verdade (a borracha saiu duas vezes, em 16 e 21/12).
 10. **Só fato verdadeiro**, confirmado em fonte confiável. Lenda é dita como lenda ("contam que").

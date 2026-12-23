@@ -5,6 +5,8 @@
 > referências (gancho paradoxal → "Veja bem:" → aposta → 3 escaladas → "Então…" → segundo "Veja bem:" → desfecho na
 > última palavra), ~60 s, cenários ricos com luz de cinema, ações certas, sem pergunta gigante/onomatopeia/plaquinha
 > escrita na tela (texto só na legenda e em objetos do cenário), sem loop.
+> **De 26/12/2026 a 04/01/2027 o "você sabia" segue o MOLDE CURTO (35–42 s, fim que emenda no começo) e a ordem de temas de
+> `automacao/molde_curto_12h10.md`.**
 
 Formato fixo: Seu Zé dá de cara com um problema/mistério na fazenda, fica bravo ou assustado, corre até o Doutor
 Gustavo (engenheiro agrônomo que ajuda na fazenda), que explica com calma o fato científico/agronômico por trás. Fecha com pergunta pros comentários + "Siga para mais curiosidades do campo."
@@ -30,9 +32,9 @@ Roteiro-base de cada um em `automacao/roteiros.md` (gancho, história do Zé e d
 - [x] V07 Por que a cabra tem pupila retangular (visão panorâmica para fugir de predador) — **roteiro pronto: episodios/05-cabra/** (publicado 06/12 19h30)
 - [x] V08 Porco não é sujo: ele não sua e usa a lama para se refrescar — **roteiro pronto: episodios/06-porco/** (publicado 07/12 12h30)
 - [x] V09 Minhoca cortada ao meio não vira duas — **roteiro pronto: episodios/07-minhoca/** (agendado 07/12 19h30)
-- [ ] V10 A formiga zumbi: o fungo que controla a formiga
-- [ ] V11 Ovo branco ou marrom: a cor vem da raça da galinha, não do valor nutritivo
-- [ ] V12 A vaca não tem os dentes da frente de cima (tem uma almofada dura no lugar)
+- [x] **[PUBLICADO 08/12]** V10 A formiga zumbi: o fungo que controla a formiga
+- [x] **[PUBLICADO 09/12]** V11 Ovo branco ou marrom: a cor vem da raça da galinha, não do valor nutritivo
+- [x] **[PUBLICADO 10/12]** V12 A vaca não tem os dentes da frente de cima (tem uma almofada dura no lugar)
 
 ## COMO FAZER — SUBSTITUÍDA em 15/12/2026 pela série "A FAZENDA DO ZÉ" (automacao/serie_fazenda.md); não usar
 No MODELO DO CANAL (piloto do capim): título-pergunta com fato que parece mentira; o passo a passo aparece dentro da
