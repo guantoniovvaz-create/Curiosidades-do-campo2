@@ -13,8 +13,8 @@ export const vento = (t: number): { x: number; z: number; r: number; alt: number
   if (t < 2.72) { const k = eo((t - 1.5) / 1.0); return { x: 0.05 * Math.sin(t * 5), z: 2 - 2.6 * k, r: 0.34, alt: 1.5, f: 1 }; } // s01–s02: laçado; escapa para o fundo
   if (t >= 8.05 && t < 9.0) { const k = (t - 8.05) / 0.95; return { x: mix(-16, -9, k), z: mix(15, 7.5, k) + Math.sin(k * 9) * 0.6, r: 0.5, alt: 2.4, f: 1 }; } // s08: vem pela estrada
   if (t >= 9.0 && t < 10.9) { const k = eo((t - 9.05) / 1.3); return { x: mix(-3.6, -1.6, k), z: mix(10.4, 5.0, k), r: 0.32, alt: 1.5, f: 1 }; } // s09: passa pela porteira
-  if (t >= 27.5 && t < 34.6) { const f = ramp(t, 27.6, 28.5); return { x: 0.12 * Math.sin(t * 2.1), z: -0.9, r: mix(0.15, 0.55, f), alt: mix(0.4, 2.5, f), f }; } // s25–s31
-  if (t >= 34.6 && t < T.emcima) { const k = ramp(t, 35.6, 37.4); return { x: mix(3.4, 0.35, k), z: mix(-1.6, 0.9, k), r: mix(0.5, 0.3, k), alt: mix(2.2, 1.0, k), f: 1 }; } // s32–s35: vem para o Zé
+  if (t >= 27.5 && t < 34.55) { const f = ramp(t, 27.6, 28.5); return { x: 0.12 * Math.sin(t * 2.1), z: -0.9, r: mix(0.15, 0.55, f), alt: mix(0.4, 2.5, f), f }; } // s25–s31
+  if (t >= 34.55 && t < T.emcima) { const k = ramp(t, 35.6, 37.4); return { x: mix(3.4, 0.35, k), z: mix(-1.6, 0.9, k), r: mix(0.5, 0.3, k), alt: mix(2.2, 1.0, k), f: 1 }; } // s32–s35: vem para o Zé
   return null;
 };
 /** peneira: null enquanto está pendurada no mourão ou na mão (desenhada pelo elenco); depois voa e cai de boca para baixo */

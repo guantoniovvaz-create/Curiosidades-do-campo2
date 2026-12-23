@@ -66,12 +66,12 @@ export const garrafaMao = (p: Pen, c: P2, s: number, ang: number, rolha: number,
 /** a rolha na mão (s38): topo embaixo da palma, `ang` em graus */
 export const rolhaMao = (p: Pen, d: P2, ang: number) => p.poly([[-14, 2], [14, 2], [11, 42], [-11, 42]].map((q) => gira([d[0] + q[0], d[1] + q[1]], rad(ang), d)), "#c99a63", 4.5);
 /** braço de perto (s37): manga laranja entrando da esquerda e a mão escura dos bonecos, com dedos, empurrando o fundo da garrafa */
-export const bracoZe = (p: Pen, aperto: number, pele = "#43304f", manga = "#d6553a") => {
+export const bracoZe = (p: Pen, aperto: number, pele = "#1f1524", manga = "#d6553a") => {
   p.poly([[-30, 34], [150, 64], [300, 86], [322, 128], [318, 196], [300, 214], [150, 216], [-30, 238]], manga, 9);
   p.clip([[-30, 34], [150, 64], [300, 86], [322, 128], [318, 196], [300, 214], [150, 216], [-30, 238]], () => { p.poly([[-30, 170], [330, 168], [330, 240], [-30, 260]], shade(manga, 0.72), 0); p.stroke([[70, 70], [96, 120], [88, 160]], 5, shade(manga, 0.6)); p.stroke([[190, 86], [206, 130], [196, 180]], 5, shade(manga, 0.6)); });
   p.poly([[294, 80], [330, 84], [338, 128], [334, 200], [296, 218], [306, 150]], shade(manga, 0.86), 8);
   p.poly([[326, 98], [372, 84], [430, 88], [462, 110], [470, 150], [456, 196], [410, 214], [352, 208], [328, 190]], pele, 9);
-  for (let i = 0; i < 4; i++) { const y = 100 + i * 28; p.line([[430, y + 4], [478 + aperto * 5 - i * 3, y + 6], [500 + aperto * 6 - i * 5, y + 10]], i % 2 ? mix(pele, "#7b6790", 0.3) : pele, 22); }
-  p.line([[384, 96], [430, 62 - aperto * 4], [472 + aperto * 6, 64]], pele, 25); p.stroke([[466 + aperto * 6, 58], [480 + aperto * 6, 60]], 4, "#8a769c");
-  p.stroke([[402, 128], [410, 160]], 4, "#8a769c"); p.stroke([[352, 120], [348, 176]], 3.5, "#8a769c");
+  for (let i = 0; i < 4; i++) { const y = 100 + i * 28; p.line([[430, y + 4], [478 + aperto * 5 - i * 3, y + 6], [500 + aperto * 6 - i * 5, y + 10]], i % 2 ? mix(pele, "#7b6790", 0.12) : pele, 22); }
+  p.line([[384, 96], [430, 62 - aperto * 4], [472 + aperto * 6, 64]], pele, 25); p.stroke([[466 + aperto * 6, 58], [480 + aperto * 6, 60]], 4, "#54435f");
+  p.stroke([[402, 128], [410, 160]], 4, "#54435f"); p.stroke([[352, 120], [348, 176]], 3.5, "#54435f");
 };
