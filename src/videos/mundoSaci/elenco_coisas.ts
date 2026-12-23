@@ -56,9 +56,14 @@ export const garrafaMao = (p: Pen, c: P2, s: number, ang: number, rolha: number,
   if (rolha > 0) p.poly(G([[-11, -88], [11, -88], [14, -126 - 26 * (1 - rolha)], [-14, -126 - 26 * (1 - rolha)]]), "#c99a63", 4.5);
   p.poly(G(corpo), "rgba(176,222,208,0.5)", 6);
   p.clip(G(corpo), () => {
-    p.poly(G([[-26, -30], [26, -30], [10, 66], [-10, 66]]), "rgba(214,178,118,0.62)", 0);
-    for (let i = 0; i < 5; i++) { const y = 60 - i * 21, r = 10 + i * 4.6, a = fase * 45 + i * 80; p.stroke(G(elipse(0, y, r, 6, a, a + 230)), 4.6 * s, "#fbeccb"); }
-    for (let i = 0; i < 7; i++) { const a = rad(fase * 45 + i * 53), y = 58 - i * 15; const [q] = G([[Math.cos(a) * (14 + i * 3.4), y + Math.sin(a) * 5]]); p.dot(q[0], q[1], (2.6 + (i % 3)) * s, i % 2 ? "#6b4a2c" : "#f3dfae"); }
+    // o mesmo vento de dentro da garrafa do s39: funil de poeira macio, fitas que afinam nas pontas e pó miúdo (antes eram arcos grossos, parecia arame)
+    const e = p.g.getTransform().a, F = rad(fase * 45), eixo = (h: number) => 5 * h * Math.sin(F + h * 3.4), raio = (h: number) => 8 + 6 * h + 14 * h * h, yy = (h: number) => 66 - 98 * h;
+    const funil = (k: number): P2[] => { const L: P2[] = [], R: P2[] = []; for (let i = 0; i <= 12; i++) { const h = i / 12, m = 1 + 0.12 * Math.sin(F + h * 9); L.push([eixo(h) - raio(h) * k * m, yy(h)]); R.push([eixo(h) + raio(h) * k * (2 - m), yy(h)]); } return [...L, ...R.reverse()]; };
+    p.g.save(); p.g.filter = `blur(${(3.2 * s * e).toFixed(1)}px)`; p.poly(G(funil(1)), "rgba(226,196,146,0.85)", 0); p.poly(G(funil(0.5)), "rgba(168,128,92,0.5)", 0); p.g.restore();
+    for (let i = 0; i < 6; i++) { const h = (i * 0.31 + fase / 8) % 1, a0 = rad(fase * 45 + i * 97), A: P2[] = [], B: P2[] = [];
+      for (let j = 0; j <= 16; j++) { const u = j / 16, hh = Math.min(1, h * 0.92 + u * 0.1), a = a0 + u * 3.6, f = Math.max(0, Math.sin(a)), w = 2.7 * Math.sin(Math.PI * u) * (0.25 + 0.75 * f), x = eixo(hh) + Math.cos(a) * raio(hh) * 1.05, y = yy(hh) + Math.sin(a) * raio(hh) * 0.26; A.push([x, y - w]); B.push([x, y + w]); }
+      p.poly(G([...A, ...B.reverse()]), `rgba(255,243,214,${(0.9 * Math.sin(Math.PI * Math.min(1, h * 0.9 + 0.08))).toFixed(2)})`, 0); }
+    for (let i = 0; i < 20; i++) { const h = (i * 0.137 + fase * 0.125 * (1 + (i % 2))) % 1, a = F + i * 2.4, [q] = G([[eixo(h) + Math.cos(a) * raio(h) * (1.1 + 0.25 * (i % 3)), yy(h) + Math.sin(a) * 5]]); p.dot(q[0], q[1], (1.2 + 0.5 * (i % 3)) * s, i % 6 === 5 ? "#7d5a38" : "#fbe9c0"); }
     p.stroke(G([[-36, -26], [-37, 58]]), 6 * s, "rgba(240,255,250,0.9)"); p.stroke(G([[-7, -92], [-8, -72]]), 4 * s, "#eafaf2"); p.stroke(G([[37, 24], [36, 56]]), 3.4 * s, "rgba(240,255,250,0.8)");
   });
   p.poly(G(corpo), null, 6); p.poly(G([[-18, -106], [18, -106], [18, -95], [-18, -95]]), "#bfe2d4", 5);

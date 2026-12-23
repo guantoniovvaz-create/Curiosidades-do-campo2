@@ -95,11 +95,8 @@ export const desenhaMenino = (p: Pen, P: Men) => {
   p.inkRing(hp, 12, thick); rosto(p, P); if (P.gorro > 0.02) gorro(p, P.gorro, P.bico); g.restore();
   if (P.fE) { membro(p, S(-1), hE, -1, 25); if (P.brasa) brasinha(p, hE, P.brasa, P.fase % 3, -1); mao(p, hE, 0, false, true); }
   if (P.fD) { membro(p, S(1), hD, 1, 25); mao(p, hD, acena ? 6 : 0, acena, false); }
-  if (P.poeira > 0) poeira(p, P.poeira, P.fase);
   if (P.escuro > 0) { g.globalCompositeOperation = "source-atop"; g.fillStyle = `rgba(20,12,24,${P.escuro})`; g.fillRect(0, 0, 640, 1000); g.globalCompositeOperation = "source-over"; if (P.brasa) { g.save(); g.beginPath(); g.rect(0, 0, 640, 1000); g.ellipse(hE[0], hE[1], 27, 25, 0, 0, Math.PI * 2, true); g.clip("evenodd"); brasinha(p, hE, P.brasa, P.fase % 3, -1); g.restore(); } } // a brasa acende por cima do escuro, mas o cabinho continua dentro da mão fechada
 };
-/** o ventinho que gira da cintura para baixo e esconde a perna até a hora */
-const poeira = (p: Pen, k: number, f: number) => { for (let i = 0; i < 8; i++) { const y = 944 - i * 34 * (0.6 + 0.4 * k), r = (52 + i * 17) * (0.75 + 0.25 * k), a = f * 45 + i * 63; if (i > 7 * k + 0.5) break; const c = ["#8a6a4c", "#b08c62", "#6e5240"][i % 3]; p.poly(elipse(CX, y, r, 24), c, 0); p.stroke(elipse(CX, y, r, 23, a, a + 210), 11, INK); p.stroke(elipse(CX, y, r, 23, a, a + 210), 5, "#d8b98a"); p.poly(elipse(CX + Math.cos(rad(a)) * r, y + Math.sin(rad(a)) * 22, 13, 7, 0, 360, a), "#7d9a4a", 4); } };
 
 // ------------------------------------------------------------------ atuação
 const UN = 0.00108, doze = (t: number) => Math.floor(t * 12 + 1e-6) / 12;
@@ -114,7 +111,6 @@ const s39 = (t: number): Sprite[] => {
       g.save(); g.beginPath(); g.ellipse(CX, 352, 110, 104, 0, 0, 7); g.clip(); const R = g.createRadialGradient(236, 452, 8, 236, 452, 150); R.addColorStop(0, `rgba(255,150,60,${0.55 * k})`); R.addColorStop(1, "rgba(255,120,30,0)"); g.fillStyle = R; g.fillRect(180, 240, 300, 240); g.restore(); }
     if (k > 0) { p.poly(elipse(B[0], B[1], 17 * k + f, 12 * k + f * 0.6), "#ff7a1e", 0); p.poly(elipse(B[0], B[1], 10 * k, 7 * k), "#ffe07a", 0); }
     if (olho > 0) for (const s of [-1, 1]) { p.poly(elipse(CX + s * 36, 360, 17, 20 * olho), "#ffb84a", 0); if (olho > 0.4) p.poly(elipse(CX + s * 36 + dx * -7, 362, 8, 11), "#2a1210", 0); }
-    if (f >= 0) for (let i = 0; i < 6; i++) { const a = f * 40 + i * 75, y = 930 - i * 40, r = 60 + i * 18; p.stroke(elipse(CX, y, r, 17, a, a + 130), 5, "rgba(190,140,90,0.5)"); } // o ventinho em volta, no chão
   } }];
 };
 const vivo = (t: number) => 1 + 0.01 * Math.sin(t * 3.1);

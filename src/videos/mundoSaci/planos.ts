@@ -43,7 +43,7 @@ export const PLANOS: Plano[] = [
   { id: "s36", a: 38.2, set: "terreiro", cam: [c([0.35, 0.95, 5.0], [0.3, 0.42, 0.8], 46), c([0.35, 0.85, 3.9], [0.32, 0.4, 0.8], 45)], foco: [0.35, 0.3, 0.9], blur: 3, linear: true }, // silêncio: os dois espiam a peneira
   { id: "s37", a: 39.95, set: "terreiro", cam: [c([-0.2, 0.44, 2.6], [-0.27, 0.08, 0.95], 56), c([-0.02, 0.38, 2.3], [-0.06, 0.07, 0.95], 47)], foco: [0.05, 0.1, 1.0], blur: 5, linear: true }, // a garrafa entra por baixo
   { id: "s38", a: 41.55, set: "terreiro", cam: [c([-0.2, 1.15, 2.9], [-0.5, 0.9, 0.9], 47), c([-0.25, 1.17, 2.6], [-0.48, 0.97, 0.9], 45)], foco: [-0.5, 1.3, 0.9], blur: 5 }, // tampa com a rolha
-  { id: "s39", a: 42.95, set: "garrafa", cam: [c([0.25, 0.85, 4.6], [0, 0.75, 0], 40), c([0.1, 0.8, 3.7], [0, 0.72, 0], 38)], foco: [0, 0.7, 0], blur: 5 }, // garrafa escura; acende a brasinha
+  { id: "s39", a: 42.95, set: "garrafa", cam: [c([0.25, 0.85, 4.6], [0, 0.75, 0], 40), c([0.1, 0.8, 4.25], [0, 0.73, 0], 40)], foco: [0, 0.7, 0], blur: 5 }, // garrafa escura; acende a brasinha
   { id: "s40", a: 45.55, set: "garrafa", cam: [c([0.15, 0.95, 1.9], [0, 0.78, 0], 36, 0.03), c([0.08, 0.92, 1.65], [0, 0.78, 0], 35, 0.03)], foco: [0, 0.75, 0.05], blur: 4 }, // o gorro vermelho
   { id: "s41", a: 46.75, set: "garrafa", cam: [c([0.1, 0.5, 2.35], [0, 0.31, 0], 36, -0.02), c([0.08, 0.45, 2.5], [0, 0.29, 0], 36, -0.02)], foco: [0, 0.25, 0.05], blur: 4 }, // desce: uma perna só
   { id: "s42", a: 48.05, set: "garrafa", cam: [c([0.0, 0.8, 4.1], [0, 0.47, 0], 40), c([0.0, 0.78, 3.9], [0, 0.45, 0], 39)], foco: [0, 0.7, 0], blur: 4 }, // ele inteiro, o Zé e o Tonho atrás do vidro
