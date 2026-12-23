@@ -58,6 +58,7 @@ const sitio = (parede: string, telha: string, sem: number) => {
 };
 
 const _M = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
+const QUENTE_ARO = new THREE.Color("#ffb478"), QUENTE_TRAMA = new THREE.Color("#ffd2ac");
 export class Terreiro implements Mundo {
   root = new THREE.Group();
   private fog = new THREE.FogExp2("#33479c", 0.0125);
@@ -178,9 +179,11 @@ export class Terreiro implements Mundo {
     if (port) { const chac = 0.05 * Math.sin(t * 55) * ramp(t, 9.0, 9.25) * (t < 9.3 ? 1 : 0), k = cl((t - 9.3) / 0.2), ab = t < 9.3 ? 0 : t < 9.5 ? 1.75 * k * k : 1.75 - 0.42 * Math.abs(Math.sin((t - 9.5) * 9)) * Math.exp(-(t - 9.5) * 4.2); this.folhas[0].rotation.y = chac + ab; this.folhas[1].rotation.y = -chac * 0.8 - ab * 0.96; const im = Math.exp(-Math.max(0, t - 9.3) * 1.5) * (t > 9.3 ? 1 : 0.15); this.placa.rotation.set(0.3 * im * Math.sin(t * 11), 0, 0.1 * im * Math.sin(t * 8)); }
     // ---- peneira
     this.prego.visible = t < T.peneira && plano !== "s33"; this.lp.g.position.z = MOURAO[2] + (plano === "s33" ? -0.13 : 0.05); /* no s33 o lampião atravessava a peneira */ this.prego.rotation.z = 0.05 * f * Math.sin(t * 9); const pv = peneiraVoo(t); this.voo.visible = !!pv;
-    if (pv) { this.voo.position.set(...pv.pos); this.vooIn.rotation.set(...pv.rot); const e = ramp(t, 40.35, 41.0); this.voo.rotation.z = -0.2 * e; this.voo.position.y += 0.05 * e; }
+    if (pv) { this.voo.position.set(...pv.pos); this.vooIn.rotation.set(...pv.rot); const e = ramp(t, 40.35, 41.0), s37 = plano === "s37"; this.voo.rotation.z = (s37 ? -0.26 : -0.2) * e; this.voo.position.y += (s37 ? 0.078 : 0.05) * e; // no s37 levanta o bastante para a garrafa passar por baixo sem encostar no aro
+      const w = plano === "s35" ? 1 - ramp(t, 37.45, 37.8) : 0, aro = (this.vooIn.children[0] as THREE.Mesh).material as THREE.MeshLambertMaterial, tr = (this.vooIn.children[5] as THREE.Mesh).material as THREE.MeshLambertMaterial; // sai da mão com a cor do desenho que o Zé segurava
+      aro.emissive.set("#f0cf96").lerp(QUENTE_ARO, w); aro.emissiveIntensity = 0.62 + 0.3 * w; tr.emissive.set("#ffffff").lerp(QUENTE_TRAMA, w); tr.emissiveIntensity = 0.5 + 0.16 * w; }
     // ---- garrafa deitada entrando; a poeirinha é sugada para dentro dela
-    const gc = garrafaChao(t); this.gar.visible = !!gc; if (gc) { this.gar.position.set(gc[0], gc[1] + 0.01, gc[2]); } if (gc && t > 41.0) { this.mini.update(t, cam, { x: gc[0] - 0.13, y: gc[1] + 0.01, z: gc[2], r: 0.03, alt: 0.2, f: ramp(t, 41.0, 41.4), giro: 1.8 }); this.mini.g.rotation.z = -Math.PI / 2; } else this.mini.update(t, cam, null);
+    const gc = garrafaChao(t); this.gar.visible = !!gc; if (gc) { this.gar.position.set(gc[0], gc[1] + 0.01, gc[2]); } if (gc && t > 41.0) { this.mini.update(t, cam, { x: gc[0] - 0.13, y: gc[1] + 0.01, z: gc[2], r: 0.022, alt: 0.15, f: ramp(t, 41.0, 41.4), giro: 1.8 }); this.mini.g.rotation.z = -Math.PI / 2; } else this.mini.update(t, cam, null);
     // ---- poeira: queda da corda, porteira, trombada da peneira, soprinhos por baixo do aro
     const P = this.po; P.inicio(); const cor = "#c4ad9a", anel = (x: number, y: number, z: number, d: number, dur: number, n: number, r0: number, r1: number, tam: number, op: number, sobe = 0.1) => { if (d < 0 || d > dur) return; const k = d / dur, e = eo(k); for (let i = 0; i < n; i++) { const an = (i / n) * TAU + rnd(i) * 0.5, rr = mix(r0, r1, e) * (0.8 + 0.4 * rnd(i + 3)); P.poe(x + Math.cos(an) * rr, y + sobe * e * (0.5 + rnd(i + 5)), z + Math.sin(an) * rr * 0.7, tam * (0.5 + 1.1 * e) * (0.7 + 0.6 * rnd(i + 7)), op * (1 - k) * Math.min(1, k * 14), an + k, cor, cam); } };
     if (t < 2.72) { anel(0.05, 0.06, 2, t - 1.72, 0.7, 12, 0.3, 0.75, 0.24, 0.5, 0.08); if (t > 1.5) for (let i = 0; i < 9; i++) { const tt = 1.5 + i * 0.09, q = vento(tt)!; const k = (t - tt) / 0.6; if (k > 0 && k < 1) P.poe(q.x + (rnd(i) - 0.5) * 0.3, 0.1 + 0.15 * k, q.z, 0.3 + 0.5 * k, 0.4 * (1 - k), i, cor, cam); } }

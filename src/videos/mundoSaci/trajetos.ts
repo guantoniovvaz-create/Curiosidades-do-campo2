@@ -20,8 +20,10 @@ export const vento = (t: number): { x: number; z: number; r: number; alt: number
 /** peneira: null enquanto está pendurada no mourão ou na mão (desenhada pelo elenco); depois voa e cai de boca para baixo */
 export const MOURAO: V3 = [-2.05, 0, 0.95];
 export const PENEIRA_CHAO: V3 = [0.35, 0.05, 0.9];
+/** quando sai da mão: um quadro depois de `jogou`, já por cima do chapéu (antes ela atravessava a cabeça do Zé) */
+export const LARGOU = T.jogou + 0.03;
 export const peneira = (t: number): { pos: V3; rot: V3 } | null => {
-  if (t < T.jogou || t > 43) return null;
+  if (t < LARGOU || t > 43) return null;
   const k = cl((t - T.jogou) / (T.emcima - T.jogou)), A: V3 = [-0.95, 1.25, 1.0], B = PENEIRA_CHAO;
   const tremer = t > T.emcima && t < 38.65 ? (1 - ramp(t, 38.2, 38.65)) : 0;
   return { pos: [mix(A[0], B[0], k), mix(A[1], B[1], k) + 1.1 * Math.sin(Math.PI * k) * (1 - 0.25 * k) + 0.02 * tremer * Math.abs(Math.sin(t * 40)), mix(A[2], B[2], k)],
@@ -36,6 +38,6 @@ export const bone = (t: number): { pos: V3; rotZ: number; k?: number } | null =>
   const k = (t - 34.55) / 1.85; return { pos: [mix(3.6, -4.2, k), 2.3 + 0.2 * Math.sin(t * 6), -2.4], rotZ: -t * 5 };
 };
 /** garrafa deitada entrando por baixo da peneira (s37); boca para +x */
-export const garrafaChao = (t: number): V3 | null => (t >= 39.95 && t < 41.55 ? [mix(-0.45, 0.02, ramp(t, 40.05, 41.35)), 0.062, 1.02] : null);
+export const garrafaChao = (t: number): V3 | null => (t >= 39.95 && t < 41.55 ? [mix(-0.45, 0.045, ramp(t, 40.05, 41.35)), 0.062, 1.02] /* entra até o ombro, com 1 cm de folga do aro */ : null);
 /** quantos nós do bambu já acenderam (0..7) */
 export const nosAcesos = (t: number) => (t < T.sete ? 0 : Math.min(7, 1 + Math.floor((t - T.sete) / 0.15)));

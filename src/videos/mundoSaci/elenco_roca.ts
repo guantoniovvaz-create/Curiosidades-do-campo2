@@ -2,7 +2,7 @@
 import { INK, Pen } from "../pisa/toon";
 import { FPS, GENTE, Sprite, V3, cl, mix, ramp, ss } from "./contrato";
 import { PLANOS, planoFim, planoIdx } from "./planos";
-import { T, bone, garrafaChao } from "./trajetos";
+import { LARGOU, T, bone, garrafaChao } from "./trajetos";
 import MOUTH from "./mouth.json";
 import { BASE, CARA, P2, Pose, TONHO_R, ZE, ZE_CAMA, boneSolto, boneco, cabeca, curva, doze, elipse, gente, genteLado, pisca, rad, seq, soma, arredonda } from "./elenco_corpo";
 import { PEN_R, bracoZe, colher, garrafaMao, lampiao, peneiraMao, rolhaMao, tranca, trancaEntre } from "./elenco_coisas";
@@ -189,7 +189,7 @@ const s35 = (t: number): Sprite[] => {
     [37.33, 37.45, { tr: 22, q: [34, 14], cb: -4, mE: [205, -2], fE: true, mD: [40, 120], pe: [[-40, -10], [58, 0]], pg: [40, 0], f: { ...CARA.forca, b: "O", ba: 0.8 } }, "i"], [37.45, 37.6, { tr: 34, q: [58, 40], mE: [190, 130], mD: [-120, 40], pe: [[-60, -78], [58, 0]], pg: [60, 0], f: { ...CARA.susto, ro: 0.9, olhar: [0.8, 0] } }, "o"],
     [37.8, 37.92, { tr: 12, q: [40, 24], pe: [[-10, -10], [58, 0]], pg: [10, 0], mE: [150, 60], mD: [-100, 110], f: { ...CARA.espia, ro: 1.05, olhar: [0.8, 0.5] } }, "b"], [37.98, 38.14, { tr: 7, q: [30, 14], pe: [[-6, 0], [54, 0]], pg: [0, 0], mE: [-60, 70], mD: [96, 70], fD: true }, "s"]]);
   const pula = 0.05 * Math.max(0, Math.sin(Math.PI * cl((t - T.emcima) / 0.16)));
-  return [gente("ze", ZE, P, { pos: [-0.92, pula, 0.9], larg: 1100, tag: t < T.jogou ? "p" : "", ex: t < T.jogou ? { tras: (p, m) => peneiraMao(p, [m.E[0] - 16, m.E[1] - 96], RP * 0.94, 0.86, -16) } : undefined })];
+  return [gente("ze", ZE, P, { pos: [-0.92, pula, 0.9], larg: 1100, tag: t < LARGOU ? "p" : "", ex: t < LARGOU ? { tras: (p, m) => peneiraMao(p, [m.E[0] - 16, m.E[1] - 96], RP * 0.94, 0.86, -16) } : undefined })];
 };
 // ------------------------------------------------------------------ s36: silêncio, os dois espiam a peneira
 const s36 = (t: number): Sprite[] => {
@@ -207,8 +207,8 @@ export const GARRAFA_C = 0.15; // meia garrafa deitada (m), do meio até o fundo
 const s37 = (t: number): Sprite[] => {
   const G = garrafaChao(t); if (!G) return [];
   const ap = Math.round(4 * cl(Math.sin((t - 40.08) * 7))) / 4;
-  return [{ id: "braco", key: `${ap}`, w: 540, h: 290, pe: [488, 268], un: 0.00118, pos: [G[0] - GARRAFA_C, 0.0, G[2] + 0.05], rotZ: 0.05 + 0.02 * Math.sin(t * 9), draw: (p) => { p.g.save(); p.g.translate(0, 22); bracoZe(p, ap); p.g.restore(); } },
-  { id: "braco2", key: `t${ap}`, w: 540, h: 290, pe: [488, 150], un: 0.00105, pos: [0.21, 0.135 + 0.05 * (1 - ramp(t, 39.95, 40.1)) + 0.004 * Math.sin(t * 40), 0.98], rotZ: -2.05 + 0.03 * Math.sin(t * 11), sy: -1, draw: (p) => { p.g.save(); p.g.translate(0, 0); bracoZe(p, ap, undefined, "#3d6fb0"); p.g.restore(); } }];
+  return [{ id: "braco", key: `${ap}`, w: 540, h: 290, pe: [488, 268], un: 0.00118, pos: [G[0] - GARRAFA_C, 0.0, G[2] + 0.09], rotZ: 0.05 + 0.02 * Math.sin(t * 9), draw: (p) => { p.g.save(); p.g.translate(0, 22); bracoZe(p, ap); p.g.restore(); } },
+  { id: "braco2", key: `t${ap}`, w: 540, h: 290, pe: [488, 150], un: 0.00105, pos: [0.21, 0.135 + 0.035 * ramp(t, 40.35, 41.0) + 0.05 * (1 - ramp(t, 39.95, 40.1)) + 0.004 * Math.sin(t * 40), 0.98], rotZ: -2.05 + 0.03 * Math.sin(t * 11), sy: -1, draw: (p) => { p.g.save(); p.g.translate(0, 0); bracoZe(p, ap, undefined, "#3d6fb0"); p.g.restore(); } }];
 };
 const s38 = (t: number): Sprite[] => {
   const q = doze(t), naMao = q < 42.3 ? 1 : 0, fase = Math.floor(q * 10) % 8;

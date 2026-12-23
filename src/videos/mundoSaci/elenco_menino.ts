@@ -96,7 +96,7 @@ export const desenhaMenino = (p: Pen, P: Men) => {
   if (P.fE) { membro(p, S(-1), hE, -1, 25); if (P.brasa) brasinha(p, hE, P.brasa, P.fase % 3, -1); mao(p, hE, 0, false, true); }
   if (P.fD) { membro(p, S(1), hD, 1, 25); mao(p, hD, acena ? 6 : 0, acena, false); }
   if (P.poeira > 0) poeira(p, P.poeira, P.fase);
-  if (P.escuro > 0) { g.globalCompositeOperation = "source-atop"; g.fillStyle = `rgba(20,12,24,${P.escuro})`; g.fillRect(0, 0, 640, 1000); g.globalCompositeOperation = "source-over"; if (P.brasa) brasinha(p, hE, P.brasa, P.fase % 3, -1); }
+  if (P.escuro > 0) { g.globalCompositeOperation = "source-atop"; g.fillStyle = `rgba(20,12,24,${P.escuro})`; g.fillRect(0, 0, 640, 1000); g.globalCompositeOperation = "source-over"; if (P.brasa) { g.save(); g.beginPath(); g.rect(0, 0, 640, 1000); g.ellipse(hE[0], hE[1], 27, 25, 0, 0, Math.PI * 2, true); g.clip("evenodd"); brasinha(p, hE, P.brasa, P.fase % 3, -1); g.restore(); } } // a brasa acende por cima do escuro, mas o cabinho continua dentro da mão fechada
 };
 /** o ventinho que gira da cintura para baixo e esconde a perna até a hora */
 const poeira = (p: Pen, k: number, f: number) => { for (let i = 0; i < 8; i++) { const y = 944 - i * 34 * (0.6 + 0.4 * k), r = (52 + i * 17) * (0.75 + 0.25 * k), a = f * 45 + i * 63; if (i > 7 * k + 0.5) break; const c = ["#8a6a4c", "#b08c62", "#6e5240"][i % 3]; p.poly(elipse(CX, y, r, 24), c, 0); p.stroke(elipse(CX, y, r, 23, a, a + 210), 11, INK); p.stroke(elipse(CX, y, r, 23, a, a + 210), 5, "#d8b98a"); p.poly(elipse(CX + Math.cos(rad(a)) * r, y + Math.sin(rad(a)) * 22, 13, 7, 0, 360, a), "#7d9a4a", 4); } };
