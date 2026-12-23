@@ -6,7 +6,7 @@
 //   mourão (-2,05, 0, 0,95), 1,7 m, braço para +x com o lampião em (-1,80, 1,62, 1,02); peneira no prego, y 1,2, do lado +z.
 //   fundo à direita: bananeiras (1,9,-6,6), poço (4,7,-4,6), feno (2,4,-4,3), cerca em z -6,2, árvores; a lua fica atrás delas (azimute +9°).
 //   livre: |x| <= 5,5 e -2,2 <= z <= 6,5 (fora o mourão).
-//   porteira em z = 8, vão x -3,15..-0,85, arco a 2,75 m, tábua "SÍTIO DO ZÉ" em y 2,3; só aparece em s08 e s09.
+//   porteira em z = 8, vão x -3,15..-0,85, arco a 2,75 m, tábua "FAZENDA DO ZÉ" em y 2,3; só aparece em s08 e s09.
 //   estrada: tronco em x = -16 e ramal (-16,15) -> (-9,8,3) -> (-2,9,8) -> porteira; sítios vizinhos de janela acesa para o s08.
 import * as THREE from "three";
 import { ctex, rep, grassHD } from "../bridge/paint";
@@ -99,8 +99,8 @@ export class Terreiro implements Mundo {
     { const P = this.porteira, w = madeira("#a37b52", 1, 2), w2 = madeira("#c79a66", 1, 0.5), xs = [-3.15, -0.85];
       for (const x of xs) { P.add(mesh(cylG(0.1, 0.125, 2.85, 10), w, x, 1.42, 8), mesh(new THREE.SphereGeometry(0.12, 12, 8), w, x, 2.86, 8)); const s = ao(0.36); s.position.set(x, 0.016, 8); P.add(s); }
       const arco = new THREE.CatmullRomCurve3([[-3.5, 2.66], [-2.8, 2.82], [-2, 2.9], [-1.2, 2.82], [-0.5, 2.66]].map(([x, y]) => new THREE.Vector3(x, y, 8))); P.add(mesh(new THREE.TubeGeometry(arco, 30, 0.085, 10), w));
-      const pt = placaTex("sitio", "SÍTIO DO ZÉ"), pm = lamb({ map: pt, emissive: "#ffffff", emissiveMap: pt, emissiveIntensity: 0.42 }), tb = mesh(box(1.72, 0.44, 0.05), [w2, w2, w2, w2, pm, w2], 0, -0.52, 0); this.placa.add(tb);
-      for (const s of [-1, 1]) for (let k = 0; k < 6; k++) { const e = mesh(new THREE.TorusGeometry(0.03, 0.007, 6, 10), lamb({ color: "#4a4650" }), s * 0.66, -0.04 - k * 0.048, 0); e.rotation.y = k % 2 ? Math.PI / 2 : 0; this.placa.add(e); } this.placa.position.set(-2, 2.83, 8.02); P.add(this.placa);
+      const pt = placaTex("fazenda", "FAZENDA DO ZÉ", { w: 1140 }), pm = lamb({ map: pt, emissive: "#ffffff", emissiveMap: pt, emissiveIntensity: 0.42 }), tb = mesh(box(1.96, 0.44, 0.05), [w2, w2, w2, w2, pm, w2], 0, -0.52, 0); this.placa.add(tb);
+      for (const s of [-1, 1]) for (let k = 0; k < 6; k++) { const e = mesh(new THREE.TorusGeometry(0.03, 0.007, 6, 10), lamb({ color: "#4a4650" }), s * 0.78, -0.04 - k * 0.048, 0); e.rotation.y = k % 2 ? Math.PI / 2 : 0; this.placa.add(e); } this.placa.position.set(-2, 2.83, 8.02); P.add(this.placa);
       for (const s of [1, -1]) { const g = new THREE.Group(), L = 1.03; for (const y of [0.3, 0.55, 0.8, 1.05, 1.3]) g.add(mesh(box(L, 0.1, 0.035), w2, s * (L / 2 + 0.05), y, 0)); for (const x of [0.09, L]) g.add(mesh(box(0.09, 1.2, 0.05), w2, s * x, 0.8, 0.02)); const d = mesh(box(Math.hypot(L, 1.0), 0.09, 0.03), w2, s * (L / 2 + 0.05), 0.8, 0.045); d.rotation.z = s * Math.atan2(1.0, L); g.add(d); for (const y of [0.42, 1.18]) g.add(mesh(box(0.16, 0.05, 0.07), lamb({ color: "#4a4650" }), s * 0.03, y, 0)); g.position.set(s > 0 ? xs[0] + 0.08 : xs[1] - 0.08, 0, 8); this.folhas.push(g); P.add(g); }
       P.add(cercaPau(-3.35, 8, -7.4, 6.6), cercaPau(-7.4, 6.6, -10.6, 3.2), cercaPau(-0.65, 8, 4.6, 8), cercaPau(4.6, 8, 11, 5));
       const lz = lampiao(true); lz.g.position.set(-3.15, 2.45, 8.24); P.add(lz.g); this.lpP = lz; R.add(P); }
@@ -111,7 +111,7 @@ export class Terreiro implements Mundo {
     { const n = 40, g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3)); this.bichos = new THREE.Points(g, new THREE.PointsMaterial({ map: brilhoTex(), size: 0.13, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false })); this.bichos.frustumCulled = false; this.bichos.layers.set(NOINK); this.bichos.renderOrder = 1.2; R.add(this.bichos);
       for (let i = 0; i < n; i++) this.bp.push(i < 28 ? (rnd(i + 0.2) > 0.4 ? 1.6 + rnd(i) * 7 : -4.5 - rnd(i) * 5) : 0.07 + 0.2 * rnd(i), i < 28 ? 0.35 + 1.7 * rnd(i + 0.6) : 1.36 + 0.3 * (rnd(i + 0.6) - 0.5), i < 28 ? -2.9 - 3.0 * rnd(i + 0.9) : 0, rnd(i + 4) * TAU); }
     // ---- vento, corda, folhas, poeira
-    R.add(this.vv.g, this.mini.g, this.corda.m, this.chao.g, this.rajada.g, this.puxa.g, this.puxao.g); this.po = new Nuvem(R, 26, 3.6); this.poeirao = new Nuvem(R, 9, 0.9);
+    R.add(this.vv.g, this.mini.g, this.corda.m, this.chao.g, this.rajada.g, this.puxa.g, this.puxao.g); this.po = new Nuvem(R, 36, 3.6); this.poeirao = new Nuvem(R, 9, 0.9);
     this.tapa = new THREE.Mesh(new THREE.CircleGeometry(1, 36), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true, transparent: true })); this.tapa.position.set(0, 1.45, -2.0); this.tapa.scale.set(1.15, 1.75, 1); this.tapa.layers.set(NOINK); this.tapa.renderOrder = 60; R.add(this.tapa);
     this.brilhoV = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: haloTex(), color: "#ffe6c0", transparent: true, opacity: 0.42, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false })); this.brilhoV.layers.set(NOINK); this.brilhoV.renderOrder = 1.9; R.add(this.brilhoV); // clarão macio em volta do vento no s08
     this.folha = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.15), lamb({ map: folhaTex(0), alphaTest: 0.5, side: THREE.DoubleSide, emissive: "#ffffff", emissiveMap: folhaTex(0), emissiveIntensity: 0.4 })); this.folha.layers.set(NOINK); R.add(this.folha);
@@ -154,7 +154,7 @@ export class Terreiro implements Mundo {
     });
   }
   update(t: number, cam: THREE.Camera, plano: string) {
-    nevoa(this.root, this.fog); const alto = plano === "s08", port = alto || plano === "s09", f = this.forca(t); this.fog.density = alto ? 0.021 : 0.0125; this.porteira.visible = port; this.vizinhos.visible = port;
+    nevoa(this.root, this.fog); const alto = plano === "s08", port = alto || plano === "s09", f = this.forca(t); this.fog.density = alto ? 0.005 : 0.0125; this.porteira.visible = port; this.vizinhos.visible = port;
     const sc = this.lua.shadow.camera, big = alto ? 34 : 13; if (sc.right !== big) { sc.left = sc.bottom = -big; sc.right = sc.top = big; sc.updateProjectionMatrix(); } this.lua.target.position.set(alto ? -10 : 0, 0, alto ? -2 : port ? 5 : 0); this.lua.position.copy(this.lua.target.position).add(new THREE.Vector3(-9, 16, 11));
     (this.ceu.material as THREE.ShaderMaterial).uniforms.uT.value = t; let a = 0; if (t > 27) for (let q = 27; q < t; q += 1 / 30) a += (this.forca(q) * 2.6) / 30; else a = t * 0.9; this.anda = a;
     const esc = 1 - 0.4 * ramp(t, 27.6, 28.4) * (1 - ramp(t, 38.1, 38.9)); this.lua.intensity = (alto ? 1.75 : 2.4) * esc; this.hemi.intensity = (alto ? 1.15 : 1.6) * esc; this.fog.color.set(alto ? "#2f4cb4" : "#33479c"); this.lua.color.set(alto ? "#8aa4ff" : "#a9bdff"); this.hemi.color.set(alto ? "#5c78f0" : "#7f97f2"); this.pasto.color.set(alto ? "#7f9fd0" : "#a8c4b0");
@@ -188,10 +188,10 @@ export class Terreiro implements Mundo {
     if (alto) for (let i = 0; i < 12; i++) { const q = vento(Math.max(8.05, t - 0.05 - i * 0.05)); if (q) P.poe(q.x + (rnd(i) - 0.5), 0.3 + i * 0.05, q.z, 1.15 + i * 0.14, 0.5 * (1 - i / 12), i, "#e2cfb8", cam); }
     if (alto) { for (let i = 0; i < 12; i++) { const u = (t * 0.32 + i / 6 + (i > 5 ? 0.09 : 0)) % 1, p = i < 6 ? [-9.75, 4.3, -4.95] : [-12.4, 4.2, -21.8]; P.poe(p[0] + 1.5 * u * u + 0.15 * Math.sin(u * 7 + i), p[1] + 2.6 * u, p[2], 0.45 + 1.15 * u, 0.5 * Math.sin(Math.PI * Math.min(1, u * 0.95 + 0.05)), i + u * 1.5, "#aebbe6", cam); }
       const im = this.varal, [A, B, ry] = im.userData.v as [number[], number[], number]; for (let i = 0; i < 6; i++) { const u = (i + 0.7) / 6.4, l = [0.5, 0.36, 0.4, 0.55, 0.36, 0.4][i], h = [0.85, 0.7, 0.62, 0.9, 0.66, 0.74][i]; im.setMatrixAt(i, _M.compose(_v.set(mix(A[0], B[0], u), 1.6, mix(A[1], B[1], u)), _q.setFromEuler(_e.set(0.35 + 0.3 * Math.sin(t * 5 + i * 1.3), ry, 0, "YXZ")), _s.set(l, h, 1))); } im.instanceMatrix.needsUpdate = true; }
-    if (t > 37 && t < 41.6) { const [x, , z] = PENEIRA_CHAO as V3; anel(x, 0.12, z, t - T.emcima, 1.25, 18, 0.32, 1.25, 0.5, 0.85, 0.35); for (let i = 0; i < 6; i++) { const t0 = 37.98 + i * 0.11, k = (t - t0) / 0.4; if (k > 0 && k < 1) { const an = i * 2.4; P.poe(x + Math.cos(an) * (0.34 + 0.3 * k), 0.05 + 0.08 * k, z + Math.abs(Math.sin(an)) * (0.3 + 0.2 * k), 0.12 + 0.24 * k, 0.6 * (1 - k), an, cor, cam); } } }
+    if (t > 37 && t < 41.6) { const [x, , z] = PENEIRA_CHAO as V3; anel(x, 0.12, z, t - T.emcima, 1.25, 18, 0.32, 1.25, 0.5, 0.85, 0.35); anel(x, 0.08, z - 0.3, t - T.emcima, 1.15, 10, 0.08, 0.5, 0.42, 0.6, 0.35); /* o miolo: sem ele a poeira virava dois blocos com um vão no meio */ for (let i = 0; i < 6; i++) { const t0 = 37.98 + i * 0.11, k = (t - t0) / 0.4; if (k > 0 && k < 1) { const an = i * 2.4; P.poe(x + Math.cos(an) * (0.34 + 0.3 * k), 0.05 + 0.08 * k, z + Math.abs(Math.sin(an)) * (0.3 + 0.2 * k), 0.12 + 0.24 * k, 0.6 * (1 - k), an, cor, cam); } } }
     P.fim();
-    // ---- a última folha cai devagar no silêncio
-    this.folha.visible = t > 38.2 && t < 43; if (this.folha.visible) { const k = cl((t - 38.2) / 1.55), y = Math.max(0.03, 1.55 * (1 - k)); this.folha.position.set(0.82 + 0.22 * Math.sin(k * 11) * (1 - k * 0.6), y, 1.35); this.folha.rotation.set(-1.0 - 0.5 * k, 0.5 * Math.cos(k * 11) * (1 - k), 0.7 * Math.sin(k * 11 + 1.3) * (1 - k) + 0.4); }
+    // ---- a última folha cai devagar no silêncio, entre os dois, e pousa em cima da peneira
+    this.folha.visible = t > 38.2 && t < 39.95; if (this.folha.visible) { const k = cl((t - 38.2) / 1.55), y = 0.12 + 1.5 * (1 - k); this.folha.position.set(0.36 + 0.2 * Math.sin(k * 11) * (1 - k * 0.8), y, 0.98); this.folha.rotation.set(-1.0 - 0.5 * k, 0.5 * Math.cos(k * 11) * (1 - k), 0.7 * Math.sin(k * 11 + 1.3) * (1 - k) + 0.4); }
   }
   luzes(): Luz[] { const q = new THREE.Color("#ffb36a"); return [{ p: this.pLamp.position.clone(), col: new THREE.Color("#ffa050"), I: 4.2 * this.I.lamp }, { p: new THREE.Vector3(0.7, 1.75, 3.2), col: q, I: 8 }, { p: new THREE.Vector3(-0.5, 1.35, -1.3), col: new THREE.Color("#ffb060"), I: 1.6 * this.I.mao }]; }
   amb() { return new THREE.Color(0.6, 0.62, 0.9); }

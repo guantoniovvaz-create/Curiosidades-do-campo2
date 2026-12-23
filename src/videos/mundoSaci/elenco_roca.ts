@@ -5,7 +5,7 @@ import { PLANOS, planoFim, planoIdx } from "./planos";
 import { T, bone, garrafaChao } from "./trajetos";
 import MOUTH from "./mouth.json";
 import { BASE, CARA, P2, Pose, TONHO_R, ZE, ZE_CAMA, boneSolto, boneco, cabeca, curva, doze, elipse, gente, genteLado, pisca, rad, seq, soma, arredonda } from "./elenco_corpo";
-import { PEN_R, bracoZe, colher, garrafaMao, lampiao, peneiraMao, tranca, trancaEntre } from "./elenco_coisas";
+import { PEN_R, bracoZe, colher, garrafaMao, lampiao, peneiraMao, rolhaMao, tranca, trancaEntre } from "./elenco_coisas";
 
 const M = MOUTH as { f0: number; v: number[] }[];
 /** boca aberta quando o narrador cita a fala do personagem */
@@ -164,9 +164,9 @@ const s32 = (t: number): Sprite[] => {
 };
 const RP = U(PEN_R);
 const s33 = (t: number): Sprite[] => {
-  const q = doze(t), peg = t >= T.peneira, pos: V3 = [-1.42, 0, 0.95], alvo: P2 = [U(-2.05 + 0.13 - pos[0]), 975 - 447 - U(1.2)];
+  const q = doze(t), peg = t >= T.peneira, pos: V3 = [-1.24, 0, 0.95], alvo: P2 = [U(-2.05 + 0.13 - pos[0]), 975 - 447 - U(1.2)];
   const P = seq(q, { f: { ...CARA.serio, olhar: [-0.5, 0] }, vira: -0.7, mE: [-104, 150], mD: [122, -192], fD: true, tr: -2 }, [
-    [35.58, 35.7, { tr: 6, q: [12, 4], mE: [-80, 110], mD: [104, 150], fD: false }, "s"], [35.7, 35.98, { tr: -15, q: [-30, 8], mE: [alvo[0] + 30, alvo[1] - 8], pe: [[-14, 0], [0, 0]], pg: [0, 0], f: { ...CARA.calmo, olhar: [-0.7, 0] } }, "o"],
+    [35.58, 35.7, { tr: 6, q: [12, 4], mE: [-80, 110], mD: [104, 150], fD: false }, "s"], [35.7, 35.98, { tr: -9, q: [-14, 8], mE: [alvo[0] + 14, alvo[1] - 8], pe: [[-14, 0], [0, 0]], pg: [0, 0], f: { ...CARA.calmo, olhar: [-0.7, 0] } }, "o"],
     [36.08, 36.28, { tr: 5, q: [8, 10], mE: [-92, 78], mD: [92, 88], fE: true, fD: true, vira: 0.1, f: { ...CARA.calmo, olhar: [0, 0.8] }, cb: 3 }, "b"], [36.32, 36.42, { vira: 0.9, f: { ...CARA.sobrancelha, b: "smirk", olhar: [0.6, 0] }, cb: -3, tr: 0 }, "b"]]);
   const k = Math.round(ramp(q, 36.08, 36.26) * 6) / 6;
   const pen = (p: Pen, m: { E: P2; D: P2 }) => peneiraMao(p, [mix(m.E[0] - 0.1 / GENTE, (m.E[0] + m.D[0]) / 2, k), mix(m.E[1] + 14, (m.E[1] + m.D[1]) / 2 + 4, k)], RP * (1 - 0.18 * k), 1, 8 * k);
@@ -203,15 +203,15 @@ const s37 = (t: number): Sprite[] => {
   const G = garrafaChao(t); if (!G) return [];
   const ap = Math.round(4 * cl(Math.sin((t - 40.08) * 7))) / 4;
   return [{ id: "braco", key: `${ap}`, w: 540, h: 290, pe: [488, 268], un: 0.00118, pos: [G[0] - GARRAFA_C, 0.0, G[2] + 0.05], rotZ: 0.05 + 0.02 * Math.sin(t * 9), draw: (p) => { p.g.save(); p.g.translate(0, 22); bracoZe(p, ap); p.g.restore(); } },
-  { id: "braco2", key: `t${ap}`, w: 540, h: 290, pe: [488, 150], un: 0.00105, pos: [0.21, 0.135 + 0.05 * (1 - ramp(t, 39.95, 40.1)) + 0.004 * Math.sin(t * 40), 0.98], rotZ: -2.05 + 0.03 * Math.sin(t * 11), sy: -1, draw: (p) => { p.g.save(); p.g.translate(0, 0); bracoZe(p, ap, "#e9b48c", "#3d6fb0"); p.g.restore(); } }];
+  { id: "braco2", key: `t${ap}`, w: 540, h: 290, pe: [488, 150], un: 0.00105, pos: [0.21, 0.135 + 0.05 * (1 - ramp(t, 39.95, 40.1)) + 0.004 * Math.sin(t * 40), 0.98], rotZ: -2.05 + 0.03 * Math.sin(t * 11), sy: -1, draw: (p) => { p.g.save(); p.g.translate(0, 0); bracoZe(p, ap, undefined, "#3d6fb0"); p.g.restore(); } }];
 };
 const s38 = (t: number): Sprite[] => {
-  const q = doze(t), ro = Math.round(ramp(q, 42.1, 42.26) * 6) / 6, fase = Math.floor(q * 10) % 8;
-  const P = seq(q, { f: { ...CARA.serio, olhar: [0.2, 1.1] }, vira: 0.2, tr: 3, cb: 3, mE: [-26, 136], fE: true, mD: [84, -30], fD: true, q: [0, 0] }, [
-    [41.86, 42.06, { q: [0, -12], mD: [62, -92], cb: -3, f: { ...CARA.mira, o: ["dot", "dot"], olhar: [0.1, 0.8] } }, "s"], [42.1, 42.24, { q: [0, 24], mD: [6, -8], mE: [-30, 140], cb: 7, f: { ...CARA.forca, olhar: [0, 0] } }, "i"], [42.32, 42.44, { q: [0, 0], cb: 0, f: { ...CARA.orgulho } }, "b"],
+  const q = doze(t), naMao = q < 42.3 ? 1 : 0, fase = Math.floor(q * 10) % 8;
+  const P = seq(q, { f: { ...CARA.serio, olhar: [0.2, 1.1] }, vira: 0.2, tr: 3, cb: 3, mE: [-26, 136], fE: true, mD: [74, -34], fD: true, q: [0, 0] }, [
+    [41.7, 41.9, { q: [0, -12], mD: [14, -84], cb: -3, f: { ...CARA.mira, o: ["dot", "dot"], olhar: [0.1, 0.8] } }, "s"], [42.08, 42.24, { q: [0, 24], mD: [5, -14], mE: [-30, 140], cb: 5, f: { ...CARA.forca, olhar: [0, 0] } }, "i"], [42.32, 42.44, { q: [0, 0], cb: 0, mD: [98, 24], f: { ...CARA.orgulho } }, "b"],
     [42.48, 42.68, { mE: [-172, -14], mD: [104, 130], fD: false, vira: -0.75, tr: -6, cb: -7, q: [-4, -6], f: { ...CARA.curioso, olhar: [-0.7, -0.5] } }, "b"], [42.76, 42.86, { f: { ...CARA.susto, ro: 1.1, b: "o", olhar: [-0.8, -0.3] }, cb: -3 }, "b"]]);
   const alto = Math.round(ramp(q, 42.48, 42.64) * 6) / 6;
-  return [gente("ze", ZE, P, { pos: [mix(-0.5, -0.33, ramp(t, 42.46, 42.7)), 0, 0.9], larg: 860, sy: vivo(t, 1), tag: `g${ro}|${fase}|${alto}`, ex: { frente: (p, m) => { const c: P2 = [m.E[0] + 12 * alto * -1 + 22 * (1 - alto), m.E[1] - 34]; garrafaMao(p, c, 1, 6 - 14 * alto, ro, fase); for (let i = 0; i < 3; i++) p.stroke([[m.E[0] - 2, m.E[1] - 14 + i * 15], [m.E[0] + 26, m.E[1] - 16 + i * 15]], 11, INK); p.dot(m.E[0], m.E[1], 14); if (alto < 0.5) p.dot(m.D[0], m.D[1], 14); } } })];
+  return [gente("ze", ZE, P, { pos: [mix(-0.5, -0.33, ramp(t, 42.46, 42.7)), 0, 0.9], larg: 860, sy: vivo(t, 1), tag: `g${naMao}|${fase}|${alto}`, ex: { frente: (p, m) => { const c: P2 = [m.E[0] + 12 * alto * -1 + 22 * (1 - alto), m.E[1] - 34]; if (naMao) rolhaMao(p, m.D, 6); garrafaMao(p, c, 1, 6 - 14 * alto, 1 - naMao, fase); for (let i = 0; i < 3; i++) p.stroke([[m.E[0] - 2, m.E[1] - 14 + i * 15], [m.E[0] + 26, m.E[1] - 16 + i * 15]], 11, INK); p.dot(m.E[0], m.E[1], 14); if (alto < 0.5) p.dot(m.D[0], m.D[1], 14); } } })];
 };
 // ------------------------------------------------------------------ s39–s43: as caras gigantes atrás do vidro
 const RUN = 0.0052;
@@ -219,15 +219,16 @@ const rosto = (id: "ze" | "tonho", P0: Pose, x: number, y: number, sx: number, s
   const P = arredonda(P0); return { id, key: `R|${JSON.stringify(P)}`, w: 700, h: 640, pe: [350, 560], un: RUN, pos: [x, y, -1.5], sx, sy, draw: (p) => { p.g.save(); p.g.translate(50, -10); boneco(p, id === "ze" ? ZE : TONHO_R, P, id === "ze" ? 3 : 7); p.g.restore(); } };
 };
 const rostos = (plano: string, t: number): Sprite[] => {
+  // a mão de dentro de cada um fica embaixo da mesa: atrás do vidro só pode aparecer o menino
   const q = doze(t), brasa = ramp(q, T.acendeu, T.acendeu + 0.18) * (0.85 + 0.15 * Math.round(2 * Math.sin(q * 9)) / 2), esp = plano === "s39" ? 1 : 0;
-  const z = seq(q, { f: { ...CARA.espia, olhar: [0.8, 0.5] }, vira: 0.75, cb: 7, tr: -2, mE: [-118, 30], mD: [74, 60], fD: true }, [
+  const z = seq(q, { f: { ...CARA.espia, olhar: [0.8, 0.5] }, vira: 0.75, cb: 7, tr: -2, mE: [-118, 30], mD: [62, 196] }, [
     [43.3, 43.45, { f: { ...CARA.espia, o: ["lid", "lid"], sob: [4, 0, 4, 0], olhar: [0.8, 0] }, cb: 11, q: [16, 0] }, "s"], [T.acendeu, T.acendeu + 0.12, { f: { ...CARA.susto, ro: 1.15, olhar: [0.8, 0.6] }, q: [-18, -14], cb: 2 }, "b"], [44.45, 44.7, { f: { ...CARA.curioso, o: ["shock", "shock"], olhar: [0.8, 0.5], ro: 1 }, q: [22, 0], cb: 10 }, "s"],
     [45.92, 46.04, { f: { ...CARA.susto, ro: 1.2, olhar: [0.8, 0.2] }, cb: 2 }, "b"], [47.0, 47.1, { f: { ...CARA.queixo, olhar: [0.8, 0.9] }, cb: 8 }, "b"], [48.05, 48.06, { f: { ...CARA.queixo, olhar: [0.75, 0.3], ba: 0.7 }, q: [0, 0], cb: 5 }, "x"], [48.45, 48.6, { f: { ...CARA.queixo, ro: 1.3, olhar: [0.75, 0.2] }, mE: [-84, -112], fE: true, cb: -2 }, "b"],
     [49.3, 49.45, { f: { ...CARA.alivio, b: "grin" }, cb: 7 }, "s"], [50.1, 50.2, { f: { ...CARA.curioso, olhar: [0.8, 0.2] } }, "s"], [T.poc, T.poc + 0.12, { f: { ...CARA.susto, ro: 1.3, olhar: [0.6, -0.4] }, q: [-10, 6], cb: 4 }, "b"], [51.1, 51.35, { f: { ...CARA.queixo, ro: 1.15, olhar: [0.5, -1] }, cb: -5, q: [0, -16] }, "o"], [51.6, 51.75, { f: { ...CARA.riso }, cb: 3 }, "s"]]);
-  const o = seq(q, { careca: true, f: { ...CARA.medo, olhar: [-0.8, 0.5] }, vira: -0.75, cb: -7, tr: 2, mE: [-70, 66], fE: true, mD: [110, 60], fD: true }, [
-    [43.5, 43.62, { f: { ...CARA.espia, olhar: [-0.8, 0.3] }, cb: -11, q: [-12, 0] }, "s"], [T.acendeu + 0.04, T.acendeu + 0.16, { f: { ...CARA.esbugalhado, olhar: [-0.8, 0.5] }, q: [20, -18], cb: -2, mE: [-96, -30], mD: [100, -30] }, "b"], [44.75, 44.95, { f: { ...CARA.pavor, b: "o", ro: 1.1, olhar: [-0.8, 0.5] }, q: [-14, 0], cb: -10 }, "s"],
-    [45.95, 46.07, { f: { ...CARA.queixo, ro: 1.2, olhar: [-0.8, 0.2] }, cb: -3 }, "b"], [48.05, 48.06, { f: { ...CARA.queixo, olhar: [-0.75, 0.3], ba: 0.6 }, q: [0, 0], cb: -5, mE: [-84, 60], mD: [90, 70] }, "x"], [48.6, 48.75, { f: { ...CARA.queixo, ro: 1.35, ba: 1, olhar: [-0.75, 0.2] }, mE: [-88, -70], mD: [88, -70], cb: 3 }, "b"],
-    [49.6, 49.72, { f: { ...CARA.queixo, ro: 1.2, ba: 0.5, olhar: [-0.8, 0.1] }, cb: -8 }, "s"], [T.poc + 0.03, T.poc + 0.15, { f: { ...CARA.esbugalhado, olhar: [-0.6, -0.4] }, q: [14, 8], cb: -4 }, "b"], [51.14, 51.4, { f: { ...CARA.queixo, ro: 1.3, ba: 1, olhar: [-0.5, -1] }, cb: 6, q: [0, -16], mD: [112, 40], mE: [-84, 40] }, "o"]]);
+  const o = seq(q, { careca: true, f: { ...CARA.medo, olhar: [-0.8, 0.5] }, vira: -0.75, cb: -7, tr: 2, mE: [-62, 196], mD: [110, 60], fD: true }, [
+    [43.5, 43.62, { f: { ...CARA.espia, olhar: [-0.8, 0.3] }, cb: -11, q: [-12, 0] }, "s"], [T.acendeu + 0.04, T.acendeu + 0.16, { f: { ...CARA.esbugalhado, olhar: [-0.8, 0.5] }, q: [20, -18], cb: -2, mD: [100, -30] }, "b"], [44.75, 44.95, { f: { ...CARA.pavor, b: "o", ro: 1.1, olhar: [-0.8, 0.5] }, q: [-14, 0], cb: -10 }, "s"],
+    [45.95, 46.07, { f: { ...CARA.queixo, ro: 1.2, olhar: [-0.8, 0.2] }, cb: -3 }, "b"], [48.05, 48.06, { f: { ...CARA.queixo, olhar: [-0.75, 0.3], ba: 0.6 }, q: [0, 0], cb: -5, mD: [90, 70] }, "x"], [48.6, 48.75, { f: { ...CARA.queixo, ro: 1.35, ba: 1, olhar: [-0.75, 0.2] }, mD: [88, -70], cb: 3 }, "b"],
+    [49.6, 49.72, { f: { ...CARA.queixo, ro: 1.2, ba: 0.5, olhar: [-0.8, 0.1] }, cb: -8 }, "s"], [T.poc + 0.03, T.poc + 0.15, { f: { ...CARA.esbugalhado, olhar: [-0.6, -0.4] }, q: [14, 8], cb: -4 }, "b"], [51.14, 51.4, { f: { ...CARA.queixo, ro: 1.3, ba: 1, olhar: [-0.5, -1] }, cb: 6, q: [0, -16], mD: [112, 40] }, "o"]]);
   z.luz = Math.round(brasa * 6) / 6; o.luz = -z.luz; if (pisca(q, 1) && !esp) z.lid = 1; if (pisca(q, 5)) o.lid = 1;
   const resp = 0.012 * Math.sin(t * 2.6), vent = t > T.poc ? 0.3 * Math.exp(-(t - T.poc) * 3) : 0; o.vento = Math.round(vent * 12) / 4;
   const x = plano === "s43" ? mix(0.74, 0.62, ramp(t, 51.05, 51.45)) : plano === "s42" ? 0.8 : 0.85; // os dois se chegam no fim, olhando para cima

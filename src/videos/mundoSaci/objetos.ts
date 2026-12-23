@@ -19,7 +19,8 @@ export const at = <T extends THREE.Object3D>(o: T, x: number, y: number, z: numb
 export const semTinta = <T extends THREE.Object3D>(o: T, ordem?: number) => { o.traverse((c) => { c.layers.set(NOINK); if (ordem !== undefined) c.renderOrder = ordem; }); return o; };
 export const madeira = (cor = "#a07848", rx = 1, ry = 1) => lamb({ map: rep(beamHD(), rx, ry), color: cor });
 /** névoa da noite: cada cenário liga a sua a cada quadro (a cena é uma só) */
-export const nevoa = (root: THREE.Object3D, f: THREE.FogExp2 | null) => { let o: THREE.Object3D = root; while (o.parent) o = o.parent; if ((o as THREE.Scene).isScene) (o as THREE.Scene).fog = f; };
+/** a névoa do lugar; fica anotada na raiz porque no 1º quadro o mundo ainda não está na cena (quem aplica sempre é o MundoSaci) */
+export const nevoa = (root: THREE.Object3D, f: THREE.FogExp2 | null) => { root.userData.fog = f; let o: THREE.Object3D = root; while (o.parent) o = o.parent; if ((o as THREE.Scene).isScene) (o as THREE.Scene).fog = f; };
 
 // ---------------- texturas
 export const brilhoTex = () => ctex("saciBrilho", 128, 128, (g) => {
@@ -53,7 +54,7 @@ const cordaTex = () => ctex("saciCorda", 128, 128, (g, r) => {
   for (let k = -1; k < 5; k++) { g.lineWidth = 9; g.strokeStyle = "#7a5626"; g.beginPath(); g.moveTo(-10, k * 42.67 + 60); g.lineTo(138, k * 42.67 - 25); g.stroke(); g.lineWidth = 6; g.strokeStyle = "#f2d79c"; g.beginPath(); g.moveTo(-10, k * 42.67 + 42); g.lineTo(138, k * 42.67 - 43); g.stroke(); }
   for (let i = 0; i < 260; i++) { const x = r() * 128, y = r() * 128; g.strokeStyle = r() > 0.5 ? "rgba(90,60,25,0.4)" : "rgba(255,240,200,0.45)"; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 9, y - 5); g.stroke(); }
 });
-const tramaTex = () => ctex("saciTrama", 512, 512, (g, r) => { // taquara clara trançada: uma por cima, outra por baixo, com sombra no encontro
+export const tramaTex = () => ctex("saciTrama", 512, 512, (g, r) => { // taquara clara trançada: uma por cima, outra por baixo, com sombra no encontro
   g.fillStyle = "#6e4f2c"; g.fillRect(0, 0, 512, 512); const n = 14, s = 512 / n, p = 4.5;
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
     const h = (i + j) % 2 === 0, x = i * s, y = j * s, v = Math.floor(U(r, -9, 9)), W = s - 2 * p;
@@ -202,5 +203,5 @@ export const garrafinha = () => { // garrafa pequena de verdade (0,30 m), em pé
   const fundo = new THREE.Mesh(latheG(PERFIL_GARRAFA, 28), new THREE.MeshBasicMaterial({ color: "#5a9a8a", transparent: true, opacity: 0.22, side: THREE.BackSide, depthWrite: false })); fundo.layers.set(NOINK); fundo.renderOrder = 2; g.add(fundo);
   for (const [a, w] of [[1.0, 0.1], [1.35, 0.045]]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.425, 0.425, 0.72, 6, 1, true, a, w * 2.4), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.7, depthWrite: false, side: THREE.DoubleSide })); b.position.y = 0.55; b.layers.set(NOINK); b.renderOrder = 5; g.add(b); }
   const foco = new THREE.Mesh(latheG(PERFIL_GARRAFA, 28), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true, transparent: true })); foco.renderOrder = 60; g.add(foco); // só profundidade, NA camada da tinta: mantém o vidro em foco e dá a ele o contorno preto
-  g.scale.set(0.145, 0.185, 0.145); return g;
+  g.scale.set(0.165, 0.185, 0.165); return g;
 };

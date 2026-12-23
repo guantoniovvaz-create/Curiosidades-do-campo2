@@ -36,6 +36,9 @@ O segundo de cada palavra está em `src/videos/mundoSaci/captions.json`; os mome
 - Travessuras: esconde objetos, queima a comida na panela, dá nó/trança na crina dos cavalos, assobia e ri; anda dentro do
   redemoinho de vento: mesmas fontes + significados.com.br/saci-perere.
 - Pega-se com peneira jogada no redemoinho e prende-se em garrafa com rolha; o gorro vermelho guarda o poder: mesmas fontes.
+  A rolha (com a cruz riscada) e os sumiços de tesourinha e dedal vêm da versão popularizada por Monteiro Lobato, "O Saci" (1921):
+  portalsaofrancisco.com.br/folclore/saci-perere.
+- "Corda nenhuma segura": ele desfaz qualquer nó de corda (portalsaofrancisco.com.br/folclore/saci-perere).
 - A fazenda do Zé, o Tonho e a ordem das noites são a nossa história.
 
 ## Quem faz o quê (contrato: `src/videos/mundoSaci/contrato.ts`)
@@ -56,7 +59,7 @@ no próprio cartão do boneco.
     pendurada num prego a y 1,2, do lado de +z; a peneira some do prego em 36,04 s (`T.peneira`).
   - Laço (s01–s02): corda grossa em volta do redemoinho em (0, 0–1, 2), com nós e a ponta indo para fora do quadro pela esquerda,
     esticada; em `T.corda` (1,25 s) os nós se soltam sozinhos, a corda afrouxa e cai vazia no chão até 1,9 s.
-  - Porteira em (-2, 0, 8), larga, abrindo para dentro (bate e abre em 9,3–9,9 s), arco de madeira com a tábua **"SÍTIO DO ZÉ"** a
+  - Porteira em (-2, 0, 8), larga, abrindo para dentro (bate e abre em 9,3–9,9 s), arco de madeira com a tábua **"FAZENDA DO ZÉ"** a
     y ≈ 2,3, legível para quem olha de z = 12. Estrada em x = -16 vindo de z = 15 (s08, vista do alto: fazendas com janela acesa).
 **bambuzal** (noite, lua azul, névoa): o bambu do menino em (0,0,0), raio 0,11, gomos de 0,45 m (nós em y = 0,45·k), 4 m de altura; o
   gomo dele vai de y 0,90 a 1,35 e brilha em âmbar por dentro. Touceira em volta: hastes em z < -0,6 e |x| > 0,9; corredor livre para a

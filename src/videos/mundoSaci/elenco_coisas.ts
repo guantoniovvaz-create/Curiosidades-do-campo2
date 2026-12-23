@@ -2,6 +2,7 @@
 import { INK, Pen, mix, shade } from "../pisa/toon";
 import { Sprite, V3 } from "./contrato";
 import { P2, curva, elipse, gira, rad } from "./elenco_corpo";
+import { tramaTex } from "./objetos";
 
 /** lampião pendurado na mão (h = mão) */
 export const lampiao = (p: Pen, h: P2, bal = 0) => {
@@ -42,32 +43,35 @@ export const PEN_R = 0.34;
 export const peneiraMao = (p: Pen, c: P2, r: number, ex = 1, giro = 0) => {
   const E = (k: number) => elipse(c[0], c[1], r * k * ex, r * k, 0, 360, giro);
   p.poly(E(1), "#a8713f", 7);
-  p.poly(E(0.86), "#e8cf92", 4);
-  p.clip(E(0.85), () => { for (let i = -7; i <= 7; i++) { const d = (i / 7.5) * r; for (const s of [-1, 1]) { const a = rad(45 * s + giro), n: P2 = [-Math.sin(a), Math.cos(a)], v: P2 = [Math.cos(a), Math.sin(a)]; p.stroke([[c[0] + (n[0] * d - v[0] * r) * ex, c[1] + n[1] * d - v[1] * r], [c[0] + (n[0] * d + v[0] * r) * ex, c[1] + n[1] * d + v[1] * r]], s < 0 ? 5 : 3.6, s < 0 ? "#c79d56" : "#b0823f"); } } });
+  // o mesmo trançado da peneira do prego e da que voa (textura `tramaTex`), com as duas travessas
+  p.clip(E(0.86), () => { const g = p.g; g.save(); g.translate(c[0], c[1]); g.rotate(rad(giro)); g.scale(ex, 1); g.drawImage(tramaTex().image as HTMLCanvasElement, -r * 0.9, -r * 0.9, r * 1.8, r * 1.8); g.fillStyle = "rgba(96,62,28,0.16)"; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore(); for (const k of [22, 112]) { const a = rad(k + giro); p.stroke([[c[0] - Math.cos(a) * r * ex, c[1] - Math.sin(a) * r], [c[0] + Math.cos(a) * r * ex, c[1] + Math.sin(a) * r]], 5, "#5b3f22"); } });
   p.poly(E(0.86), null, 3.5);
   for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, q = gira([c[0] + Math.cos(a) * r * 0.93 * ex, c[1] + Math.sin(a) * r * 0.93], rad(giro), c); p.dot(q[0], q[1], 4, "#5a3a22"); }
 };
 /** garrafa com o ventinho preso: c = meio do corpo, ang em graus, rolha 0 (fora) .. 1 (enfiada), fase do rodopio 0..7 */
 export const garrafaMao = (p: Pen, c: P2, s: number, ang: number, rolha: number, fase: number) => {
   const G = (pts: P2[]) => pts.map((q) => gira([c[0] + q[0] * s, c[1] + q[1] * s], rad(ang), c));
-  const corpo: P2[] = [[-34, 78], [34, 78], [40, 70], [40, -28], [34, -46], [14, -62], [13, -104], [-13, -104], [-14, -62], [-34, -46], [-40, -28], [-40, 70]];
-  if (rolha > 0) p.poly(G([[-10, -98], [10, -98], [13, -126 - 26 * (1 - rolha)], [-13, -126 - 26 * (1 - rolha)]]), "#c99a63", 4.5);
-  p.poly(G(corpo), "#a9d4c4", 6);
+  // mesma forma da garrafa do cenário (PERFIL_GARRAFA): corpo bojudo, ombro redondo, gargalo fino; vidro que deixa ver atrás
+  const lado: P2[] = [[38, 78], [46, 72], [47, 62], [47, -34], [45, -42], [40, -52], [30, -61], [20, -68], [15, -76], [14, -98]], corpo: P2[] = [...lado, ...lado.map(([x, y]) => [-x, y] as P2).reverse()];
+  if (rolha > 0) p.poly(G([[-11, -88], [11, -88], [14, -126 - 26 * (1 - rolha)], [-14, -126 - 26 * (1 - rolha)]]), "#c99a63", 4.5);
+  p.poly(G(corpo), "rgba(176,222,208,0.5)", 6);
   p.clip(G(corpo), () => {
-    p.poly(G(elipse(0, 20, 34, 52)), "#8dbfb4", 0);
-    for (let i = 0; i < 4; i++) { const y = 56 - i * 26, r = 12 + i * 6, a = fase * 45 + i * 80; p.stroke(G(elipse(0, y, r, 7, a, a + 230)), 4.2 * s, "#7a5a3a"); }
-    for (let i = 0; i < 7; i++) { const a = rad(fase * 45 + i * 53), y = 58 - i * 15; const [q] = G([[Math.cos(a) * (10 + i * 3.4), y + Math.sin(a) * 5]]); p.dot(q[0], q[1], (2.6 + (i % 3)) * s, i % 2 ? "#5a3f28" : "#f3dfae"); }
-    p.stroke(G([[-27, -20], [-28, 54]]), 6 * s, "#eafaf2"); p.stroke(G([[-7, -96], [-8, -64]]), 4 * s, "#eafaf2"); p.stroke(G([[28, 20], [27, 52]]), 3.4 * s, "#eafaf2");
+    p.poly(G([[-26, -30], [26, -30], [10, 66], [-10, 66]]), "rgba(214,178,118,0.62)", 0);
+    for (let i = 0; i < 5; i++) { const y = 60 - i * 21, r = 10 + i * 4.6, a = fase * 45 + i * 80; p.stroke(G(elipse(0, y, r, 6, a, a + 230)), 4.6 * s, "#fbeccb"); }
+    for (let i = 0; i < 7; i++) { const a = rad(fase * 45 + i * 53), y = 58 - i * 15; const [q] = G([[Math.cos(a) * (14 + i * 3.4), y + Math.sin(a) * 5]]); p.dot(q[0], q[1], (2.6 + (i % 3)) * s, i % 2 ? "#6b4a2c" : "#f3dfae"); }
+    p.stroke(G([[-36, -26], [-37, 58]]), 6 * s, "rgba(240,255,250,0.9)"); p.stroke(G([[-7, -92], [-8, -72]]), 4 * s, "#eafaf2"); p.stroke(G([[37, 24], [36, 56]]), 3.4 * s, "rgba(240,255,250,0.8)");
   });
-  p.poly(G(corpo), null, 6); p.poly(G([[-17, -108], [17, -108], [17, -96], [-17, -96]]), "#bfe2d4", 5);
+  p.poly(G(corpo), null, 6); p.poly(G([[-18, -106], [18, -106], [18, -95], [-18, -95]]), "#bfe2d4", 5);
 };
-/** braço de perto (s37): manga laranja entrando da esquerda e a mão de verdade, com dedos, empurrando o fundo da garrafa */
-export const bracoZe = (p: Pen, aperto: number, pele = "#f3cfa6", manga = "#d6553a") => {
+/** a rolha na mão (s38): topo embaixo da palma, `ang` em graus */
+export const rolhaMao = (p: Pen, d: P2, ang: number) => p.poly([[-14, 2], [14, 2], [11, 42], [-11, 42]].map((q) => gira([d[0] + q[0], d[1] + q[1]], rad(ang), d)), "#c99a63", 4.5);
+/** braço de perto (s37): manga laranja entrando da esquerda e a mão escura dos bonecos, com dedos, empurrando o fundo da garrafa */
+export const bracoZe = (p: Pen, aperto: number, pele = "#43304f", manga = "#d6553a") => {
   p.poly([[-30, 34], [150, 64], [300, 86], [322, 128], [318, 196], [300, 214], [150, 216], [-30, 238]], manga, 9);
   p.clip([[-30, 34], [150, 64], [300, 86], [322, 128], [318, 196], [300, 214], [150, 216], [-30, 238]], () => { p.poly([[-30, 170], [330, 168], [330, 240], [-30, 260]], shade(manga, 0.72), 0); p.stroke([[70, 70], [96, 120], [88, 160]], 5, shade(manga, 0.6)); p.stroke([[190, 86], [206, 130], [196, 180]], 5, shade(manga, 0.6)); });
   p.poly([[294, 80], [330, 84], [338, 128], [334, 200], [296, 218], [306, 150]], shade(manga, 0.86), 8);
   p.poly([[326, 98], [372, 84], [430, 88], [462, 110], [470, 150], [456, 196], [410, 214], [352, 208], [328, 190]], pele, 9);
-  for (let i = 0; i < 4; i++) { const y = 100 + i * 28; p.line([[430, y + 4], [478 + aperto * 5 - i * 3, y + 6], [500 + aperto * 6 - i * 5, y + 10]], i % 2 ? mix(pele, "#d9a578", 0.25) : pele, 22); }
-  p.line([[384, 96], [430, 62 - aperto * 4], [472 + aperto * 6, 64]], pele, 25); p.stroke([[466 + aperto * 6, 58], [480 + aperto * 6, 60]], 4, "#d9a578");
-  p.stroke([[402, 128], [410, 160]], 4, "#d9a578"); p.stroke([[352, 120], [348, 176]], 3.5, "#d9a578");
+  for (let i = 0; i < 4; i++) { const y = 100 + i * 28; p.line([[430, y + 4], [478 + aperto * 5 - i * 3, y + 6], [500 + aperto * 6 - i * 5, y + 10]], i % 2 ? mix(pele, "#7b6790", 0.3) : pele, 22); }
+  p.line([[384, 96], [430, 62 - aperto * 4], [472 + aperto * 6, 64]], pele, 25); p.stroke([[466 + aperto * 6, 58], [480 + aperto * 6, 60]], 4, "#8a769c");
+  p.stroke([[402, 128], [410, 160]], 4, "#8a769c"); p.stroke([[352, 120], [348, 176]], 3.5, "#8a769c");
 };

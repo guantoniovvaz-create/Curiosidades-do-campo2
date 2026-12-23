@@ -75,7 +75,7 @@ Pode acrescentar mais no fim no mesmo padrão (história real de roça no mundo 
   voo, avisar o apicultor (fato a conferir: Embrapa Meio Ambiente / MAPA, boas práticas com polinizadores)
 - [ ] C05 A cobra no paiol — paiol com rato atrai cobra; limpar e guardar o milho fechado afasta as duas
   (fato a conferir: Instituto Butantan, prevenção de acidentes com serpentes)
-- [ ] C06 **[conto · vizinhos · folclore BR]** O Saci do redemoinho — o redemoinho de poeira no pasto seco é ar quente
+- [descartada: o Saci é o piloto "Nesse mundo"] C06 **[conto · vizinhos · folclore BR]** O Saci do redemoinho — o redemoinho de poeira no pasto seco é ar quente
   subindo do chão esquentado pelo sol, girando (fato a conferir: meteorologia, "dust devil" — NOAA/INMET)
 - [ ] C07 O raio na árvore do pasto — boi e gente debaixo de árvore isolada na tempestade é o lugar mais perigoso
   (fato a conferir: INPE/ELAT, recomendações contra raios)
@@ -100,7 +100,7 @@ Pode acrescentar mais no fim no mesmo padrão (história real de roça no mundo 
 
 - [x] C16 **[TESTE do "teimoso que tinha razão", 11/12 — episodios/causo-16-coruja/]** A rasga-mortalha no paiol — a
   suindara (coruja-das-torres) come sobretudo roedores; ~170 por filhote, ~3 mil por família/ano (fontes no SCRIPT.md)
-- [ ] C17 **[teimoso · folclore BR]** O Zé e o redemoinho do Saci — o Zé deixa uma faixa de mato sem roçar no meio do
+- [descartada: o Saci é o piloto "Nesse mundo"] C17 **[teimoso · folclore BR]** O Zé e o redemoinho do Saci — o Zé deixa uma faixa de mato sem roçar no meio do
   pasto e a vila diz que é casa do Saci; na seca, a faixa segura a terra e a água (quebra-vento/faixa de vegetação)
   (fato a conferir: Embrapa, faixas de vegetação e quebra-ventos)
 - [ ] C18 **[teimoso · folclore BR]** O fogo do Boitatá no brejo — o Zé não drena o brejo "assombrado" das luzes; o
