@@ -27,7 +27,7 @@ ganha do resto do arquivo.
 - **Formato novo das 20h45, EM PILOTO: "NESSE MUNDO"**: o vídeo começa com "Nesse mundo…" e conta, como mistério, um causo/lenda que
   existe de verdade na boca do povo, **sem dizer de quem é**; só a última fala revela: "E aí? Você conhecia a história do Saci-Pererê?".
   Título, capa, hashtags, descrição, tags e primeiro comentário também não entregam o nome. Piloto: `src/videos/mundoSaci` +
-  `audio_saci/` + `episodios/piloto-nesse-mundo-saci/ROTEIRO.md`, agendado para 23/12/2026 20h45.
+  `audio_saci/` + `episodios/piloto-nesse-mundo-saci/ROTEIRO.md`, agendado para 23/12/2026 20h00 (só neste dia; o horário fixo segue 20h45).
 - **Reservado pelo dono: 20h45 de TODOS os dias, de 22/12/2026 até o formato "Nesse mundo" ser aprovado e este aviso sair daqui. A
   rotina das 13h37 NÃO faz vídeo: registre "dia já ocupado" e encerre.**
 - **12h10**: alterna dia sim, dia não o "você sabia" e a série "A FAZENDA DO ZÉ". O "como fazer" (fila F01…) e o esquema de rebobinar
