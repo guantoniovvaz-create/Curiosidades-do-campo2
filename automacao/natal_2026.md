@@ -26,6 +26,14 @@ que roeu o órgão é lenda e o museu de lá desmente) e **a perua da ceia** (a 
 - **Natal da roça brasileira, no calor**: chuva de verão, vaga-lume, pisca-pisca na varanda, presépio de barro, galho enfeitado. Sem neve.
   Europa antiga (NT3, NT4 e NT6) pode ter frio, vela e pedra.
 - **Seis capas diferentes**: não repita lugar, luz nem personagem principal. Nada de seis gorros vermelhos.
+- **CAPA PRONTA (dono, 23/12/2026: pagou as seis):** use `automacao/natal_capas/nt1.jpg` … `nt6.jpg` (1080x1920, já com título e marca). O agente
+  da capa **não gera outra**: só confere se a capa combina com o vídeo que ficou pronto e se o arquivo abre; a linha em `capas.md` já existe.
+  Se mudar a história do dia, aí sim use a capa reserva. No vídeo, repita o que a capa mostra (lugar, roupa, bicho, luz).
+  O vídeo tem de cumprir a capa: **nt1** o Zé com o chapéu no peito dentro da igrejinha de velas, o Tonho tapando os ouvidos quando o galo
+  canta; **nt2** o Doutor Gustavo toma a lanterna do Tonho e tapa a luz com a mão, o Zé puxa o pano preto; **nt3** casa de pedra na beira do mar,
+  pai de túnica e barba castanha com a vela, saquinho de couro marrom; **nt4** cozinheiro gordo de avental, o Toni magrinho de cabelo cacheado com a
+  tigela coberta, bolo preto na mesa; **nt5** pé de soja num vaso de barro com laço vermelho, o Tonho abraçado ao peru; **nt6** o boi de capa
+  vermelha e o burrinho de capa azul subindo o morro (os dois "de visita"), o envelope na boca do boi quando é convidado.
 - Hashtags: troque a do assunto por **#natal** (máximo 5, como sempre).
 - Primeiro comentário: a pergunta do vídeo + "Feliz Natal do Roça Clips!" (Bergvann: "Feliz Natal da Bergvann!").
 
