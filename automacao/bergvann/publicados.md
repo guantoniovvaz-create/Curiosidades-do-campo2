@@ -16,3 +16,4 @@
 | 19/12/2026 | BICO VELHO GASTA MAIS?! 💧 (feito pela rotina; código não salvo no repositório) | — | 49,6 s | 216e0bf59e184e0a8402f3db18910361 | 19/12 18h31 | publicado (do histórico do Upload-Post) |
 | 20/12/2026 | MUDA MURCHOU?! 🍅 (feito pela rotina; código não salvo no repositório) | — | 60,4 s | 916cd6c0fa0f498684a2b7c60545b49c | 20/12 18h30 | publicado (do histórico do Upload-Post) |
 | 21/12/2026 | ÁGUA MATA O FEIJÃO?! 🫘 (feito pela rotina; código não salvo no repositório) | — | 59,5 s | ea737c8902a64f03b76b1b3886467d1a | 21/12 18h31 | publicado (do histórico do Upload-Post) |
+| 22/12/2026 | SOJA COM FOME?! 🌱 (ALFANUTRITEK SOJA CoMo; feito pela rotina; código não salvo no repositório) | — | 63,6 s | 7a5c98d18a8f4c6e833a18953ce9f4df | 22/12 18h31 | publicado (do histórico do Upload-Post) |
