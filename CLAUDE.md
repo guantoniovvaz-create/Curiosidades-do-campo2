@@ -32,6 +32,10 @@ ganha do resto do arquivo.
   rotina das 13h37 NÃO faz vídeo: registre "dia já ocupado" e encerre.**
 - **12h10**: alterna dia sim, dia não o "você sabia" e a série "A FAZENDA DO ZÉ". O "como fazer" (fila F01…) e o esquema de rebobinar
   saíram.
+- **JEITO DE PRODUZIR FIXO (23/12/2026: "Vamos seguir agora tudo que acrescentamos para os próximos vídeos"):** vale em todo vídeo, das 3
+  contas e da rotina: conferência do roteiro antes de gravar, render com `scripts/render_paralelo.sh`, junção com
+  `scripts/junta_trechos.py`, os 4 exames (com `movimento_qa.py`) e agente da capa no modelo mais barato. Se o texto da tarefa agendada
+  citar o jeito antigo (render de ~2 h, contos antigos, "passo 8"), vale o que está aqui e em `automacao/regras/`.
 - **Testes, pilotos e formatos novos vão para o dono antes de agendar**, sempre. Aprovação do revisor não substitui o ok do dono.
 - **Mudança que o dono pedir num vídeo**: faça e PERGUNTE se é para salvar como regra. Só grave o que ele disser que é para salvar.
 

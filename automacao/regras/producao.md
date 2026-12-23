@@ -81,7 +81,7 @@ Leia quando for produzir um vídeo. As regras de história e estilo estão no `C
 
 ## Gastar menos do limite de uso
 - Caro é agente relendo muita coisa. Dê a cada um só os arquivos dele e o trecho do roteiro que interessa.
-- Agente da capa: chame com `model: "sonnet"` (em teste desde 23/12/2026; se a capa piorar, volte ao modelo da sessão). Os outros quatro
+- Agente da capa: chame com `model: "sonnet"` (fixo desde 23/12/2026; se a capa piorar, avise o dono e volte ao modelo da sessão). Os outros quatro
   ficam no modelo da sessão.
 - Revisor chamado de novo depois de conserto pequeno: diga o que mudou e o que já foi conferido, para ele não reabrir tudo.
 - Erro achado no quadro de teste custa minutos; depois do render, custa horas e mais uma revisão.
