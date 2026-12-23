@@ -189,7 +189,7 @@ export class Nuvem {
   ms: THREE.Mesh[] = []; private n = 0;
   constructor(parent: THREE.Object3D, qtd: number, ordem = 3, soma = false) {
     const g = new THREE.PlaneGeometry(1, 1);
-    for (let i = 0; i < qtd; i++) { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: fumoTex(i % 3), transparent: true, depthWrite: false, fog: false, blending: soma ? THREE.AdditiveBlending : THREE.NormalBlending })); m.layers.set(NOINK); m.renderOrder = ordem; m.visible = false; this.ms.push(m); parent.add(m); }
+    for (let i = 0; i < qtd; i++) { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: fumoTex(i % 3), transparent: true, depthWrite: false, fog: false, blending: soma ? THREE.AdditiveBlending : THREE.NormalBlending })); m.layers.set(NOINK); m.userData.veu = !soma; m.renderOrder = ordem; m.visible = false; this.ms.push(m); parent.add(m); }
   }
   inicio() { this.n = 0; }
   poe(x: number, y: number, z: number, s: number, op: number, giro: number, cor: string | THREE.Color, cam: THREE.Camera) {

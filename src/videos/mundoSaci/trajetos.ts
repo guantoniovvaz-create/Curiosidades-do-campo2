@@ -12,7 +12,7 @@ export const DUR = T.fim;
 export const vento = (t: number): { x: number; z: number; r: number; alt: number; f: number } | null => {
   if (t < 2.72) { const k = eo((t - 1.5) / 1.0); return { x: 0.05 * Math.sin(t * 5), z: 2 - 2.6 * k, r: 0.34, alt: 1.5, f: 1 }; } // s01–s02: laçado; escapa para o fundo
   if (t >= 8.05 && t < 9.0) { const k = (t - 8.05) / 0.95; return { x: mix(-16, -9, k), z: mix(15, 7.5, k) + Math.sin(k * 9) * 0.6, r: 0.5, alt: 2.4, f: 1 }; } // s08: vem pela estrada
-  if (t >= 9.0 && t < 10.9) { const k = eo((t - 9.05) / 1.3); return { x: mix(-3.6, -1.6, k), z: mix(10.4, 5.0, k), r: 0.32, alt: 1.5, f: 1 }; } // s09: passa pela porteira
+  if (t >= 9.0 && t < 10.9) { const a = cl((t - 9.0) / 0.36), b = cl((t - 9.36) / 0.16), d = cl((t - 9.52) / 0.68); return { x: -3.5 + 1.05 * a + 0.4 * b + 0.4 * d, z: 10.4 - 1.45 * a - 0.95 * b - 2.9 * d, r: 0.32, alt: 1.5, f: 1 }; } // s09: empurra a porteira fechada, ela estoura (9,3–9,5) e ele passa pelo vão
   if (t >= 27.5 && t < 34.55) { const f = ramp(t, 27.6, 28.5); return { x: 0.12 * Math.sin(t * 2.1), z: -0.9, r: mix(0.15, 0.55, f), alt: mix(0.4, 2.5, f), f }; } // s25–s31
   if (t >= 34.55 && t < T.emcima) { const k = ramp(t, 35.6, 37.4); return { x: mix(3.4, 0.35, k), z: mix(-1.6, 0.9, k), r: mix(0.5, 0.3, k), alt: mix(2.2, 1.0, k), f: 1 }; } // s32–s35: vem para o Zé
   return null;
@@ -29,9 +29,9 @@ export const peneira = (t: number): { pos: V3; rot: V3 } | null => {
 };
 /** boné do Tonho no ar (o elenco desenha); null = na cabeça ou fora de cena */
 export const TONHO: V3 = [1.15, 0, 0.7];
-export const bone = (t: number): { pos: V3; rotZ: number } | null => {
+export const bone = (t: number): { pos: V3; rotZ: number; k?: number } | null => {
   if (t < T.subiu || t > 36.4) return null;
-  if (t < 33.1) { const k = (t - T.subiu) / 0.7; return { pos: [TONHO[0] + 0.1 * Math.sin(t * 9), 1.72 + 0.75 * eo(k), TONHO[2]], rotZ: 0.35 * Math.sin(t * 11) }; }
+  if (t < 33.1) { const k = (t - T.subiu) / 0.7; const F = 0.8, x = TONHO[0] + 0.1 * Math.sin(t * 9), y = 1.72 + 0.75 * eo(k); return { pos: [mix(0.78, x, F), mix(0.7, y, F), mix(2.95, TONHO[2], F)], rotZ: 0.35 * Math.sin(t * 11), k: F }; } // mais perto da câmera do s30 e menor na mesma medida (igual na tela): as fitas do vento cortavam o boné no meio
   if (t < 34.55) { const k = (t - 33.1) / 1.45; return { pos: [mix(1.6, 4.9, k), 2.25 + 0.25 * Math.sin(t * 6), mix(0.7, 0.2, k)], rotZ: t * 5 }; }
   const k = (t - 34.55) / 1.85; return { pos: [mix(3.6, -4.2, k), 2.3 + 0.2 * Math.sin(t * 6), -2.4], rotZ: -t * 5 };
 };

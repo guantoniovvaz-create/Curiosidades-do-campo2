@@ -27,6 +27,9 @@ import { Pass } from "postprocessing";
 
 /** Layer for things that must never be outlined (camera-facing sprites, sky, clouds, smoke). */
 export const NOINK = 3;
+/** Extra layer for dust / wind that COVERS the world: with `ink.veu = true` the outlines fade where it is in front of them.
+ *  Put it on after noInkFallback (which resets the mask): `o.layers.enable(VEU)`. */
+export const VEU = 4;
 
 export type InkOptions = {
   color?: THREE.ColorRepresentation; // sRGB hex of the ink
@@ -191,12 +194,15 @@ uniform vec3 inkColor;
 uniform vec3 fogColor;
 uniform float fogInk;   // how far fully fogged ink moves toward the fog colour (0.3)
 uniform int debug;
+uniform sampler2D tVeu;
+uniform float useVeu;
 varying vec2 vUv;
 float m(float x, float y) { return texture2D(tMask, vUv + vec2(x, y) * texel).r; }
 void main() {
   float a = (4.0 * m(0.0, 0.0)
     + 2.0 * (m(1.0, 0.0) + m(-1.0, 0.0) + m(0.0, 1.0) + m(0.0, -1.0))
     + m(1.0, 1.0) + m(-1.0, 1.0) + m(1.0, -1.0) + m(-1.0, -1.0)) / 16.0;   // 1-2-1 tent = anti-aliasing
+  if (useVeu > 0.5) a *= 1.0 - clamp(texture2D(tVeu, vUv).a, 0.0, 1.0);   // dust in front hides the line as much as it hides the object
   vec4 c = texture2D(inputBuffer, vUv);
   if (debug == 1) { gl_FragColor = vec4(vec3(1.0 - a), 1.0); return; }               // mask only
   if (debug == 2) { gl_FragColor = vec4(texture2D(tNormal, vUv).xyz * 0.5 + 0.5, 1.0); return; } // world normals
@@ -221,6 +227,9 @@ void main() {
 export class InkPass extends Pass {
   /** 0 = normal, 1 = show the ink mask, 2 = show the world normal buffer */
   debug = 0;
+  /** true = dust / wind on layer VEU covers the outlines behind it (one more small render); off = as always */
+  veu = false;
+  private veuRT: THREE.WebGLRenderTarget | null = null;
   private world: THREE.Scene;
   private cam: THREE.PerspectiveCamera;
   private rt: THREE.WebGLRenderTarget;
@@ -288,7 +297,7 @@ export class InkPass extends Pass {
     this.compMat = fs(COMP_FRAG, {
       inputBuffer: { value: null }, tMask: { value: this.maskRT.texture }, tNormal: { value: this.rt.texture },
       texel: { value: texel }, inkColor: { value: new THREE.Color(o.color) }, debug: { value: 0 },
-      fogColor: { value: new THREE.Color() }, fogInk: { value: 0.3 },
+      fogColor: { value: new THREE.Color() }, fogInk: { value: 0.3 }, tVeu: { value: null }, useVeu: { value: 0 },
     });
     this.copyMat = fs(COPY_FRAG, { tSrc: { value: this.tmpRT.texture } });
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.maskMat);
@@ -317,6 +326,7 @@ export class InkPass extends Pass {
     this.rt.setSize(width, height);
     this.maskRT.setSize(width, height);
     this.tmpRT.setSize(width, height);
+    this.veuRT?.setSize(width, height);
     (this.maskMat.uniforms.texel.value as THREE.Vector2).set(1 / width, 1 / height);
     this.maskMat.uniforms.pxScale.value = height / 1920; // widths are specified at 1080x1920
   }
@@ -338,8 +348,17 @@ export class InkPass extends Pass {
     renderer.setRenderTarget(this.rt);
     renderer.clear(true, true, false);
     renderer.render(scene, cam);
-    cam.layers.mask = mask;
     scene.overrideMaterial = override;
+    if (this.veu) { // coverage (alpha) of the dust in front of the world, against the world's own depth
+      if (!this.veuRT) this.veuRT = new THREE.WebGLRenderTarget(this.rt.width, this.rt.height, { type: THREE.UnsignedByteType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, depthBuffer: true, samples: 0, depthTexture: this.rt.depthTexture! });
+      cam.layers.set(VEU);
+      renderer.setRenderTarget(this.veuRT);
+      renderer.clear(true, false, false);
+      renderer.render(scene, cam);
+      this.compMat.uniforms.tVeu.value = this.veuRT.texture;
+    }
+    this.compMat.uniforms.useVeu.value = this.veu ? 1 : 0;
+    cam.layers.mask = mask;
     scene.background = background;
     renderer.shadowMap.autoUpdate = shadowAuto;
     renderer.setClearColor(this.clearCol, clearAlpha);
@@ -369,7 +388,7 @@ export class InkPass extends Pass {
 
   override dispose() {
     this.rt.depthTexture?.dispose();
-    this.rt.dispose(); this.maskRT.dispose(); this.tmpRT.dispose();
+    this.rt.dispose(); this.maskRT.dispose(); this.tmpRT.dispose(); this.veuRT?.dispose();
     this.normalMat.dispose(); this.maskMat.dispose(); this.compMat.dispose(); this.copyMat.dispose();
     this.quad.geometry.dispose();
   }

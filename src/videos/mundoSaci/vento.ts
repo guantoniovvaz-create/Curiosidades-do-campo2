@@ -42,7 +42,7 @@ export class Redemoinho {
             gl_FragColor = vec4(c, clamp(a*uOp*uF, 0.0, 1.0));
             #include <colorspace_fragment>
           }` });
-      const x = new THREE.Mesh(g, m); x.frustumCulled = false; x.layers.set(NOINK); x.renderOrder = ordem; this.g.add(x);
+      const x = new THREE.Mesh(g, m); x.frustumCulled = false; x.layers.set(NOINK); x.userData.veu = true; x.renderOrder = ordem; this.g.add(x);
     };
     this.leve = !!o.leve; if (!o.leve) { casca(1, THREE.BackSide, 2, 0.92); casca(0.7, THREE.BackSide, 2.1, 0.85); casca(0.42, THREE.FrontSide, 2.2, 0.95); casca(0.75, THREE.FrontSide, 4, 0.7); casca(1, THREE.FrontSide, 4.1, 0.86); }
     if (!o.leve) { // casca invisível que só escreve profundidade, por último: tira o traço preto do fundo de cima do vento e o mantém em foco
@@ -59,7 +59,7 @@ export class Redemoinho {
         fragmentShader: `uniform float uF, uOlhos; uniform vec3 uCla; varying float vS, vO; varying vec3 vP; void main(){ vec3 c = vS > -0.25 ? vec3(1.0,0.93,0.78)*1.06 : vec3(0.70,0.62,0.66); vec2 q = (vP.xy-vec2(0.0,1.3))/vec2(0.6,0.52); float q2 = dot(q,q), a = vO*uF*0.92*(1.0-uOlhos*0.98*exp(-q2*q2)); gl_FragColor = vec4(c, a);
           #include <colorspace_fragment>
         }` });
-      const x = new THREE.Mesh(g, m); x.frustumCulled = false; x.layers.set(NOINK); x.renderOrder = 5; this.g.add(x);
+      const x = new THREE.Mesh(g, m); x.frustumCulled = false; x.layers.set(NOINK); x.userData.veu = true; x.renderOrder = 5; this.g.add(x);
     }
     this.miolo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: mioloTex(), color: "#ffffff", transparent: true, depthWrite: false, fog: false })); this.miolo.layers.set(NOINK); this.miolo.renderOrder = 2.5; this.g.add(this.miolo);
     const geo = new THREE.PlaneGeometry(1, 1); tipos.forEach((k, q) => { const n = Math.ceil(this.n / tipos.length), tx = folhaTex(k), im = new THREE.InstancedMesh(geo, lamb({ map: tx, alphaTest: 0.5, side: THREE.DoubleSide, emissive: "#ffffff", emissiveMap: tx, emissiveIntensity: 0.34 }), n);

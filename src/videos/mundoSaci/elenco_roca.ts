@@ -138,7 +138,7 @@ const s29 = (t: number): Sprite[] => {
   return [{ id: "dupla", key: `ab|${JSON.stringify(A)}|${JSON.stringify(B)}`, w: 1000, h: 1000, pe: [500, 975], un: GENTE, pos: [0, 0, 0.8], sombra: 0.4, rotZ: 0.02 * Math.sin(t * 31), draw: (p) => { p.g.save(); p.g.translate(104, 0); boneco(p, ZE, A, 3, { so: "corpo" }); boneco(p, TONHO_R, B, 7, { so: "corpo" }); boneco(p, ZE, A, 3, { so: "bracos" }); boneco(p, TONHO_R, B, 7, { so: "bracos" }); p.g.restore(); } }];
 };
 // ------------------------------------------------------------------ s30–s31: o boné sobe e o Tonho vai atrás
-const cartaoBone = (t: number, adianta = 0): Sprite[] => { const b = bone(t + adianta); return b ? [{ id: "bone", key: "bone", w: 300, h: 180, pe: [150, 96], un: GENTE, pos: b.pos, rotZ: b.rotZ, draw: boneSolto }] : []; };
+const cartaoBone = (t: number, adianta = 0): Sprite[] => { const b = bone(t + adianta); return b ? [{ id: "bone", key: "bone", w: 300, h: 180, pe: [150, 96], un: GENTE * (b.k ?? 1), pos: b.pos, rotZ: b.rotZ, draw: boneSolto }] : []; };
 const s30 = (t: number): Sprite[] => {
   const q = doze(t), P = seq(q, { f: { ...CARA.pavor, ro: 1, olhar: [0, -0.6] }, mE: [-116, -182], mD: [116, -182], fE: true, fD: true, q: [0, 18], tr: 2, vento: 0.7, hat: [0, -4, 0] }, [
     [31.9, 32.06, { hat: [0, -36, 5], q: [0, -4], mE: [-112, -214], mD: [112, -214], f: { ...CARA.forca, o: ["squeeze", "shock"] }, pg: [20, 20] }, "s"], [32.08, 32.36, { hat: [4, -86, -6], q: [0, -28], mE: [-104, -268], mD: [104, -268], f: { ...CARA.esbugalhado, olhar: [0, -0.9] }, pg: [55, 55] }, "o"]]);

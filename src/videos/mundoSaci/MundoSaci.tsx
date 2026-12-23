@@ -7,7 +7,7 @@ import { AbsoluteFill, continueRender, delayRender, getInputProps, staticFile, u
 import { ThreeCanvas } from "@remotion/three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { BlendFunction, BloomEffect, EffectComposer, EffectPass, RenderPass, ToneMappingEffect, ToneMappingMode } from "postprocessing";
-import { InkPass, noInkFallback, NOINK } from "../pisa/ink";
+import { InkPass, noInkFallback, NOINK, VEU } from "../pisa/ink";
 import { LensBlur } from "../pisa/lensblur";
 import { GradeEffect, GRADES, gradeFor } from "../pisa/grade";
 import { Pool } from "../pisa/cast";
@@ -32,6 +32,9 @@ const KICKS = [7.35, 16.17, 37.86, 50.95];
 const kickAt = (t: number) => { let k = 0; for (const a of KICKS) { const d = (t - a) * FPS; if (d >= 0 && d < 7) k += (Math.round(d) % 2 ? -1 : 1) * 0.012 * (1 - d / 7); } return k; };
 /** escurecidas/clarões curtos nas trocas de lugar e de noite */
 const DIPS: { t: number; col: string; w: number }[] = [{ t: 2.72, col: "#04050c", w: 0.08 }, { t: 7.36, col: "#fff2c8", w: 0.1 }, { t: 10.95, col: "#04050c", w: 0.14 }, { t: 15.0, col: "#04050c", w: 0.12 }, { t: 17.68, col: "#fff0d8", w: 0.14 }, { t: 27.12, col: "#04050c", w: 0.16 }, { t: 42.95, col: "#04050c", w: 0.18 }];
+
+/** planos em que poeira ou vento passa na frente do cenário: ali o contorno a tinta enfraquece junto com o que a poeira cobre */
+const COM_VENTO = new Set(["s01", "s02", "s07", "s09", "s12", "s13", "s15", "s26", "s27", "s28", "s29", "s30", "s31", "s32", "s33", "s34", "s35", "s36"]);
 
 const PLANE = new THREE.PlaneGeometry(1, 1);
 class Cartao {
@@ -62,7 +65,7 @@ const Inner: React.FC = () => {
     return m;
   }, []);
   const elencoG = useMemo(() => new THREE.Group(), []);
-  const world = useMemo(() => { const g = new THREE.Group(); for (const m of Object.values(mundos)) g.add(m.root); g.add(elencoG); noInkFallback(g); return g; }, [mundos, elencoG]);
+  const world = useMemo(() => { const g = new THREE.Group(); for (const m of Object.values(mundos)) g.add(m.root); g.add(elencoG); noInkFallback(g); g.traverse((o) => { if (o.userData.veu) o.layers.enable(VEU); }); return g; }, [mundos, elencoG]);
   const pool = useMemo(() => new Pool(), []);
   const cartoes = useMemo(() => new Map<string, Cartao>(), []);
   const fx = useMemo(() => ({
@@ -129,6 +132,7 @@ const Inner: React.FC = () => {
   cam.getWorldDirection(fwd);
   fx.lens.focus = Math.max(0.05, new THREE.Vector3(...S.foco).add(off).sub(cam.position).dot(fwd)); fx.lens.cInf = S.blur;
   gradeFor(fx.grade, M.grade());
+  fx.ink.veu = COM_VENTO.has(S.id);
   return <primitive object={world} dispose={null} />;
 };
 
