@@ -156,7 +156,7 @@ export class Terreiro implements Mundo {
   update(t: number, cam: THREE.Camera, plano: string) {
     nevoa(this.root, this.fog); const alto = plano === "s08", port = alto || plano === "s09", f = this.forca(t); this.fog.density = alto ? 0.005 : 0.0125; this.porteira.visible = port; this.vizinhos.visible = port;
     const sc = this.lua.shadow.camera, big = alto ? 34 : 13; if (sc.right !== big) { sc.left = sc.bottom = -big; sc.right = sc.top = big; sc.updateProjectionMatrix(); } this.lua.target.position.set(alto ? -10 : 0, 0, alto ? -2 : port ? 5 : 0); this.lua.position.copy(this.lua.target.position).add(new THREE.Vector3(-9, 16, 11));
-    (this.ceu.material as THREE.ShaderMaterial).uniforms.uT.value = t; let a = 0; if (t > 27) for (let q = 27; q < t; q += 1 / 30) a += (this.forca(q) * 2.6) / 30; else a = t * 0.9; this.anda = a;
+    (this.ceu.material as THREE.ShaderMaterial).uniforms.uT.value = t; (this.ceu.material as THREE.ShaderMaterial).uniforms.uNu.value = plano === "s26" ? 0 : 1; /* nesse ângulo a nuvem terminava numa linha reta */ let a = 0; if (t > 27) for (let q = 27; q < t; q += 1 / 30) a += (this.forca(q) * 2.6) / 30; else a = t * 0.9; this.anda = a;
     const esc = 1 - 0.4 * ramp(t, 27.6, 28.4) * (1 - ramp(t, 38.1, 38.9)); this.lua.intensity = (alto ? 1.75 : 2.4) * esc; this.hemi.intensity = (alto ? 1.15 : 1.6) * esc; this.fog.color.set(alto ? "#2f4cb4" : "#33479c"); this.lua.color.set(alto ? "#8aa4ff" : "#a9bdff"); this.hemi.color.set(alto ? "#5c78f0" : "#7f97f2"); this.pasto.color.set(alto ? "#7f9fd0" : "#a8c4b0");
     // luzes: o lampião do mourão balança; as janelas da casa piscam e quase apagam enquanto o vento manda
     const pisca = t > 27 && t < 38.6 ? (t < 28.4 ? 0.15 + 0.85 * (rnd(Math.floor(t * 15)) > 0.45 ? 1 : 0.15) * (1 - ramp(t, 27.6, 28.4)) : 0.15 + 0.85 * ramp(t, 38.1, 38.6)) : 1; this.I.casa = pisca;
@@ -177,7 +177,7 @@ export class Terreiro implements Mundo {
     // ---- porteira: chacoalha, estoura para dentro e volta batendo
     if (port) { const chac = 0.05 * Math.sin(t * 55) * ramp(t, 9.0, 9.25) * (t < 9.3 ? 1 : 0), k = cl((t - 9.3) / 0.2), ab = t < 9.3 ? 0 : t < 9.5 ? 1.75 * k * k : 1.75 - 0.42 * Math.abs(Math.sin((t - 9.5) * 9)) * Math.exp(-(t - 9.5) * 4.2); this.folhas[0].rotation.y = chac + ab; this.folhas[1].rotation.y = -chac * 0.8 - ab * 0.96; const im = Math.exp(-Math.max(0, t - 9.3) * 1.5) * (t > 9.3 ? 1 : 0.15); this.placa.rotation.set(0.3 * im * Math.sin(t * 11), 0, 0.1 * im * Math.sin(t * 8)); }
     // ---- peneira
-    this.prego.visible = t < T.peneira; this.prego.rotation.z = 0.05 * f * Math.sin(t * 9); const pv = peneiraVoo(t); this.voo.visible = !!pv;
+    this.prego.visible = t < T.peneira && plano !== "s33"; this.lp.g.position.z = MOURAO[2] + (plano === "s33" ? -0.13 : 0.05); /* no s33 o lampião atravessava a peneira */ this.prego.rotation.z = 0.05 * f * Math.sin(t * 9); const pv = peneiraVoo(t); this.voo.visible = !!pv;
     if (pv) { this.voo.position.set(...pv.pos); this.vooIn.rotation.set(...pv.rot); const e = ramp(t, 40.35, 41.0); this.voo.rotation.z = -0.2 * e; this.voo.position.y += 0.05 * e; }
     // ---- garrafa deitada entrando; a poeirinha é sugada para dentro dela
     const gc = garrafaChao(t); this.gar.visible = !!gc; if (gc) { this.gar.position.set(gc[0], gc[1] + 0.01, gc[2]); } if (gc && t > 41.0) { this.mini.update(t, cam, { x: gc[0] - 0.13, y: gc[1] + 0.01, z: gc[2], r: 0.03, alt: 0.2, f: ramp(t, 41.0, 41.4), giro: 1.8 }); this.mini.g.rotation.z = -Math.PI / 2; } else this.mini.update(t, cam, null);

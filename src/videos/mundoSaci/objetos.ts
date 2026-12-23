@@ -87,9 +87,9 @@ export const terraTex = () => ctex("saciTerra", 1024, 1024, (g, r) => {
 // ---------------- céu da noite (domo em shader): degradê azul, estrelas em dois tamanhos, lua com halo, nuvens finas
 export const ceuNoite = (o: { top?: string; hor?: string; low?: string; lua?: [number, number, number]; tam?: number; R?: number } = {}) => {
   const m = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, toneMapped: false, fog: false,
-    uniforms: { top: { value: new THREE.Color(o.top ?? "#0c1a55") }, hor: { value: new THREE.Color(o.hor ?? "#4a66c4") }, low: { value: new THREE.Color(o.low ?? "#1c2658") }, lua: { value: new THREE.Vector3(...(o.lua ?? [0.16, 0.32, -1])).normalize() }, tam: { value: Math.cos(o.tam ?? 0.055) }, uT: { value: 0 } },
+    uniforms: { top: { value: new THREE.Color(o.top ?? "#0c1a55") }, hor: { value: new THREE.Color(o.hor ?? "#4a66c4") }, low: { value: new THREE.Color(o.low ?? "#1c2658") }, lua: { value: new THREE.Vector3(...(o.lua ?? [0.16, 0.32, -1])).normalize() }, tam: { value: Math.cos(o.tam ?? 0.055) }, uT: { value: 0 }, uNu: { value: 1 } },
     vertexShader: "varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-    fragmentShader: `uniform vec3 top, hor, low, lua; uniform float tam, uT; varying vec3 vD;
+    fragmentShader: `uniform vec3 top, hor, low, lua; uniform float tam, uT, uNu; varying vec3 vD;
       float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,45.164)))*43758.5453); }
       float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(vec3(i,1.)),h(vec3(i+vec2(1,0),1.)),f.x),mix(h(vec3(i+vec2(0,1),1.)),h(vec3(i+vec2(1,1),1.)),f.x),f.y); }
       void main(){ vec3 d = normalize(vD); float y = d.y;
@@ -98,7 +98,7 @@ export const ceuNoite = (o: { top?: string; hor?: string; low?: string; lua?: [n
         c += vec3(0.30,0.40,0.75)*(pow(s,10.0)*0.35 + pow(s,120.0)*0.8);
         if (y > 0.015) { for (int k=0;k<2;k++){ float q = k==0 ? 300.0 : 130.0; vec3 g3 = floor(d*q); float r = h(g3+float(k)*7.0); vec3 f = fract(d*q)-0.5; float w = smoothstep(0.42,0.05,length(f));
           c += vec3(1.0,0.97,0.88)*step(k==0?0.985:0.992, r)*w*(k==0?0.8:1.25)*(0.7+0.3*sin(uT*3.0+r*900.0))*smoothstep(0.02,0.22,y); } }
-        vec2 cu = vec2(atan(d.x,-d.z)*3.0, y*13.0); float n = vn(cu+vec2(uT*0.02,0.))*0.6+vn(cu*2.3+4.0)*0.4; c = mix(c, vec3(0.36,0.45,0.80), smoothstep(0.58,0.82,n)*0.42*smoothstep(0.02,0.14,y)*(1.0-smoothstep(0.45,0.8,y)));
+        vec2 cu = vec2(atan(d.x,-d.z)*3.0, y*13.0); float n = vn(cu+vec2(uT*0.02,0.))*0.6+vn(cu*2.3+4.0)*0.4; c = mix(c, vec3(0.36,0.45,0.80), smoothstep(0.58,0.82,n)*0.42*uNu*smoothstep(0.02,0.14,y)*(1.0-smoothstep(0.45,0.8,y)));
         float a = smoothstep(tam-0.00012, tam+0.00010, s); vec3 e = (d-lua)*40.0; float cr = vn(e.xy*1.4+3.0); c = mix(c, vec3(1.28,1.24,1.08)*(0.86+0.18*smoothstep(0.35,0.6,cr)), a);
         gl_FragColor = vec4(c,1.0); }` });
   const s = new THREE.Mesh(new THREE.SphereGeometry(o.R ?? 320, 48, 24), m); s.layers.set(NOINK); s.renderOrder = -10; s.frustumCulled = false; return s;

@@ -131,7 +131,7 @@ const s26 = (t: number): Sprite[] => {
 };
 // ------------------------------------------------------------------ s29: o abraço de medo
 const s29 = (t: number): Sprite[] => {
-  const q = doze(t), g = tremer(q, 3.4, 9), z = seq(q, { f: { ...CARA.esbugalhado, olhar: [0.3, 0] }, vira: 0.3, q: [-70, 6], tr: 0, cb: 0, vento: 0.6, mE: [-150, -60], mD: [120, 20], hat: [0, -16, -6] }, [[31.07, 31.2, { q: [-4, 0], tr: 5, cb: -3, mE: [104, 96], mD: [150, 34], fE: true, fD: true, hat: [-8, -20, -12], vento: 1 }, "b"], [31.36, 31.46, { f: { ...CARA.esbugalhado, ro: 1.4, olhar: [0, 0] }, vira: 0 }, "b"]]);
+  const q = doze(t), g = tremer(q, 3.4, 9), z = seq(q, { f: { ...CARA.esbugalhado, olhar: [0.3, 0] }, vira: 0.3, q: [-70, 6], tr: 0, cb: 0, vento: 0.6, mE: [-150, -60], mD: [120, 20], hat: [0, -16, -6] }, [[31.07, 31.2, { q: [-4, 0], tr: 5, cb: -3, mE: [104, 96], mD: [150, 34], fE: true, fD: false, hat: [-8, -20, -12], vento: 1 }, "b"], [31.36, 31.46, { f: { ...CARA.esbugalhado, ro: 1.4, olhar: [0, 0] }, vira: 0 }, "b"]]);
   const o = seq(q, { f: { ...CARA.pavor, b: "queixo", ro: 1.2, olhar: [-0.3, 0] }, vira: -0.3, q: [230, 10], tr: 0, cb: 0, vento: 0.6, mE: [-120, 0], mD: [140, -60], hat: [0, -6, 4] }, [[31.07, 31.2, { q: [206, -34], tr: -7, cb: 5, mE: [-196, 20], mD: [-104, 96], fE: true, fD: true, pe: [[120, -56], [130, -110]], hat: [6, -12, 9], vento: 1 }, "b"], [31.4, 31.5, { f: { ...CARA.pavor, b: "queixo", ro: 1.4, ba: 0.9, olhar: [0, 0] }, vira: 0 }, "b"]]);
   z.pe = [[-10, 0], [16, 0]]; z.q = [z.q[0] + g, z.q[1]]; o.q = [o.q[0] - g, o.q[1]];
   const A = arredonda(z), B = arredonda(o);
@@ -162,22 +162,27 @@ const s32 = (t: number): Sprite[] => {
   if (pisca(q, 1)) P.lid = 1;
   return [...fundo(t), gente("ze", ZE, P, { pos: [-1.2, 0, 0.9], sy: vivo(t, 1), rotZ: 0.01 * Math.sin(t * 5) })];
 };
-const RP = U(PEN_R);
+const RP = U(PEN_R), PERTO = 0.95;
+const maosNaBorda = (p: Pen, m: { E: P2; D: P2 }) => { p.dot(m.E[0], m.E[1], 14); p.dot(m.D[0], m.D[1], 14); };
 const s33 = (t: number): Sprite[] => {
   const q = doze(t), peg = t >= T.peneira, pos: V3 = [-1.24, 0, 0.95], alvo: P2 = [U(-2.05 + 0.13 - pos[0]), 975 - 447 - U(1.2)];
   const P = seq(q, { f: { ...CARA.serio, olhar: [-0.5, 0] }, vira: -0.7, mE: [-104, 150], mD: [122, -192], fD: true, tr: -2 }, [
     [35.58, 35.7, { tr: 6, q: [12, 4], mE: [-80, 110], mD: [104, 150], fD: false }, "s"], [35.7, 35.98, { tr: -9, q: [-14, 8], mE: [alvo[0] + 14, alvo[1] - 8], pe: [[-14, 0], [0, 0]], pg: [0, 0], f: { ...CARA.calmo, olhar: [-0.7, 0] } }, "o"],
-    [36.08, 36.28, { tr: 5, q: [8, 10], mE: [-92, 78], mD: [92, 88], fE: true, fD: true, vira: 0.1, f: { ...CARA.calmo, olhar: [0, 0.8] }, cb: 3 }, "b"], [36.32, 36.42, { vira: 0.9, f: { ...CARA.sobrancelha, b: "smirk", olhar: [0.6, 0] }, cb: -3, tr: 0 }, "b"]]);
-  const k = Math.round(ramp(q, 36.08, 36.26) * 6) / 6;
+    [36.08, 36.28, { tr: 5, q: [8, 10], mE: [-142, 78], mD: [142, 88], vira: 0.1, f: { ...CARA.calmo, olhar: [0, 0.8] }, cb: 3 }, "b"], [36.32, 36.42, { vira: 0.9, f: { ...CARA.sobrancelha, b: "smirk", olhar: [0.6, 0] }, cb: -3, tr: 0 }, "b"]]);
+  const k = Math.round(ramp(q, 36.08, 36.26) * 6) / 6; if (peg) P.fE = P.fD = false; // braços por trás da peneira: por cima dela eles nasciam do meio da trama
   const pen = (p: Pen, m: { E: P2; D: P2 }) => peneiraMao(p, [mix(m.E[0] - 0.1 / GENTE, (m.E[0] + m.D[0]) / 2, k), mix(m.E[1] + 14, (m.E[1] + m.D[1]) / 2 + 4, k)], RP * (1 - 0.18 * k), 1, 8 * k);
-  return [...fundo(t), gente("ze", ZE, P, { pos, larg: 1040, sy: vivo(t, 1), tag: peg ? `p${k}` : "", ex: peg ? { meio: pen } : undefined })];
+  return [...fundo(t), gente("ze", ZE, P, { pos, larg: 1040, sy: vivo(t, 1), tag: peg ? `p${k}` : "", ex: peg ? { meio: pen, frente: k === 1 ? maosNaBorda : undefined } : undefined }),
+    // no mourão já é o mesmo desenho que vai para a mão (a peneira de verdade fica escondida no s33): cartão igual ao do Zé, 5% mais perto da câmera
+    // na mesma linha de visão, para ficar na frente do pau e da mão com a mesma luz e sem pular na troca
+    ...(peg ? [] : [{ id: "pen", key: "pen", w: 1040, h: 1000, pe: [520, 975], un: GENTE * PERTO, pos: [mix(-0.925, pos[0], PERTO), mix(1.15, 0, PERTO), mix(3.25, pos[2], PERTO)], sy: vivo(t, 1), draw: (p: Pen) => peneiraMao(p, [520 + alvo[0] - 0.1 / GENTE, 975 - U(1.2) + 14], RP) } as Sprite])];
 };
 const s34 = (t: number): Sprite[] => {
-  const q = doze(t), P = seq(q, { f: { ...CARA.serio, olhar: [0.6, 0] }, vira: 0.8, tr: 0, mD: [92, 60], mE: [-92, 78], fD: true, fE: true }, [
+  const q = doze(t), P = seq(q, { f: { ...CARA.serio, olhar: [0.6, 0] }, vira: 0.8, tr: 0, mD: [148, 70], mE: [-148, 78], fD: true, fE: true }, [
     [36.48, 36.68, { f: CARA.mira, tr: -9, q: [-10, 20], cb: 5, mE: [-142, -52], mD: [142, -14], fE: false, pe: [[-26, 0], [22, 0]] }, "b"], [36.95, 37.1, { tr: -13, q: [-18, 34], cb: 8, mE: [-156, -78] }, "s"]]);
+  if (q < 36.55) P.fE = P.fD = false;
   const w = q > 36.7 ? 4 * Math.sin((q - 36.7) * 17) : 0; P.mE = [P.mE[0], P.mE[1] + w]; P.mD = [P.mD[0] + w * 0.6, P.mD[1]];
   const pen = (p: Pen, m: { E: P2 }) => peneiraMao(p, [m.E[0] - 16, m.E[1] - 96], RP * 0.94, 0.86, -16);
-  return [gente("ze", ZE, P, { pos: [-0.93, 0, 0.9], larg: 1100, tag: "p", rotZ: 0.006 * Math.sin(t * 13), ex: q < 36.55 ? { meio: (p, m) => peneiraMao(p, [(m.E[0] + m.D[0]) / 2, (m.E[1] + m.D[1]) / 2 + 4], RP * 0.86, 1, 8) } : { tras: pen, meio: (p, m) => { p.dot(m.E[0], m.E[1], 14); } } })];
+  return [gente("ze", ZE, P, { pos: [-0.93, 0, 0.9], larg: 1100, tag: "p", rotZ: 0.006 * Math.sin(t * 13), ex: q < 36.55 ? { meio: (p, m) => peneiraMao(p, [(m.E[0] + m.D[0]) / 2, (m.E[1] + m.D[1]) / 2 + 4], RP * 0.86, 1, 8), frente: maosNaBorda } : { tras: pen, meio: (p, m) => { p.dot(m.E[0], m.E[1], 14); } } })];
 };
 const s35 = (t: number): Sprite[] => {
   const q = Math.floor(t * 15 + 1e-6) / 15, P = seq(q, { f: { ...CARA.mira, b: "teeth" }, vira: 0.8, tr: -20, q: [-26, 36], cb: 9, mE: [-156, -78], mD: [142, -14], pe: [[-26, 0], [22, 0]] }, [
