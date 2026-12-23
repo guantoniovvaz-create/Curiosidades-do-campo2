@@ -8,7 +8,7 @@ Quem chama você entrega: o `ROTEIRO.md` com a lista de planos (segundo, o que a
 usa). Contrato não se muda sozinho: se precisar mudar, faça o mais parecido possível e avise no relatório.
 
 ## Passos
-1. **Ler antes**: `ESTILO_2D.md`, o topo do `CLAUDE.md` (MODELO ATUAL DOS 3 CANAIS e ESTILO NOVO) e o kit pronto
+1. **Ler antes**: `ESTILO_2D.md`, o `CLAUDE.md` (MODELO ATUAL DOS 3 CANAIS e ESTILO NOVO) e o kit pronto
    (`src/videos/viralMoringa/{set,yard,horta}.ts`, `src/videos/viralManga3/{set,yard}.ts`, `src/videos/formigas/{props,detail,landscape,animals,realism}.ts`,
    `src/videos/bridge/paint.ts`). Reaproveite o que existir; não refaça o que já está pronto.
 2. **Planejar em planta**: para cada lugar, escreva em comentário no topo do arquivo as coordenadas do que importa (chão, parede,

@@ -51,3 +51,11 @@ produção mais rápida, ajudem a equipe de agentes e gastem menos créditos.
   e boa parte dos geradores de vídeo dele é paga. Ideia boa para copiar: mostrar o quadro a quadro com o custo antes de produzir.
 - **Youtube-clipper**: corta vídeo longo em curtos; não temos vídeo longo.
 - **Skills que prometem "90% menos gasto"** (Token Efficiency e parecidas): número de propaganda, sem teste independente.
+
+## O que já entrou no repositório (23/12/2026, dono: "Oq você achar importante pode acrescentar nos repositórios")
+- `CLAUDE.md` enxuto; o detalhe foi para `automacao/regras/` (produção, publicação, Bergvann), com a versão antiga inteira guardada lá.
+- `.claude/agents/` com os 5 papéis. Só a capa usa modelo mais barato, em teste.
+- `scripts/render_paralelo.sh`, `scripts/junta_trechos.py` e `scripts/movimento_qa.py`.
+- Conferência de roteiro antes de gravar (`automacao/regras/producao.md`, passo 3).
+- **Não entrou**: a skill `viral-youtube-shorts` em si. Ela manda a IA fazer propaganda de uma ferramenta paga e pede loop e texto gigante
+  na tela, que o dono já tirou. **Ainda não testado**: render em computador alugado com placa de vídeo (precisa de conta).

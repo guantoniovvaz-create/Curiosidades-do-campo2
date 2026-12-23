@@ -10,7 +10,7 @@ funções e medidas que o resto do código usa.
 ## Elenco e traço
 - Bonecos 2D chapados em cartões virados para a câmera (`src/videos/pisa/toon.ts`, `bodyFront`), contorno grosso ameixa.
   Seu Zé (chapéu de palha, bigode, camisa laranja), Tonho (boné vermelho, bigode, camisa azul), Doutor Gustavo (boné
-  verde, polo cáqui, sem bigode e sem óculos), vila (roupas `OUT` de `viralMoringa/ViralMoringa.tsx`). Só personagem nosso.
+  verde, polo cáqui, sem bigode e sem óculos), vila (roupas `OUT` de `src/videos/viralMoringa/ViralMoringa.tsx`). Só personagem nosso.
 - Personagem ou bicho novo: mesmo traço, proporção de cabeça grande, reconhecível pela silhueta. Figura do folclore ou de
   povo real é desenhada com respeito, nunca caricatura; criança nunca fuma nem bebe.
 - `toon.ts` é usado por vídeos antigos: só **acrescente** (opção nova), nunca mude como o que existe já desenha.

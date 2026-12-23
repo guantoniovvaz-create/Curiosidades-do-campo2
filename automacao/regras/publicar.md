@@ -1,0 +1,59 @@
+# Capa, texto do post e agendamento (é o antigo "passo 8" do `CLAUDE.md`)
+
+Leia quando for fazer a capa, escrever o texto do post ou agendar. Perfil do Upload-Post: `default`.
+**Só agende com "APROVADO" do revisor na rodada 2.** Piloto, teste e formato novo: só com o ok do dono.
+
+## CAPA 3D POR IA (vale para as 3 contas; pedido do dono, 13/12/2026; modelo: capa do piloto "CAPIM NO MILHO?!")
+1. `vidiq_image_generate` (1 imagem, retrato 9:16; 12 créditos cada, no máximo 2 por capa) com um prompt em inglês neste padrão:
+   "Vertical 3D cartoon render, Pixar-like but simple, bright saturated colors. <lugar e hora do tema>. Left: an old farmer with a
+   thick dark mustache, straw hat, orange button shirt, <fazendo a coisa absurda do gancho>, confident grin. Right: <o outro
+   personagem: o vizinho Tonho — chubby, red cap, blue button shirt, mustache — ou o Doutor Gustavo — no mustache, no glasses, green
+   cap, khaki polo>, huge round eyes, jaw dropped in shock, pointing at <o assunto>. Big expressive eyes, round heads, soft lighting,
+   <fundo detalhado do tema>. Characters in the upper two thirds; leave the lower third of the image as simple <chão do tema> with no
+   important details. No text, no letters, no logos." Na Bergvann: Zé e Gustavo com a planta/sintoma do tema, sem embalagem nem texto.
+2. Redimensione para 1080x1920 e rode
+   `python3 scripts/thumb.py --img <arte_1080.jpg> --art --text "LINHA 1|LINHA 2?!" --ypos 0.53 --out out/<slug>/thumb.jpg`
+   (Bergvann: + `--brand "BERGVANN"`). Título gigante de 2 a 4 palavras em forma de PERGUNTA. A pergunta fica só na capa. Se o
+   assunto estiver embaixo, mude o `--ypos` (0.84 põe o título no rodapé) e confira que a marca não cobre o título.
+3. **VARIAR SEMPRE (dono, 14/12/2026):** o prompt é só a base; nunca repita a capa anterior. Troque o **cenário** (lugar, hora,
+   clima, época), as **emoções e fisionomias** (espanto, gargalhada, raiva, medo, desconfiança, orgulho, choro de rir, nojo, olhar de
+   esperto…), **quem aparece** (Zé, Tonho, Gustavo, netos, bichos, personagens da história; 1 a 3) e a **composição** (close, corpo
+   inteiro, de baixo pra cima, um na frente e outro ao fundo, o assunto gigante na frente). Leia as 5 últimas linhas de
+   `automacao/capas.md` antes de gerar e acrescente a sua depois (data, conta, título, cenário, quem, emoções, composição).
+4. Olhe a capa antes de usar: rostos inteiros, título sem cobrir rosto, nenhuma letra torta da IA. Ruim: gere de novo uma vez.
+
+**Capa RESERVA** (só se a geração falhar ou a sessão não tiver vidIQ): composição `Capa` (`src/capa/Capa.tsx`), fundo de cor chapada com
+raios (`bg`: amarelo, vermelho, azul, verde ou roxo; alterne), o assunto do vídeo bem grande no círculo vermelho e o Zé ou o Gustavo em
+close (`expr`: `shock`, `angry`, `laugh`…). Registre o desenho do assunto em `src/capa/subjects.ts` (canvas 512x512, "pé" em y = 500;
+`flip: true` deixa a cabeça do bicho longe do personagem):
+`npx remotion still src/index.ts Capa out/capa_art.png --props='{"subject":"<chave>","who":"ze","expr":"shock","bg":"amarelo","flip":true}' --gl=swangle --browser-executable=<chrome>`
+e `python3 scripts/thumb.py --img out/capa_art.png --art --text "LINHA 1|LINHA 2" --out out/<slug>/thumb.jpg`. Diga no resumo que usou a reserva.
+
+## Texto do post
+- **Título**: 2 a 4 palavras fortes, TODAS EM MAIÚSCULAS, + **no máximo 5 hashtags**, sem #fyp/#viral. Fórmula em
+  `automacao/hashtags.md`: 1 do ASSUNTO + #roça + 1 de formato (#curiosidades, #historias ou #afazendadoze) + #animação + #shorts no
+  YouTube (#vocesabia ou #aprendanotiktok no TikTok). Bergvann: #Bergvann + assunto + cultura + #agro + #vocesabia.
+- **Descrição**: uma frase curta apresentando o vídeo; 5 a 6 palavras-chave separadas por vírgula; "Seu Zé e o Doutor Gustavo são
+  personagens; a ciência é de verdade." (ajuste a quem aparece; em lenda: "a lenda é do povo brasileiro"); "Fonte: ...".
+  No TikTok, `tiktokTitle` = título + descrição.
+- **Tags** (`youtubeTags`): 10 a 15, primeiro as do tema, depois as do nicho (roça, fazenda, agro, curiosidades, desenho animado).
+- **Primeiro comentário** (`firstComment`): pergunta que puxa conversa + "Siga o Roça Clips para mais curiosidades do campo."
+- **"Nesse mundo"**: o nome da lenda não aparece em título, capa, descrição, hashtag, tag nem comentário.
+
+## Agendar
+1. `list_scheduled` (o horário está livre?) e `get_history` (o tema já saiu?).
+2. `create_media_upload` → PUT do mp4 → `complete_media_upload`. Depois a capa do mesmo jeito, por ÚLTIMO, logo antes do passo 3.
+3. `upload_video` com `scheduledDate` e `timezone: "America/Sao_Paulo"`:
+   - **Canal**: `platforms: ["tiktok","youtube"]`, `platformOptions: { tiktokPostMode: "DIRECT_POST", tiktokPrivacyLevel:
+     "PUBLIC_TO_EVERYONE", youtubePrivacyStatus: "public", tiktokIsAiGenerated: true, youtubeContainsSyntheticMedia: true,
+     youtubeSelfDeclaredMadeForKids: false, youtubeDefaultLanguage: "pt-BR", youtubeDefaultAudioLanguage: "pt-BR", tiktokTitle,
+     youtubeTags, youtubeThumbnailUrl, tiktokCoverImageUrl }` (as duas capas = `media_url` do jpg).
+   - **Bergvann**: `platforms: ["instagram"]`, `instagramMediaType: "REELS"`, `instagramShareToFeed: true`, `instagramCoverUrl`.
+   - Horário: antes das 11h40 → 12h10 de hoje; antes das 20h15 → 20h45 de hoje; senão → 12h10 de amanhã. Já ocupado: o seguinte.
+     Pronto depois do horário: daqui a 15 min, e avise no resumo.
+4. Confira com `get_scheduled_post` (capa guardada, textos, horário). Se a plataforma recusar a capa, o post segue e você registra.
+   Se falhar, registre o erro; não repita o upload em loop.
+
+**Observado em 23/12/2026, ainda sem conserto:** nas noites de 16, 18, 20 e 21/12 o TikTok saiu às 20h45, mas o YouTube só entre 5h e
+6h da manhã seguinte. A suspeita é o limite diário de envios ao YouTube do Upload-Post, que zera às 5h de Brasília. O jeito de
+resolver depende do dono; não mude o modo de publicar por conta própria.

@@ -8,7 +8,7 @@ não apaga nada**: só olha e entrega o relatório. Pode criar arquivos de apoio
 Quem chama você informa: a RODADA (1 = antes do render; 2 = vídeo pronto), a conta (Roça Clips ou Bergvann), os caminhos
 do roteiro, do vídeo, da capa e o texto do post. Se faltar um item que a rodada exige, reprove por "item não entregue".
 Regras do canal: topo do `CLAUDE.md` (REGRAS VIRAIS, MODELO ATUAL DOS 3 CANAIS, ESTILO NOVO) e, na Bergvann,
-`automacao/bergvann/roteiros.md`.
+`automacao/regras/bergvann.md` e `automacao/bergvann/roteiros.md`. Texto do post: `automacao/regras/publicar.md`.
 
 ## Rodada 1 — antes do render (roteiro + quadros de teste)
 1. **Fatos**: abra as fontes de cada número, data, nome e afirmação do roteiro (WebFetch/WebSearch) e confira. Número que
@@ -26,7 +26,8 @@ Regras do canal: topo do `CLAUDE.md` (REGRAS VIRAIS, MODELO ATUAL DOS 3 CANAIS, 
 1. Rode em paralelo (troque `out/revisao` pela pasta indicada):
    `python3 scripts/folhas_revisao.py <video> out/revisao/folhas`,
    `python3 scripts/short_qa.py <video> out/revisao/qa`,
-   `python3 scripts/flicker_qa.py <video> out/revisao/flicker`.
+   `python3 scripts/flicker_qa.py <video> out/revisao/flicker`,
+   `python3 scripts/movimento_qa.py <video>` (pedaço da imagem que parou do nada; é aviso, confira nos quadros).
 2. **Abra TODAS as folhas** `folha_NN.jpg` e `corte_NN.jpg`, uma por uma, e a imagem do vídeo inteiro (tamanho real) dos
    trechos de `suspeitos.txt` e de todo quadro que der dúvida
    (`ffmpeg -ss <t> -i <video> -frames:v 1 out/revisao/z_<t>.png`). É proibido aprovar por amostra.

@@ -131,9 +131,9 @@ Fila em `ideias.md` (rodízio dos pilares [DOENÇA] [APLICAÇÃO/BICO] [MANEJO] 
   instagramShareToFeed: true }`, `scheduledDate` = **18h30 de hoje se ainda faltar > 1 h, senão 18h30 de amanhã**
   (`timezone: "America/Sao_Paulo"`; horário pedido pelo dono em 08/12). Antes, `list_scheduled`: se já houver um post
   da Bergvann às 18h30 nesse dia, use **19h00**.
-- **Capa 3D por IA (pedido do dono, 13/12/2026)**: mesmas regras do passo 8 do `CLAUDE.md` ("CAPA 3D POR IA"), com
+- **Capa 3D por IA (pedido do dono, 13/12/2026)**: mesmas regras de `automacao/regras/publicar.md` ("CAPA 3D POR IA"), com
   Zé e Gustavo e a planta/sintoma do tema, `--brand "BERGVANN"`. Reserva, se a IA falhar: molde antigo abaixo.
-- Capa no molde do canal (composição `Capa` + `scripts/thumb.py --art`, ver passo 8 do `CLAUDE.md`), com a planta/
+- Capa no molde do canal (composição `Capa` + `scripts/thumb.py --art`, ver `automacao/regras/publicar.md`), com a planta/
   raiz/sintoma do tema registrado em `src/capa/subjects.ts` e a marca da Bergvann no rodapé:
   `--brand "BERGVANN"`. Suba com `create_media_upload` e passe em `instagramCoverUrl`.
 - Legenda (caption), no tom da Bergvann (regras do dono de 04/12/2026):
