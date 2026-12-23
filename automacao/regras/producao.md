@@ -51,6 +51,8 @@ Leia quando for produzir um vídeo. As regras de história e estilo estão no `C
     fica coberto por ela (`MundoSaci.tsx`, `vento.ts`);
   - `afina: 1` no `Sopro` de `vento.ts`: as fitas de vento afinam onde dobram, em vez de acabar numa linha reta;
   - legenda com `CONTORNO` redondo (48 sombras em 2 raios), sem bico nas letras.
+- **Ação importante** (jogar, entregar, cair, bater): tem preparo, ação e reação, e a troca de pose é suave, nunca de um quadro para o outro
+  (só no susto cômico). Confira em tira de quadros de 0,2 em 0,2 s, ampliada. Objeto que troca de mão passa de uma palma para a outra.
 - **Quadros de teste** de cada cena, incluindo o 1º quadro de cada uma (`scripts/bridge-stills.mjs`), revisados antes do render. Movimento
   inteiro em rascunho: `scripts/rascunho.mjs`.
 
@@ -58,6 +60,9 @@ Leia quando for produzir um vídeo. As regras de história e estilo estão no `C
 - Copie `audio_moringa/build.py`: baião na aposta e no desfecho, drone na parte tensa, caixinha de música na explicação, efeito em cada ação,
   riser e stinger na virada. Voz -16, música -25, efeitos -26, mix -14,5 LUFS, pico até -1 dBFS.
 - O dono já reclamou de fim sem som: a música vai até a última palavra e some aos poucos.
+- **Respiro antes da virada** (23/12/2026): logo antes da virada e da última revelação, a música some por 0,3 a 0,5 s e fica só o ambiente
+  (vento, grilo, fogo) — nunca silêncio total. O 1º som depois do respiro é o mais importante do vídeo.
+- **Som que puxa a cena**: pelo menos 2 vezes por vídeo, o som do lugar seguinte entra um pouquinho antes do corte.
 - `audio_saci/build.py` abaixa música e efeitos **palavra por palavra**, só onde cobrem a voz (faixa de 500 a 4000 Hz). Use em vídeo com muito efeito.
 
 ## 7. Render e QA

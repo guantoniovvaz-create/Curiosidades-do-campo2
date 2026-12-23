@@ -59,3 +59,27 @@ produção mais rápida, ajudem a equipe de agentes e gastem menos créditos.
 - Conferência de roteiro antes de gravar (`automacao/regras/producao.md`, passo 3).
 - **Não entrou**: a skill `viral-youtube-shorts` em si. Ela manda a IA fazer propaganda de uma ferramenta paga e pede loop e texto gigante
   na tela, que o dono já tirou. **Ainda não testado**: render em computador alugado com placa de vídeo (precisa de conta).
+
+## Reel com 5 ferramentas grátis (23/12/2026)
+Pedido do dono: "quero essas Skill veja se iria te ajudar e pesquise para ver se dá para colocar na nossa biblioteca".
+Vídeo: https://www.instagram.com/reel/DhSeJS4pprW/ . Baixei o código das cinco só para ler; todas são públicas no GitHub.
+
+| Ferramenta | O que é de verdade | Decisão |
+|---|---|---|
+| **SkillSpector** (NVIDIA, Apache 2.0) | examina uma skill antes de instalar | **Entrou**: `scripts/examina_skill.sh`. Testado: achou o roubo de chave numa skill de mentira. A nota engana (nossa skill limpa 91, a maliciosa 28) |
+| **Lemo Opuscar** (lemomo-ai) | 99 estilos de animação feitos por código, sem IA de vídeo | **Entraram as ideias** de som e de ação (`regras/producao.md`, passos 5 e 6). Estilo novo só com piloto aprovado pelo dono |
+| **Ponytail** (MIT) | manda a IA escrever o mínimo de código | **Não agora**: o vídeo fala em -45% de tokens (teste do próprio autor); o teste da JetBrains, numa versão anterior, achou custo ~10% menor. E "faça o mínimo" vai contra o cenário rico que o dono quer |
+| **Agent Reach** (MIT) | lê Reddit, X, YouTube etc. | **Não**: já temos vidIQ e busca na web. As redes fechadas usam o login da pessoa, e o próprio projeto manda usar conta secundária porque a rede pode restringir |
+| **FreeLLMAPI** (MIT) | troca o Claude por modelos grátis de outras empresas | **Não**: quem trabalha deixa de ser o Claude. O próprio projeto diz que é para experiência pessoal, não para produção, e que piora ao longo do dia |
+
+**Lemo Opuscar, detalhes para quem for usar:**
+- Licença: o vídeo que a gente fizer é nosso, até para ganhar dinheiro, sem precisar dar crédito. O **código** é MIT. Os **guias** (`.md`) não
+  podem ser copiados para cá, porque este repositório é público: escreva com palavras nossas. Música, fonte e modelo 3D têm licença própria.
+- Medido aqui, sem placa de vídeo: o estilo "giz de cera em 3D" (`crayon-world`) fez cada quadro em 0,65 a 0,98 s, em 1920x1080; o nosso 3D
+  leva ~7 s. A cena de exemplo é mais simples que as nossas. Os outros estilos **não foram medidos**.
+- Candidato para o "Nesse mundo": **xilogravura** (`woodcut`), que lembra capa de cordel.
+- Os alertas do SkillSpector que abri nele eram falsos (ffmpeg, modelo 3D, uma foto). A checagem de dependências não rodou (`api.osv.dev` bloqueado).
+
+Fontes: https://github.com/NVIDIA/SkillSpector · https://github.com/lemomo-ai/lemo-opuscar · https://github.com/DietrichGebert/ponytail ·
+https://github.com/Panniantong/Agent-Reach · https://github.com/tashfeenahmed/freellmapi ·
+https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested/ (li só o resumo da busca; o site é bloqueado aqui)

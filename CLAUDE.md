@@ -16,6 +16,7 @@ Este arquivo tem só o que vale em todo vídeo. O detalhe fica em arquivos à pa
 | Papel de cada agente | `automacao/agentes/{cenario,personagens,acabamento,capa,revisor}.md` |
 | Pose de ação, medidas do traço | `ESTILO_2D.md` (os formatos antigos dele não valem mais) |
 | Estudo por trás do modelo | `automacao/estudo_metodo_viral.md` |
+| Instalar ou copiar skill/plugin de fora | `scripts/examina_skill.sh <pasta>` antes, e `automacao/pesquisa_skills_2026-12-23.md` (o que já foi olhado) |
 | Decisão antiga, só para consulta | `automacao/regras/historico_CLAUDE_2026-12-23.md` |
 
 **Este arquivo ganha de qualquer outro do repositório que disser diferente.** Nos arquivos de `automacao/`, o bloco "ESTILO NOVO" do topo
