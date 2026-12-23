@@ -20,7 +20,7 @@ nichos "vida na roça" e "animação/curiosidades") + estudos Metricool 2026.
 ## Fórmula proposta (máx. 5)
 1. 1 tag do ASSUNTO do vídeo (#manga, #galinha, #cobra…)
 2. #roça (nicho, sempre)
-3. 1 tag de formato: #curiosidades (você sabia) · #historias (contos do Zé) · #afazendadoze (série)
+3. 1 tag de formato: #curiosidades (você sabia) · #historia (Nesse mundo) · #afazendadoze (série)
 4. #animação
 5. TikTok: #vocesabia (você sabia) ou #aprendanotiktok · YouTube: #shorts
 

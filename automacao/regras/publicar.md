@@ -38,7 +38,8 @@ e `python3 scripts/thumb.py --img out/capa_art.png --art --text "LINHA 1|LINHA 2
   No TikTok, `tiktokTitle` = título + descrição.
 - **Tags** (`youtubeTags`): 10 a 15, primeiro as do tema, depois as do nicho (roça, fazenda, agro, curiosidades, desenho animado).
 - **Primeiro comentário** (`firstComment`): pergunta que puxa conversa + "Siga o Roça Clips para mais curiosidades do campo."
-- **"Nesse mundo"**: o nome da lenda não aparece em título, capa, descrição, hashtag, tag nem comentário.
+- **"Nesse mundo"**: o nome da lenda não aparece em título, capa, descrição, hashtag, tag nem comentário. Ver "Post" em
+  `automacao/nesse_mundo.md`.
 
 ## Agendar
 1. `list_scheduled` (o horário está livre?) e `get_history` (o tema já saiu?).

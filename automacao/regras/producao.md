@@ -8,6 +8,7 @@ Leia quando for produzir um vídeo. As regras de história e estilo estão no `C
 
 ## 2. Escolher o tema
 - Filas: `automacao/ideias.md` ("você sabia": MITOS DE MASSA M01… primeiro), `automacao/serie_fazenda.md` (série),
+  `automacao/nesse_mundo.md` (20h45),
   `automacao/bergvann/ideias.md` (Bergvann). Primeiro `[ ]` que não esteja no `get_history` do Upload-Post nem agendado.
 - Confirme o fato em fonte confiável (artigo, Embrapa, universidade, livro). Não confirmou: `[descartada: motivo]` e pega a próxima.
 

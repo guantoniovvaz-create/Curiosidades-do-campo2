@@ -17,7 +17,7 @@ Regras do canal: topo do `CLAUDE.md` (REGRAS VIRAIS, MODELO ATUAL DOS 3 CANAIS, 
 2. **Repetição**: o tema já saiu? Olhe `automacao/publicados.md` (ou `automacao/bergvann/publicados.md`) e a lista de
    publicados que quem chamou passou (vinda do `get_history`). Tema ou título repetido = GRAVE.
 3. **Português**: erro de grafia, concordância, frase truncada, palavra que o público não entende.
-4. **História**: gancho no 1º segundo, aposta, três escaladas, virada, porquê numa comparação simples, fim no espetáculo;
+4. **História** (no "Nesse mundo", use a receita de `automacao/nesse_mundo.md` e confira que **nada** entrega o nome antes da última fala): gancho no 1º segundo, aposta, três escaladas, virada, porquê numa comparação simples, fim no espetáculo;
    uma pessoa que nunca viu o canal entende tudo? Duração prevista dentro da regra do dia?
 5. **Quadros de teste**: há pelo menos um por cena, **e um do 1º quadro de cada cena**? Use a mesma lista de defeitos de
    imagem da rodada 2.

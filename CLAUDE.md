@@ -10,6 +10,8 @@ Este arquivo tem só o que vale em todo vídeo. O detalhe fica em arquivos à pa
 | Fazer capa, texto do post, agendar | `automacao/regras/publicar.md` (é o "passo 8", com a CAPA 3D POR IA) |
 | Reel da Bergvann | `automacao/regras/bergvann.md` + `automacao/bergvann/roteiros.md` |
 | Série "A Fazenda do Zé" | `automacao/serie_fazenda.md` |
+| "Nesse mundo" (20h45): receita e fila | `automacao/nesse_mundo.md` |
+| **Posts de 24 e 25/12/2026 (Natal)** | `automacao/natal_2026.md` |
 | Escolher tema do "você sabia" | `automacao/ideias.md` (REGRA DE ESCOLHA DE TEMA e fila MITOS DE MASSA) |
 | Papel de cada agente | `automacao/agentes/{cenario,personagens,acabamento,capa,revisor}.md` |
 | Pose de ação, medidas do traço | `ESTILO_2D.md` (os formatos antigos dele não valem mais) |
@@ -24,12 +26,13 @@ ganha do resto do arquivo.
   "ROÇA CLIPS". Primeiro comentário termina com "Siga o Roça Clips para mais curiosidades do campo.".
 - **"CAUSOS DO ZÉ" / "CONTOS ANTIGOS DO SEU ZÉ" FORA DO AR (22/12/2026: "Vamos tirar o tema causos do seu Zé do ar").** Não faça mais
   vídeo desse tema nem use a fila `automacao/causos.md`, a tag #causosdoze ou o "Siga… para mais Causos do Zé". Os já publicados ficam.
-- **Formato novo das 20h45, EM PILOTO: "NESSE MUNDO"**: o vídeo começa com "Nesse mundo…" e conta, como mistério, um causo/lenda que
-  existe de verdade na boca do povo, **sem dizer de quem é**; só a última fala revela: "E aí? Você conhecia a história do Saci-Pererê?".
-  Título, capa, hashtags, descrição, tags e primeiro comentário também não entregam o nome. Piloto: `src/videos/mundoSaci` +
-  `audio_saci/` + `episodios/piloto-nesse-mundo-saci/ROTEIRO.md`, agendado para 23/12/2026 20h00 (só neste dia; o horário fixo segue 20h45).
-- **Reservado pelo dono: 20h45 de TODOS os dias, de 22/12/2026 até o formato "Nesse mundo" ser aprovado e este aviso sair daqui. A
-  rotina das 13h37 NÃO faz vídeo: registre "dia já ocupado" e encerre.**
+- **20h45 = "NESSE MUNDO", FORMATO FIXO (aprovado pelo dono em 23/12/2026).** Todo dia, no TikTok e no YouTube: o vídeo começa com "Nesse
+  mundo…" e conta, como mistério, uma lenda que existe de verdade na boca do povo, **sem dizer de quem é**; só a última fala revela: "E aí?
+  Você conhecia a história do Saci-Pererê?". Título, capa, hashtags, descrição, tags e primeiro comentário também não entregam o nome.
+  Receita e fila em `automacao/nesse_mundo.md`; modelo `src/videos/mundoSaci` + `audio_saci/`. A rotina das 13h37 faz um por dia.
+- **NATAL, 24 e 25/12/2026 (dono, 23/12: "para o conteúdo de amanhã 24 e do dia 25, busque por história de natal, para todos os canais"):**
+  os posts das 12h10, 18h30 (Bergvann) e 20h45 desses dois dias saem de `automacao/natal_2026.md`, que tem a história, o rascunho e as fontes
+  de cada um e **fura todas as filas**. Vale também para a rotina das 22h37 de 23 e de 24/12. No dia 26 tudo volta ao normal.
 - **12h10**: alterna dia sim, dia não o "você sabia" e a série "A FAZENDA DO ZÉ". O "como fazer" (fila F01…) e o esquema de rebobinar
   saíram.
 - **JEITO DE PRODUZIR FIXO (23/12/2026: "Vamos seguir agora tudo que acrescentamos para os próximos vídeos"):** vale em todo vídeo, das 3
@@ -108,7 +111,7 @@ O dono autorizou (03/12) gerar sozinho, commitar, dar push na `main` e **publica
 | Rotina | Post | Onde |
 |---|---|---|
 | 7h37 | 12h10 | TikTok + YouTube |
-| 13h37 | 20h45 (RESERVADO, ver acima) | TikTok + YouTube |
+| 13h37 | 20h45: "Nesse mundo" | TikTok + YouTube |
 | 22h37 | 18h30 do dia seguinte: seção **Reels da Bergvann** | só Instagram @bergvann_ |
 
 Nunca poste em outra conta, plataforma ou horário. Antes de começar, veja `list_scheduled` e `get_history`: horário já ocupado ou
