@@ -26,7 +26,8 @@ export const peneira = (t: number): { pos: V3; rot: V3 } | null => {
   if (t < LARGOU || t > 43) return null;
   const k = cl((t - T.jogou) / (T.emcima - T.jogou)), A: V3 = [-0.95, 1.25, 1.0], B = PENEIRA_CHAO;
   const tremer = t > T.emcima && t < 38.65 ? (1 - ramp(t, 38.2, 38.65)) : 0;
-  return { pos: [mix(A[0], B[0], k), mix(A[1], B[1], k) + 1.1 * Math.sin(Math.PI * k) * (1 - 0.25 * k) + 0.02 * tremer * Math.abs(Math.sin(t * 40)), mix(A[2], B[2], k)],
+  const passa = 0.3 * ramp(k, 0.25, 0.6) * (1 - ramp(k, 0.75, 1)); // adianta no meio do voo: descendo reto ela cortava a aba do chapéu e o rosto
+  return { pos: [mix(A[0], B[0], k) + passa, mix(A[1], B[1], k) + 1.1 * Math.sin(Math.PI * k) * (1 - 0.25 * k) + 0.02 * tremer * Math.abs(Math.sin(t * 40)), mix(A[2], B[2], k)],
     rot: [Math.PI * eo(k) + 0.06 * tremer * Math.sin(t * 47), (1 - k) * 2.2, 0.06 * tremer * Math.sin(t * 39)] };
 };
 /** boné do Tonho no ar (o elenco desenha); null = na cabeça ou fora de cena */
