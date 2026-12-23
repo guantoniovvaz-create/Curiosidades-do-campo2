@@ -170,9 +170,9 @@ const chapeu = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, vi
 const careca = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, vento: number, lado: boolean) => {
   const W = 2 * H.a, u = W / 100, col = o.hair ?? "#2a1a10", crown = hc - H.b;
   for (const s of lado ? [-1] : [-1, 1]) {
-    const x = cx + s * 47 * u, y = hc + 1 * u, v = vento * 3 * u, tufo: [number, number, number, number][] = [[0.5, -16, 6, 8], [3.5, -7, 8, 8], [3, 4, 8.5, 9], [0, 14, 6.5, 8]];
+    const x = cx + s * 47 * u, y = hc + 1 * u, v = vento * 3 * u, tufo: [number, number, number, number][] = [[-2.5, -13, 4.5, 6.5], [0, -5, 6, 8], [0, 4, 6, 8], [-2.5, 12, 4.5, 6]]; // rente à cabeça
     for (const [dx, dy, rx, ry] of tufo) p.ell(x + s * dx * u + v, y + dy * u, rx * u, ry * u, col, 3.4 * u); for (const [dx, dy, rx, ry] of tufo) p.ell(x + s * dx * u + v, y + dy * u, rx * u, ry * u, col, 0);
-    for (const dy of [-12, -1, 9]) p.stroke([[x + s * 1 * u + v, y + dy * u], [x + s * 7 * u + v, y + (dy + 2) * u]], 1.5 * u, "#6a4a34");
+    for (const k of [-1.5, 1.8]) p.stroke(curva([x + s * (k - 2) * u + v, y - 13 * u], [x + s * (k + 1.4) * u + v, y], [x + s * (k - 2) * u + v, y + 11 * u]), 1.2 * u, "#5c3e2a"); // fios penteados para baixo
   }
   p.arc(cx - 14 * u, crown + 20 * u, 15 * u, 11 * u, 195, 268, 4.5 * u, "rgba(255,255,255,0.75)"); p.dot(cx + 3 * u, crown + 10 * u, 2.4 * u, "rgba(255,255,255,0.75)");
   for (const k of [-1, 0, 1]) p.stroke(curva([cx + (6 + k * 5) * u, crown + 2.5 * u], [cx + (7 + k * 7 + vento * 7) * u, crown - 8 * u], [cx + (8 + k * 11 + vento * 20) * u, crown - (12 - Math.abs(k) * 3) * u]), 1.8 * u);

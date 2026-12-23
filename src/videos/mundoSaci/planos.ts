@@ -40,7 +40,7 @@ export const PLANOS: Plano[] = [
   { id: "s33", a: 35.55, set: "terreiro", cam: [c([-1.0, 1.15, 3.3], [-1.55, 1.15, 0.9], 46, 0.02), c([-1.05, 1.15, 3.1], [-1.5, 1.17, 0.9], 45, 0.02)], foco: [-1.5, 1.2, 0.95], blur: 4 }, // pega a peneira do mourão
   { id: "s34", a: 36.45, set: "terreiro", cam: [c([-0.6, 0.55, 2.9], [-1.15, 1.35, 0.9], 48, -0.05), c([-0.65, 0.6, 2.6], [-1.15, 1.38, 0.9], 46, -0.05)], foco: [-1.25, 1.4, 0.9], blur: 5 }, // mira… espera
   { id: "s35", a: 37.3, set: "terreiro", cam: [c([-0.3, 1.0, 5.2], [-0.3, 0.95, 0.9], 48), c([-0.25, 0.95, 4.9], [-0.25, 0.85, 0.9], 47)], foco: [-0.3, 0.8, 0.9], blur: 2 }, // joga; a peneira cai em cima
-  { id: "s36", a: 38.2, set: "terreiro", cam: [c([0.35, 0.95, 5.0], [0.3, 0.75, 0.8], 46), c([0.35, 0.85, 3.9], [0.32, 0.68, 0.8], 45)], foco: [0.35, 0.3, 0.9], blur: 3, linear: true }, // silêncio: os dois espiam a peneira
+  { id: "s36", a: 38.2, set: "terreiro", cam: [c([0.35, 0.95, 5.0], [0.3, 0.42, 0.8], 46), c([0.35, 0.85, 3.9], [0.32, 0.4, 0.8], 45)], foco: [0.35, 0.3, 0.9], blur: 3, linear: true }, // silêncio: os dois espiam a peneira
   { id: "s37", a: 39.95, set: "terreiro", cam: [c([-0.22, 0.44, 2.6], [-0.3, 0.13, 0.95], 48), c([-0.02, 0.38, 2.3], [-0.06, 0.1, 0.95], 45)], foco: [0.05, 0.1, 1.0], blur: 5, linear: true }, // a garrafa entra por baixo
   { id: "s38", a: 41.55, set: "terreiro", cam: [c([-0.2, 1.25, 2.9], [-0.5, 1.2, 0.9], 44), c([-0.25, 1.27, 2.55], [-0.5, 1.25, 0.9], 42)], foco: [-0.5, 1.3, 0.9], blur: 5 }, // tampa com a rolha
   { id: "s39", a: 42.95, set: "garrafa", cam: [c([0.25, 0.85, 4.6], [0, 0.75, 0], 40), c([0.1, 0.8, 3.7], [0, 0.72, 0], 38)], foco: [0, 0.7, 0], blur: 5 }, // garrafa escura; acende a brasinha
