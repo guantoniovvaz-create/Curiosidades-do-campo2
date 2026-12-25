@@ -5,6 +5,7 @@
 //   Ceu                domo em shader: dia, tarde, anoitecer e noite estrelada, com nuvem
 //   Fogo / Velas       chama de tocha (deita com o vento) e velas instanciadas
 //   pedregulhos, moitas, ciprestes, capim, Neve, serra
+//   balanca / Pano / Poeira  vento na folha e no capim, pano pendurado que ondula, poeira que brilha na luz (acabamento)
 // Tudo com semente fixa: os 4 navegadores do render desenham igual. Nada tem texto.
 import * as THREE from "three";
 import { ctex, rng, jit } from "../bridge/paint";
@@ -152,8 +153,8 @@ export class Malha {
 }
 
 // ---------------- casinha medieval para a vila de longe
-export type Kit = { par: Malha; tel: Malha; mad: Malha; acesa: Malha; escura: Malha; halos: number[] };
-export const kit = (): Kit => ({ par: new Malha(), tel: new Malha(), mad: new Malha(), acesa: new Malha(), escura: new Malha(), halos: [] });
+export type Kit = { par: Malha; tel: Malha; mad: Malha; acesa: Malha; escura: Malha; halos: number[]; /** boca de cada chaminé (x, y, z) */ cham: V3[] };
+export const kit = (): Kit => ({ par: new Malha(), tel: new Malha(), mad: new Malha(), acesa: new Malha(), escura: new Malha(), halos: [], cham: [] });
 export type CasaO = { /** quanto a parede desce para dentro do morro */ base?: number; telhado?: "duas" | "frente" | "torre"; luz?: number; arco?: boolean; cor?: string; ripas?: boolean; tile?: number; jan?: number; /** caimento do telhado de uma água */ inc?: number };
 const PAR = ["#fff4e0", "#f6dfc0", "#ffe9cc", "#e9cfae", "#fbe6cf", "#efd6c0"], TEL = ["#ffffff", "#f0d8cc", "#ffe6d8", "#e6c8bc"];
 export const casa = (K: Kit, x: number, y: number, z: number, w: number, h: number, d: number, ry: number, sem: number, o: CasaO = {}) => {
@@ -169,13 +170,13 @@ export const casa = (K: Kit, x: number, y: number, z: number, w: number, h: numb
   else { // uma água, beiral para a frente
     const y1 = h + up, zf = d / 2 + be * 1.3, y0 = h - (be * 1.3 * up) / d; K.tel.quad([[-w / 2 - be, y0, zf], [w / 2 + be, y0, zf], [w / 2 + be, y1, -d / 2], [-w / 2 - be, y1, -d / 2]], tc, (w + 2 * be) / 2.4, Math.hypot(d, up) / 2.4); for (const s of [-1, 1]) K.par.quad(s > 0 ? [[(s * w) / 2, h, d / 2], [(s * w) / 2, h, -d / 2], [(s * w) / 2, y1, -d / 2]] : [[(s * w) / 2, h, -d / 2], [(s * w) / 2, h, d / 2], [(s * w) / 2, y1, -d / 2]], cor, d / tl, up / tl); K.mad.caixa(0, y0 - 0.13, zf - 0.05, w + 2 * be, 0.13, 0.1, "#8a5c3c"); }
   // chaminé
-  if (tp !== "torre" && r(5) > 0.45) { const cx = (r(6) > 0.5 ? 1 : -1) * w * 0.28; K.par.caixa(cx, h, -d * 0.12, 0.34, up + 0.5, 0.34, "#f0dcc4", tl); K.tel.caixa(cx, h + up + 0.5, -d * 0.12, 0.46, 0.1, 0.46, tc, 2); }
+  if (tp !== "torre" && r(5) > 0.45) { const cx = (r(6) > 0.5 ? 1 : -1) * w * 0.28; K.par.caixa(cx, h, -d * 0.12, 0.34, up + 0.5, 0.34, "#f0dcc4", tl); K.tel.caixa(cx, h + up + 0.5, -d * 0.12, 0.46, 0.1, 0.46, tc, 2); _v.set(cx, h + up + 0.66, -d * 0.12).applyMatrix4(K.par.M); K.cham.push([_v.x, _v.y, _v.z]); }
   // janelas da frente e dos lados
   const jan = (jx: number, jy: number, face: 0 | 1 | -1, jw: number, jh: number, i: number) => {
     const ac = r(20 + i) < (o.luz ?? 0.55), M = ac ? K.acesa : K.escura, e = 0.02, p = (a: number, b: number, c: number): V3 => (face === 0 ? [a, b, d / 2 + c] : [face * (w / 2 + c), b, -face * a]);
     M.quad([p(jx - jw / 2, jy, e), p(jx + jw / 2, jy, e), p(jx + jw / 2, jy + jh, e), p(jx - jw / 2, jy + jh, e)], ac ? ["#ffffff", "#ffe2b0", "#ffd090"][i % 3] : "#ffffff");
     if (face === 0) { K.par.caixa(jx, jy - 0.09, d / 2 + 0.05, jw + 0.2, 0.09, 0.14, "#fff6e4", tl); if (o.ripas !== false && r(40 + i) > 0.45) for (const s of [-1, 1]) K.mad.caixa(jx + s * (jw * 0.75 + 0.03), jy, d / 2 + 0.03, jw * 0.46, jh, 0.05, ["#b07a4c", "#7a8a6a", "#a06a50"][Math.floor(r(60 + sem) * 3)]); else K.par.caixa(jx, jy + jh, d / 2 + 0.04, jw + 0.16, 0.12, 0.1, "#fff6e4", tl); }
-    if (ac) { _v.set(...p(jx, jy + jh / 2, 0.3)).applyMatrix4(K.par.M); K.halos.push(_v.x, _v.y, _v.z); }
+    if (ac && !(tp === "torre" && face !== 0)) { /* a janela do lado da torre fica de perfil: o halo dela sobrava solto no céu */ _v.set(...p(jx, jy + jh / 2, 0.3)).applyMatrix4(K.par.M); K.halos.push(_v.x, _v.y, _v.z); }
   };
   const nC = Math.max(1, Math.round(w / 1.15)), nL = Math.max(1, Math.floor(h / 1.35)); let i = 0; const js = o.jan ?? 1;
   if (tp === "torre") { for (const f of [0, 1, -1] as const) for (const s of [-1, 1]) jan(s * w * 0.18, h - 1.25, f, w * 0.2, 0.78, i++); jan(0, h * 0.4, 0, 0.26, 0.5, i++); }
@@ -273,6 +274,30 @@ export class Velas {
 }
 const gotaTex = () => ctex("boiGota", 128, 256, (g) => { g.clearRect(0, 0, 128, 256); for (const [k, cor, bl] of [[1, "rgba(255,110,24,0.85)", 6], [0.78, "rgba(255,186,64,0.95)", 5], [0.46, "rgba(255,250,220,1)", 4]] as [number, string, number][]) { g.save(); g.filter = `blur(${bl}px)`; g.translate(64, 244); g.scale(k, k); g.fillStyle = cor; g.beginPath(); g.moveTo(3, -226); g.bezierCurveTo(12, -160, 50, -112, 44, -50); g.bezierCurveTo(40, -12, 22, 0, 0, 0); g.bezierCurveTo(-24, 0, -44, -14, -44, -54); g.bezierCurveTo(-44, -104, -10, -150, 3, -226); g.fill(); g.restore(); } });
 
+// ---------------- vento: folha e capim no desenho da placa, pano refeito a cada quadro
+/** relógio do vento (s): cada cenário acerta no começo do update */
+export const VENTO = { value: 0 };
+/** malha instanciada que balança. capim: `amp` = quanto a ponta anda (fração da altura), base parada; folha: `amp` em metros, a folha inteira treme.
+ *  Use só em coisa fora da camada da tinta (NOINK), senão o contorno fica para trás. */
+export const balanca = <T extends THREE.Material>(m: T, amp: number, folha = false): T => {
+  const a = { value: amp }; m.onBeforeCompile = (s) => { s.uniforms.uVento = VENTO; s.uniforms.uAmp = a; s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uVento, uAmp;").replace("#include <begin_vertex>", `#include <begin_vertex>
+    { vec3 o = instanceMatrix[3].xyz; mat3 im = mat3(instanceMatrix); float e = max(length(im[0]), 1e-5), f = uVento * 1.7 - o.x * 1.3 + o.z * 0.7, b = 0.62 * sin(f) + 0.26 * sin(f * 2.37 + o.x * 6.1 + o.y * 2.0) + 0.22;
+      vec3 d = transpose(im) * vec3(1.0, 0.0, 0.35) / e; ${folha ? "float u = uAmp / e; transformed += d * u * b + vec3(0.0, 0.0, position.y * 0.34 * sin(uVento * 3.1 + o.x * 17.0 + o.y * 11.0));" : "transformed += d * uAmp * b * position.y * position.y;"} }`); };
+  m.customProgramCacheKey = () => "boiVento" + (folha ? 1 : 0); return m;
+};
+/** pano pendurado pela borda de cima (roupa no varal, estandarte, cortina); a figura vem pintada, com contorno, num fundo transparente */
+export class Pano {
+  m: THREE.Mesh; private b: Float32Array;
+  constructor(private w: number, private h: number, mat: THREE.Material, private sem = 0, nx = 7, ny = 8) { const g = new THREE.PlaneGeometry(w, h, nx, ny).translate(0, -h / 2, 0); this.b = Float32Array.from(g.attributes.position.array); this.m = new THREE.Mesh(g, mat); this.m.castShadow = this.m.receiveShadow = true; this.m.layers.set(NOINK); }
+  update(t: number, f = 1) { const p = this.m.geometry.attributes.position as THREE.BufferAttribute, B = this.b, h = this.h, s = this.sem; for (let i = 0; i < p.count; i++) { const x = B[i * 3], y = B[i * 3 + 1], k = Math.pow(Math.max(0, -y / h), 1.35); p.setXYZ(i, x + f * h * 0.05 * k * Math.sin(t * 1.5 + s) - Math.abs(f) * 0.05 * x * k, y + 0.03 * h * f * k * Math.abs(Math.sin(t * 1.5 + s)), f * h * k * (0.1 * Math.sin(t * 2.3 + s + (x / this.w) * 3.4) + 0.045 * Math.sin(t * 4.1 + s * 2 + (x / this.w) * 7 - (y / h) * 3) + 0.05) + 0.012 * Math.sin((x / this.w) * 19 + s)); } p.needsUpdate = true; this.m.geometry.computeVertexNormals(); }
+}
+/** poeira que flutua devagar e acende na luz: caixa (x0,y0,z0)-(x1,y1,z1) */
+export class Poeira {
+  p: THREE.Points; private a: THREE.BufferAttribute; private c: THREE.BufferAttribute; private k = new THREE.Color();
+  constructor(private n: number, private b: number[], tam: number, cor: string) { this.k.set(cor); const g = new THREE.BufferGeometry(); this.a = new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3); this.c = new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3); g.setAttribute("position", this.a); g.setAttribute("color", this.c); this.p = new THREE.Points(g, new THREE.PointsMaterial({ map: brilhoTex(), size: tam, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false })); this.p.layers.set(NOINK); this.p.frustumCulled = false; this.p.renderOrder = 1.7; }
+  update(t: number, op = 1, sobe = 0.035, cam?: THREE.Camera) { const c0 = cam?.position, [x0, y0, z0, x1, y1, z1] = this.b, H = y1 - y0; for (let i = 0; i < this.n; i++) { const u = rnd(i + 0.61), y = (((u * H + t * sobe * (0.4 + rnd(i + 0.2))) % H) + H) % H, q = op * (0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * (0.9 + 1.3 * rnd(i + 0.44)) + i * 2.1), 2)) * Math.min(1, (y / H) * 6, (1 - y / H) * 6), X = x0 + (x1 - x0) * rnd(i + 0.13) + 0.13 * Math.sin(t * 0.55 + i * 1.7), Y = y0 + y + 0.05 * Math.sin(t * 0.8 + i), Z = z0 + (z1 - z0) * rnd(i + 0.87) + 0.1 * Math.cos(t * 0.47 + i * 2.3), p = c0 ? q * Math.min(1, Math.max(0, (Math.hypot(X - c0.x, Y - c0.y, Z - c0.z) - 0.9) / 0.7)) : q; /* some perto da lente */ this.a.setXYZ(i, X, Y, Z); this.c.setXYZ(i, this.k.r * p, this.k.g * p, this.k.b * p); } this.a.needsUpdate = this.c.needsUpdate = true; }
+}
+
 // ---------------- pedra solta, mato, neve
 export type Pt = { p: V3; s: V3 | number; ry?: number; cor?: string; rx?: number; rz?: number };
 export const instancia = (geo: THREE.BufferGeometry, mat: THREE.Material, l: Pt[], sombra = true) => {
@@ -296,7 +321,7 @@ export const ciprestes = (l: Pt[]) => instancia(cipreste(), lamb({ map: (() => {
 /** touceira de capim: 7 lâminas dobradas (base na origem, altura ~1) */
 export const capim = (l: Pt[], cor = "#ffffff") => {
   const P: number[] = [], C: number[] = [], N: number[] = []; for (let k = 0; k < 9; k++) { const a = (k / 9) * TAU + rnd(k) * 0.8, L = 0.6 + 0.5 * rnd(k + 3), w = 0.05, i = 0.18 + 0.5 * rnd(k + 7), dx = Math.cos(a), dz = Math.sin(a), px = -dz * w, pz = dx * w, m = [dx * i * 0.35 * L, 0.6 * L, dz * i * 0.35 * L], t = [dx * i * L, L * (1 - i * 0.2), dz * i * L], b = [dx * 0.05, 0, dz * 0.05]; const v = (q: number[], s: number, c: number) => { P.push(q[0] + px * s, q[1], q[2] + pz * s); C.push(c, c, c); N.push(0, 1, 0); }; v(b, -1, 0.45); v(b, 1, 0.45); v(m, 0.8, 0.85); v(b, -1, 0.45); v(m, 0.8, 0.85); v(m, -0.8, 0.85); v(m, -0.8, 0.85); v(m, 0.8, 0.85); v(t, 0, 1.15); }
-  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(C, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3)); const o = instancia(g, lamb({ color: cor, vertexColors: true, side: THREE.DoubleSide }), l, false); o.receiveShadow = true; o.layers.set(NOINK); return o;
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(C, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3)); const o = instancia(g, balanca(lamb({ color: cor, vertexColors: true, side: THREE.DoubleSide }), 0.16), l, false); o.receiveShadow = true; o.layers.set(NOINK); return o;
 };
 /** neve ou geada fininha caindo dentro de uma caixa (x0,y0,z0)-(x1,y1,z1) */
 export class Neve {

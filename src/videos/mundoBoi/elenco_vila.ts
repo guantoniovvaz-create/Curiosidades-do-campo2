@@ -81,20 +81,24 @@ const s10 = (t: number): Sprite[] => {
   const A = S(q, { f: cara(CARA.neutro, { o: ["dot", "dot"], olhar: [-0.7, 0] }), vira: -0.7, mE: [-104, 176], mD: [100, 178], tr: 0 }, [[12.4, 12.5, { q: [6, 6], tr: 3 }, "b"], [12.8, 12.95, { cb: 6 }], [13.0, 13.12, { cb: 0 }], [13.46, 13.6, { f: cara(CARA.ue, { olhar: [-0.7, -0.4], o: ["dot", "dot"] }), cb: -5, tr: 4 }, "b"]], 6);
   void b; return [...gentil("amigo", AMIGO, A, {}, { pos: [0.42, 0, 0.1], larg: 760, sy: vivo(t, 2), t }), ...gentil("homem", HOMEM, P, { hD: q > 13.28 ? "tres" : "punho" }, { pos: [-0.3, 0, 0.24], larg: 980, sy: vivo(t, 0), t })];
 };
+/** o rosto (e o que passar acima de `corta`) de novo, `d` metros mais perto da câmera e no mesmo lugar da tela: a palha que voa passa por trás dele */
+const rosto = (C: V3, d: number, corta: number, id: string, o: Parameters<typeof gentil>[1], P: Pose, x: Partial<Mais>, c: Parameters<typeof gentil>[4]): Sprite[] => { const N = naLinha(C, [c.pos[0], c.pos[1] + (975 - corta) * GENTE * (c.sy ?? 1), c.pos[2]], GENTE, d); return gentil(`${id}_rosto`, o, P, x, { ...c, pos: N.pos, un: N.un, corta, sombra: 0 }); };
 // s11 (13,75–14,8): o fardo cai em 14,2 e os dois pulam
 const s11 = (t: number): Sprite[] => {
   const q = doze(t), pulo = t > 14.2 && t < 14.56 ? 0.2 * Math.sin(Math.PI * ((t - 14.2) / 0.36)) : 0, no = t > 14.2;
-  const sus = (lado: number): Passo[] => [[13.9, 14.02, { f: cara(CARA.ue, { olhar: [lado * 0.5, -0.9] }), cb: -10 * lado }, "o"], [14.17, 14.24, { f: cara(CARA.susto, { ro: 1.2, olhar: [lado * 0.6, 0.5] }), mE: [-190, -128], mD: [190, -128], fE: true, fD: true, tr: -12 * lado, cb: 0, pe: [[-16, 0], [16, 0]] }, "o"], [14.56, 14.66, { mE: [-140, 20], mD: [140, 20], tr: -5 * lado, q: [0, 14] }, "b"], [14.68, 14.8, { q: [0, 0], f: lado > 0 ? BOMRI : cara(CARA.susto, { ro: 1.05, olhar: [-0.6, 0.6] }) }]];
+  const sus = (lado: number): Passo[] => [[13.9, 14.02, { f: cara(CARA.ue, { olhar: [lado * 0.5, -0.9] }), cb: -10 * lado }, "o"], [14.17, 14.24, { f: cara(CARA.susto, { ro: 1.2, olhar: [lado * 0.6, 0.5] }), mE: [-190, -128], mD: [190, -128], fE: true, fD: true, tr: -7 * lado, cb: 0, pe: [[-16, 0], [16, 0]] }, "o"], [14.56, 14.66, { mE: [-140, 20], mD: [140, 20], tr: -5 * lado, q: [0, 14] }, "b"], [14.68, 14.8, { q: [0, 0], f: lado > 0 ? BOMRI : cara(CARA.susto, { ro: 1.05, olhar: [-0.6, 0.6] }) }]];
   const H = S(q, { f: BOM, vira: 0.6, mD: [140, -20], mE: [-96, 168] }, sus(1), 1), A = S(q, { f: cara(CARA.neutro, { olhar: [-0.6, 0] }), vira: -0.6, mE: [-104, 176], mD: [104, 176] }, sus(-1), 6);
   if (pulo) { H.lid = A.lid = 0; for (const X of [H, A]) X.pe = [[-26, -34], [26, -20]]; }
-  return [...gentil("homem", HOMEM, H, { hE: no ? "aberta" : "punho", hD: no ? "aberta" : "punho" }, { pos: [-0.54, pulo, 0.2], larg: 860, sy: vivo(t, 0), t, sombra: 0.32 * (1 - pulo * 2) }), ...gentil("amigo", AMIGO, A, { hE: no ? "aberta" : "punho", hD: no ? "aberta" : "punho" }, { pos: [0.78, pulo * 0.8, 0.1], larg: 860, sy: vivo(t, 2), t, sombra: 0.32 * (1 - pulo * 2) })];
+  const C = camera("s11", t), mh: Partial<Mais> = { hE: no ? "aberta" : "punho", hD: no ? "aberta" : "punho" }, sal = ramp(t, 14.2, 14.5), ch = { pos: [mix(-0.87, -0.72, sal), pulo, -0.4] as V3, larg: 860, sy: vivo(t, 0), t, sombra: 0.32 * (1 - pulo * 2) }, ca = { pos: [mix(0.86, 0.78, sal), pulo * 0.8, -0.3] as V3, larg: 860, sy: vivo(t, 2), t, sombra: 0.32 * (1 - pulo * 2) };
+  return [...gentil("homem", HOMEM, H, mh, ch), ...gentil("amigo", AMIGO, A, mh, ca), ...(no ? [...rosto(C, 2.4, 450 + H.q[1], "homem", HOMEM, H, mh, ch), ...rosto(C, 2.2, 450 + A.q[1], "amigo", AMIGO, A, mh, ca)] : [])];
 };
 // s12 (14,8–15,5): o boi mete a cara no quadro e lambe o focinho
 const s12 = (t: number): Sprite[] => {
   const q = doze(t), k = E1((t - 14.88) / 0.24), l = q > 15.12 && q < 15.42 ? (q - 15.12) / 0.3 : -1;
   const boi = B({ ...vida(t), capa: 0, yaw: 14 - 6 * ramp(q, 15.0, 15.15), pitch: -2, roll: -5 + 5 * k, cab: [20 * k, 0], olhar: l >= 0 ? [0, 0.35] : [0.1, 0], sob: 1, lid: l > 0.3 && l < 0.7 ? 0.5 : 0, feliz: q > 15.42 ? 1 : 0, sorri: 1, lingua: l, ab: l >= 0 ? 0.3 : 0, oE: 12 * onda(q, 3), oD: -12 * onda(q, 3) });
   const A = S(q, { f: cara(CARA.susto, { ro: 1.05, olhar: [-0.5, 0.5] }), vira: -0.6, mE: [-120, 60], mD: [120, 120], tr: 4 }, [[14.94, 15.06, { tr: 11, cb: 5, f: cara(CARA.esbugalhado, { olhar: [-0.8, 0.1], ro: 1.35, b: "O", ba: 0.6 }), mE: [-60, 20], mD: [150, 30], fE: true }, "b"], [15.26, 15.4, { cb: 9, f: cara(CARA.esbugalhado, { olhar: [-0.9, 0.2], ro: 1.2, b: "wave" }) }]], 6); A.lid = 0;
-  return [bicho("boi", "boi", boi, { pos: [mix(-1.75, -0.57, k), 0, 0.62], perto: true, sombra: 0.7 }), ...gentil("amigo", AMIGO, A, { hE: "aberta", hD: "aberta" }, { pos: [0.41, 0, -0.3], larg: 800, sy: vivo(t, 2), t })];
+  const ma: Partial<Mais> = { hE: "aberta", hD: "aberta" }, ca = { pos: [0.33, 0, -0.5] as V3, larg: 800, sy: vivo(t, 2), t };
+  return [bicho("boi", "boi", boi, { pos: [mix(-1.75, -0.68, k), 0, 0.62], perto: true, sombra: 0.7 }), ...gentil("amigo", AMIGO, A, ma, ca), ...rosto(camera("s12", t), 2.15, 450 + A.q[1], "amigo", AMIGO, A, ma, ca)];
 };
 // s13 (15,5–16,4): o burro brota de baixo em 15,8, orelhas em pé, mastigando feno
 const s13 = (t: number): Sprite[] => {
@@ -156,9 +160,9 @@ const s20 = (t: number): Sprite[] => {
     const k = cl((t - t0) / (t1 - t0)), e = k * (2 - k), pos: V3 = [mix(a[0], b[0], e), 0, mix(a[2], b[2], e)], anda = k < 1, un = GENTE * (o.crianca ? 0.76 : 1), v = Math.hypot(b[0] - a[0], b[2] - a[2]) / (t1 - t0), ps = anda ? passo((q - t0) * cadencia(v, 40, un) * 0.8, 40) : {};
     if (t < t0) return; const P = S(q, { f: CARA.neutro, ...P0, ...ps }, [[t1 - 0.1, t1 + 0.1, { f: fim }]], sd); out.push(...gentil(id, o, P, x, { pos, larg: 860, t, sy: vivo(t, sd) }));
   };
-  vai("mulher", MULHER, [1.4, 0, -1.3], [0.98, 0, -0.05], 23.6, 24.9, { vira: -0.3, mE: [-96, 16], fE: true, mD: [96, 150], f: cara(BOM, {}) }, { iE: "vela" }, 3, cara(BOMRI, {}));
-  vai("aldeao", ALDEAO, [1.2, 0, -0.9], [0.24, 0, 0.35], 23.55, 24.75, { vira: -0.2, mD: [160, 6], fD: true, mE: [-100, 150], f: cara(BOM, { o: ["dot", "dot"] }) }, { iD: "tocha", aD: 5 }, 4, cara(BOM, { olhar: [-0.4, -0.5], b: "o" }));
-  vai("menina", MENINA, [0.8, 0, -0.5], [-0.5, 0, 0.6], 23.45, 24.6, { vira: -0.2, mD: [112, 34], fD: true, mE: [-90, 150], f: cara(BOMRI, {}) }, { iD: "vela" }, 8, cara(BOM, { b: "smileWide", olhar: [0, -0.4] }));
+  vai("mulher", MULHER, [1.4, 0, -1.3], [0.98, 0, -0.05], 23.6, 24.9, { vira: -0.3, mE: [-96, 150], fD: true, mD: [172, 80], f: cara(BOM, {}) }, { iD: "vela", aD: 6 }, 3, cara(BOMRI, {}));
+  vai("aldeao", ALDEAO, [1.2, 0, -0.9], [0.24, 0, 0.35], 23.55, 24.75, { vira: -0.2, mE: [-194, -30], fE: true, mD: [100, 150], f: cara(BOM, { o: ["dot", "dot"] }) }, { iE: "tocha", aE: -10 }, 4, cara(BOM, { olhar: [-0.4, -0.5], b: "o" }));
+  vai("menina", MENINA, [0.8, 0, -0.5], [-0.5, 0, 0.6], 23.45, 24.6, { vira: -0.2, mD: [172, 90], fD: true, mE: [-90, 150], f: cara(BOMRI, {}) }, { iD: "vela", aD: 6 }, 8, cara(BOM, { b: "smileWide", olhar: [0, -0.4] }));
   return out;
 };
 export const DIA: Lista = { s01, s02, s03, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20 };

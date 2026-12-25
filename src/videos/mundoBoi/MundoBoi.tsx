@@ -30,7 +30,7 @@ const OFF: Record<SetId, V3> = { vila: [0, 0, 0], montanha: [900, 0, 0], gruta: 
 const KICKS = [2.62, 14.2, 28.5, 54.3];
 const kickAt = (t: number) => { let k = 0; for (const a of KICKS) { const d = (t - a) * FPS; if (d >= 0 && d < 7) k += (Math.round(d) % 2 ? -1 : 1) * 0.012 * (1 - d / 7); } return k; };
 /** escurecidas/clarões curtos nas trocas de lugar e de noite */
-const DIPS: { t: number; col: string; w: number }[] = [{ t: 3.55, col: "#04050c", w: 0.1 }, { t: 7.25, col: "#fff0d8", w: 0.14 }, { t: 11.0, col: "#fff0d8", w: 0.1 }, { t: 22.1, col: "#0a0714", w: 0.12 }, { t: 23.75, col: "#04050c", w: 0.18 }, { t: 29.15, col: "#04050c", w: 0.16 }, { t: 41.25, col: "#fff2c8", w: 0.12 }, { t: 45.55, col: "#fff2c8", w: 0.2 }, { t: 48.65, col: "#fff2c8", w: 0.08 }];
+const DIPS: { t: number; col: string; w: number }[] = [{ t: 3.55, col: "#04050c", w: 0.1 }, { t: 7.25, col: "#fff0d8", w: 0.1 }, { t: 11.0, col: "#fff0d8", w: 0.1 }, { t: 22.1, col: "#0a0714", w: 0.12 }, { t: 23.75, col: "#04050c", w: 0.14 }, { t: 29.15, col: "#04050c", w: 0.12 }, { t: 41.25, col: "#fff2c8", w: 0.1 }, { t: 45.55, col: "#fff2c8", w: 0.15 }, { t: 48.65, col: "#fff2c8", w: 0.08 }];
 
 /** planos em que poeira ou bafo passa na frente do cenário: ali o contorno a tinta enfraquece junto com o que a poeira cobre */
 const COM_VENTO = new Set(["s11", "s24", "s25", "s29", "s30"]);
@@ -180,7 +180,7 @@ export const MundoBoi: React.FC = () => {
         </ThreeCanvas>}
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 66% at 50% 46%, rgba(0,0,0,0) 55%, rgba(4,3,10,0.3) 100%)" }} />
-      {dip > 0 && <AbsoluteFill style={{ background: dipCol, opacity: Math.min(1, dip * 1.3) }} />}
+      {dip > 0 && <AbsoluteFill style={{ background: dipCol, opacity: Math.min(0.84, dip * 1.15) }} />}
       {!nocap && <Caption t={t} />}
     </AbsoluteFill>
   );
