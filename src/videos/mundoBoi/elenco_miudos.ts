@@ -100,7 +100,7 @@ export const boizinho = (id: string, ry: number, yaw: number, H: number, D: numb
 // ---------------- mão do Zé (s37) em duas camadas, para o boizinho ficar entre elas: "polegar" atrás dele, "mao" (palma e dedos) na frente. A base da figura fica em (330, 560)
 export const maoZe = (id: string, parte: "polegar" | "mao", aperto: number, pos: V3, un: number, rotZ: number): Sprite => ({ id, key: `${parte}|${Math.round(aperto * 6)}`, w: 1700, h: 1100, pe: [330, 1040], un, pos, rotZ, draw: (p) => {
   p.g.save(); p.g.translate(0, 480); const k = Math.round(aperto * 6) / 6, PELE = "#f3cfa6", E = "#d6a27a", M = "#d6553a", D = 26 * (1 - k); // D: a pinça abrindo
-  if (parte === "polegar") { const pol = tubo(curva([570, 270], [520, 350 + D * 0.3], [424 + D * 1.6, 400 - D * 0.4], 12), (z) => 60 - 16 * z); p.poly(pol, PELE, 10); p.g.restore(); return; }
+  if (parte === "polegar") { const pol = tubo(curva([570, 256], [500, 330 - D * 1.2], [404 + D * 2.4, 352 - D * 2.2], 12), (z) => 58 - 16 * z); p.poly(pol, PELE, 10); p.g.restore(); return; }
   const mg: P2[] = [[620, 60], [920, -52], [1760, -380], [1760, -60], [960, 178], [676, 262]]; // manga laranja
   p.poly(suave([[600, 90], [640, 60], [686, 96], [716, 220], [700, 262], [650, 270], [606, 200]]), PELE, 10);
   p.poly(mg, M, 11); p.clip(mg, () => { p.stroke([[720, 30], [770, 240]], 9, shade(M, 0.66)); p.stroke([[850, -20], [884, 190]], 9, shade(M, 0.66)); p.stroke([[1040, -90], [1090, 130]], 9, shade(M, 0.7)); p.stroke([[1300, -180], [1330, 40]], 9, shade(M, 0.7)); p.stroke([[640, 250], [960, 168], [1760, -72]], 34, shade(M, 0.76)); }); p.poly([[600, 62], [650, 42], [704, 262], [656, 284]], shade(M, 0.86), 10);

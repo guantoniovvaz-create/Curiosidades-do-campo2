@@ -145,8 +145,8 @@ Rosto e ação entre 12% e 62% da altura (a legenda fica a 68%). Pé no chão. N
 - **Título YouTube**: BOI CONVIDADO?! #natal #roça #historias #animação #shorts
 - **Título TikTok** (`tiktokTitle`): BOI CONVIDADO?! #natal #roça #historias #animação #aprendanotiktok + a descrição abaixo
 - **Descrição**: Nesse mundo teve um homem que convidou um boi e um burro para a noite de Natal… e a vila inteira achou que ele tinha endoidado.
-  Descubra no fim que história é essa. / Palavras-chave: história de Natal, noite de Natal, boi, burro, Idade Média, causo de Natal. /
-  A tradição conta que aconteceu há mais de oitocentos anos, e os historiadores ainda discutem os detalhes. Os cochichos da vila, as capas dos
+  Descubra no fim que história é essa. / Palavras-chave: história de Natal, noite de Natal, boi, burro, Idade Média, conto de Natal. /
+  A tradição conta que aconteceu há mais de oitocentos anos, e os historiadores ainda discutem os detalhes. Os cochichos da vila, o envelope, as capas dos
   bichos, o Seu Zé e o Tonho são enfeite nosso. / Fonte: Vatican News, Instituto Humanitas Unisinos, Opus Dei.
 - **Tags** (YouTube): história de natal, noite de natal, natal, conto de natal, boi, burro, idade média, história antiga, nesse mundo, mistério, roça,
   fazenda, curiosidades, desenho animado

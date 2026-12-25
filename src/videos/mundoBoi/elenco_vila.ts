@@ -22,7 +22,10 @@ const s01 = (t: number): Sprite[] => {
   const q = doze(t), pega = ramp(q, 0.68, 0.95), sobe = q > T.homem ? E1((q - T.homem) / 0.2) : 0, tem = q >= T.homem - 0.02;
   const P = S(q, { f: BOM, vira: 0.9, tr: 3, cb: 2, mD: [214, 40], mE: [-84, 176], fD: true, cD: 1 }, [[0.3, 0.55, { mD: [222, 34], tr: 5 }], [0.7, 0.92, { mD: [226, 50], tr: 7, cb: 5 }], [0.99, 1.14, { mD: [176, 60], tr: -2, cb: -3, f: BOMRI, q: [-6, 0] }, "b"]]);
   const h = B({ ...vida(t), yaw: 40 - 10 * sobe, pitch: 8 + 6 * pega - 24 * sobe, cab: [-14 + 50 * pega * (1 - sobe) - 20 * sobe, 10 - 14 * pega - 16 * sobe], olhar: tem ? [0.1, -0.1] : [0.6, 0.5], sob: tem ? 1 : 0.7 + 0.3 * pega, lid: tem ? (q > 1.12 ? 0.35 : 0.12) : 0, sorri: tem ? 1 : 0.4, env: tem ? 1 : 0, ab: tem ? 0 : 0.4 * pega, oE: 10 * onda(q, 1.4) * (tem ? 0 : 1) - 10 * sobe, oD: -12 * sobe });
-  return [...gentil("homem", HOMEM, P, { iD: tem ? null : "envelope", hD: tem ? "aberta" : "punho", aD: -6 }, { pos: [-0.36, 0, 0.02], larg: 940, sy: vivo(t, 0), t }), bicho("boi", "boi", h, { pos: [0.63, 0, 0.12], esp: true, perto: true, sy: vivo(t, 2), sombra: 0.7 })];
+  const hm = gentil("homem", HOMEM, P, { iD: tem ? null : "envelope", hD: tem ? "aberta" : "punho", aD: -6 }, { pos: [-0.36, 0, 0.02], larg: 940, sy: vivo(t, 0), t }), H0 = hm[0];
+  // solto o envelope, o braço volta por cima dele: o mesmo desenho, só a manga e a mão, um palmo à frente
+  if (tem) hm.push({ ...H0, id: "homem_braco", key: `braco|${H0.key}`, sombra: 0, ...naLinha(camera("s01", t), H0.pos, H0.un, 0.45), draw: (p) => { const g = p.g; g.save(); g.beginPath(); g.rect(566, 430, 374, 270); g.clip(); H0.draw(p); g.restore(); } });
+  return [...hm, bicho("boi", "boi", h, { pos: [0.63, 0, 0.12], esp: true, perto: true, sy: vivo(t, 2), sombra: 0.7 })];
 };
 // s02 (1,3–2,45): os dois arrumados, em pose de festa; um passo; o burro ergue a cabeça em 2,14
 const s02 = (t: number, u: number): Sprite[] => {
@@ -113,7 +116,7 @@ const busto = (id: string, o: Parameters<typeof gentil>[1], P: Pose, x: Partial<
 // s14 (16,4–17,4): "Endoidou!", ela, com a mão em concha
 const s14 = (t: number): Sprite[] => {
   const q = doze(t), b = fala(4, t, 16.5, 17.12);
-  const M = S(q, { f: cara(CARA.susto, { olhar: [0.6, 0], ro: 0.95 }), vira: 0.5, mE: [-120, 130], mD: [70, 132], fE: true, fD: true, tr: 0 }, [[16.44, 16.54, { mD: [104, 2], tr: 8, cb: 7, vira: 0.9, f: cara(CARA.susto, { olhar: [0.8, 0], ro: 1.05 }) }, "b"], [17.1, 17.22, { tr: 5, cb: 2, f: cara(CARA.sabido, { olhar: [0.8, 0], b: "aperta" }) }]], 3);
+  const M = S(q, { f: cara(CARA.susto, { olhar: [0.6, 0], ro: 0.95 }), vira: 0.5, mE: [-120, 130], mD: [70, 132], fE: true, fD: true, tr: 0 }, [[16.44, 16.54, { mD: [150, -34], cD: 0.55, tr: 3, cb: 7, vira: 0.9, f: cara(CARA.susto, { olhar: [0.8, 0], ro: 1.05 }) }, "b"], [17.1, 17.22, { tr: 5, cb: 2, f: cara(CARA.sabido, { olhar: [0.8, 0], b: "aperta" }) }]], 3);
   if (q < 17.12) { M.f = cara(M.f, { b: b > 0.3 ? "O" : "dash", ba: cl(0.3 + b * 0.6) }); M.lid = 0; }
   const G = S(q, { f: cara(CARA.neutro, { o: ["dot", "dot"], olhar: [-0.6, 0] }), vira: -0.6, mE: [-86, 140], mD: [110, 138], fE: true, fD: true, tr: -6, cb: -4 }, [[16.78, 16.9, { f: cara(CARA.queixo, { olhar: [-0.7, 0], ro: 1, ba: 0.3 }), tr: 3, cb: 4, q: [6, -8] }, "b"], [17.14, 17.28, { f: cara(CARA.sobrancelha, { olhar: [-0.7, 0], b: "smirk" }), cb: -4, tr: -3 }]], 5);
   return [...busto("gordo", GORDO, G, {}, -2.8, PEIT, t), ...busto("mulher", MULHER, M, { hD: "concha", aD: -60 }, -3.5, PEIT, t, 604, 1, ZJ + 0.03)];

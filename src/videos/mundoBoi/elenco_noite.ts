@@ -60,11 +60,11 @@ const OLHAP = { yaw: 40, pitch: 30, cab: [60, 150] as P2, olhar: [0.5, 0.6] as P
 const s23 = (t: number): Sprite[] => {
   const q = doze(t), out: Sprite[] = [];
   const W: { id: string; o: Roupa; x: number; z: number; de: number; a: number; m: Partial<Mais>; P: Partial<Pose>; f: Pose["f"]; sd: number }[] = [
-    { id: "velho", o: VELHO, x: 0.02, z: 4.75, de: 0, a: 29.1, m: { iE: "cajado" }, P: { mE: [-120, 60], fE: true }, f: cara(CARA.curioso, {}), sd: 2 },
-    { id: "aldeao", o: ALDEAO, x: -0.46, z: 4.6, de: -0.8, a: 29.12, m: { iD: "tocha", aD: 8 }, P: { mD: [180, -30], fD: true }, f: cara(CARA.espia, { olhar: [0, 0.4], ro: 1.05 }), sd: 4 },
-    { id: "mulher", o: MULHER, x: 0.5, z: 4.6, de: 0.8, a: 29.2, m: { iE: "vela", aE: -6 }, P: { mE: [-176, 84], fE: true }, f: cara(CARA.ue, { olhar: [0, 0.4] }), sd: 3 },
-    { id: "menina", o: MENINA, x: 0.27, z: 4.25, de: 0.7, a: 29.32, m: { iE: "vela", aE: -6 }, P: { mE: [-172, 92], fE: true, q: [0, 26] }, f: cara(CARA.curioso, { olhar: [0, 0.3] }), sd: 8 },
-    { id: "guri", o: GURI, x: -0.24, z: 4.25, de: -0.7, a: 29.4, m: { iD: "lanterna" }, P: { mD: [120, 60], fD: true, q: [0, 26] }, f: cara(CARA.espia, { olhar: [0, 0.4], ro: 1.1 }), sd: 12 },
+    { id: "velho", o: VELHO, x: 0.06, z: 4.75, de: 0, a: 29.1, m: {}, P: { tr: 1 }, f: cara(CARA.curioso, {}), sd: 2 },
+    { id: "aldeao", o: ALDEAO, x: 0.54, z: 4.6, de: 0.8, a: 29.12, m: { iE: "tocha", aE: -5 }, P: { mE: [-153, -10], fE: true, tr: 2 }, f: cara(CARA.espia, { olhar: [0, 0.4], ro: 1.05 }), sd: 4 },
+    { id: "mulher", o: MULHER, x: -0.69, z: 4.6, de: -0.8, a: 29.2, m: { iD: "vela", aD: 6 }, P: { mD: [84, 126], fD: true, tr: -2 }, f: cara(CARA.ue, { olhar: [0, 0.4] }), sd: 3 },
+    { id: "menina", o: MENINA, x: 0.27, z: 4.2, de: 0.7, a: 29.32, m: { iE: "vela", aE: -6, joelho: true }, P: { mE: [-150, 104], fE: true, q: [0, 74], tr: 2 }, f: cara(CARA.curioso, { olhar: [0, 0.3] }), sd: 8 },
+    { id: "guri", o: GURI, x: -0.31, z: 4.2, de: -0.7, a: 29.4, m: { iD: "lanterna" }, P: { mD: [120, 60], fD: true, q: [0, 74], tr: -2 }, f: cara(CARA.espia, { olhar: [0, 0.4], ro: 1.1 }), sd: 12 },
   ];
   for (const w of W) { const k = E1((t - w.a) / 0.34), P = S(q, { f: w.f, vira: w.x > 0 ? 0.4 : -0.4, tr: w.x > 0 ? 7 : -7, ...w.P }, [[29.78, 29.92, { cb: w.x > 0 ? 6 : -6, cd: [0, 8], f: w.sd % 2 ? cara(w.f, { sob: [-8, -5, -8, -5] }) : cara(w.f, { b: "o" }) }]], w.sd); out.push(...gentil(w.id, w.o, P, w.m, { pos: [w.x + w.de * (1 - k), 0, w.z], larg: 900, t, virado: true, sy: vivo(t, w.sd) })); }
   return out;
@@ -82,8 +82,8 @@ const s26 = (t: number): Sprite[] => {
 const s27 = (t: number): Sprite[] => {
   const q = doze(t), out: Sprite[] = [], coch = q < 34.4, cala = q > 34.42;
   const W: { id: string; o: Roupa; x: number; z: number; dir: number; m: Partial<Mais>; P: Partial<Pose>; sd: number; gorro?: boolean }[] = [
-    { id: "aldeao", o: ALDEAO, x: -0.57, z: 3.66, dir: 1, m: {}, P: { mD: [96, 6], fD: true }, sd: 4 }, { id: "mulher", o: MULHER, x: -0.03, z: 3.74, dir: -1, m: {}, P: { mE: [-90, 10], fE: true }, sd: 3 }, { id: "moco", o: MOCO, x: 0.5, z: 3.62, dir: -1, m: {}, P: { mE: [-98, -4], fE: true }, sd: 9, gorro: true },
-    { id: "guri", o: GURI, x: -0.24, z: 2.9, dir: 1, m: {}, P: { mD: [92, 10], fD: true }, sd: 12, gorro: true }, { id: "menina", o: MENINA, x: 0.25, z: 2.9, dir: -1, m: {}, P: { mE: [-96, 6], fE: true }, sd: 8 }];
+    { id: "aldeao", o: ALDEAO, x: -0.57, z: 3.66, dir: 1, m: {}, P: { mD: [146, -56], fD: true, cD: 0.6 }, sd: 4 }, { id: "mulher", o: MULHER, x: -0.03, z: 3.74, dir: -1, m: {}, P: { mE: [-146, -56], fE: true, cE: 0.6 }, sd: 3 }, { id: "moco", o: MOCO, x: 0.5, z: 3.62, dir: -1, m: {}, P: { mE: [-150, -56], fE: true, cE: 0.6 }, sd: 9, gorro: true },
+    { id: "guri", o: GURI, x: -0.24, z: 2.9, dir: 1, m: {}, P: { mD: [146, -48], fD: true, cD: 0.6 }, sd: 12, gorro: true }, { id: "menina", o: MENINA, x: 0.25, z: 2.9, dir: -1, m: {}, P: { mE: [-146, -48], fE: true, cE: 0.6 }, sd: 8 }];
   for (const w of W) {
     const a = 34.4 + (w.sd % 5) * 0.05, fc = cara(w.sd % 2 ? CARA.sabido : CARA.ue, { olhar: [w.dir * 0.8, 0], b: Math.floor(q * 9 + w.sd) % 3 ? "o" : "dash" });
     const P = S(q, { f: fc, vira: w.dir * 0.9, tr: 5 * w.dir, cb: 5 * w.dir, ...w.P }, [[a, a + 0.14, { vira: 0, tr: 0, cb: 0, f: cara(CARA.curioso, { b: "dash" }) }, "b"], ...(w.gorro ? [[a + 0.1, a + 0.18, { mE: [w.o.crianca ? -184 : -166, -74], fE: true }, "s"] as [number, number, Partial<Pose>, string]] : []), [a + 0.18, a + 0.34, w.gorro ? { mE: [w.o.crianca ? -134 : -120, -192], mD: [104, 130], fE: true, fD: true } : { mE: [-40, 96], mD: [40, 100], fE: true, fD: true, cb: 4 }, "s"], ...(w.gorro ? [[a + 0.38, a + 0.47, { mE: [w.o.crianca ? -196 : -168, -50] }, "s"] as [number, number, Partial<Pose>, string], [a + 0.47, a + 0.62, { mE: [-34, 112], mD: [40, 108], cb: 5, f: cara(TERNO, { b: "dash" }) }, "s"] as [number, number, Partial<Pose>, string]] : [[a + 0.45, a + 0.6, { f: cara(TERNO, { b: "dash" }) }] as [number, number, Partial<Pose>]])], w.sd);
@@ -93,13 +93,14 @@ const s27 = (t: number): Sprite[] => {
   }
   void cala; return out;
 };
+const DE_COQUE: Roupa = { ...MULHER, nome: "mulher_coque", cabeca: "coque", cabelo: "#8a4a2a" };
 // s28 (35,35–37,3): ele abre os braços e conta; no "menino", embala; no "assim", mostra a palha
 const s28 = (t: number): Sprite[] => {
   const q = doze(t), b = q > 35.7 ? 0.3 + 0.6 * Math.abs(Math.sin(q * 10.3)) : 0, P = S(q, { f: BOMSERIO, mE: [-70, 120], mD: [70, 120], fE: true, fD: true }, [[35.55, 35.68, { mE: [-60, 96], mD: [60, 96], q: [0, 8] }], [35.7, 35.92, { mE: [-196, -44], mD: [196, -44], q: [0, -6], cb: -3, f: CONTA }, "b"], [36.36, 36.56, { mE: [-52, 86], mD: [56, 96], q: [0, 0], cb: 7, tr: 2, f: cara(TERNO, { b: "grin", bk: 0.6 }) }, "s"], [36.98, 37.18, { mE: [-128, 96], mD: [128, 96], cb: 4, tr: 0, f: cara(BOM, { olhar: [0, 0.7] }) }, "b"]], 1);
   if (b && q < 36.98) P.f = cara(P.f, { ba: b }); if (q > 36.56 && q < 36.96) P.tr = 3 * onda(q, 1.6);
-  // quem ouve, de costas, no pé do quadro: touca e xale, tranças, com os ombros à mostra; anda junto com a câmera para ficar no mesmo lugar da tela
+  // quem ouve, de costas, no pé do quadro: coque e xale, tranças, com os ombros à mostra; anda junto com a câmera para ficar no mesmo lugar da tela
   const C = camera("s28", t), cb = (id: string, o: Roupa, x: number, y: number, sd: number): Sprite[] => gentil(id, o, S(q, { cb: 3 * onda(q, 0.5, sd), tr: 2 * onda(q, 0.4, sd) }, []), { costas: true }, { pos: [C[0] + x, C[1] + y, C[2] - 2.15], larg: 760, t, sombra: 0, esc: 0.72 });
-  return [boiG(t, { yaw: 28, pitch: 6, olhar: [0.6, -0.3], sob: 0.5, sorri: 0.8, cab: [0, 20 + 6 * onda(q, 0.5)] }), burG(t, { yaw: 26, pitch: 4, olhar: [0.6, -0.3], sob: 0.6, sorri: 0.8, cab: [0, 10], oE: q > 36.6 ? 12 * onda(q, 2) : 0 }), ...gentil("homem", HOMEM, P, { hE: "aberta", hD: "aberta" }, { pos: [0, 0, -0.95], larg: 900, sy: vivo(t, 0), t }), ...cb("mulher", MULHER, -0.42, -1.63, 1), ...cb("menina", MENINA, 0.42, -1.45, 2)];
+  return [boiG(t, { yaw: 28, pitch: 6, olhar: [0.6, -0.3], sob: 0.5, sorri: 0.8, cab: [0, 20 + 6 * onda(q, 0.5)] }), burG(t, { yaw: 26, pitch: 4, olhar: [0.6, -0.3], sob: 0.6, sorri: 0.8, cab: [0, 10], oE: q > 36.6 ? 12 * onda(q, 2) : 0 }), ...gentil("homem", HOMEM, P, { hE: "aberta", hD: "aberta" }, { pos: [0, 0, -0.95], larg: 900, sy: vivo(t, 0), t }), ...cb("mulher", DE_COQUE, -0.42, -1.6, 1), ...cb("menina", MENINA, 0.42, -1.45, 2)];
 };
 // s29 (37,3–38,55): o frio: mãos se esfregando, nariz corado, olhar doce
 const s29 = (t: number): Sprite[] => {
@@ -115,7 +116,7 @@ const s30 = (t: number): Sprite[] => {
 };
 // s31 (39,85–41,25): o aldeão esfrega os olhos, olha de novo; a luz dourada chega no rosto
 const s31 = (t: number): Sprite[] => {
-  const q = doze(t), e = 9 * onda(q, 4), lz = Math.round(brilho(t) * 8) / 8, P = S(q, { f: cara(CARA.neutro, { o: ["dot", "dot"], b: "dash", olhar: [0, 0.4] }), vira: 0, mE: [-84, 150], mD: [84, 150] }, [[40.02, 40.16, { cb: 5, f: cara(CARA.ue, { olhar: [0, 0.6] }), q: [0, 4] }, "b"], [40.32, 40.46, { mE: [-40, -122], mD: [40, -122], fE: true, fD: true, cE: 1, cD: 1, cb: 0, f: cara(CARA.gargalha, { b: "wave" }) }, "o"], [40.84, 40.98, { mE: [-100, 40], mD: [100, 40], cb: -4, q: [0, -8], f: cara(CARA.susto, { b: "O", ba: 0.5, ro: 1.15, olhar: [0, 0.5] }) }, "b"], [41.06, 41.2, { mE: [-42, 92], mD: [42, 92], cE: 1, cD: 1, cb: 3, q: [0, 0], f: cara(BOM, { b: "smileWide", olhar: [0, 0.5], sob: [-7, -2, -7, -2] }) }, "s"]], 4);
+  const q = doze(t), e = 9 * onda(q, 4), lz = Math.round(brilho(t) * 8) / 8, P = S(q, { f: cara(CARA.neutro, { o: ["dot", "dot"], b: "dash", olhar: [0, 0.4] }), vira: 0, mE: [-84, 150], mD: [84, 150] }, [[40.02, 40.16, { cb: 5, f: cara(CARA.ue, { olhar: [0, 0.6] }), q: [0, 4] }, "b"], [40.32, 40.46, { mE: [-40, -122], mD: [40, -122], fE: true, fD: true, cE: 1, cD: 1, cb: 0, f: cara(CARA.gargalha, { b: "wave" }) }, "o"], [40.84, 40.92, { mE: [-98, 116], mD: [98, 116], cE: 0.55, cD: 0.55, cb: -4, q: [0, -8], f: cara(CARA.susto, { b: "O", ba: 0.5, ro: 1.15, olhar: [0, 0.5] }) }, "b"], [41.06, 41.2, { mE: [-34, 128], mD: [34, 128], cE: 0.6, cD: 0.6, cb: 3, q: [0, 0], f: cara(BOM, { b: "smileWide", olhar: [0, 0.5], sob: [-7, -2, -7, -2] }) }, "s"]], 4);
   if (q > 40.42 && q < 40.86) { P.mE = [P.mE[0] + e, P.mE[1] + e * 0.6]; P.mD = [P.mD[0] - e, P.mD[1] - e * 0.6]; P.lid = 0; } if (q > 40.84) P.lid = 0;
   return gentil("aldeao", ALDEAO, P, { luzR: lz, lagrima: q > 41.1 ? 1 : 0 }, { pos: [0.55, 0, 2.5], larg: 800, sy: vivo(t, 3), t });
 };
@@ -140,9 +141,9 @@ const s33 = (t: number): Sprite[] => {
   out.push({ ...av, id: "avo_braco", key: `braco|${av.key}`, sombra: 0, ...naLinha(camera("s33", t), av.pos, av.un, 0.3), draw: (p) => { const g = p.g; g.save(); g.beginPath(); g.rect(450 + 112, 694, 340, 180); g.clip(); av.draw(p); g.restore(); } });
   // o velho ergue o cajado; a mulher ergue o braço; o guri pula de braços para cima; o aldeão, de joelhos, bate palmas
   bota("velho", VELHO, [-1.07, 0, 0.3], soma(S(q, { f: cara(BOM, { b: "smileWide", o: ["happy", "happy"] }), vira: 0.4, tr: 2, cb: 3, mE: [-130, -40], mD: [90, 110] }, [], 2), { q: [0, -6 * ri(0.1)], mE: [0, -22 * ri(0.1)] }), { iE: "cajado", lagrima: lag(2) });
-  bota("mulher", MULHER, [1.01, 0, 0.4], soma(S(q, { f: cara(CARA.riso, { ba: 0.6, bk: 0.8 }), vira: -0.4, cb: -3, mE: [-30, 92], mD: [158, -190], fE: true, fD: true }, [], 3), { tr: 2.5 * onda(q, 1.1), q: [0, -8 * ri(0.3)], mD: [10 * onda(q, 3), 0] }), { hD: "aberta", lagrima: lag(3) }, 900);
+  bota("mulher", MULHER, [1.11, 0, 0.4], soma(S(q, { f: cara(CARA.riso, { ba: 0.6, bk: 0.8 }), vira: -0.4, cb: -3, mE: [-30, 92], mD: [158, -190], fE: true, fD: true }, [], 3), { tr: 2.5 * onda(q, 1.1), q: [0, -8 * ri(0.3)], mD: [10 * onda(q, 3), 0] }), { hD: "aberta", lagrima: lag(3) }, 900);
   bota("aldeao", ALDEAO, [0.79, 0, 1.36], soma(S(q, { q: [0, 232], f: cara(CARA.gargalha, { ba: 0.5 }), vira: -0.5, cb: -4, mE: [-22, 84], mD: [26, 84], fE: true, fD: true }, [], 4), { cb: 3 * onda(q, 1.1), mE: [-pal, 0], mD: [pal, 0] }), { joelho: true, hE: "concha", hD: "concha" });
-  out.push(...gentil("guri", GURI, S(q, { f: cara(BOMRI, { b: "riso", ba: 0.8 }), vira: -0.3, mE: [-190, -124 - 16 * pu], mD: [190, -124 - 16 * pu], fE: true, fD: true, pe: [[-10, -20 * pu], [10, -20 * pu]] }, [], 12), { luzR: lz, hE: "aberta", hD: "aberta" }, { pos: [0.24, 0.08 * pu, 1.1], larg: 900, t, sombra: 0.24 }));
+  out.push(...gentil("guri", GURI, S(q, { f: cara(BOMRI, { b: "riso", ba: 0.8 }), vira: -0.3, mE: [-190, -112 - 16 * pu], mD: [128, 74 - 8 * pu], fE: true, fD: true, pe: [[-10, -20 * pu], [10, -20 * pu]] }, [], 12), { luzR: lz, hE: "aberta", hD: "punho" }, { pos: [0.18, 0.08 * pu, 1.1], larg: 900, t, sombra: 0.24 }));
   return out;
 };
 
@@ -150,9 +151,9 @@ const s33 = (t: number): Sprite[] => {
 // s37 (48,65–50,1): a mão do Zé pousa o boizinho em 49,75 e sai
 const RY_BOI = 0.12; // giro da figura pousada em sala.ts (focinho para o cocho)
 const s37 = (t: number): Sprite[] => {
-  const vem = CURVA.o((t - 48.75) / 0.62), des = t < 49.5 ? 0 : ramp(t, 49.5, POUSA), sai = t > POUSA + 0.12 ? Math.pow(ramp(t, POUSA + 0.12, 50.15), 1.4) : 0, solta = ramp(t, POUSA + 0.02, POUSA + 0.12), C = camera("s37", t), UN = 0.00074;
-  const pos: V3 = [BOIZINHO[0] + mix(0.42, 0, vem) + 0.4 * sai + 0.006 * onda(t, 1.3) * (1 - des), BOIZINHO[1] + mix(0.34, 0.11, vem) - 0.11 * des + 0.32 * sai + 0.01 * onda(t, 0.9) * (1 - des), BOIZINHO[2]], rz = 0.06 * (1 - vem) - 0.05 * sai, tras = naLinha(C, pos, UN, -0.09), fr = naLinha(C, pos, UN, 0.09), yaw = Math.atan2(C[0] - pos[0], C[2] - pos[2]);
-  const out = [maoZe("polegar", "polegar", 1 - solta, tras.pos, tras.un, rz), maoZe("maoze", "mao", 1 - solta, fr.pos, fr.un, rz)];
+  const vem = CURVA.o((t - 48.75) / 0.62), des = t < 49.5 ? 0 : ramp(t, 49.5, POUSA), sai = t > POUSA + 0.12 ? Math.pow(ramp(t, POUSA + 0.12, 50.15), 1.4) : 0, ergue = t > POUSA + 0.05 ? Math.pow(ramp(t, POUSA + 0.05, 50.1), 1.15) : 0, solta = ramp(t, POUSA + 0.02, POUSA + 0.12), C = camera("s37", t), UN = 0.00074;
+  const pos: V3 = [BOIZINHO[0] + mix(0.42, 0, vem) + 0.16 * sai + 0.006 * onda(t, 1.3) * (1 - des), BOIZINHO[1] + mix(0.34, 0.11, vem) - 0.11 * des + 0.42 * ergue + 0.01 * onda(t, 0.9) * (1 - des), BOIZINHO[2]], rz = 0.06 * (1 - vem) - 0.05 * sai, tras = naLinha(C, pos, UN, -0.09), fr = naLinha(C, pos, UN, 0.09), yaw = Math.atan2(C[0] - pos[0], C[2] - pos[2]);
+  const out = [maoZe("polegar", "polegar", 1 - solta, tras.pos, tras.un, rz + 0.17), maoZe("maoze", "mao", 1 - solta, fr.pos, fr.un, rz + 0.17)] /* +0,17: o braço vem mais de cima, a palma não encosta no rosto de Maria */;
   if (t < POUSA) out.push({ ...boizinho("boizinho", RY_BOI, yaw, (C[1] - pos[1]) / 0.19, Math.hypot(C[0] - pos[0], C[2] - pos[2]) / 0.19, pos), rotZ: rz });
   return out;
 };
