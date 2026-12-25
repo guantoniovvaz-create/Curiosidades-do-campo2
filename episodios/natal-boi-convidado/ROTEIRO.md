@@ -127,3 +127,26 @@ o elenco leva a tocha (posições na tabela).
 
 ## Regras de quadro
 Rosto e ação entre 12% e 62% da altura (a legenda fica a 68%). Pé no chão. Nada tapando rosto. Criança não segura tocha, só vela ou lanterna.
+
+## Fatos conferidos em 25/12/2026 (lidos nos trechos da pesquisa; os sites do Vaticano e do IHU não abrem nesta máquina)
+- Natal de 1223, o pedido "cerca de quinze dias antes" a um homem chamado João, feno, boi e burro: Tomás de Celano, *Vita prima* 84–86
+  (trechos em inglês: franciscantradition.org, secularfranciscansusa.org) e carta *Admirabile signum* (vatican.va).
+- Povo e frades chegando com tochas e flores: *Admirabile signum* (versão francesa, vatican.va).
+- Sem figuras: "não havia figuras" naquela noite: *Admirabile signum* (opusdei.org). Por isso a fala 08 diz "Sem ninguém" e a 13 diz "Com o tempo".
+- Um homem viu um menino deitado na manjedoura, como num sono profundo: Celano. A fala 11 diz "jurou que viu" (é relato, não fato).
+- Todos voltaram para casa com alegria: *Admirabile signum* e Celano. **A fala 12 do rascunho ("Ninguém queria ir embora") saiu porque nenhuma
+  fonte diz isso**; ficou "Foi uma alegria só."
+- Gruta: a do lugar virou depois a Capela do Presépio (Vatican News, Estado de Minas).
+- "Primeiro presépio" é a tradição; historiadores discutem (IHU Unisinos). Por isso a voz diz "Contam que".
+- Invenção nossa, só na imagem: a vila cochichando, o envelope, as capas, os riscos de giz, a sala do Zé e o boi na janela.
+
+## Texto do post (sem entregar o segredo)
+- **Título YouTube**: BOI CONVIDADO?! #natal #roça #historias #animação #shorts
+- **Título TikTok** (`tiktokTitle`): BOI CONVIDADO?! #natal #roça #historias #animação #aprendanotiktok + a descrição abaixo
+- **Descrição**: Nesse mundo teve um homem que convidou um boi e um burro para a noite de Natal… e a vila inteira achou que ele tinha endoidado.
+  Você descobre quem era essa turma no fim? / Palavras-chave: história de Natal, noite de Natal, boi, burro, Idade Média, causo de Natal. /
+  O Seu Zé e o Tonho são personagens; a história é contada há mais de oitocentos anos. / Fonte: Vatican News, Instituto Humanitas Unisinos, Opus Dei.
+- **Tags** (YouTube): história de natal, noite de natal, natal, conto de natal, boi, burro, idade média, história antiga, nesse mundo, mistério, roça,
+  fazenda, curiosidades, desenho animado
+- **Primeiro comentário**: E aí? Você já conhecia essa história? Conta sem estragar a surpresa de quem ainda não viu! Feliz Natal do Roça Clips! Siga
+  o Roça Clips para mais histórias de "Nesse mundo".
