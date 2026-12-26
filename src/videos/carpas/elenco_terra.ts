@@ -87,7 +87,7 @@ const s06 = (t: number): Sprite[] => {
   ]);
   if (v > 0 || (t >= 6.01 && t < 7.45)) P = { ...P, f: falando(cara(C.deboche, { olhar: [0.3, 0] }), v) };
   P = soma(P, { q: [0, 12 * ri], cb: t > 6.95 && t < 7.4 ? 5 * onda(d, 3) : 0 });
-  const [corpo, bracos] = emDois("tonho", R_TONHO, P, { hE: chif > 0.4 ? "chifre" : "segura", hD: chif > 0.4 ? "chifre" : t > 6.14 ? "aberta" : "segura", gE: chif > 0.4 ? 0 : -30, gD: chif > 0.4 ? 0 : t > 6.14 ? -10 : 30 }, { pos: POS_6, topo: 120 }, t, camera("s06", t), 0.52), out = [corpo, bracos];
+  const [corpo, bracos] = emDois("tonho", R_TONHO, P, { hE: chif > 0.4 ? "chifre" : "segura", hD: chif > 0.4 ? "chifre" : t > 6.14 ? "aberta" : "segura", gE: chif > 0.4 ? 0 : -30, gD: chif > 0.4 ? 0 : t > 6.14 ? -10 : 30 }, { pos: POS_6, topo: 120 }, t, camera("s06", t), 0.74), out = [corpo, bracos];
   // a vaca vem da DIREITA, de lado: o pescoço estica para dentro do quadro e o queixo para por cima do mourão no "vaca?"
   if (t > 6.84) { const k = cl((t - 6.86) / 0.3), s = seqMola(k), a = 1 - s; out.unshift(vacaLado("vaca", { masca: t > 7.2 ? onda(t, 1.7) : 0, lid: t > 7.54 && t < 7.62 ? 1 : 0.36, olhar: t < 7.24 ? [-0.3, 0] : [-1, 0.1], ore: onda(t, 1.3) }, [VACA[0] + 0.78 * a, VACA[1] - 0.05 * a + 0.012 * onda(t, 0.8), VACA[2]], 0.0009, { rotZ: -0.16 * a + 0.02 * onda(t, 0.85, 0.2) })); }
   return out;
@@ -96,7 +96,7 @@ const seqMola = (k: number) => (k >= 1 ? 1 : 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 
 // s07: lá atrás, o Tonho ainda ri e o Zé, calmo, de braço cruzado na beira
 const s07 = (t: number): Sprite[] => {
   const d = doze(t), r = Math.abs(onda(t, 2.1)), q: P2 = [0, 26 + 12 * r], para = ss((t - 8.95) / 0.2), PT = pose({ f: para > 0.5 ? olha(C.murcha1, 0.6, 0.7) : C.gargalha, vira: 0.3, tr: 3 * onda(d, 1.05) * (1 - para), cb: mix(-10 + 9 * r, 7, para), q: [0, mix(q[1], 34, para)], mE: [-126, 96], mD: [126, 96], fE: true, fD: true });
-  const b = emDois("tonho", R_TONHO, { ...PT, mE: naRegua(PT.q, TX - 0.24), mD: naRegua(PT.q, TX + 0.24) }, { hE: "segura", hD: "segura", gE: -30, gD: 30 }, { pos: POS_T }, t, camera("s07", t), 0.48);
+  const b = emDois("tonho", R_TONHO, { ...PT, mE: naRegua(PT.q, TX - 0.24), mD: naRegua(PT.q, TX + 0.24) }, { hE: "segura", hD: "segura", gE: -30, gD: 30 }, { pos: POS_T }, t, camera("s07", t), 0.8);
   const Z = seq(d, { f: olha(C.manso, -0.6, 0.6), vira: -0.35, tr: -1, mE: [42, 96], mD: [-38, 82], fE: true, fD: true, cb: -2 }, [[8.3, 8.5, { f: olha(C.calmo, 0, 0), cb: 4 }], [8.9, 9.05, { f: olha(C.sabe, -0.5, 0.5), cb: -5, q: [0, -6] }, "b"]]);
   return [...b, alguem("ze", R_ZE, soma(Z, { tr: onda(t, 0.4) }), { hE: "punho", hD: "punho" }, { pos: [1.08, CHAO, -2.5] }, t)];
 };
