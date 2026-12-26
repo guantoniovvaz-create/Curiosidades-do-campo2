@@ -271,7 +271,7 @@ for t0 in [27.2, 27.48, 27.78, 28.1]: place(fx["foley"], pan(rustle_(0.24, 0.3),
 place(fx["foley"], pan(slurp(0.4), 0), 28.5)
 for t0 in [28.95, 29.15, 29.35]: place(fx["foley"], pan(chew(0.35), 0), t0)
 # s24–s25 a China
-place(fx["trans"], pan(whoosh(0.5, R, 0.3), -0.1), 30.42); place(fx["foley"], pan(plop(0.32, 600), 0.1), 31.16); place(fx["hit"], pan(tchibum(0.2, 0.45), 0.2), 31.55); place(fx["foley"], pan(rustle_(0.2, 0.35), -0.1), 31.72); place(fx["foley"], pan(puxa(0.45), 0.1), 32.2); place(fx["hit"], pan(tchibum(0.25, 0.5), 0.1), 32.55)
+place(fx["trans"], pan(whoosh(0.5, R, 0.3), -0.1), 30.42); place(fx["foley"], pan(plop(0.32, 600), 0.1), 31.16); place(fx["hit"], pan(tchibum(0.2, 0.45), 0.2), 31.55); place(fx["foley"], pan(rustle_(0.2, 0.35), -0.1), 31.72); place(fx["foley"], pan(puxa(0.45), 0.1), 32.2); place(fx["hit"], pan(tchibum(0.25, 0.5), 0.1), 32.74)
 # s26 um, dois, três
 place(fx["foley"], pan(puxa(0.35), 0), 33.3)
 for i, (t0, m) in enumerate([(33.68, 79), (33.86, 83), (34.03, 86)]):

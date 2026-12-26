@@ -163,10 +163,12 @@ export class Frente {
 }
 
 // ---------------- raios de sol em leque (um cartão com listras calculadas)
+/** de onde sai o leque de raios (x, 2,4 m acima da água); cada plano da água verde tem o seu */
+export const SOL_X = { value: -1.7 };
 export const raios = (z: number, k: number, ordem: number, x0 = -4, x1 = 4) => {
-  const f = { value: k }, m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, 2.5).translate((x0 + x1) / 2, -1.25, z), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...AG, uK: f },
+  const f = { value: k }, m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, 2.5).translate((x0 + x1) / 2, -1.25, z), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...AG, uK: f, uSx: SOL_X },
     vertexShader: "varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.0); }",
-    fragmentShader: `varying vec3 p; uniform float uK; ${AG_GL} void main(){ float a = (p.x+1.7)/(2.4-p.y); float r = 0.5+0.5*sin(a*19.0+agT*0.30+1.8*sin(a*8.0-agT*0.21)); r *= 0.55+0.45*sin(a*47.0-agT*0.55+1.3); r = smoothstep(0.18,0.95,r);
+    fragmentShader: `varying vec3 p; uniform float uK, uSx; ${AG_GL} void main(){ float a = (p.x-uSx)/(2.4-p.y); float r = 0.5+0.5*sin(a*19.0+agT*0.30+1.8*sin(a*8.0-agT*0.21)); r *= 0.55+0.45*sin(a*47.0-agT*0.55+1.3); r = smoothstep(0.18,0.95,r);
       float o = r*exp(p.y*0.62)*smoothstep(0.0,-0.05,p.y)*uK; gl_FragColor = vec4(mix(agCorDe(-0.05,agMan(vec3(p.xy,-0.9))),vec3(1.0,1.0,0.9),0.5)*o, 1.0); }` }));
   m.layers.set(NOINK); m.renderOrder = ordem; m.frustumCulled = false; return { m, f };
 };
@@ -226,12 +228,15 @@ export class Poeirinha {
 /** brilho macio somado (sol atrás da superfície) */
 export const brilho = (cor: string, op: number, w: number, h: number, ordem = 1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: haloTex(), color: cor, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false })); m.layers.set(NOINK); m.renderOrder = ordem; return m; };
 
+const TOM: Record<string, V3[]> = { s18: [[0.86, 0.98, 1.25], [0.72, 0.98, 1.5], [0.7, 1.0, 1.5]], s19: [[0.80, 0.86, 0.72], [0.74, 0.82, 0.76], [0.6, 0.74, 0.7]], s20: [[1.06, 1.0, 0.9], [1.22, 1.03, 0.9], [1.3, 1.04, 0.9]] };
 /** acerta cor, turvação e mancha do quadro; devolve o verde que vale */
 export const corAgua = (t: number, plano: string) => {
   const v = verde(t), man = mancha(t); AG.agT.value = TL(t); AG.agR.value = man;
   if (man < 50) { AG.agKA.value = corDe(0, CA); AG.agKB.value = corDe(mix(0.72, 1, v), CB); } else { AG.agKA.value = AG.agKB.value = corDe(v, CA); corDe(v, CB); }
   // perto da lama (s21–s23) o assunto está no fundo: água um tico mais limpa
-  const f = plano === "s21" || plano === "s22" || plano === "s23" ? 0.72 : plano === "s26" ? 0.9 : 1; AG.agKA.value *= f; AG.agKB.value *= f; return v;
+  const f = plano === "s21" || plano === "s22" || plano === "s23" ? 0.72 : plano === "s26" ? 0.9 : 1; AG.agKA.value *= f; AG.agKB.value *= f;
+  // um tom para cada plano da água verde: s18 mais fria, s19 mais funda, s20 mais dourada
+  const tom = TOM[plano]; if (tom) for (const c of [CA, CB]) for (let i = 0; i < 3; i++) { c[i].r *= tom[i][0]; c[i].g *= tom[i][1]; c[i].b *= tom[i][2]; } return v;
 };
 
 /** leque de raios do sol (ar): plano para virar para a câmera; `t` anda, `k` = força */

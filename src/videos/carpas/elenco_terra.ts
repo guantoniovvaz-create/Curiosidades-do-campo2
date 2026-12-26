@@ -3,7 +3,7 @@ import { Sprite, V3 } from "./contrato";
 import { CHAO, COPO, DEQUE, DUR, T } from "./trajetos";
 import { P2, Pose, Rosto, cabeca, curva, seq, soma } from "../mundoSaci/elenco_corpo";
 import { C, Cfg, M0, Mais, R_CRIADOR, R_MENINO, R_MULHER, R_TONHO, R_VELHO, R_ZE, Roupa, gente, mao, maoMundo, maoPara, pose } from "./elenco_gente";
-import { CAPIM_COR, copo, feixe2d, feixeSprite, folha, lascas, vaca } from "./elenco_coisas";
+import { CAPIM_COR, copo, feixe2d, feixeSprite, folha, lascas, vacaLado } from "./elenco_coisas";
 import { CAPIM, NADA, peixe } from "./elenco_peixe";
 import { INK, Pen } from "../pisa/toon";
 import { suave, tubo } from "../mundoBoi/elenco_bichos";
@@ -44,24 +44,28 @@ const povo = (w: number, t: number): Sprite[] => {
 };
 const BASE1 = pose({});
 
-// s03 (3,1–4,45): o Zé recua, gira e joga o feixe maior que ele; solta em 3,8
-const joga = (id: string, R: Roupa, t: number, C0: V3, pos: V3, P: Pose, x: Partial<Mais>, solta: number, alvo: V3, dur: number, ang: (t: number) => number, sem: number, onde?: V3, atras = false): Sprite[] => {
-  const [corpo, bracos] = emDois(id, R, P, x, { pos, larg: 900, topo: 120 }, t, C0, 0.12), d = doze(t), meio = onde ?? maoMundo(R, P, pos, "meio"), out: Sprite[] = [corpo];
-  if (t < solta) { const f = naLinha(C0, meio, FX, atras ? -0.06 : 0.06); out.push(feixeSprite("feixe", f.pos, f.un, ang(d), 0.7 * onda(t, 1.6))); out.push(bracos); return out; }
-  const k = (t - solta) / dur; out.push(bracos); if (k < 1) { const p: V3 = [mix(meio[0], alvo[0], k), mix(meio[1], alvo[1], k) + 0.62 * 4 * k * (1 - k) * 0.5, mix(meio[2], alvo[2], k)]; out.push(feixeSprite("feixe", p, FX, ang(solta) - 4.6 * k, 1), lascas("lasca", [mix(meio[0], alvo[0], k * 0.45), meio[1] + 0.05, pos[2] + 0.1], 0.0011, k, sem)); }
+// ---- arremesso (s03 e s27): a mão direita não larga a corda e a esquerda vai por baixo das folhas, o giro inteiro; o feixe passa na FRENTE do corpo
+const naCorda = (P: Pose, ang: number, k = 1): Pose => ({ ...P, mE: [mix(P.mE[0], P.mD[0] - 122 * Math.cos(ang), k), mix(P.mE[1], P.mD[1] + 122 * Math.sin(ang) + 20, k)] });
+type Arremesso = { R: Roupa; pos: V3; solta: number; alvo: V3; dur: number; ang: (t: number) => number; sem: number; P: (d: number) => Pose };
+const joga = (id: string, t: number, C0: V3, A: Arremesso, x: Partial<Mais>, tr = 0, onde?: V3, atras = false): Sprite[] => {
+  const d = doze(t), P = A.P(d), [corpo] = emDois(id, A.R, soma(P, { tr }), x, { pos: A.pos, larg: 900, topo: 120 }, t, C0, 0.1), [, bracos] = emDois(id, A.R, soma(P, { tr }), x, { pos: A.pos, larg: 900, topo: 120 }, t, C0, 0.62), out: Sprite[] = [corpo];
+  if (t < A.solta) { const m = onde ?? maoMundo(A.R, P, A.pos, "D"), f = naLinha(C0, m, FX, atras ? -0.06 : 0.36); out.push(feixeSprite("feixe", f.pos, f.un, A.ang(d), 0.7 * onda(t, 1.6)), bracos); return out; }
+  // no ar: sai de onde a mão estava quando soltou
+  const m = maoMundo(A.R, A.P(doze(A.solta + 0.014)), A.pos, "D"), k = (t - A.solta) / A.dur, a = A.alvo; out.push(bracos);
+  if (k < 1) { const f0 = naLinha(C0, m, FX, 0.36).pos, p: V3 = [mix(f0[0], a[0], k), mix(f0[1], a[1], k) + 1.24 * k * (1 - k), mix(f0[2], a[2], k)]; out.push(feixeSprite("feixe", p, FX, A.ang(A.solta) - 4.6 * k, 1), lascas("lasca", [mix(m[0], a[0], k * 0.45), m[1] + 0.05, A.pos[2] + 0.4], 0.0011, k, A.sem)); }
   return out;
 };
-const s03 = (t: number): Sprite[] => {
-  const d = doze(t), pos: V3 = [2.0, DEQUE, -0.8], tr = onda(t, 9) * 1.2;
-  const P = seq(d, { f: C.manso, vira: -0.3, tr: -3, q: [0, 10], mE: [-84, 150], mD: [92, 142], fE: true, fD: true, pe: [[-14, 0], [14, 0]] }, [
-    [3.18, 3.46, { f: C.faz, vira: 0.65, tr: 15, cb: -6, q: [30, 44], mE: [36, 176], mD: [196, 96], pe: [[-40, 0], [26, 0]], hat: [0, 0, 4] }],
-    [3.46, 3.58, { tr: 20, q: [40, 64], mE: [56, 182], mD: [212, 88] }],
-    [3.58, 3.75, { f: C.solta, vira: -0.8, tr: -15, cb: 5, q: [-46, 8], mE: [-262, 44], mD: [-122, 64], pe: [[-62, 0], [40, -26]], pg: [0, 20], hat: [0, -14, -9] }, "i"],
+// s03 (3,1–4,45): o Zé recua, gira e joga o feixe maior que ele; solta em 3,82
+const ANG3 = (q: number) => (q < 3.18 ? 0.05 : mix(0.05, 0.42, ss((q - 3.18) / 0.28)) - 0.95 * Math.pow(cl((q - 3.58) / 0.17), 2));
+const JOGA3: Arremesso = { R: R_ZE, pos: [1.88, DEQUE, -0.8], solta: 3.82, alvo: [-0.9, 1.0, -0.75], dur: 0.62, ang: ANG3, sem: 3, P: (d) => {
+  const P = seq(d, { f: C.manso, vira: -0.3, tr: -3, q: [0, 10], mE: [-84, 150], mD: [30, 128], fE: true, fD: true, pe: [[-14, 0], [14, 0]] }, [
+    [3.18, 3.46, { f: C.faz, vira: 0.65, tr: 12, cb: -6, q: [14, 42], mD: [104, 134], pe: [[-40, 0], [26, 0]], hat: [0, 0, 4] }],
+    [3.46, 3.58, { tr: 16, q: [20, 60], mD: [124, 124] }],
+    [3.58, 3.75, { f: C.solta, vira: -0.8, tr: -15, cb: 5, q: [-46, 8], mD: [-122, 54], mE: [-240, 60], pe: [[-62, 0], [40, -26]], pg: [0, 20], hat: [0, -14, -9] }, "i"],
     [3.75, 3.92, { tr: -23, q: [-58, 26], mE: [-346, -30], mD: [-236, -8], pe: [[-66, 0], [58, -44]] }, "o"],
     [4.0, 4.3, { f: C.contente, vira: -0.55, tr: -3, cb: 3, q: [-10, 0], mE: [-96, 172], mD: [100, 168], pe: [[-22, 0], [18, 0]], pg: [0, 0], hat: [0, 0, 0] }, "b"],
-  ]);
-  return joga("ze", R_ZE, t, camera("s03", t), pos, t > 3.18 && t < 3.6 ? soma(P, { tr }) : P, { hE: t < 3.8 ? "segura" : t < 4.05 ? "aberta" : "punho", hD: t < 3.8 ? "segura" : t < 4.05 ? "aberta" : "punho" }, 3.8, [-0.9, 1.0, -0.75], 0.62, (q) => (q < 3.18 ? 0.05 : mix(0.05, 0.5, ss((q - 3.18) / 0.28)) - 1.0 * Math.pow(cl((q - 3.58) / 0.17), 2)), 3);
-};
+  ]); return d < 3.8 ? naCorda(P, ANG3(d)) : P; } };
+const s03 = (t: number): Sprite[] => { const h = t < 3.82 ? "segura" : t < 4.05 ? "aberta" : "punho"; return joga("ze", t, camera("s03", t), JOGA3, { hE: h, hD: h }, t > 3.18 && t < 3.6 ? 1.2 * onda(t, 9) : 0); };
 
 // ---------------- o Tonho na cerca
 const TX = -0.52, POS_T: V3 = [TX, CHAO, -3.1];
@@ -73,8 +77,8 @@ const s05 = (t: number): Sprite[] => {
   const P = pose({ f: t < 5.3 ? C.gargalha : onda(t, 0.95, 0.1) > 0.2 ? C.semAr : C.gargalha, tr: 4 * onda(d, 1.15), cb: -13 + 9 * r + 4 * bate, cd: [0, 6 * r], q, vira: 0.15, mE: naRegua(q, TX - 0.25), mD: [150, naRegua(q, 0)[1] - 150 * up], fE: true, fD: true });
   return emDois("tonho", R_TONHO, P, { hE: "segura", hD: "palma", gE: -30, gD: up > 0.5 ? -10 : 45 }, { pos: POS_T, sy: 1 - 0.02 * r }, t, camera("s05", t), 0.52);
 };
-// s06: "Vai criar peixe ou vaca?" com chifre nos dedos; a vaca brota em 6,95 e olha para ele
-const VACA: V3 = [0.245, CHAO, -3.16], POS_6: V3 = [-0.37, CHAO, -3.1];
+// s06: "Vai criar peixe ou vaca?" com chifre nos dedos; a vaca estica a cabeça da direita em 6,86–7,05 e olha para ele
+const VACA: V3 = [0.405, 1.815, -3.16], POS_6: V3 = [-0.37, CHAO, -3.1];
 const s06 = (t: number): Sprite[] => {
   const d = doze(t), v = fala(1, t, 6.01, 7.47), q: P2 = [0, 30], ri = t < 6.0 ? Math.abs(onda(t, 2.3)) : 0, eD = naRegua(q, POS_6[0] + 0.26, POS_6), chif = ramp(t, 6.78, 6.94);
   let P = seq(d, { f: C.gargalha, vira: 0.1, tr: 0, cb: -8, q, mE: naRegua(q, POS_6[0] - 0.24, POS_6), mD: eD, fE: true, fD: true }, [
@@ -84,7 +88,8 @@ const s06 = (t: number): Sprite[] => {
   if (v > 0 || (t >= 6.01 && t < 7.45)) P = { ...P, f: falando(cara(C.deboche, { olhar: [0.3, 0] }), v) };
   P = soma(P, { q: [0, 12 * ri], cb: t > 6.95 && t < 7.4 ? 5 * onda(d, 3) : 0 });
   const [corpo, bracos] = emDois("tonho", R_TONHO, P, { hE: chif > 0.4 ? "chifre" : "segura", hD: chif > 0.4 ? "chifre" : t > 6.14 ? "aberta" : "segura", gE: chif > 0.4 ? 0 : -30, gD: chif > 0.4 ? 0 : t > 6.14 ? -10 : 30 }, { pos: POS_6, topo: 120 }, t, camera("s06", t), 0.52), out = [corpo, bracos];
-  if (t > 6.9) { const k = cl((t - 6.92) / 0.3), s = seqMola(k); out.unshift(vaca("vaca", { masca: t > 7.2 ? onda(t, 1.7) : 0, lid: t > 7.52 && t < 7.6 ? 1 : 0.34, olhar: t < 7.2 ? [0, 0] : [-1, 0], vira: -0.75 * ss((t - 7.18) / 0.16), ore: onda(t, 1.3), feno: true }, [VACA[0], VACA[1] - 1.5 * (1 - s), VACA[2]], 0.001, { sy: 1 + 0.05 * Math.sin(k * 9) * (1 - k) })); }
+  // a vaca vem da DIREITA, de lado: o pescoço estica para dentro do quadro e o queixo para por cima do mourão no "vaca?"
+  if (t > 6.84) { const k = cl((t - 6.86) / 0.3), s = seqMola(k), a = 1 - s; out.unshift(vacaLado("vaca", { masca: t > 7.2 ? onda(t, 1.7) : 0, lid: t > 7.54 && t < 7.62 ? 1 : 0.36, olhar: t < 7.24 ? [-0.3, 0] : [-1, 0.1], ore: onda(t, 1.3) }, [VACA[0] + 0.78 * a, VACA[1] - 0.05 * a + 0.012 * onda(t, 0.8), VACA[2]], 0.0009, { rotZ: -0.16 * a + 0.02 * onda(t, 0.85, 0.2) })); }
   return out;
 };
 const seqMola = (k: number) => (k >= 1 ? 1 : 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2));
@@ -124,20 +129,29 @@ const s13 = (t: number): Sprite[] => {
 
 // ---------------- o copo
 const talo = (k: number) => (p: Pen, u: number) => { const x = 300 - 7 * u, y = 300 + 26 * u, a = -0.42 + 0.16 * k, e: P2 = [x - Math.cos(a) * 58 * u * 0.9, y + Math.sin(a) * 58 * u * 0.9 + 6 * u]; p.stroke(curva([x, y], [(x + e[0]) / 2, (y + e[1]) / 2 - 4 * u], e, 8), 9); p.stroke(curva([x, y], [(x + e[0]) / 2, (y + e[1]) / 2 - 4 * u], e, 8), 4, "#9ccc4a"); for (let i = 0; i < 5; i++) { const q: P2 = [e[0] + 4 * u - i * 2.6 * u, e[1] + 1.2 * u - i * 1.6 * u]; p.ell(q[0], q[1], 3.6 * u, 2.4 * u, i % 2 ? "#d9b04a" : "#b98a30", 4); } };
-// s14: de cócoras, colhe um copo da água verde e levanta
+// s14: de cócoras na beirada; o braço passa da beira do trapiche, o copo entra deitado na água (17,34), enche e sobe pingando até o peito
 const s14 = (t: number): Sprite[] => {
-  const d = doze(t), k = Math.round(onda(t, 1.4) * 3) / 3, gi = Math.round(((t * 0.5) % 1) * 10) / 10, n = Math.round(ramp(t, 17.14, 17.34) * 6) / 6;
-  const P = seq(d, { f: olha(C.manso, -0.7, 0.8), vira: -0.6, tr: -17, cb: 2, q: [-16, 232], mE: [-150, 268], mD: [104, 176], pe: [[-34, 0], [40, 0]], fE: true, fD: true }, [
-    [17.15, 17.3, { mE: [-158, 280], tr: -19 }], [17.36, 17.82, { f: olha(C.calmo, -0.4, 0), mE: [-150, 14], tr: -5, cb: -3, q: [0, 206] }, "b"], [17.88, 18.06, { f: olha(C.sabe, -0.5, 0), cb: 5, mE: [-146, -8] }]]);
-  return [alguem("ze", R_ZE, P, { hE: "segura", hD: "punho", lado: false }, { pos: [1.95, DEQUE, -0.7], larg: 900, baixo: 160, tag: `c${n}|${gi}|${k}`, g: { rosto: talo(k), naE: (p, m) => { p.g.save(); p.g.translate(m.E[0] - 16, m.E[1] + 66); copo(p, 128, Math.max(0.04, n) * 0.92, gi, 0); if (n >= 1 && t < 17.95) for (const [x, y] of [[-30, 26], [22, 44], [-6, 78]]) { p.dot(x, y, 9); p.dot(x, y, 6, "#a8e04a"); } p.g.restore(); } } }, t)];
+  const d = doze(t), k = Math.round(onda(t, 1.4) * 3) / 3, gi = Math.round(((t * 0.5) % 1) * 10) / 10, n = Math.round(ramp(t, 17.36, 17.48) * 6) / 6, pos: V3 = [1.92, DEQUE, -0.45], sobe = ss((d - 17.48) / 0.4), inc = Math.round((-54 * (1 - ss((d - 17.42) / 0.24))) / 3) * 3;
+  const P0 = seq(d, { f: olha(C.manso, -0.7, 0.8), vira: -0.6, tr: -34, cb: 16, q: [-30, 250], mD: [70, 120], pe: [[-34, 0], [44, 0]], fE: true, fD: true }, [
+    [17.15, 17.34, { tr: -42, cb: 22, q: [-36, 262] }], [17.48, 17.86, { f: olha(C.calmo, -0.4, 0), tr: -5, cb: -3, q: [0, 206], mD: [104, 176] }, "b"], [17.9, 18.06, { f: olha(C.sabe, -0.5, 0), cb: 5 }]]);
+  const alvo: P2 = [mix(mix(1.41, 1.375, ss((d - 17.15) / 0.17)), 1.6, sobe), mix(mix(0.3, 0.015, ss((d - 17.15) / 0.17)), 0.98 + 0.02 * ss((d - 17.9) / 0.14), sobe)], P = { ...P0, mE: maoPara(R_ZE, P0.q, pos, alvo) }, pinga = t > 17.5 && t < 18.06, go = pinga ? Math.round(((t * 3.2) % 1) * 6) / 6 : 0;
+  const out = [alguem("ze", R_ZE, P, { hE: "copo", gE: inc, hD: "punho", lado: false }, { pos, larg: 900, baixo: 300, tag: `c${n}|${gi}|${k}|${go}|${pinga ? 1 : 0}`, g: { rosto: talo(k), naE: (p, m) => {
+    const g = p.g; g.save(); g.translate(m.E[0], m.E[1]); g.rotate((inc * Math.PI) / 180); g.translate(-32, 66); copo(p, 132, n * 0.92, gi, -inc); g.restore();
+    if (pinga) for (const [x, f] of [[-58, 0], [-30, 0.4], [-6, 0.72]]) { const q = (go + f) % 1, y = m.E[1] + 74 + 90 * q * q, r = 8 - 3 * q; p.dot(m.E[0] + x, y, r + 3.5); p.dot(m.E[0] + x, y, r, "#b6ec5a"); }
+  } } }, t)];
+  // respingo quando o copo entra e quando sai
+  for (const [i, t0] of [[0, 17.33], [1, 17.5]] as const) { const q = (t - t0) / 0.24; if (q > 0 && q < 0.88) out.push(respingo(`resp${i}`, [1.36, 0.0, -0.5], 0.0014, q)); }
+  return out;
 };
-// s15: ergue o copo contra o sol, pisca um olho em 18,9; em 19,4 estende o copo para a câmera, que mergulha nele
+/** coroa de gotinhas verdes */
+const respingo = (id: string, pos: V3, un: number, k: number): Sprite => { const q = Math.round(k * 8) / 8; return { id, key: `rs|${q}`, w: 420, h: 300, pe: [210, 260], un, pos, sombra: 0, draw: (p) => { for (let i = 0; i < 7; i++) { const a = (i / 6 - 0.5) * 2, x = 210 + a * (60 + 90 * q), y = 252 - (120 - 46 * Math.abs(a)) * 4 * q * (1 - q) * (i % 2 ? 1 : 0.72), r = (11 - 3 * Math.abs(a) + 3 * (i % 3)) * (1 - 0.6 * q); p.dot(x, y, r + 4); p.dot(x, y, r, i % 2 ? "#d3f58a" : "#a5dd4c"); } } }; };
+// s15: já de copo na mão na altura do peito, ergue contra o sol, pisca um olho em 18,9; em 19,4 estende o copo para a câmera, que mergulha nele
 const s15 = (t: number): Sprite[] => {
-  const d = doze(t), C0 = camera("s15", t), pos: V3 = [1.9, DEQUE, -0.75], k = seqMola(cl((t - 18.24) / 0.34)), e = ss((t - 19.36) / 0.26), y = COPO[1] - 0.15 - 0.42 * (1 - k) + 0.004 * onda(t, 0.8), base: V3 = [mix(COPO[0] - 0.02 + 0.12 * (1 - k), 1.668, e), mix(y, 1.36, e), mix(COPO[2], -0.2, e)];
+  const d = doze(t), C0 = camera("s15", t), pos: V3 = [1.9, DEQUE, -0.75], k = seqMola(cl((t - 18.24) / 0.34)), e = ss((t - 19.36) / 0.26), y = COPO[1] - 0.15 - 0.3 * (1 - k) + 0.004 * onda(t, 0.8), base: V3 = [mix(COPO[0] - 0.02 - 0.02 * (1 - k), 1.668, e), mix(y, 1.36, e), mix(COPO[2], -0.2, e)];
   // a mão vai aonde o copo está na tela: projeta o meio do copo no plano do Zé
   const D0 = Math.hypot(C0[0] - pos[0], C0[2] - pos[2]), D1 = Math.hypot(C0[0] - base[0], C0[2] - base[2]), r = D0 / D1, H: P2 = [C0[0] + (base[0] - C0[0]) * r + 0.075 * r, C0[1] + (base[1] + 0.06 - C0[1]) * r];
-  const P0 = seq(d, { f: olha(C.calmo, -0.4, 0), vira: -0.45, tr: 1, cb: 3, mD: [106, 172], fE: true, fD: true }, [[18.36, 18.52, { f: olha(C.manso, -0.3, 0), cb: 4, vira: -0.2 }], [18.82, 18.92, { f: C.pisca, cb: 0, vira: 0.05 }, "b"], [19.22, 19.34, { f: olha(C.sabe, -1, 0.1), cb: 4, vira: -0.5 }]]), P = { ...P0, mE: maoPara(R_ZE, P0.q, pos, H) };
-  const [corpo, bracos] = emDois("ze", R_ZE, P, { hE: "copo", hD: "punho" }, { pos, larg: 900, topo: 100 }, t, C0, mix(0.3, 0.72, e)), gi = Math.round(((t * 0.45) % 1) * 24) / 24;
+  const P0 = seq(d, { f: olha(C.calmo, -0.4, 0), vira: -0.45, tr: 1, cb: 3, mD: [106, 172], fE: true, fD: true }, [[18.36, 18.52, { f: olha(C.manso, -0.3, 0), cb: 4, vira: -0.2 }], [18.82, 18.92, { f: C.pisca, cb: 0, vira: 0.05 }, "b"], [19.22, 19.34, { f: olha(C.sabe, -1, 0.1), cb: 4, vira: -0.5 }]]), P = { ...P0, mE: maoPara(R_ZE, P0.q, pos, H) }, kt = Math.round(onda(t, 1.4) * 3) / 3;
+  const [corpo, bracos] = emDois("ze", R_ZE, P, { hE: "copo", hD: "punho" }, { pos, larg: 900, topo: 100, tag: `t${kt}`, g: { rosto: talo(kt) } }, t, C0, mix(0.3, 0.72, e)), gi = Math.round(((t * 0.45) % 1) * 24) / 24;
   const vidro: Sprite = { id: "copo", key: `cp|${gi}`, w: 560, h: 690, pe: [280, 636], un: 0.0006, pos: base, sombra: 0, draw: (p) => { p.g.save(); p.g.translate(280, 610); copo(p, 480, 1, gi); p.g.restore(); } };
   return [corpo, vidro, bracos];
 };
@@ -152,29 +166,38 @@ const s24 = (t: number): Sprite[] => {
   if (!tem && k < 1) for (const i of [0, 1, 2]) { const q = cl(k * (1 + 0.1 * i)); out.push(lascas(`lasca${i}`, [mix(-0.72, 0.35 + 0.35 * i, q), mix(1.35, 0.06, q) + 1.9 * q * (1 - q), 1.05 + 0.1 * i], 0.0013, 0.25 + 0.5 * k, 5 + i, 8)); }
   return out;
 };
-// s25: agachado, oferece o maço; a carpa põe a cabeça para fora e pega em 32,2
+// s25: agachado, oferece o maço; a carpa sai de boca aberta, MORDE em 32,2 (o maço fica entre os beiços), ele solta em 32,36 e ela afunda mastigando
 const s25 = (t: number): Sprite[] => {
-  const d = doze(t), pega = 32.2, pos: V3 = [-0.34, 0.2, -0.1], sobe = seqMola(cl((t - 31.55) / 0.36)), desce = Math.pow(cl((t - 32.52) / 0.42), 1.6), come = cl((t - 32.24) / 0.5), j = pulso(t, pega, 0.05, 7), vai = ss((t - 31.62) / 0.36);
-  const bp: V3 = [0.4 - 0.03 * j + 0.05 * desce, mix(-0.2, 0.5, sobe) + 0.03 * j - 0.62 * desce + 0.012 * onda(t, 0.9), 0.06], alvo: P2 = [mix(0.06, 0.25, vai), mix(0.82, 0.62, vai)], f0: V3 = [0.29, 0.6, 0];
-  const P0 = seq(d, { f: C.sereno, vira: 0.5, tr: 6, cb: -2, q: [10, 200], mE: [-62, 178], pe: [[-34, 0], [36, 0]], fE: true, fD: true }, [[31.6, 31.95, { tr: 11, cb: -4, vira: 0.7, f: olha(C.sereno, 0.6, 0.5) }], [32.2, 32.34, { f: olha(C.contente, 0.6, 0.3), cb: 5 }, "b"], [32.4, 32.7, { tr: 6, cb: -2 }]]), volta = ss((t - 32.32) / 0.3), h = maoPara(R_CRIADOR, P0.q, pos, alvo), P = { ...P0, mD: [mix(h[0], h[0] - 40, volta), mix(h[1], h[1] - 70, volta)] as P2 };
-  const C0 = camera("s25", t), [corpo, bracos] = emDois("criador", R_CRIADOR, P, { hE: "punho", hD: t < 32.24 ? "segura" : "aberta", gD: t < 32.24 ? 0 : -20, lado: true }, { pos, larg: 1000, topo: 130 }, t, C0, 0.12), naMao = maoMundo(R_CRIADOR, P, pos, "D");
-  // o maço sai da mão e vai para a boca; encolhe conforme ela engole
-  const out: Sprite[] = [corpo], q = Math.round((1 - 0.6 * come) * 8) / 8, m1: V3 = [bp[0] - 0.1 * q, bp[1] + 0.08 * q, 0.04], a1 = ss((t - pega) / 0.06), cm: V3 = [mix(naMao[0] + 0.04, m1[0], a1), mix(naMao[1] - 0.015, m1[1], a1), mix(-0.04, 0.04, a1)]; void f0;
-  if (come < 1) out.push({ id: "maco", key: `mc|${q}`, w: 460, h: 320, pe: [230, 160], un: 0.00105 * (0.55 + 0.45 * q), pos: cm, rotZ: mix(-0.5, 0.75, a1) + 0.2 * j + 0.08 * come * onda(t, 4), sombra: 0, draw: (p) => { p.g.save(); p.g.translate(230, 160); feixe2d(p, 560, 0.5, 0.7); p.g.restore(); } });
-  if (t > 31.5) { const un = 0.00115, linha = Math.round(bp[1] / un / 8) * 8, S = { ...NADA, yaw: 26, fase: Math.round((t * 1.1 * 16) % 16) / 16, amp: 0.4, peito: Math.round(4 * onda(t, 1.2)) / 4, ab: Math.round(6 * (t < pega ? 0.85 * ramp(t, 31.8, 32.05) : 0.25 * (1 - come))) / 6, sorri: 1, boch: Math.round(6 * 0.8 * come) / 6, olhar: [0.5, -0.1] as [number, number], feliz: t > 32.42 ? 0.9 : 0, sob: [0, 0] as [number, number] };
-    if (linha > -40) out.push({ id: "capimc", key: `cc|${linha}|${JSON.stringify(S)}`, w: 900, h: 1100, pe: [330, 420], un, pos: bp, sombra: 0, draw: (p) => { const g = p.g; g.save(); g.translate(330, 420); g.beginPath(); g.rect(-400, -500, 1000, 500 + linha); g.clip(); g.save(); g.scale(-1, 1); g.rotate((-66 * Math.PI) / 180); peixe(p, CAPIM, S); g.restore(); g.restore(); const cx = 40 + 0.42 * Math.max(0, linha), rx = 130 + 0.16 * Math.max(0, linha); g.save(); g.translate(330, 420); for (const [k, w, c] of [[1, 13, INK], [1, 6, "#e8fbff"], [1.3, 5, "#e8fbff"]] as const) { g.beginPath(); g.ellipse(cx, linha, rx * k, 24 * k, 0, 0.05, Math.PI - 0.05); g.lineWidth = w; g.strokeStyle = c; g.lineCap = "round"; g.stroke(); } g.restore(); } }); }
+  const d = doze(t), pega = 32.2, solta = 32.36, pos: V3 = [-0.34, 0.2, -0.1], BM = 0.00105, A0 = -0.5;
+  const boca = (q: number): V3 => { const j = pulso(q, pega, 0.05, 7), desce = Math.pow(cl((q - 32.54) / 0.4), 1.6); return [0.4 + 0.025 * j + 0.05 * desce, mix(-0.2, 0.5, seqMola(cl((q - 31.55) / 0.36))) - 0.03 * j - 0.62 * desce + 0.012 * onda(q, 0.9), 0.06]; };
+  const bp = boca(t), b0 = boca(pega), vai = ss((t - 31.62) / 0.4), preso = t >= pega, come = cl((t - 32.44) / 0.5), ang = mix(A0, -1.12, ss((t - solta) / 0.24)) + (preso ? 0.05 * onda(t, 3.4) * cl((t - solta) * 8) : 0);
+  // meio do maço: na mão até a mordida; depois sai da boca, no rumo do próprio maço, e vai entrando
+  const h = mix(0.165, -0.13, come), noEixo = (b: V3, a: number, l: number): P2 => [b[0] - Math.cos(a) * l, b[1] - Math.sin(a) * l], fim = noEixo(b0, A0, 0.165), ini: P2 = [fim[0] - 0.17, fim[1] + 0.2], cm: P2 = preso ? noEixo(bp, ang, h) : [mix(ini[0], fim[0], vai), mix(ini[1], fim[1], vai)];
+  const seg: P2 = t < solta ? [cm[0] - 0.05, cm[1] + 0.024] : (() => { const c = noEixo(boca(solta), A0, 0.165), v = ss((t - solta) / 0.28); return [c[0] - 0.05 - 0.09 * v, c[1] + 0.024 + 0.13 * v] as P2; })();
+  const P0 = seq(d, { f: C.sereno, vira: 0.5, tr: 6, cb: -2, q: [10, 200], mE: [-62, 178], pe: [[-34, 0], [36, 0]], fE: true, fD: true }, [[31.6, 31.95, { tr: 11, cb: -4, vira: 0.7, f: olha(C.sereno, 0.6, 0.5) }], [32.2, 32.34, { f: olha(C.contente, 0.6, 0.3), cb: 5 }, "b"], [32.42, 32.7, { tr: 9, cb: -3, q: [18, 200] }]]), P = { ...P0, mD: maoPara(R_CRIADOR, P0.q, pos, seg) };
+  const C0 = camera("s25", t), [corpo, bracos] = emDois("criador", R_CRIADOR, P, { hE: "punho", hD: t < solta ? "segura" : "aberta", gD: t < solta ? 0 : -20, lado: true }, { pos, larg: 1000, topo: 130 }, t, C0, 0.16), out: Sprite[] = [corpo], un = 0.00115;
+  if (!preso) out.push({ id: "maco", key: "mc", w: 460, h: 320, pe: [230, 160], un: BM, pos: [cm[0], cm[1], 0.07], rotZ: ang, sombra: 0, draw: (p) => { p.g.save(); p.g.translate(230, 160); feixe2d(p, 560, 0.5, 0.7); p.g.restore(); } });
+  if (t > 31.5) {
+    const linha = Math.round(bp[1] / un / 8) * 8, mast = Math.sin(t * 21), S = { ...NADA, yaw: 26, fase: Math.round((t * 1.1 * 16) % 16) / 16, amp: 0.4, peito: Math.round(4 * onda(t, 1.2)) / 4, ab: Math.round(12 * (t < pega ? 0.95 * ramp(t, 31.72, 31.98) * (1 - 0.62 * ss((t - pega + 0.07) / 0.07)) : come < 1 ? 0.32 + 0.09 * mast * ramp(t, solta, 32.5) : 0)) / 12, sorri: 0.7, boch: Math.round(6 * (0.2 * cl((t - pega) * 9) + 0.75 * come)) / 6, masca: Math.round(4 * 0.6 * mast * ramp(t, solta, 32.5)) / 4, olhar: (preso ? [0.3, 0.1] : [0.5, -0.4]) as [number, number], esb: !preso && t > 31.7 ? 0.5 : 0, feliz: t > 32.4 ? 0.9 : 0, sob: [0, 0] as [number, number] };
+    const M = [Math.round((cm[0] - bp[0]) / un / 3) * 3, -Math.round((cm[1] - bp[1]) / un / 3) * 3], am = Math.round(ang * 40) / 40;
+    // o maço mora entre o beiço de cima e o de baixo; o que passou para dentro da cabeça não aparece
+    const naBoca = (p: Pen, m: { c: P2; f: P2 }) => { const g = p.g, l = Math.hypot(m.f[0], m.f[1]) || 1, fx = m.f[0] / l, fy = m.f[1] / l, x = m.c[0] - fx * 12, y = m.c[1] - fy * 12; g.save(); g.beginPath(); g.moveTo(x - fy * 900, y + fx * 900); g.lineTo(x + fy * 900, y - fx * 900); g.lineTo(x + fy * 900 + fx * 1200, y - fx * 900 + fy * 1200); g.lineTo(x - fy * 900 + fx * 1200, y + fx * 900 + fy * 1200); g.clip(); g.rotate((66 * Math.PI) / 180); g.scale(-1, 1); g.translate(M[0], M[1]); g.rotate(-am); feixe2d(p, 560, 0.5, (0.7 * BM) / un); g.restore(); };
+    if (linha > -40) out.push({ id: "capimc", key: `cc|${linha}|${preso ? `${M}|${am}` : ""}|${JSON.stringify(S)}`, w: 900, h: 1100, pe: [330, 420], un, pos: bp, sombra: 0, draw: (p) => { const g = p.g; g.save(); g.translate(330, 420); g.beginPath(); g.rect(-400, -500, 1000, 500 + linha); g.clip(); g.save(); g.scale(-1, 1); g.rotate((-66 * Math.PI) / 180); peixe(p, CAPIM, S, preso ? { naBoca } : {}); g.restore(); g.restore(); const cx = 40 + 0.42 * Math.max(0, linha), rx = 130 + 0.16 * Math.max(0, linha); g.save(); g.translate(330, 420); for (const [k, w, c] of [[1, 13, INK], [1, 6, "#e8fbff"], [1.3, 5, "#e8fbff"]] as const) { g.beginPath(); g.ellipse(cx, linha, rx * k, 24 * k, 0, 0.05, Math.PI - 0.05); g.lineWidth = w; g.strokeStyle = c; g.lineCap = "round"; g.stroke(); } g.restore(); } });
+  }
   out.push(bracos); return out;
 };
 
-// s27 (34,8–35,95): de peito estufado, feixe no ombro; recua em 35,3 e joga (solta em 35,7)
-const s27 = (t: number): Sprite[] => {
-  const d = doze(t), pos: V3 = [1.95, DEQUE, -0.8];
+// s27 (34,8–35,95): de peito estufado, feixe no ombro; recua em 35,3 e joga (solta em 35,72)
+const ombro27 = (t: number) => 1 - ss((t - 35.08) / 0.2), ANG27 = (q: number) => mix(0.05, 0.16, ombro27(q)) + 0.36 * ss((q - 35.3) / 0.2) - 0.95 * Math.pow(cl((q - 35.5) / 0.16), 2);
+const JOGA27: Arremesso = { R: R_TONHO, pos: [1.86, DEQUE, -0.8], solta: 35.72, alvo: [-0.6, 1.0, -0.75], dur: 0.46, ang: ANG27, sem: 9, P: (d) => {
   const P = seq(d, { f: C.estufado, vira: -0.2, tr: -4, cb: -6, q: [0, -6], mE: [-108, 170], mD: [118, -62], fE: true, fD: true, pe: [[-20, 0], [20, 0]] }, [
-    [34.9, 35.08, { f: C.orgulho, cb: 5, q: [0, -16] }, "b"], [35.12, 35.3, { f: olha(C.mira, -0.8, 0), vira: -0.5, mE: [-40, 150], mD: [130, 120], q: [0, 10], tr: 3 }], [35.32, 35.5, { f: C.faz, vira: 0.6, tr: 18, cb: -5, q: [38, 56], mE: [52, 178], mD: [210, 88], pe: [[-46, 0], [24, 0]] }],
-    [35.5, 35.66, { f: C.limpa, vira: -0.8, tr: -15, cb: 4, q: [-46, 8], mE: [-262, 44], mD: [-122, 64], pe: [[-60, 0], [40, -26]], pg: [0, 20] }, "i"], [35.66, 35.83, { tr: -22, q: [-56, 22], mE: [-346, -30], mD: [-236, -8], pe: [[-64, 0], [56, -40]] }, "o"]]);
-  // no ombro o feixe passa por trás da cabeça; em 35,2 desce para as mãos, já na frente do corpo
-  const ombro = 1 - ss((t - 35.1) / 0.2), m = maoMundo(R_TONHO, P, pos, "meio"), S0: V3 = [pos[0] + (P.q[0] + 70) * GENTE, pos[1] + (975 - 408 - P.q[1]) * GENTE, pos[2]], c: V3 = [mix(m[0], S0[0], ombro), mix(m[1], S0[1], ombro), pos[2]];
-  return joga("tonho", R_TONHO, t, camera("s27", t), pos, P, { hE: t < 35.14 ? "punho" : t < 35.7 ? "segura" : "aberta", hD: t < 35.7 ? "segura" : "aberta" }, 35.7, [-0.6, 1.0, -0.75], 0.46, (q) => mix(0.05, 0.16, ombro) + 0.45 * ss((q - 35.3) / 0.2) - 1.0 * Math.pow(cl((q - 35.5) / 0.16), 2), 9, c, ombro > 0.5);
+    [34.9, 35.08, { f: C.orgulho, cb: 5, q: [0, -16] }, "b"], [35.1, 35.28, { f: olha(C.mira, -0.8, 0), vira: -0.5, mD: [40, 124], q: [0, 10], tr: 3 }], [35.32, 35.5, { f: C.faz, vira: 0.6, tr: 15, cb: -5, q: [20, 54], mD: [120, 122], pe: [[-46, 0], [24, 0]] }],
+    [35.5, 35.66, { f: C.limpa, vira: -0.8, tr: -15, cb: 4, q: [-46, 8], mD: [-122, 54], mE: [-240, 60], pe: [[-60, 0], [40, -26]], pg: [0, 20] }, "i"], [35.66, 35.83, { tr: -22, q: [-56, 22], mE: [-346, -30], mD: [-236, -8], pe: [[-64, 0], [56, -40]] }, "o"]]);
+  return d < 35.71 ? naCorda(P, ANG27(d), ss((d - 35.1) / 0.18)) : P; } };
+const s27 = (t: number): Sprite[] => {
+  // no ombro o feixe passa por trás da cabeça, com a mão direita na corda; em 35,08 desce para as mãos, já na frente do corpo
+  const d = doze(t), P = JOGA27.P(d), pos = JOGA27.pos, o = ombro27(d), m = maoMundo(R_TONHO, P, pos, "D"), S0: V3 = [pos[0] + (P.q[0] + 70) * GENTE, pos[1] + (975 - 408 - P.q[1]) * GENTE, pos[2]], c: V3 = [mix(m[0], S0[0], o), mix(m[1], S0[1], o), pos[2]];
+  return joga("tonho", t, camera("s27", t), JOGA27, { hE: t < 35.12 ? "punho" : t < 35.72 ? "segura" : "aberta", hD: t < 35.72 ? "segura" : "aberta" }, 0, c, o > 0.5);
 };
 export const TERRA: Lista = { s01: (t) => povo(t, t), s03, s05, s06, s07, s09, s12, s13, s14, s15, s24, s25, s27, s28: (t) => povo(t - DUR, t) };
 void M0; void T; void eo;

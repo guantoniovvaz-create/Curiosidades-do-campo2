@@ -32,9 +32,12 @@ export const mao = (p: Pen, H: P2, ang: number, tipo: Mao, pele: string, s: numb
   }
   if (tipo === "palma") { p.poly(G(suave([[-14, -20], [18, -24], [36, -10], [36, 8], [18, 22], [-14, 20]])), pele, 8); for (const y of [-7, 5]) p.stroke(G([[12, y], [33, y]]), 3.5, mul(pele, PANO)); return; }
   // abraça o copo: dedos deitados por cima do vidro, dedão atrás
-  if (tipo === "copo") { const ds = [-24, -8, 8, 23].map((y, i) => [[H[0] + 26, H[1] + y * 1.05], [H[0] - 30 + (i === 3 ? 10 : i === 0 ? 5 : 0), H[1] + y * 1.05 + 2]] as P2[]); p.dot(H[0] + 24, H[1] + 2, 38); for (const d of ds) p.stroke(d, 29); p.dot(H[0] + 24, H[1] + 2, 30, pele); for (const d of ds) p.stroke(d, 16, pele); return; }
-  p.dot(H[0], H[1], 28); p.dot(H[0], H[1], 21, pele);
-  const esc = mul(pele, [0.7, 0.58, 0.56]); for (const y of [-8, 1, 10]) p.stroke(G([[4, y], [18, y * 1.05]]), 3.4, esc); p.poly(G(elipse(tipo === "segura" ? 4 : -3, -15, 14, 8, 0, 360, 12)), pele, 5.5);
+  if (tipo === "copo") { const ds = [-24, -8, 8, 23].map((y, i) => [[H[0] + 26, H[1] + y * 1.05], [H[0] - 30 + (i === 3 ? 10 : i === 0 ? 5 : 0), H[1] + y * 1.05 + 2]] .map((q) => gira(q as P2, ang, H))); const pm = gira([H[0] + 24, H[1] + 2], ang, H); p.dot(pm[0], pm[1], 38); for (const d of ds) p.stroke(d, 29); p.dot(pm[0], pm[1], 30, pele); for (const d of ds) p.stroke(d, 16, pele); return; }
+  // mão fechada: os nós dos dedos marcam o contorno, um vinco entre cada dedo e o dedão deitado por cima, preso na palma (bola com risco parecia bola de beisebol)
+  const esc = mul(pele, [0.62, 0.5, 0.5]), gr = tipo === "segura" ? 1 : 0;
+  p.poly(G(suave([[-20, -15], [-4, -21], [11, -22], [21, -17], [20, -11], [26, -6], [24, 0], [26, 6], [21, 11], [20, 18], [9, 23], [-6, 21], [-20, 14]])), pele, 8.5);
+  for (const [y, x0] of [[-10.5, 9], [0, 7], [10.5, 8]]) p.stroke(G([[x0, y], [21, y]]), 3.6, esc);
+  const dd: P2[] = G(suave([[-12, -19], [0, -26], [13 + 3 * gr, -24 + 4 * gr], [17 + 3 * gr, -17 + 4 * gr], [10 + 2 * gr, -12 + 3 * gr], [0, -12], [-9, -6]], false)); p.poly(dd, pele, 0); p.stroke(dd, 5);
 };
 
 const corpo = (p: Pen, R: Roupa, P: Pose, x: Mais, k: Ganchos) => {
@@ -53,7 +56,7 @@ const corpo = (p: Pen, R: Roupa, P: Pose, x: Mais, k: Ganchos) => {
     // manga em traço grosso: em cotovelo muito dobrado o contorno em polígono se cruzava e fazia uma estrela preta
     const man = cu.slice(0, fim), W0 = armW * (curta ? 1.1 : 1.04), e = man[fim - 1], b = man[fim - 2], n = Math.atan2(e[1] - b[1], e[0] - b[0]) + rad(90), h = W0 * 0.42; p.stroke(man, W0 + 19); p.stroke(man, W0, jac);
     p.stroke(man.map(([q, w]) => [q + 6, w + 9] as P2), W0 - 24, mix(o.jacket, INK, 0.28)); p.stroke(man.map(([q, w]) => [q - 3, w - 5] as P2), W0 - 16, jac); p.stroke([[e[0] + Math.cos(n) * h, e[1] + Math.sin(n) * h], [e[0] - Math.cos(n) * h, e[1] - Math.sin(n) * h]], curta ? 13 : 8, curta ? mix(o.jacket, "#ffffff", 0.22) : mix(o.jacket, INK, 0.45));
-    (s < 0 ? k.naE : k.naD)?.(p, L); mao(p, M, s < 0 ? L.aE : L.aD, s < 0 ? x.hE : x.hD, pele, s);
+    (s < 0 ? k.naE : k.naD)?.(p, L); mao(p, M, s < 0 ? (x.hE === "copo" ? rad(x.gE) : L.aE) : x.hD === "copo" ? rad(x.gD) : L.aD, s < 0 ? x.hE : x.hD, pele, s);
   };
   if (x.so !== "bracos") {
     k.tras?.(p, L);

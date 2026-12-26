@@ -57,9 +57,9 @@ export const COMUM: Especie = {
 export type Peixe = {
   yaw: number; pitch: number; cy: number; cp: number; tilt: number; persp: number; fase: number; amp: number; peito: number;
   ab: number; sorri: number; bico: number; boch: number; barriga: number; raiox: number; giro: number; guelra: number; lama: number; cora: number; masca: number;
-  olhar: P2; lid: number; feliz: number; esb: number; pup: number; sob: P2; pisco: number;
+  olhar: P2; lid: number; feliz: number; esb: number; pup: number; sob: P2; pisco: number; /** sobrancelha grossa em arco, de espanto simpático (0..1 = quanto subiu) */ arco: number;
 };
-export const NADA: Peixe = { yaw: 20, pitch: 0, cy: 0, cp: 0, tilt: 0, persp: 0, fase: 0, amp: 1, peito: 0, ab: 0, sorri: 0.4, bico: 0, boch: 0, barriga: 0, raiox: 0, giro: 0, guelra: 0, lama: 0, cora: 0, masca: 0, olhar: [0.25, 0], lid: 0.08, feliz: 0, esb: 0, pup: 1, sob: [0, 0], pisco: 0 };
+export const NADA: Peixe = { yaw: 20, pitch: 0, cy: 0, cp: 0, tilt: 0, persp: 0, fase: 0, amp: 1, peito: 0, ab: 0, sorri: 0.4, bico: 0, boch: 0, barriga: 0, raiox: 0, giro: 0, guelra: 0, lama: 0, cora: 0, masca: 0, olhar: [0.25, 0], lid: 0.08, feliz: 0, esb: 0, pup: 1, sob: [0, 0], pisco: 0, arco: 0 };
 /** o que quem desenha por cima precisa saber (em unidades da folha, com a boca em 0,0): centro da boca, para onde ela aponta, meia abertura */
 export type Focinho = { c: P2; f: P2; cima: P2; meia: number; larg: number };
 export type ExtraP = { /** por dentro da boca: depois do escuro, antes do lábio de baixo */ naBoca?: (p: Pen, m: Focinho) => void; atras?: (p: Pen, m: Focinho) => void; frente?: (p: Pen, m: Focinho) => void };
@@ -196,6 +196,7 @@ const olho = (p: Pen, M: Molde, lado: 1 | -1) => {
     p.stroke(elipse(0, 0, R + 4, R + 4), 8);
   }
   // sobrancelha: dentro = lado da boca
+  if (S.arco > 0.05) { const y = -R * 1.1 - 13 * S.arco, q = curva([-R * 0.92, y + 15], [R * 0.02, y - 19], [R * 0.96, y + 7], 12); p.stroke(q, 22); p.stroke(q, 11, mix(E.cabeca[0], INK, 0.45)); }
   const k = E.sobr, by = -R * ((k > 1.2 ? 1.42 : 1.2) + 0.12 * S.esb); if (S.sob[0] || S.sob[1] || k > 1.2) afina(p, [R * 0.92, by + S.sob[0]], [-R * 1.02, by + S.sob[1] + 4], 12 * k, 6 * k, mix(E.cabeca[0], INK, 0.72));
   g.restore();
 };
@@ -231,11 +232,11 @@ const bocaP = (p: Pen, M: Molde, ex: ExtraP): Focinho => {
   return foc;
 };
 
+/** dois bigodinhos finos (os do lado de lá só aparecem de frente): o comprido nasce no canto da boca e cai para baixo e para fora; o curto, logo acima, só aponta */
 const bigodes = (p: Pen, M: Molde) => {
   const { E, S, sJ } = M, F = M.em(0), w = Math.sin(T2 * S.fase), cor = mix(E.cabeca[2], "#ffffff", 0.18);
-  for (const [s, a, L, k] of [[sJ * 0.9, 118, 92, 1], [sJ * 0.12, 74, 50, 0.6]] as const) for (const l of [-1, 1] as const) {
-    if (l < 0 && F.f[2] < -0.1) continue; const q = M.pt3(s, l * a), d = soma3(soma3(q, F.u, -L), F.f, (k === 1 ? -26 : 34) + 12 * w), m = soma3(soma3(soma3(q, F.u, -L * 0.45), F.f, (k === 1 ? 14 : 34) - 7 * w), F.r, l * 14), t = tubo(curva(M.pj(q), M.pj(m), M.pj(d), 10), (z) => 17 - 11 * z); p.poly(t, l > 0 ? cor : shade(cor, 0.8), 6.5);
-    if (S.lama) { const e = M.pj(d); p.dot(e[0], e[1], 12); p.dot(e[0], e[1], 8, "#6b4a30"); }
+  for (const [s, a, L, k] of [[sJ * 1.02, 124, 88, 1], [sJ * 0.86, 104, 40, 0.6]] as const) for (const l of [-1, 1] as const) {
+    if (l < 0 && S.yaw + S.cy < 60) continue; const at = k === 1 ? -44 : -34, q = M.pt3(s, l * a), d = soma3(soma3(soma3(q, F.u, -L), F.f, at + 10 * w), F.r, l * 34 * k), m = soma3(soma3(soma3(q, F.u, -L * 0.42), F.f, at * 0.1 - 5 * w), F.r, l * 26 * k), t = tubo(curva(M.pj(q), M.pj(m), M.pj(d), 12), (z) => (k === 1 ? 11 : 9) - 6.5 * z); p.poly(t, l > 0 ? cor : shade(cor, 0.8), 4.5);
   }
 };
 /** tampa da guelra aberta: por dentro, o pente fino cheio de bolinha verde */
@@ -275,7 +276,7 @@ export const peixe = (p: Pen, E: Especie, S: Peixe, ex: ExtraP = {}) => {
   const lados = [1, -1] as const, dePerto = (s: number, l: 1 | -1) => l * M.em(s).r[2] > 0.3;
   const corpo = () => {
     dorsal(p, M, true); dorsal(p, M, false);
-    for (const l of lados) for (const t of [1, 0] as const) if (!dePerto(t ? E.ventral[0] : E.peito[0], l)) remo(p, M, t, l);
+    for (const l of lados) for (const t of [1, 0] as const) if (!dePerto(t ? E.ventral[0] : E.peito[0], l) && !(l < 0 && !t && S.cy > 30)) remo(p, M, t, l); // cabeça virada para trás: a do lado de lá vira um risco preto pendurado, sai
     const A = Sb.map((s) => anel(s)); contorno(p, A, 10, E.corpo[2]);
     g.save(); casca(g, A); g.clip(); pele(p, M, Sb, 0, E.corpo); escamas(p, M);
     faixa(p, M, E.sg - 20, E.L, (k) => 172 - 48 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.12 + k)), 0.6), () => 184, "rgba(92,48,96,0.17)"); faixa(p, M, E.sg + 30, E.L - 70, (k) => 21 + 5 * Math.sin(k * 7), (k) => 21 + 13 * Math.sin(Math.PI * Math.pow(k, 0.7)), "rgba(255,255,240,0.42)");

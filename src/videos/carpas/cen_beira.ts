@@ -12,6 +12,7 @@ import { Ceu, NOINK, Pt, TAU, ao, balanca, box, capim, ctex, cylG, instancia, la
 import { BEIRA, CERCA_Z, CHAO, DEQUE, REGUA } from "./trajetos";
 import { subagua } from "./cen_agua";
 import { cl } from "./contrato";
+import { Vida, copa } from "./aca_beira";
 
 export const chaoAlto = (x: number, z: number) => { const d = Math.max(0, -z - 4); return CHAO + 0.052 * d + 0.00035 * d * d + 0.25 * Math.sin(x * 0.17 + 1) * cl(d / 14) + 0.18 * Math.sin(z * 0.21 + x * 0.05) * cl(d / 14); };
 export const MOUROES = [1.35, 0.03, -1.3, -2.62, -3.9, -5.2, -6.5];
@@ -37,7 +38,7 @@ const mata = (l: Pt[], cs = ["#2f6a34", "#4f9440", "#6cb04c", "#3f7f3a", "#8ac85
 
 export class Beira {
   g = new THREE.Group(); private deque!: THREE.Group; ceu = new Ceu(420); sol = new THREE.DirectionalLight("#fff1d2", 3.0); hemi = new THREE.HemisphereLight("#d8ecff", "#a8b478", 1.75);
-  private nuv: { m: THREE.Mesh; x: number; v: number }[] = []; private roda: THREE.Group; private pass: THREE.Mesh[] = [];
+  private nuv: { m: THREE.Mesh; x: number; v: number }[] = []; private roda: THREE.Group; private pass: THREE.Mesh[] = []; private vida: Vida; private pe09 = new THREE.Group();
   constructor() {
     const G = this.g; G.add(this.ceu.m);
     this.ceu.look({ top: "#3f97ea", hor: "#d9f0fb", low: "#cfe8ee", sol: [-0.55, 0.42, -0.72], solCor: "#fff0c4", solK: 0.55 });
@@ -66,10 +67,10 @@ export class Beira {
     { const c = lamb({ color: "#d8b478" }), cv = new THREE.CatmullRomCurve3([new THREE.Vector3(1.57, 0.86, -2.34), new THREE.Vector3(1.95, 0.72, -2.36), new THREE.Vector3(2.3, 0.68, -2.36), new THREE.Vector3(2.68, 0.73, -2.36), new THREE.Vector3(3.03, 0.86, -2.34)]); D.add(mesh(new THREE.TubeGeometry(cv, 24, 0.014, 7), c)); for (const x of [1.57, 3.03]) for (const y of [0.84, 0.87]) { const t = mesh(new THREE.TorusGeometry(0.07, 0.014, 6, 16).rotateX(Math.PI / 2), c, x, y, -2.34); D.add(t); } for (let k = 0; k < 4; k++) D.add(mesh(new THREE.TorusGeometry(0.13 - k * 0.012, 0.016, 6, 22).rotateX(Math.PI / 2), c, 2.86, DEQUE + 0.018 + k * 0.026, -0.62)); const b = bucket("#6fa8c8"); b.position.set(2.72, DEQUE, -2.0); D.add(b); } G.add(D);
     // ---- fazenda
     const poe = (o: THREE.Object3D, x: number, z: number, ry = 0, s = 1, dy = 0) => { o.position.set(x, chaoAlto(x, z) + dy, z); o.rotation.y = ry; o.scale.setScalar(s); G.add(o); return o; };
-    poe(cottage({ w: 6, d: 4.4, h: 2.6, wall: "#fdf3dc", trim: "#ffffff", roof: "#c9543a", shutter: "#2f86c8", door: "#2f86c8", porch: true, chimney: true }), -5.5, -17.5, 0.34, 1, -0.1);
-    poe(barn("#cf3f30"), 9.0, -22, 0.95, 1.06, -0.15);
-    const arv = (x: number, z: number, s: number, c: string, k: number) => { const o = detailedTree(x, z, s, c, k); o.position.y = chaoAlto(x, z) - 0.05; G.add(o); };
-    arv(-1.9, -20.5, 1.05, "#58ab3e", 3); arv(-10.4, -15, 1.25, "#4f9f3a", 5); arv(4.3, -17.5, 1.0, "#6cba44", 8); arv(12.8, -17, 1.3, "#4f9f3a", 11); arv(1.4, -27, 1.2, "#4c9a3c", 14); arv(-7.6, -26, 1.5, "#4c9a3c", 17); arv(6.0, -29, 1.3, "#58ab3e", 21);
+    const casa = poe(cottage({ w: 6, d: 4.4, h: 2.6, wall: "#fdf3dc", trim: "#ffffff", roof: "#c9543a", shutter: "#2f86c8", door: "#2f86c8", porch: true, chimney: true }), -5.5, -17.5, 0.34, 1, -0.1);
+    const celeiro = poe(barn("#cf3f30"), 9.0, -22, 0.95, 1.06, -0.15);
+    const fr: Pt[] = [], arv = (x: number, z: number, s: number, c: string, k: number, frutas = 0) => { const o = detailedTree(x, z, s, c, k); o.position.y = chaoAlto(x, z) - 0.05; G.add(o); fr.push(...(copa(o, c, frutas, k) ?? [])); };
+    arv(-1.9, -20.5, 1.05, "#58ab3e", 3); arv(-10.4, -15, 1.25, "#4f9f3a", 5); arv(4.3, -17.5, 1.0, "#6cba44", 8, 26); arv(12.8, -17, 1.3, "#4f9f3a", 11); arv(1.4, -27, 1.2, "#4c9a3c", 14); arv(-7.6, -26, 1.5, "#ffa4d0", 17); /* paineira em flor */ arv(6.0, -29, 1.3, "#58ab3e", 21); { const o = instancia(new THREE.SphereGeometry(1, 9, 7), lamb({ emissive: "#c05000", emissiveIntensity: 0.25 }), fr, false); G.add(o); }
     for (const [x, z, r] of [[2.6, -13.4, 0.4], [3.3, -14.2, -0.3], [-3.0, -13.2, 0.9]]) poe(hayBale(), x, z, r, 1.0);
     // cerquinha branca lá no pasto
     { const l: Pt[] = [], q: Pt[] = []; for (let i = 0; i < 30; i++) { const x = -13 + i * 0.95, z = -12 - 0.05 * x; if (Math.abs(x + 0.2) < 0.6) continue; l.push({ p: [x, chaoAlto(x, z) + 0.36, z], s: [0.09, 0.9, 0.07] }); for (const h of [0.34, 0.62]) q.push({ p: [x + 0.47, chaoAlto(x + 0.47, z) + h, z - 0.02], s: [0.99, 0.075, 0.03], ry: 0.05 }); } G.add(instancia(box(1, 1, 1), lamb({ color: "#fffaf0" }), l), instancia(box(1, 1, 1), lamb({ color: "#fffaf0" }), q)); }
@@ -83,11 +84,15 @@ export class Beira {
     for (let k = 0; k < 7; k++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.5), new THREE.MeshBasicMaterial({ map: cloudHD(k % 3), transparent: true, depthWrite: false, fog: false, toneMapped: false, color: "#ffffff" })), x = [-34, 30, -6, 62, -70, 14, -48][k], y = [74, 60, 104, 92, 58, 40, 118][k], s = [62, 54, 66, 70, 60, 34, 58][k]; m.scale.set(k % 2 ? -s : s, s * 0.92, 1); m.position.set(x, y, -215); m.layers.set(NOINK); m.renderOrder = -9; this.nuv.push({ m, x, v: 0.5 + 0.35 * rnd(k) }); G.add(m); }
     // passarinhos em V
     const bg = new THREE.PlaneGeometry(1, 1), bt = ctex("carpaPassaro", 128, 64, (g) => { g.clearRect(0, 0, 128, 64); g.strokeStyle = "#33425c"; g.lineWidth = 7; g.lineCap = "round"; g.beginPath(); g.moveTo(8, 18); g.quadraticCurveTo(40, 6, 64, 40); g.quadraticCurveTo(88, 6, 120, 18); g.stroke(); }); for (let k = 0; k < 5; k++) { const m = new THREE.Mesh(bg, new THREE.MeshBasicMaterial({ map: bt, transparent: true, depthWrite: false, fog: false })); m.layers.set(NOINK); m.renderOrder = -4; this.pass.push(m); G.add(m); }
-    void tabuaTex;
+    // s09 (câmera de cima): a cerca de verdade fica acima do quadro; uma régua baixa e um mourão, só nesse plano, mostram que ela está ali
+    { const g = this.pe09, b = new THREE.BoxGeometry(3.4, 0.115, 0.035, 22, 1, 1), p = b.attributes.position; for (let k = 0; k < p.count; k++) { const x = p.getX(k); p.setY(k, p.getY(k) * (1 + 0.1 * Math.sin(x * 6)) + 0.007 * Math.sin(x * 4 + 1)); } b.computeVertexNormals(); g.add(mesh(b, rM, 0.4, 0.40, CERCA_Z + 0.066)); for (const x of [1.0, -0.42]) g.add(mesh(new THREE.CylinderGeometry(0.066, 0.08, 1.22, 9), mM, x, CHAO + 0.56, CERCA_Z - 0.02), mesh(new THREE.SphereGeometry(0.012, 6, 5), lamb({ color: "#5a4a44" }), x, 0.40, CERCA_Z + 0.09, false)); g.visible = false; G.add(g); }
+    this.vida = new Vida(chaoAlto, recuo, casa, celeiro); G.add(this.vida.g); void tabuaTex;
   }
   /** liga/desliga o que fica fora d'água (nos planos todo submersos nada disso aparece e o quadro sai mais rápido) */
   fora(v: boolean) { for (const o of this.g.children) if (!(o as THREE.Light).isLight && o !== this.deque && o !== this.ceu.m) o.visible = v; }
-  update(tl: number) {
+  update(tl: number, cam: THREE.Camera, plano: string) {
+    if (this.vida.g.visible) this.vida.update(tl, cam, plano);
+    this.pe09.visible = plano === "s09";
     for (const n of this.nuv) n.m.position.x = n.x + tl * n.v; this.roda.rotation.z = -tl * 0.9;
     this.pass.forEach((m, k) => { const d = Math.abs(k - 2); m.position.set(9 + (k - 2) * 1.5 + tl * 0.35, 25 - d * 0.75 + 0.3 * Math.sin(tl * 0.9 + k), -60); m.scale.set(1.5, 0.75 * (0.75 + 0.35 * Math.sin(tl * 7 + k * 1.3)), 1); });
   }

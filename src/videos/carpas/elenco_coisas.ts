@@ -103,4 +103,36 @@ export const vaca = (id: string, o: { masca: number; lid: number; olhar: P2; vir
     g.restore();
   }, ...extra };
 };
+/** a mesma vaca DE LADO, virada para a esquerda, só cabeça e pescoço (o resto dela fica fora do quadro, à direita). `pos` = alto da cabeça, atrás do chifre */
+export const vacaLado = (id: string, o: { masca: number; lid: number; olhar: P2; ore: number }, pos: V3, un: number, extra: Partial<Sprite> = {}): Sprite => {
+  const q = { masca: Math.round(o.masca * 5) / 5, lid: Math.round(o.lid * 4) / 4, olhar: o.olhar.map((v) => Math.round(v * 5) / 5) as P2, ore: Math.round(o.ore * 4) / 4 };
+  return { id, key: `vl|${JSON.stringify(q)}`, w: 1700, h: 1500, pe: [560, 260], un, pos, sombra: 0, draw: (p) => {
+    const g = p.g, B = "#fbf7f0", N = "#3a2e38", R = "#f4abb4", ow = 13; g.save(); g.translate(560, 260); p.ol = ow;
+    const orelha = (x: number, y: number, a: number, fora: string) => { const G = (P: number[][]) => suave(P.map(([u, v]) => gira([x + u, y + v], a, [x, y])) as P2[]); p.poly(G([[0, -26], [62, -52], [136, -44], [184, -4], [130, 34], [54, 36], [0, 22]]), fora, ow); p.poly(G([[24, -8], [72, -26], [130, -20], [152, 0], [108, 16], [44, 18]]), R, 0); };
+    const chifre = (x: number, y: number, k: number) => { const c = curva([x, y], [x + 26 * k, y - 78], [x - 48 * k, y - 118], 12); p.poly(tubo(c, (z) => 50 - 36 * z), "#eadcb4", ow * 0.9); p.stroke(c.slice(2, 7).map(([u, v]) => [u - 8, v] as P2), 8, "#fff8e0"); };
+    chifre(-22, -28, 0.8);
+    // pescoço comprido, que sai do quadro
+    const pc = suave([[-30, 30], [30, -34], [190, -28], [420, 40], [760, 90], [1080, 110], [1080, 1160], [700, 1130], [470, 960], [330, 720], [190, 470], [60, 330], [-40, 230]]); p.poly(pc, B, ow);
+    p.clip(pc, () => { p.poly(suave([[150, -80], [420, -20], [430, 170], [330, 270], [190, 210], [130, 80]]), N, 0); p.poly(suave([[470, 420], [660, 330], [860, 460], [840, 700], [640, 790], [480, 640]]), N, 0); const gr = g.createLinearGradient(120, 520, 330, 330); gr.addColorStop(0, "rgba(70,40,80,0.3)"); gr.addColorStop(1, "rgba(70,40,80,0)"); g.fillStyle = gr; g.fillRect(-100, 100, 1200, 1100); p.stroke(curva([96, 250], [210, 330], [300, 520]), 7, "rgba(70,40,80,0.45)"); p.stroke(curva([180, 220], [300, 320], [390, 520]), 7, "rgba(70,40,80,0.4)"); }); p.poly(pc, null, ow);
+    // queixo que mói de lado
+    const m = q.masca, J = suave([[-350 - 16 * m, 262 + 10 * m], [-270, 236], [-150, 210], [-60, 220], [-96, 276], [-190, 318 + 8 * m], [-290 - 14 * m, 336 + 12 * m], [-344 - 18 * m, 312 + 12 * m]]); p.poly(J, mul(R, [0.92, 0.84, 0.88]), ow * 0.95);
+    // cabeça
+    const K = suave([[36, 10], [4, -46], [-66, -58], [-128, -20], [-210, 58], [-300, 128], [-368, 176], [-392, 222], [-376, 268], [-310, 284], [-230, 268], [-140, 262], [-50, 236], [24, 168], [48, 90]]); p.poly(K, B, ow);
+    p.clip(K, () => {
+      p.poly(suave([[60, -80], [-90, -80], [-150, -10], [-176, 60], [-128, 128], [-40, 150], [70, 120]]), N, 0);
+      const F = suave([[-262, 60], [-280, 160], [-262, 300], [-420, 320], [-420, 120]]); p.poly(F, R, 0); luzCima(p, F, [-352, 190], 70, "rgba(255,255,255,0.6)");
+      const gr = g.createLinearGradient(-190, 250, -170, 110); gr.addColorStop(0, "rgba(70,40,80,0.26)"); gr.addColorStop(1, "rgba(70,40,80,0)"); g.fillStyle = gr; g.fillRect(-420, -80, 520, 420);
+      p.stroke(curva([-6, 190], [-50, 208], [-92, 196]), 6, "rgba(70,40,80,0.45)");
+    }); p.poly(K, null, ow);
+    p.poly(elipse(-350, 208, 13, 19, 0, 360, 24), "#8a3c4e", 5); p.stroke(curva([-374, 266], [-318, 284], [-236, 262], 14), 9); p.arc(-232, 250, 14, 16, -40, 80, 7);
+    // capim na boca
+    for (let i = 0; i < 5; i++) { const y = 278 + i * 4, l = 70 + 18 * ((i * 3) % 5); folha(p, curva([-300 + i * 10, y], [-372 - l * 0.4, y + 6 + 5 * m], [-372 - l * (i % 2 ? 0.62 : 0.34) - 6 * m, y + 40 + l * 0.7 + 12 * m * (i % 2 ? 1 : -1)], 10), 19, CAPIM_COR[i % 5], 6); }
+    // topete, chifre e orelha do lado de cá
+    p.poly(suave([[-96, -34], [-120, -2], [-86, -4], [-74, 30], [-44, 2], [-14, 24], [-4, -14], [18, -40], [-20, -72], [-70, -66]]), "#57485a", ow * 0.75); chifre(18, -26, 1); orelha(44, 34, rad(10 + 16 * q.ore), B);
+    // olho de quem não tem pressa
+    { const x = -128, y = 66, C = elipse(x, y, 34, 42); if (q.lid >= 1) p.arc(x, y - 4, 34, 24, 15, 165, 12); else { p.poly(C, "#ffffff", 10); p.clip(C, () => { p.poly(elipse(x + q.olhar[0] * 13, y + 6 + q.olhar[1] * 12, 22, 28), "#2a1a26", 0); p.dot(x - 6 + q.olhar[0] * 13, y - 4 + q.olhar[1] * 12, 7.5, "#ffffff"); p.poly([[x - 50, y - 60], [x + 50, y - 60], [x + 50, y - 42 + 84 * q.lid], [x - 50, y - 42 + 84 * q.lid]], "#6a5a6e", 0); }); p.poly(C, null, 9); p.stroke([[x - 37, y - 42 + 84 * q.lid], [x + 37, y - 42 + 84 * q.lid]], 11); for (const z of [0, 1, 2]) p.stroke([[x - 24 - z * 7, y - 40 + 84 * q.lid + z * 5], [x - 40 - z * 9, y - 52 + 84 * q.lid + z * 9]], 6); } }
+    afina(p, [-98, 8], [-160, -2], 11, 5, "#f4ece4");
+    g.restore();
+  }, ...extra };
+};
 export const quant = (x: number, n: number) => Math.round(cl(x, -99, 99) * n) / n;

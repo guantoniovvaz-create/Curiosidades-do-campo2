@@ -6,8 +6,10 @@ import * as THREE from "three";
 import { VENTO, clarao, encara, nevoa } from "../mundoBoi/pedra";
 import { Luz, Mundo, V3, cl, mix, ramp } from "./contrato";
 import { BATE, BEIRA, BOIA, COCO, COPO, PUXOES, boca, cabecuda, mancha, prateada } from "./trajetos";
-import { AG, Algas, Bolhas, CA, CB, Frente, Poeirinha, Sopro, Superficie, TL, anel, brilho, corAgua, leque, raios } from "./cen_agua";
+import { AG, Algas, Bolhas, CA, CB, Frente, Poeirinha, Sopro, Superficie, TL, SOL_X, anel, brilho, corAgua, leque, raios } from "./cen_agua";
 import { Fundo } from "./cen_fundo";
+import { SOLX, Verde } from "./aca_verde";
+import { Sobras } from "./aca_sobras";
 import { Beira } from "./cen_beira";
 import { Coisas, Feixe, Respingo } from "./cen_feixe";
 
@@ -26,19 +28,20 @@ const SUB = new Set(["s01", "s02", "s04", "s07", "s08", "s10", "s11", "s12", "s1
 const FUNDOS = new Set(["s02", "s10", "s11", "s17", "s18", "s19", "s20", "s21", "s22", "s23"]);
 
 export class Tanque implements Mundo {
-  root = new THREE.Group(); private beira = new Beira(); private fundo = new Fundo(); private sup: Superficie; private frente = new Frente(-7, 7); private rTras = raios(-1.72, 0.34, 1.2); private rFrente = raios(-0.16, 0.07, 3.5); private bolhas: Bolhas; private algas = new Algas(3000); private po = new Poeirinha(150);
+  root = new THREE.Group(); private beira = new Beira(); private fundo = new Fundo(); private verde = new Verde(); private sobras = new Sobras(); private sup: Superficie; private frente = new Frente(-7, 7); private rTras = raios(-1.72, 0.34, 1.2); private rFrente = raios(-0.16, 0.07, 3.5); private bolhas: Bolhas; private algas = new Algas(3000); private po = new Poeirinha(150);
   private feixe = new Feixe(); private resp = new Respingo(); private coisas = new Coisas(); private fogo = new THREE.FogExp2("#d6ecf6", 0.0075); private luzF: THREE.Mesh; private solS: THREE.Mesh; private solR: THREE.Mesh; private leq: ReturnType<typeof leque>; private pl = "s01"; private man = 99; private c = [0, 1, 2].map(() => new THREE.Color());
   constructor() {
     const R = this.root; this.sup = new Superficie(-7, 7, BEIRA - 0.2, 0, { hor: "#e6f6fb", topo: "#6fbcec", margem: "#6c8a3c", sol: [-0.42, 0.5, -0.75], solCor: "#fff6d8" }, { margZ: BEIRA });
     this.bolhas = new Bolhas([[-1.28, -2.3, -1.62], [1.4, -2.3, -1.9], [0.72, -2.35, -2.1], [-0.3, -2.4, -1.7], [2.3, -2.3, -1.8], [-2.1, -2.3, -1.9]], 4, SOPROS);
     this.luzF = brilho("#ffffff", 0.5, 5.2, 2.3, 1.0); this.luzF.position.set(-0.35, -0.15, -2.35);
-    R.add(this.beira.g, this.fundo.g, this.sup.m, this.frente.g, this.rTras.m, this.rFrente.m, this.bolhas.m, this.algas.m, this.po.p, this.feixe.g, this.resp.g, this.coisas.g, this.luzF);
+    R.add(this.beira.g, this.fundo.g, this.verde.g, this.sobras.g, this.sup.m, this.frente.g, this.rTras.m, this.rFrente.m, this.bolhas.m, this.algas.m, this.po.p, this.feixe.g, this.resp.g, this.coisas.g, this.luzF);
     // sol do s15: disco e raios atrás do copo
     this.solS = clarao("#fff2c4", 1, 1); this.solS.renderOrder = -3; this.leq = leque("#ffedb2"); this.solR = this.leq.m; this.solR.renderOrder = -2.9; R.add(this.solS, this.solR); 
   }
   update(t: number, cam: THREE.Camera, plano: string) {
     const tl = TL(t), v = corAgua(t, plano), sub = SUB.has(plano); this.pl = plano; this.man = mancha(t); VENTO.value = tl; nevoa(this.root, this.fogo); for (let i = 0; i < 3; i++) this.c[i].copy(CA[i]);
-    (this.sup.m.material as THREE.Material).depthWrite = cam.position.y < 0; /* vista de baixo ela tampa o traço a tinta da cerca */ this.beira.fora(!FUNDOS.has(plano)); this.beira.update(tl); this.frente.update(cam, mix(0.055, 0.15, v)); this.rTras.f.value = mix(0.36, 0.30, v); this.rFrente.f.value = cam.position.y < 0.3 && cam.position.z > 0 ? 0.075 : 0; this.rTras.m.visible = sub || cam.position.y < 0.6;
+    (this.sup.m.material as THREE.Material).depthWrite = cam.position.y < 0; /* vista de baixo ela tampa o traço a tinta da cerca */ this.beira.fora(!FUNDOS.has(plano)); this.beira.update(tl, cam, plano); this.frente.update(cam, mix(0.055, 0.15, v)); this.rTras.f.value = mix(0.36, 0.30, v); this.rFrente.f.value = cam.position.y < 0.3 && cam.position.z > 0 ? 0.075 : 0; this.rTras.m.visible = sub || cam.position.y < 0.6;
+    this.verde.update(plano); this.sobras.update(t, plano); SOL_X.value = SOLX[plano] ?? -1.7;
     this.bolhas.update(t); this.algas.update(t, v, plano); this.po.update(tl, mix(0.55, 0.25, v)); this.po.p.visible = sub; this.feixe.update(t, tl); this.resp.update(t, cam);
     const l = this.luzF.material as THREE.MeshBasicMaterial; l.color.copy(CB[0]).lerp(new THREE.Color("#ffffff"), 0.35); l.opacity = plano === "s12" ? 0.2 : mix(0.34, 0.3, v);
     // rastro limpo: s18 atrás da prateada; s20 em volta da boca da cabeçuda
