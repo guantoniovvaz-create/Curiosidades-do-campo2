@@ -20,6 +20,7 @@ import { ViralManga3, VIRAL_MANGA3_FRAMES } from "./videos/viralManga3/ViralMang
 import { ViralMoringa, VIRAL_MORINGA_FRAMES } from "./videos/viralMoringa/ViralMoringa";
 import { MundoSaci, MUNDO_SACI_FRAMES } from "./videos/mundoSaci/MundoSaci";
 import { MundoBoi, MUNDO_BOI_FRAMES } from "./videos/mundoBoi/MundoBoi";
+import { Carpas, CARPAS_FRAMES } from "./videos/carpas/Carpas";
 import { CausoSapos, CAUSO_SAPOS_FRAMES } from "./videos/causoSapos/CausoSapos";
 import { Joaninha2D, JOANINHA2D_FRAMES } from "./videos/joaninha2d/Joaninha2D";
 import { BergvannInoculacao, BERGVANN_INOC_FRAMES } from "./videos/bergvann/BergvannInoculacao";
@@ -46,6 +47,7 @@ export const Root: React.FC = () => (
     <Composition id="ViralManga3" component={ViralManga3} durationInFrames={VIRAL_MANGA3_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MundoSaci" component={MundoSaci} durationInFrames={MUNDO_SACI_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MundoBoi" component={MundoBoi} durationInFrames={MUNDO_BOI_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Carpas" component={Carpas} durationInFrames={CARPAS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ViralMoringa" component={ViralMoringa} durationInFrames={VIRAL_MORINGA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CausoSapos" component={CausoSapos} durationInFrames={CAUSO_SAPOS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CausoCoruja" component={CausoCoruja} durationInFrames={CAUSO_CORUJA_FRAMES} fps={30} width={1080} height={1920} />
