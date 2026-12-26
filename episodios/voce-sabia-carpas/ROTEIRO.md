@@ -4,8 +4,8 @@ Pedido do dono em 26/12: "faça o conteúdo desse vídeo para amanhã" (short "P
 Short Animal, 5,2 mi de views em 2 dias). Usamos só o **assunto**: roteiro, personagens, ordem, desenho e piadas são nossos. Nada de imagem, frase
 ou personagem do outro canal. Fórmula da casa: o Zé faz uma coisa de doido, o Tonho ri, a água "estraga"… e era comida.
 
-- Composição `Carpas` (`src/videos/carpas`), áudio `audio_carpas/`, 37,73 s (1132 quadros), 123 palavras, narrador "Voz 1".
-- **Um problema só**: a água ficou verde, o tanque estragou? Surpresa do meio (18,4 s): "Esse verde é comida!".
+- Composição `Carpas` (`src/videos/carpas`), áudio `audio_carpas/`, 37,73 s (1132 quadros), 126 palavras, narrador "Voz 1".
+- **Um problema só**: a água ficou verde, o tanque estragou? Surpresa do meio (18,4 s): "Esse verde é alga: comida!".
 - **Emenda**: "E agora é o Tonho que chama todo mundo na beira da cerca:" → "Se você acha que peixe não come capim, olha só esse aqui."
 - Tom: sol de manhã, cor viva, graça de bicho. Nada de nojo no s11: é bolinha verde e cara de sem graça.
 
@@ -15,12 +15,12 @@ ou personagem do outro canal. Fórmula da casa: o Zé faz uma coisa de doido, o 
 | 01 | 0,08–2,97 | Se você acha que peixe não come capim, olha só esse aqui. |
 | 02 | 3,22–7,47 | O Zé jogou um feixe inteiro no tanque, e o Tonho riu: "Vai criar peixe ou vaca?" |
 | 03 | 7,82–11,62 | Só que a carpa-capim foi puxando, folha por folha, até não sobrar nada. |
-| 04 | 11,92–15,83 | Ela digere mal. Boa parte sai do outro lado… e a água ficou verde. |
+| 04 | 11,80–15,78 | Ela digere mal. O que sai do outro lado vira adubo… e a água ficou verde. |
 | 05 | 16,08–17,92 | "Acabou com o tanque!", gritou o Tonho. |
-| 06 | 18,42–20,70 | Acabou nada. Esse verde é comida! |
-| 07 | 21,05–25,82 | A carpa-prateada coa a água, feito peneira. A cabeçuda engole os bichinhos que nadam nela. |
+| 06 | 18,36–20,91 | Acabou nada. Esse verde é alga: comida! |
+| 07 | 21,05–25,93 | A carpa-prateada coa a água, feito peneira. A cabeça-grande engole os bichinhos que nadam nela. |
 | 08 | 26,17–29,17 | E o que afunda? A carpa-comum revira a lama e aproveita. |
-| 09 | 29,67–34,46 | Na China, tem até ditado: quem trata bem de uma carpa-capim, alimenta mais três peixes. |
+| 09 | 29,67–34,46 | Na China, tem até ditado: quem trata bem de uma carpa-capim alimenta mais três peixes. |
 | 10 | 34,86–37,71 | E agora é o Tonho que chama todo mundo na beira da cerca: |
 
 Segundo de cada palavra: `captions.json`; momentos-chave: `trajetos.ts` (`T`).
@@ -28,13 +28,15 @@ Segundo de cada palavra: `captions.json`; momentos-chave: `trajetos.ts` (`T`).
 ## Fatos e fontes (conferidos por busca em 26/12; as páginas não abrem direto desta máquina, a busca trouxe o trecho)
 - **Ditado chinês**: "If you feed a grass carp well, you can feed three other fish at the same time" e "since the droppings of the grass carp are
   rich in undigested plant fibres, they help the development of plankton which feeds silver and bighead carps" — FAO, policultivo na China
-  (https://www.fao.org/4/AC257E/AC257E06.htm e https://www.fao.org/4/ac233e/AC233E05.htm).
+  (https://www.fao.org/4/AD016E/AD016E06.htm, com a mesma frase em https://www.fao.org/4/ac862e/AC862E06.htm).
+- **O que sai da carpa-capim vira adubo e a água cria alga**: "as suas fezes contribuem para a adubação do tanque" — trechos do estudo de Passo Fundo/RS
+  e do Boletim Epagri 146 (links abaixo).
 - **Digere mal**: o grande consumo diário de forragem "deve-se à baixa digestibilidade dos vegetais"; as fezes servem "como adubação orgânica para o corpo
-  d'água", principal motivo de criar carpa-capim em policultivo — estudo com teosinto, UNICRUZ/RS (https://www.redalyc.org/pdf/331/33138231.pdf);
+  d'água", principal motivo de criar carpa-capim em policultivo — estudo com teosinto, UFSM (https://www.redalyc.org/pdf/331/33138231.pdf);
   intestino curto e sem celulase — UFPel (https://periodicos.ufpel.edu.br/index.php/CAST/article/view/4527/3394).
 - **Prateada = algas; cabeça-grande = plâncton (bichinhos); comum revolve o fundo e solta nutriente** — estudo de Passo Fundo/RS
   (https://periodicos.univali.br/index.php/bjast/article/view/3590/3153); Epagri, Boletim Técnico 146, "Manejo alimentar das carpas em policultivo"
-  (https://publicacoes.epagri.sc.gov.br/BT/article/download/2344/2091/18493). "Carpa cabeçuda" é como o povo do Sul chama a cabeça-grande.
+  (https://publicacoes.epagri.sc.gov.br/BT/article/download/2344/2091/18493). Na voz e no texto o nome é "cabeça-grande", o que aparece nas fontes; "cabeçuda" ficou só como apelido nos arquivos.
 - **Cuidado (vai na descrição e no 1º comentário)**: carpa é peixe de fora do Brasil, nunca soltar em rio ou açude aberto; água verde demais tira o ar dos
   peixes de madrugada; a conta de quantos peixes por tanque é com técnico.
 
@@ -112,13 +114,13 @@ O último quadro do s28 tem de casar com o 1º do s01: mesmas pessoas, mesmos lu
 
 ## Texto do post (27/12/2026, 12h10, TikTok + YouTube, público)
 - **Título**: `PEIXE COME CAPIM?! #carpa #roça #curiosidades #animação #shorts` (no TikTok, `#vocesabia` no lugar de `#shorts`)
-- **Descrição**: O Zé jogou um feixe de capim no tanque e o Tonho caiu na risada… até ver quem estava comendo. A carpa-capim come a folha, e o que
-  sobra dela alimenta mais três peixes.
+- **Descrição**: O Zé jogou um feixe de capim no tanque e o Tonho caiu na risada… até ver quem estava comendo. A carpa-capim come a folha, o que
+  sai dela aduba a água, a água cria alga, e isso alimenta mais três peixes.
   Na criação de verdade o tanque também precisa de outras comidas e de conta certa de peixe, e água verde demais tira o ar dos peixes de madrugada:
   procure um técnico. Carpa é peixe de fora do Brasil: nunca solte em rio, represa ou açude aberto.
   Palavras-chave: carpa-capim, peixe que come capim, criação de peixe, tanque de peixe, policultivo de carpas, vida na roça.
   Seu Zé e Tonho são personagens; a ciência é de verdade. Fontes: FAO (policultivo de carpas na China) e Epagri, Boletim Técnico 146.
-- **Tags**: carpa capim, peixe que come capim, carpa, criação de peixe, tanque de peixe, piscicultura, policultivo, carpa cabeçuda, carpa prateada, roça,
+- **Tags**: carpa capim, peixe que come capim, carpa, criação de peixe, tanque de peixe, piscicultura, policultivo, carpa cabeça-grande, carpa prateada, roça,
   fazenda, curiosidades, você sabia, desenho animado
 - **Primeiro comentário**: Você já viu peixe comendo capim? Conta aqui o que o povo cria no tanque da sua região! Siga o Roça Clips para mais curiosidades do campo.
 - **Capa**: `automacao/capas_prontas/carpas.jpg`

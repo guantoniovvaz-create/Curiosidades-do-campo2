@@ -4,7 +4,8 @@ from dsp import integrated, st
 who = {l.split("\t")[0]: l.split("\t")[1] for l in open("lines.tsv", encoding="utf-8")}
 txt = {l.split("\t")[0]: l.rstrip("\n").split("\t")[2] for l in open("lines.tsv", encoding="utf-8")}
 # pausas de suspense ANTES destas falas (s)
-PAUSE = {"02": 0.25, "03": 0.35, "04": 0.3, "05": 0.25, "06": 0.5, "07": 0.35, "08": 0.35, "09": 0.5, "10": 0.4}
+# início FIXO de cada fala (s): 04, 06 e 07 foram regravadas em 26/12 (revisor: a voz não dizia que o verde é alga e adubo) sem mudar o tempo das cenas
+START = {"01": 0.08, "02": 3.22, "03": 7.82, "04": 11.8, "05": 16.08, "06": 18.36, "07": 21.053, "08": 26.173, "09": 29.673, "10": 34.863}
 SR = 48000; buf = np.zeros(SR * 240, np.float32); t = 0.08; prev = None; words = []; lines = []
 for i in sorted(who):
     d = json.load(open(f"lines/{i}.asr.json")); W = [[s["text"], s["start"], s["end"]] for s in d["segments"]]
@@ -12,7 +13,7 @@ for i in sorted(who):
     a = max(0, W[0][1] - 0.04); b = min(len(x) / SR, W[-1][2] + 0.1)
     seg = x[int(a * SR):int(b * SR)].copy(); n = int(0.01 * SR); seg[:n] *= np.linspace(0, 1, n); seg[-n:] *= np.linspace(1, 0, n)
     seg = seg * 10 ** ((-18.0 - integrated(st(seg.astype(float)))) / 20)
-    if prev is not None: t += PAUSE.get(i, 0.12 if who[i] == prev else 0.2)
+    assert t <= START[i] - 0.1 or prev is None, (i, t); t = START[i]
     s0 = int(t * SR); buf[s0:s0 + len(seg)] += seg
     lines.append({"id": i, "who": who[i], "a": round(t, 3), "b": round(t + len(seg) / SR, 3), "text": txt[i]})
     for (wd, ws, we) in W: words.append({"line": i, "who": who[i], "w": wd, "s": round(t + ws - a, 3), "e": round(t + we - a, 3)})

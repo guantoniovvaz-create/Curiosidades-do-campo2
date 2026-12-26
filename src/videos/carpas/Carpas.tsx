@@ -42,7 +42,7 @@ class Cartao {
     this.liso = new THREE.Mesh(PLANE, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false }));
     for (const x of [this.luz, this.liso]) { x.layers.set(NOINK); x.renderOrder = x === this.luz ? 1 : 3; this.g.add(x); }
     this.sombra = new THREE.Mesh(new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#140f24", transparent: true, opacity: 0.45, depthWrite: false }));
-    this.sombra.layers.set(NOINK); parent.add(this.g, this.sombra);
+    this.sombra.layers.set(NOINK); this.sombra.visible = false; parent.add(this.g, this.sombra);
   }
 }
 const makeBloom = () => {
@@ -133,7 +133,7 @@ const Inner: React.FC = () => {
   return <primitive object={world} dispose={null} />;
 };
 
-// ---------------- legenda: 1–2 palavras por bloco, branca com contorno grosso
+// ---------------- legenda: 1–2 palavras por bloco (artigo de uma letra nunca fica sozinho), branca com contorno grosso
 type Cap = { w: string; s: number; e: number; line: string };
 type Block = { words: Cap[]; s: number; e: number };
 const CAPS = CAPTIONS as Cap[];
@@ -142,7 +142,7 @@ const BLOCKS: Block[] = (() => {
   const push = () => { if (cur.length) out.push({ words: cur, s: cur[0].s, e: cur[cur.length - 1].e }); cur = []; };
   CAPS.forEach((w, i) => {
     const prev = CAPS[i - 1], len = cur.reduce((n, c) => n + c.w.length + 1, 0) + w.w.length;
-    if (cur.length && (cur.length >= 2 || len > 11 || /[.,:!?…]"?$/.test(prev.w) || prev.line !== w.line || w.s - prev.e > 0.3)) push();
+    if (cur.length && (cur.length >= 2 || len > (cur[0].w.length === 1 ? 17 : 11) || /[.,:!?…]"?$/.test(prev.w) || prev.line !== w.line || w.s - prev.e > 0.3)) push();
     cur.push(w);
   }); push(); return out;
 })();
