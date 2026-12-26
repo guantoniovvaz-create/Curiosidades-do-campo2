@@ -12,7 +12,7 @@ PRODUTO (os dois reels de Natal contam como tema).
 | 24/12 20h45 | TikTok + YouTube | rotina 24/12 13h37 | NT3 "Nesse mundo": o homem da janela (Papai Noel) |
 | 25/12 12h10 | TikTok + YouTube | rotina 25/12 7h37 | NT4 O panetone que nasceu do queimado |
 | 25/12 18h30 | Instagram Bergvann | rotina 24/12 22h37 | NT5 A soja na ceia |
-| 25/12 20h45 | TikTok + YouTube | rotina 25/12 13h37 | NT6 "Nesse mundo": o boi convidado (presépio) |
+| 25/12 20h45 (saiu em 26/12 às 20h00, por ordem do dono) | TikTok + YouTube | conversa com o dono | NT6 "Nesse mundo": o boi convidado (presépio) **JÁ FEITO, não repetir** |
 
 Reservas, se uma história travar nos fatos: **Noite Feliz** (cantada pela 1ª vez em 24/12/1818, em Oberndorf, Áustria, com violão; o rato
 que roeu o órgão é lenda e o museu de lá desmente) e **a perua da ceia** (a ave vendida como peru costuma ser fêmea; conferir antes).

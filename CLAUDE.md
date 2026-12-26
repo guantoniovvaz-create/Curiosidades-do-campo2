@@ -32,8 +32,8 @@ ganha do resto do arquivo.
   mundo…" e conta, como mistério, uma lenda que existe de verdade na boca do povo, **sem dizer de quem é**; só a última fala revela: "E aí?
   Você conhecia a história do Saci-Pererê?". Título, capa, hashtags, descrição, tags e primeiro comentário também não entregam o nome.
   Receita e fila em `automacao/nesse_mundo.md`; modelo `src/videos/mundoSaci` + `audio_saci/`. A rotina das 13h37 faz um por dia.
-- **RESERVADO PELO DONO: 25/12/2026, 20h45 (TikTok + YouTube).** O dono pediu em 25/12 e o NT6 "Boi convidado" está sendo feito na conversa
-  com ele. A rotina das 13h37 de 25/12 registra "dia já ocupado" e encerra. Vale só para esse post.
+- **NOITE DE 26/12/2026 JÁ OCUPADA (TikTok + YouTube).** O dono mandou postar o NT6 "Boi convidado" às **20h00** de 26/12, no lugar do vídeo
+  das 20h45. A rotina das 13h37 de 26/12 registra "dia já ocupado" e encerra. Vale só para esse dia; em 27/12 a noite volta às 20h45.
 - **NATAL, 24 e 25/12/2026 (dono, 23/12: "para o conteúdo de amanhã 24 e do dia 25, busque por história de natal, para todos os canais"):**
   os posts das 12h10, 18h30 (Bergvann) e 20h45 desses dois dias saem de `automacao/natal_2026.md`, que tem a história, o rascunho e as fontes
   de cada um e **fura todas as filas**. Vale também para a rotina das 22h37 de 23 e de 24/12. No dia 26 tudo volta ao normal.
