@@ -134,14 +134,14 @@ const talo = (k: number) => (p: Pen, u: number) => { const x = 300 + 3 * u, y = 
 const s14 = (t: number): Sprite[] => {
   const d = doze(t), k = Math.round(onda(t, 1.4) * 3) / 3, gi = Math.round(((t * 0.5) % 1) * 10) / 10, n = Math.round(ramp(t, 17.36, 17.48) * 6) / 6, pos: V3 = [1.92, DEQUE, -0.36], sobe = ss((d - 17.48) / 0.4), inc = Math.round((-54 * (1 - ss((d - 17.42) / 0.24))) / 3) * 3;
   const P0 = seq(d, { f: olha(C.manso, -0.7, 0.8), vira: -0.6, tr: -34, cb: 16, q: [-30, 250], mD: [70, 120], pe: [[-34, 0], [44, 0]], fE: true, fD: true }, [
-    [17.15, 17.34, { tr: -42, cb: 22, q: [-36, 262] }], [17.48, 17.86, { f: olha(C.calmo, -0.4, 0), tr: -5, cb: -3, q: [0, 206], mD: [104, 176] }, "b"], [17.9, 18.06, { f: olha(C.sabe, -0.5, 0), cb: 5 }]]);
-  const alvo: P2 = [mix(mix(1.41, 1.375, ss((d - 17.15) / 0.17)), 1.6, sobe), mix(mix(0.3, 0.015, ss((d - 17.15) / 0.17)), 0.98 + 0.02 * ss((d - 17.9) / 0.14), sobe)], P = { ...P0, mE: maoPara(R_ZE, P0.q, pos, alvo) }, pinga = t > 17.5 && t < 18.06, go = pinga ? Math.round(((t * 3.2) % 1) * 6) / 6 : 0;
-  const out = [alguem("ze", R_ZE, P, { hE: "copo", gE: inc, hD: "punho", lado: false }, { pos, larg: 900, baixo: 300, tag: `c${n}|${gi}|${k}|${go}|${pinga ? 1 : 0}`, g: { rosto: talo(k), naE: (p, m) => {
+    [17.15, 17.34, { tr: -42, cb: 22, q: [-36, 262], mD: [44, 132] }], [17.48, 17.86, { f: olha(C.calmo, -0.4, 0), tr: -5, cb: -3, q: [0, 206], mD: [104, 176] }, "b"], [17.9, 18.06, { f: olha(C.sabe, -0.5, 0), cb: 5 }]]);
+  const alvo: P2 = [mix(mix(1.41, 1.375, ss((d - 17.15) / 0.17)), 1.6, sobe), mix(mix(0.3, -0.035, ss((d - 17.15) / 0.17)), 0.98 + 0.02 * ss((d - 17.9) / 0.14), sobe)], P = { ...P0, mE: maoPara(R_ZE, P0.q, pos, alvo) }, pinga = t > 17.5 && t < 18.06, go = pinga ? Math.round(((t * 3.2) % 1) * 6) / 6 : 0;
+  const out: Sprite[] = [...emDois("ze", R_ZE, P, { hE: "copo", gE: inc, hD: "punho", lado: false }, { pos, larg: 900, baixo: 300, tag: `c${n}|${gi}|${k}|${go}|${pinga ? 1 : 0}`, g: { rosto: talo(k), naE: (p, m) => {
     const g = p.g; g.save(); g.translate(m.E[0], m.E[1]); g.rotate((inc * Math.PI) / 180); g.translate(-32, 66); copo(p, 132, n * 0.92, gi, -inc); g.restore();
     if (pinga) for (const [x, f] of [[-58, 0], [-30, 0.4], [-6, 0.72]]) { const q = (go + f) % 1, y = m.E[1] + 74 + 90 * q * q, r = 8 - 3 * q; p.dot(m.E[0] + x, y, r + 3.5); p.dot(m.E[0] + x, y, r, "#b6ec5a"); }
-  } } }, t)];
+  } } }, t, camera("s14", t), 0.3)];
   // respingo quando o copo entra e quando sai
-  for (const [i, t0] of [[0, 17.33], [1, 17.5]] as const) { const q = (t - t0) / 0.24; if (q > 0 && q < 0.88) out.push(respingo(`resp${i}`, [1.36, 0.0, -0.5], 0.0014, q)); }
+  for (const [i, t0] of [[0, 17.33], [1, 17.5]] as const) { const q = (t - t0) / 0.24; if (q > 0 && q < 0.88) { const f = naLinha(camera("s14", t), [1.36, -0.02, -0.4], 0.0014, 0.4); out.push(respingo(`resp${i}`, f.pos, f.un, q)); } }
   return out;
 };
 /** coroa de gotinhas verdes */

@@ -32,6 +32,7 @@ const DIPS: { t: number; col: string; w: number }[] = [{ t: 3.1, col: "#eafff4",
 
 /** planos em que nuvem de lama ou de verde passa na frente do cenário: ali o contorno a tinta enfraquece junto com o que ela cobre */
 const COM_VENTO = new Set(["s11", "s12", "s22", "s23"]);
+const RENTE = new Set(["s01", "s12", "s28"]);
 
 const PLANE = new THREE.PlaneGeometry(1, 1);
 class Cartao {
@@ -130,6 +131,7 @@ const Inner: React.FC = () => {
   fx.lens.focus = Math.max(0.05, new THREE.Vector3(...S.foco).add(off).sub(cam.position).dot(fwd)); fx.lens.cInf = S.blur;
   gradeFor(fx.grade, M.grade());
   fx.ink.veu = COM_VENTO.has(S.id);
+  if (RENTE.has(S.id)) fx.ink.folga(0.996, 0.01); else fx.ink.folga(); // gente encostada na cerca: o contorno da régua riscava a manga
   return <primitive object={world} dispose={null} />;
 };
 
