@@ -55,6 +55,8 @@ e `python3 scripts/thumb.py --img out/capa_art.png --art --text "LINHA 1|LINHA 2
 4. Confira com `get_scheduled_post` (capa guardada, textos, horário). Se a plataforma recusar a capa, o post segue e você registra.
    Se falhar, registre o erro; não repita o upload em loop.
 
-**Observado em 23/12/2026, ainda sem conserto:** nas noites de 16, 18, 20 e 21/12 o TikTok saiu às 20h45, mas o YouTube só entre 5h e
-6h da manhã seguinte. A suspeita é o limite diário de envios ao YouTube do Upload-Post, que zera às 5h de Brasília. O jeito de
+**Observado em 23/12/2026 e confirmado em 26/12, ainda sem conserto:** nas noites de 16, 18, 20, 21 e 26/12 o TikTok saiu às 20h45, mas o YouTube só entre 5h e
+6h da manhã seguinte. É o limite diário de envios ao YouTube do Upload-Post (erro
+`youtube_project_daily_upload_limit`, dividido entre todos os clientes dela), que zera às 5h de Brasília; ela mesma tenta de novo ~5h05.
+**Avise o dono antes** de prometer YouTube no fim do dia. O jeito de
 resolver depende do dono; não mude o modo de publicar por conta própria.
