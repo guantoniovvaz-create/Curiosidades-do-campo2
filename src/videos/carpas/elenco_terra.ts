@@ -75,7 +75,7 @@ const TAPAS = [5.4, 5.62, 5.84];
 const s05 = (t: number): Sprite[] => {
   const d = doze(t), r = Math.abs(onda(t, 2.3)), q: P2 = [8 * onda(d, 1.1), 34 + 14 * r], up = TAPAS.reduce((s, p) => Math.max(s, t < p ? ramp(t, p - 0.17, p - 0.08) * (1 - Math.pow(cl((t - p + 0.08) / 0.08), 2)) : 0), 0), bate = TAPAS.reduce((s, p) => s + pulso(t, p, 0.03, 12), 0);
   const P = pose({ f: t < 5.3 ? C.gargalha : onda(t, 0.95, 0.1) > 0.2 ? C.semAr : C.gargalha, tr: 4 * onda(d, 1.15), cb: -13 + 9 * r + 4 * bate, cd: [0, 6 * r], q, vira: 0.15, mE: naRegua(q, TX - 0.25), mD: [150, naRegua(q, 0)[1] - 150 * up], fE: true, fD: true });
-  return emDois("tonho", R_TONHO, P, { hE: "segura", hD: "palma", gE: -30, gD: up > 0.5 ? -10 : 45 }, { pos: POS_T, sy: 1 - 0.02 * r }, t, camera("s05", t), 0.52);
+  return emDois("tonho", R_TONHO, P, { hE: "segura", hD: "palma", gE: -30, gD: up > 0.5 ? -10 : 45 }, { pos: POS_T, sy: 1 - 0.02 * r }, t, camera("s05", t), 0.66);
 };
 // s06: "Vai criar peixe ou vaca?" com chifre nos dedos; a vaca estica a cabeça da direita em 6,86–7,05 e olha para ele
 const VACA: V3 = [0.405, 1.815, -3.16], POS_6: V3 = [-0.37, CHAO, -3.1];
@@ -128,10 +128,11 @@ const s13 = (t: number): Sprite[] => {
 };
 
 // ---------------- o copo
-const talo = (k: number) => (p: Pen, u: number) => { const x = 300 - 7 * u, y = 300 + 26 * u, a = -0.42 + 0.16 * k, e: P2 = [x - Math.cos(a) * 58 * u * 0.9, y + Math.sin(a) * 58 * u * 0.9 + 6 * u]; p.stroke(curva([x, y], [(x + e[0]) / 2, (y + e[1]) / 2 - 4 * u], e, 8), 9); p.stroke(curva([x, y], [(x + e[0]) / 2, (y + e[1]) / 2 - 4 * u], e, 8), 4, "#9ccc4a"); for (let i = 0; i < 5; i++) { const q: P2 = [e[0] + 4 * u - i * 2.6 * u, e[1] + 1.2 * u - i * 1.6 * u]; p.ell(q[0], q[1], 3.6 * u, 2.4 * u, i % 2 ? "#d9b04a" : "#b98a30", 4); } };
+/** capim no canto da boca, do lado OPOSTO ao copo: do lado do copo parecia canudo */
+const talo = (k: number) => (p: Pen, u: number) => { const x = 300 + 3 * u, y = 300 + 25 * u, a = -0.34 + 0.16 * k, e: P2 = [x + Math.cos(a) * 54 * u, y + Math.sin(a) * 54 * u + 6 * u], L = curva([x, y], [(x + e[0]) / 2, (y + e[1]) / 2 - 4 * u], e, 8); p.stroke(L, 9); p.stroke(L, 4, "#9ccc4a"); for (let i = 0; i < 5; i++) p.ell(e[0] - 4 * u + i * 2.6 * u, e[1] + 1.2 * u - i * 1.6 * u, 3.6 * u, 2.4 * u, i % 2 ? "#d9b04a" : "#b98a30", 4); };
 // s14: de cócoras na beirada; o braço passa da beira do trapiche, o copo entra deitado na água (17,34), enche e sobe pingando até o peito
 const s14 = (t: number): Sprite[] => {
-  const d = doze(t), k = Math.round(onda(t, 1.4) * 3) / 3, gi = Math.round(((t * 0.5) % 1) * 10) / 10, n = Math.round(ramp(t, 17.36, 17.48) * 6) / 6, pos: V3 = [1.92, DEQUE, -0.45], sobe = ss((d - 17.48) / 0.4), inc = Math.round((-54 * (1 - ss((d - 17.42) / 0.24))) / 3) * 3;
+  const d = doze(t), k = Math.round(onda(t, 1.4) * 3) / 3, gi = Math.round(((t * 0.5) % 1) * 10) / 10, n = Math.round(ramp(t, 17.36, 17.48) * 6) / 6, pos: V3 = [1.92, DEQUE, -0.36], sobe = ss((d - 17.48) / 0.4), inc = Math.round((-54 * (1 - ss((d - 17.42) / 0.24))) / 3) * 3;
   const P0 = seq(d, { f: olha(C.manso, -0.7, 0.8), vira: -0.6, tr: -34, cb: 16, q: [-30, 250], mD: [70, 120], pe: [[-34, 0], [44, 0]], fE: true, fD: true }, [
     [17.15, 17.34, { tr: -42, cb: 22, q: [-36, 262] }], [17.48, 17.86, { f: olha(C.calmo, -0.4, 0), tr: -5, cb: -3, q: [0, 206], mD: [104, 176] }, "b"], [17.9, 18.06, { f: olha(C.sabe, -0.5, 0), cb: 5 }]]);
   const alvo: P2 = [mix(mix(1.41, 1.375, ss((d - 17.15) / 0.17)), 1.6, sobe), mix(mix(0.3, 0.015, ss((d - 17.15) / 0.17)), 0.98 + 0.02 * ss((d - 17.9) / 0.14), sobe)], P = { ...P0, mE: maoPara(R_ZE, P0.q, pos, alvo) }, pinga = t > 17.5 && t < 18.06, go = pinga ? Math.round(((t * 3.2) % 1) * 6) / 6 : 0;

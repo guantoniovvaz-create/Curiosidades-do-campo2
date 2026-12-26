@@ -49,11 +49,11 @@ const s02 = (t: number): Sprite[] => {
   };
   let folha: Parameters<typeof comFolha>[3] = null;
   if (t < 1.58) folha = { longe: [F[0] - 0.05, F[1] - 0.05, F[2]], estica: 0.9, w: 34 };
-  else if (k < 1) { const L = mix(0.44, 0.1, come), a = graus(mix(82, 56, eo((t - 1.58) / 0.3)) + 15 * Math.sin(k * 21) * (0.4 + k)); folha = { longe: [pos[0] + 0.05 + Math.cos(a) * L, pos[1] + Math.sin(a) * L, pos[2]], estica: 0.15, w: mix(34, 26, k), ond: t * 2.3 }; }
+  else if (k < 1) { const L = mix(0.44, 0.14, come), a = graus(mix(82, 50, eo((t - 1.58) / 0.3)) + 15 * Math.sin(k * 21) * (0.4 + k)); folha = { longe: [pos[0] + 0.05 + Math.cos(a) * L, pos[1] + Math.sin(a) * L, pos[2]], estica: 0.15, w: mix(34, 26, k), ond: t * 2.3 }; }
   const c: CfgPeixe = { pos, un: 0.00158, rotZ: rot, em: [640, 340, 420, 330] }; if (folha) return [comFolha("capim", S, c, folha)];
   // o pedacinho que ficou para fora: duas pontas de capim, que balançam com a mastigada
-  const g = Math.round((28 * (1 - ramp(t, 2.2, 2.34)) + 8 * mz + 14 * eng) / 3) * 3;
-  return [carpa("capim", CAPIM, S, { ...c, tag: `pt${g}`, ex: { naBoca: (p, m) => { for (const [d, L, w, cor] of [[-14, 86, 19, 2], [10, 122, 22, 1]] as const) { const a = graus(d - g), x = m.c[0] - 16, y = m.c[1]; folhinha(p, curva([x, y], [x + Math.cos(a) * L * 0.55, y + Math.sin(a) * L * 0.55 - 9], [x + Math.cos(a) * L, y + Math.sin(a) * L + L * 0.22], 10), w, CAPIM_COR[cor], 6); } } } })];
+  const g = Math.round((8 * mz + 14 * eng) / 3) * 3, ab = Math.round(ramp(t, 2.18, 2.4) * 8) / 8;
+  return [carpa("capim", CAPIM, S, { ...c, tag: `pt${g}|${ab}`, ex: { naBoca: (p, m) => { for (const [d, L1, w, cor] of [[-14, 86, 19, 2], [10, 122, 22, 1]] as const) { const a = graus(mix(-50, d, ab) - g), L = mix(88, L1, ab), x = m.c[0] - 16, y = m.c[1]; folhinha(p, curva([x, y], [x + Math.cos(a) * L * 0.55, y + Math.sin(a) * L * 0.55 - 9], [x + Math.cos(a) * L, y + Math.sin(a) * L + L * 0.22 * ab], 10), w, CAPIM_COR[cor], 6); } } } })];
 };
 
 // s04: um sapinho leva o susto da vida e pula fora da água
@@ -154,9 +154,9 @@ const s23 = (t: number): Sprite[] => {
 const s26 = (t: number): Sprite[] => {
   const F = feixe(t)!.pos, p = 33.3, j = puxa(t, p, 5, 17), come = cl((t - p - 0.12) / 0.36), pos: V3 = [0.2 - 0.06 * j, -0.29 - 0.05 * j + 0.008 * onda(t, 0.8), -0.85], a = graus(mix(58, 14, eo((t - p) / 0.35))), L = 0.27 * (1 - come);
   const out = [comFolha("capim", { yaw: 20, fase: t * 1.2, amp: 0.85, peito: rema(t, 1.1), ab: t < p ? 0.16 + 0.1 * ramp(t, p - 0.12, p) : come < 1 ? 0.18 : 0, boch: 0.25 + 0.5 * come, sorri: 0.9, olhar: t > 33.7 ? [0.1, 0.5] : [0.7, -0.5], feliz: t > 34.35 ? 0.9 : 0, lid: t > p && t < p + 0.15 ? 0.35 : 0.05 }, { pos, un: 0.00112, rotZ: graus(9 - 5 * j), em: E01 }, t < p ? { longe: [F[0] - 0.1, F[1] - 0.05, F[2]], estica: 0.5 + 0.5 * ramp(t, p - 0.12, p) } : come < 1 ? { longe: [pos[0] + Math.cos(a) * L, pos[1] + Math.sin(a) * L, pos[2]], estica: 0.3, ond: t * 1.6 } : null)];
-  const entra = (id: string, E: typeof CAPIM, t0: number, x: number, y: number, un: number, S: Partial<Peixe>) => { if (t < t0) return; const k = cl((t - t0) / 0.34), e = mola(k), pi = t > t0 + 0.3 && t < t0 + 0.52; out.push(carpa(id, E, { yaw: 20, fase: t * 1.15 + 1.05 * 0.34 * (k - (k * k) / 2), amp: mix(1.4, 0.8, k), peito: rema(t, 1.1, x), pisco: pi ? 1 : 0, ...S }, { pos: [x - 0.75 * (1 - e), y + 0.13 * Math.sin(Math.PI * k) * (1 - k * 0.4) + 0.008 * onda(t, 0.8, x), -0.85], un: un * mix(0.75, 1, e), rotZ: graus(16 * (1 - k) * (1 - 2 * k)) })); };
+  const entra = (id: string, E: typeof CAPIM, t0: number, x: number, y: number, un: number, S: Partial<Peixe>, pulo = 0.13) => { if (t < t0) return; const k = cl((t - t0) / 0.34), e = mola(k), pi = t > t0 + 0.3 && t < t0 + 0.52; out.push(carpa(id, E, { yaw: 20, fase: t * 1.15 + 1.05 * 0.34 * (k - (k * k) / 2), amp: mix(1.4, 0.8, k), peito: rema(t, 1.1, x), pisco: pi ? 1 : 0, ...S }, { pos: [x - 0.75 * (1 - e), y + pulo * Math.sin(Math.PI * k) * (1 - k * 0.4) + 0.008 * onda(t, 0.8, x), -0.85], un: un * mix(0.75, 1, e), rotZ: graus(16 * (1 - k) * (1 - 2 * k)) })); };
   entra("prateada", PRATEADA, T.mais, 0.9, -0.665, 0.00084, { sorri: 0.8, ab: 0.0, lid: 0.18, olhar: [0.2, -0.2], sob: [-3, -5] });
-  entra("cabecuda", CABECUDA, T.tres, 0.26, -1.115, 0.00084, { sorri: t > T.tres + 0.26 ? 0.7 : -0.8, lid: 0.14, sob: t > T.tres + 0.26 ? [3, -5] : [13, -8], olhar: [0.2, 0] });
+  entra("cabecuda", CABECUDA, T.tres, 0.19, -1.13, 0.00084, { sorri: t > T.tres + 0.26 ? 0.7 : -0.8, lid: 0.14, sob: t > T.tres + 0.26 ? [3, -5] : [13, -8], olhar: [0.2, 0] }, 0.04);
   entra("comum", COMUM, T.peixes, 0.66, -2.13, 0.00112, { sorri: 1, olhar: [0.2, 0.1], lama: 0.4 });
   return out;
 };

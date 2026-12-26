@@ -122,5 +122,5 @@ O último quadro do s28 tem de casar com o 1º do s01: mesmas pessoas, mesmos lu
   Seu Zé e Tonho são personagens; a ciência é de verdade. Fontes: FAO (policultivo de carpas na China) e Epagri, Boletim Técnico 146.
 - **Tags**: carpa capim, peixe que come capim, carpa, criação de peixe, tanque de peixe, piscicultura, policultivo, carpa cabeça-grande, carpa prateada, roça,
   fazenda, curiosidades, você sabia, desenho animado
-- **Primeiro comentário**: Você já viu peixe comendo capim? Conta aqui o que o povo cria no tanque da sua região! Siga o Roça Clips para mais curiosidades do campo.
+- **Primeiro comentário**: Você já viu peixe comendo capim? Conta aqui o que o povo cria no tanque da sua região! E atenção: carpa é peixe de fora do Brasil, nunca solte em rio. Siga o Roça Clips para mais curiosidades do campo.
 - **Capa**: `automacao/capas_prontas/carpas.jpg`
