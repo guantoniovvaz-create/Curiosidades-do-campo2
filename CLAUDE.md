@@ -34,6 +34,8 @@ ganha do resto do arquivo.
   Receita e fila em `automacao/nesse_mundo.md`; modelo `src/videos/mundoSaci` + `audio_saci/`. A rotina das 13h37 faz um por dia.
 - **NOITE DE 26/12/2026 JÁ OCUPADA (TikTok + YouTube).** O dono mandou postar o NT6 "Boi convidado" às **20h00** de 26/12, no lugar do vídeo
   das 20h45. A rotina das 13h37 de 26/12 registra "dia já ocupado" e encerra. Vale só para esse dia; em 27/12 a noite volta às 20h45.
+- **RESERVADO PELO DONO: 27/12/2026, 12h10 (TikTok + YouTube).** O dono pediu em 26/12 o vídeo do tanque das carpas (um capim alimenta quatro
+  peixes), que está sendo feito na conversa com ele. A rotina das 7h37 de 27/12 registra "dia já ocupado" e encerra. Vale só para esse post.
 - **NATAL, 24 e 25/12/2026 (dono, 23/12: "para o conteúdo de amanhã 24 e do dia 25, busque por história de natal, para todos os canais"):**
   os posts das 12h10, 18h30 (Bergvann) e 20h45 desses dois dias saem de `automacao/natal_2026.md`, que tem a história, o rascunho e as fontes
   de cada um e **fura todas as filas**. Vale também para a rotina das 22h37 de 23 e de 24/12. No dia 26 tudo volta ao normal.
