@@ -63,7 +63,7 @@ export class Pegadas {
           if (uE > 0.5) { // estrela: beira de barro pintada, contorno grosso e dois brilhos de água no fundo
             float tb = textureLod(tH, vec2(vP.x/uD.x + 0.5, 0.5 - vP.y/uD.y), LOD).b, tin = smoothstep(0.35, 0.65, tb)*(1.0 - smoothstep(0.34, 0.56, h0.r)), fora = 1.0 - smoothstep(0.35, 0.65, tb);
             float gm = am(vP + vec2(0.0, 0.008)).g, gn = am(vP - vec2(0.0, 0.008)).g, crista = smoothstep(0.30, 0.62, h0.g)*fora, lado = clamp((gn - gm)*2.2, -1.0, 1.0); // + = lado de baixo (perto da câmera)
-            vec3 lama = cor*(solC*0.5 + 0.5)*3.0 + vec3(0.17, 0.095, 0.03); sai = mix(sai*mix(1.0, 0.62, dentro*(1.0 - mol)), lama*(1.0 + 0.45*max(-lado, 0.0) - 0.42*max(lado, 0.0)), crista*0.92*op); aa = mix(aa, 0.0, crista*0.92*op);
+            vec3 lama = cor*(solC*0.5 + 0.5)*3.0 + vec3(0.17, 0.095, 0.03); lama = mix(lama, vec3(dot(lama, vec3(0.45,0.45,0.1)))*vec3(0.80,0.84,1.55), clamp(uE - 1.0, 0.0, 1.0)); /* uE de 1 a 2 = barro ao luar */ sai = mix(sai*mix(1.0, 0.62, dentro*(1.0 - mol)), lama*(1.0 + 0.45*max(-lado, 0.0) - 0.42*max(lado, 0.0)), crista*0.92*op); aa = mix(aa, 0.0, crista*0.92*op);
             float bor = smoothstep(0.10, 0.22, h0.g)*(1.0 - smoothstep(0.24, 0.40, h0.g))*fora; bor *= 0.45 + 0.55*max(lado, 0.0); sai *= 1.0 - 0.95*bor*op; aa *= 1.0 - 0.95*bor*op;
             sai = mix(sai, vec3(0.020, 0.010, 0.008), tin*op); aa = mix(aa, 0.0, tin*op);
             vec2 q1 = (vP - vec2(-0.074, -0.0135))/vec2(0.018, 0.0050), q2 = (vP - vec2(0.030, -0.0250))/vec2(0.021, 0.0060), q3 = (vP - vec2(-0.044, -0.0100))/vec2(0.0050, 0.0040);

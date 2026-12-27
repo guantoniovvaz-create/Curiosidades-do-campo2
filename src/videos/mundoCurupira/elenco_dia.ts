@@ -34,14 +34,14 @@ const K = {
 // ---------------- s01: agachado e curioso atrás das pegadinhas; já anda no 1º quadro
 const s01 = (t: number): Sprite[] => {
   const d = doze(t), x = tonhoX(t), { P: W } = passada(x, GENTE, 78, 34), olhaPe = onda(d, 0.62, 0.05) > 0.1, P = soma(pose({ ...W, f: olhaPe ? K.curioso : K.achando, tr: 15, cb: 5 + 5 * onda(d, 1.24), mE: [126, 190], fE: false }), { q: [-14, 46] });
-  return comLamp("s01", deLado, "tonho", R_TONHO, P, { hE: "aponta", gE: 30 }, { pos: [x, 0, 0] }, t, [226, 486 + 6 * onda(d, 1.42)], 1, 5 * onda(t, 1.42, 0.2));
+  return comLamp("s01", deLado, "tonho", R_TONHO, P, { hE: "aponta", gE: 30 }, { pos: [x, 0, 0], bota: 1.6 }, t, [226, 486 + 6 * onda(d, 1.42)], 1, 5 * onda(t, 1.42, 0.2));
 };
 // ---------------- s03: vai embora cansado; os olhos abrem ao lado do tronco, acompanham e riem
 const s03 = (t: number): Sprite[] => {
   const x = tonhoX(t), { P: W } = passada(x, GENTE, 76, 26), P = pose({ ...W, f: K.caido, tr: 15, cb: 13, mE: [-26, 206], cE: 0.5 }); P.q = [0, (P.q[1] ?? 0) + 22];
   const ab = ramp(t, 3.08, 3.24) * (t > 3.4 && t < 3.47 ? 0.12 : 1), ri = ramp(t, 3.56, 3.7), so = t > 3.6 ? 0.012 * Math.abs(onda(t, 3.4)) : 0;
   const o = olhos("olhos", [-8.5, 0.9 + so, -0.62], { ab, ri: 0.75 * ri, olhar: [mix(0.15, 0.9, ramp(t, 3.2, 3.5)), 0] }, { un: 0.00078 });
-  return [...comLamp("s03", deLado, "tonho", R_TONHO, P, { hE: "punho" }, { pos: [x, 0, 0] }, t, [212, 440], 1, 7 * onda(t, 1.3)), ...(ab > 0.05 ? [o] : [])];
+  return [...comLamp("s03", deLado, "tonho", R_TONHO, P, { hE: "punho" }, { pos: [x, 0, 0], bota: 1.5 }, t, [212, 440], 1, 7 * onda(t, 1.3)), ...(ab > 0.05 ? [o] : [])];
 };
 // ---------------- s04: o Zé sai da mata, pequenininho; s05: o Tonho passa com a carroça enorme
 const FEIXE = (p: Pen, x: number, y: number, a: number, L = 330) => { p.g.save(); p.g.translate(x, y); p.g.rotate(a); feixinho(p, L); p.g.restore(); };
@@ -52,7 +52,7 @@ const s04 = (t: number): Sprite[] => {
   return [deLado("ze", R_ZE, P, { hD: "segura" }, { pos: [x, 0, 0.3], esp: true, larg: 1000, g: { naD: (p, m) => FEIXE(p, m.D[0] - 60, m.D[1] - 6, -0.12, 300) } }, t), ...(t > 4.57 ? [olhos("olhos", [1.5, 0.95, -0.8], { ab: cl(ab), olhar: [-0.75, 0.25] }, { un: 0.002 })] : [])];
 };
 const s05 = (t: number): Sprite[] => {
-  const d = doze(t), k = cl((t - 5.5) / 1.95), x = mix(-1.82, 1.18, k), { P: W } = passada(x, GENTE, 118, 52), z = 0.5, alvo: P2 = [-92, 384 + 6 * onda(d, 2.1)], P = pose({ ...W, f: d > 6.55 ? olha(K.ganancia2, 0.4, 0) : K.assobiaFeliz, tr: 13, cb: 3 + 4 * onda(d, 2.1), mE: [116 - 30 * onda(d, 2.1), 116], cE: 1 }); P.mD = maoEm(R_TONHO, P.q, alvo);
+  const d = doze(t), k = cl((t - 5.5) / 1.95), x = mix(-1.82, 1.18, k), { P: W } = passada(x, GENTE, 118, 52), z = 0.5, alvo: P2 = [-120, 426 + 6 * onda(d, 2.1)], P = pose({ ...W, f: d > 6.55 ? olha(K.ganancia2, 0.4, 0) : K.assobiaFeliz, tr: 13, cb: 3 + 4 * onda(d, 2.1), mE: [116 - 30 * onda(d, 2.1), 116], cE: 1 }); P.mD = maoEm(R_TONHO, P.q, alvo);
   // o Zé acompanha com a cabeça e ergue a sobrancelha
   const v = cl((x + 0.9) / 1.0, -1, 1), Z = seq(d, { f: olha(C.sereno, -1, 0), vira: -0.8, tr: -1, mE: [-92, 116], mD: [104, 176], fE: true }, [[5.95, 6.5, { f: olha(CARA.serio, 0, 0.2), vira: 0, cb: 2 }], [6.5, 6.85, { f: olha(CARA.desconfiado, 0.8, 0.1), vira: 0.7, cb: -3 }], [6.9, 7.05, { f: olha(CARA.sobrancelha, 1, 0), cb: 7, q: [0, -5] }, "b"]]); void v;
   return [deFrente("ze", R_ZE, soma(Z, { tr: 0.7 * onda(t, 0.4) }), { hE: "segura", gE: 40 }, { pos: [-0.95, 0, -0.2], larg: 900, g: { meio: (p, m) => FEIXE(p, m.E[0] + 4, m.E[1] - 34, -0.2, 330) } }, t),

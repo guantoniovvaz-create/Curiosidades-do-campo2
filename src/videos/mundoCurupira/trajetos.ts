@@ -65,7 +65,7 @@ export const lampiao = (plano: string, t: number): { p: V3; I: number } | null =
   if (plano === "s17" || plano === "s18" || plano === "s19") return { p: [tonhoX(t) + 0.42, 0.78, 0.15], I: 0.45 * tr };
   if (plano === "s45") return { p: [tonhoX(t) + 0.42, 0.78, -0.65], I: 0.8 * tr };
   if (plano === "s21") return { p: [mix(-3.0, -1.95, eo((t - 23.4) / 0.7)), 1.25, 0.05], I: tr };
-  if (plano === "s22") return { p: [-0.75, 0.25, 0.35], I: 0.7 * tr };
+  if (plano === "s22") return { p: [0.1, 0.25, 0.35], I: 0.7 * tr };
   if (plano === "s23") return { p: [mix(1.35, 0.05, eo((t - 26.1) / 0.6)), 1.0, 0.35], I: tr };
   if (["s24", "s26", "s27", "s28", "s29", "s30", "s31", "s32"].includes(plano)) return { p: plano === "s30" || plano === "s31" ? [-0.35, 1.25, 0.6] : [0.05, 1.0, 0.4], I: tr * (plano === "s28" ? 0.86 + 0.1 * Math.sin(t * 12) * Math.sin(t * 5.1) : 1) };
   if (plano === "s33") return t < T.apagou ? { p: [-0.72, 1.05, 0.5], I: tr } : null;

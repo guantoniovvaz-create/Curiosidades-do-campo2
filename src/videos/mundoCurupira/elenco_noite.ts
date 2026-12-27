@@ -28,7 +28,7 @@ const folhasT = (p: Pen, u: number) => grudadas(p, [[300 - 30 * u, 300 - 44 * u,
 const chaoLamp = (cam: V3, pos: V3, I: number): Sprite[] => [{ id: "lamp", key: "on", w: 200, h: 200, pe: [100, 156], un: GENTE, pos, sombra: 0.12, draw: (p) => lampiaoMao(p, [100, 40], 0, true) }, brilhoLamp("lamp_br", naLinha(cam, [pos[0], pos[1] + 88 * GENTE, pos[2]], GENTE, 0.05).pos, GENTE * 1.6, I)];
 const s22 = (t: number): Sprite[] => {
   const d = doze(t), P = pose({ f: t > 25.62 ? olha(K.frio, 0.9, -0.5) : K.frio, tr: 24 + 1.5 * onda(d, 5.5), cb: -6 + 5 * ss((t - 25.6) / 0.2), q: [-30, 262], pe: [[96, -6], [112, -2]], pg: [-4, -4], fE: true }); P.mD = maoEm(R_TONHO, P.q, [142, 160]); P.mE = maoEm(R_TONHO, P.q, [152, 186]);
-  return [cravado("s22", t), deLado("tonho", R_TONHO, P, { hD: "palma", hE: "palma" }, { pos: [-0.95, 0, 0.2], topo: 0, sombra: 0.42, tag: "f", baixo: 60, g: { rosto: (p, u) => grudadas(p, [[300 - 14 * u, 300 - 45 * u, -24, 26], [300 + 26 * u, 300 - 33 * u, 32, 20], [300 - 40 * u, 300 - 20 * u, 70, 20]]) } }, t), ...chaoLamp(camera("s22", t), [-0.56, 0, 0.42], 0.9)];
+  return [cravado("s22", t), deLado("tonho", R_TONHO, P, { hD: "palma", hE: "palma" }, { pos: [-0.1, 0, 0.2], topo: 0, sombra: 0.42, tag: "f", baixo: 60, g: { rosto: (p, u) => grudadas(p, [[300 - 14 * u, 300 - 45 * u, -24, 26], [300 + 26 * u, 300 - 33 * u, 32, 20], [300 - 40 * u, 300 - 20 * u, 70, 20]]) } }, t), ...chaoLamp(camera("s22", t), [0.29, 0, 0.42], 0.9)];
 };
 /** o Tonho tonto em pé: roda o corpo todo em volta dos pés */
 const tonto = (t: number, k = 1): Partial<Pose> => ({ tr: 11 * k * onda(t, 0.95), cb: 9 * k * onda(t, 0.95, 0.2), q: [22 * k * onda(t, 0.95, 0.06), 10 + 8 * Math.abs(onda(t, 0.95))], pe: [[-14 - 18 * k * Math.max(0, onda(t, 0.95)), -14 * k * Math.max(0, onda(t, 1.9))], [14 + 18 * k * Math.max(0, -onda(t, 0.95)), -14 * k * Math.max(0, -onda(t, 1.9))]] });
@@ -58,7 +58,7 @@ const s26 = (t: number): Sprite[] => {
 // s27: do alto: o Zé aponta o chão; o Tonho olha o próprio rastro, sem graça
 const s27 = (t: number): Sprite[] => {
   const d = doze(t), P = seq(d, { f: K.semGraca, vira: 0, tr: 4 * onda(d, 0.8), cb: 10, mE: [-96, 180], mD: [96, 180], q: [0, 6] }, [[31.4, 31.55, { f: { ...K.semGraca, olhar: [0.7, 0.9] }, vira: 0.5 }], [31.62, 31.8, { mD: [76, -150], cb: 14, tr: -4 }, "b"]]), Z = seq(d, { f: olha(K.seco, -0.6, 0.5), vira: -0.5, tr: -3, mD: [116, 160], fE: true, fD: true }, [[31.2, 31.4, { mD: [-60, 210], tr: -11, cb: -4 }, "b"], [31.55, 31.7, { mD: [-30, 232] }], [31.72, 31.85, { mD: [-72, 204] }]]);
-  return [cravado("s27", t), deFrente("tonho", R_TONHO, P, { hD: t > 31.7 ? "palma" : "punho", gD: 0 }, { pos: TT, larg: 900, topo: 90, tag: "f", g: { rosto: folhasT } }, t), ...lampFrente("s27", t, Z, { pos: [0.3, 0, 0.1], hE: "aponta" }, [-196, 452])];
+  return [cravado("s27", t), deFrente("tonho", R_TONHO, P, { hD: t > 31.7 ? "palma" : "punho", gD: 0 }, { pos: [-0.72, 0, 0.6], larg: 900, topo: 90, tag: "f", g: { rosto: folhasT } }, t), ...lampFrente("s27", t, Z, { pos: [0.3, 0, 0.1], hE: "aponta" }, [-196, 452])];
 };
 // s28: o assobio chega: o Tonho pula para trás do Zé e se agarra (32,6); o Zé pede silêncio (33,1)
 const s28 = (t: number): Sprite[] => {
@@ -194,7 +194,7 @@ const s39 = (t: number): Sprite[] => {
 // s41: de fininho, na ponta do pé, para a esquerda
 const s41 = (t: number): Sprite[] => {
   const u = cl((t - 47.4) / 1.4), um = (id: "ze" | "tonho", R: Roupa, x0: number, x1: number, ini: number, f: Pose["f"], b: Partial<Pose>, tag: string, rosto?: (p: Pen, u: number) => void): Sprite => { const x = mix(x0, x1, u), { P: W, fase } = passada(x0 - x, GENTE, 72, 116, ini), s = Math.sin(fase * 6.283), P = pose({ ...W, f, tr: 13 + 3 * s, cb: 2 - 3 * s, ...b }); P.q = [0, 12 + 9 * Math.abs(s)]; P.pg = [Math.max(24, W.pg![0]), Math.max(24, W.pg![1])]; P.pe = W.pe!.map(([a, c]) => [a, c - 14]) as [P2, P2]; return deLado(id, R, P, { hE: id === "tonho" ? "aberta" : "aberta", hD: id === "tonho" ? "aponta" : "aberta", gD: id === "tonho" ? -14 : 30, gE: 30 }, { pos: [x, 0, id === "ze" ? 0.33 : 0.27], esp: true, topo: 90, tag, g: { rosto } }, t); };
-  return [cravado("s41", t), um("tonho", R_TONHO, -1.8, -2.65, 0.45, K.fininho, { mD: [104, -56], mE: [60, 90] }, "f", (p, w) => grudadas(p, [[300 - 14 * w, 300 - 45 * w, -24, 26], [300 + 26 * w, 300 - 33 * w, 32, 20], [300 - 40 * w, 300 - 20 * w, 70, 20]])), um("ze", R_ZEL, -2.55, -3.4, 0, K.finZe, { mD: [96, 70], mE: [70, 40] }, "")];
+  return [cravado("s41", t), um("tonho", R_TONHO, -2.3, -2.95, 0.45, K.fininho, { mD: [104, -56], mE: [60, 90] }, "f", (p, w) => grudadas(p, [[300 - 14 * w, 300 - 45 * w, -24, 26], [300 + 26 * w, 300 - 33 * w, 32, 20], [300 - 40 * w, 300 - 20 * w, 70, 20]])), um("ze", R_ZEL, -3.05, -3.7, 0, K.finZe, { mD: [96, 70], mE: [70, 40] }, "")];
 };
 // s42: para, vira a cabeça para a direita (49,3) e o olho arregala (49,55)
 const s42 = (t: number): Sprite[] => {
