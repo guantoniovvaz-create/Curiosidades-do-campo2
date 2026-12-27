@@ -35,11 +35,11 @@ Segundo de cada palavra: `captions.json`; momentos-chave: `trajetos.ts` (`T`).
 - **Pé virado para trás e pegada que engana**: "as pegadas ao contrário são o truque mais famoso do Curupira. Quem tenta segui-lo anda na direção
   errada e acaba perdido no mato" — todamateria.com.br/curupira; nationalgeographicbrasil.com (22/08/2025, origem do Curupira); significados.com.br/curupira.
 - **Assobio e sumiço da trilha**: "emite sons e assovios agudos"; "faz com que as trilhas desapareçam" — todamateria.com.br/curupira; querobolsa.com.br.
-- **Anda em círculos**: "percebe que está na verdade andando em círculos", passando "sempre pelos mesmos locais" — recantodasletras.com.br/artigos/1439068; pt.wikipedia.org/wiki/Curupira.
+- **Anda em círculos**: "percebe que está na verdade andando em círculos", passando "sempre pelos mesmos locais" — recantodasletras.com.br/artigos/1439068; "dando voltas no mato, retornando sempre ao mesmo lugar" — portalamazonia.com (lenda do Curupira).
 - **Novelo de cipó com a ponta escondida**: "para escapar de suas armadilhas, a pessoa deve fazer um novelo com cipó e esconder bem a ponta"; curioso,
-  ele "fica entretido tentando desenrolar a bola" e esquece a pessoa — pt.wikipedia.org/wiki/Curupira, recantodasletras.com.br/artigos/1439068; o nó no cipó também em preparaenem.com/folclore/curupira.htm.
+  ele "fica entretido tentando desenrolar a bola" e esquece a pessoa — recantodasletras.com.br/artigos/1439068, educamaisbrasil.com.br e todamateria.com.br; o nó no cipó também em preparaenem.com/folclore/curupira.htm.
 - **Só pune quem abusa**: não castiga quem derruba árvore ou caça para sobreviver — querobolsa.com.br; "castiga quem derruba a mata além da conta" (Couto de Magalhães, *O Selvagem*, 1876) — ebiografia.com/curupira.
-- **Cabelo vermelho**: todas acima. Registro mais antigo: carta de Anchieta, São Vicente, 31/05/1560 — preparaenem.com.
+- **Cabelo vermelho**: Toda Matéria e National Geographic Brasil (em alguns lugares o povo conta que ele é careca — Prepara Enem). Registro mais antigo: carta de Anchieta, São Vicente, 31/05/1560 — preparaenem.com.
 - **Nosso**: a fazenda, o Zé, o Tonho, as três machadadas em ordem, a árvore, "a mata está rodando", a trilha que volta enquanto ele se distrai.
 
 ## Quem faz o quê (contrato: `src/videos/mundoCurupira/contrato.ts`)
