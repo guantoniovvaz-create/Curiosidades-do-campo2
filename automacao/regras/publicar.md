@@ -41,7 +41,19 @@ e `python3 scripts/thumb.py --img out/capa_art.png --art --text "LINHA 1|LINHA 2
 - **"Nesse mundo"**: o nome da lenda não aparece em título, capa, descrição, hashtag, tag nem comentário. Ver "Post" em
   `automacao/nesse_mundo.md`.
 
-## Agendar
+## Entregar ao dono (em vigor desde 27/12/2026: ele posta à mão)
+1. Só depois da rodada 2 do revisor. APROVADO: entregue. Reprovou 3 vezes: conte os defeitos ao dono e
+   pergunte se ele quer o vídeo assim mesmo.
+2. Pasta `out/manual/<dd-mm>_<hora>_<slug>/` com três arquivos:
+   - **vídeo**: 1080x1920, uns 9 Mbps (fica abaixo de 70 MB): `ffmpeg -i final.mp4 -c:v libx264 -preset medium -b:v 9M -maxrate 12M -bufsize 18M
+     -pix_fmt yuv420p -c:a copy -movflags +faststart <slug>_1080p.mp4`;
+   - **capa** em jpg;
+   - **texto** em txt, pronto para copiar: dia, hora e conta; legenda do TikTok; título, descrição e tags do YouTube (ou a legenda do Instagram);
+     primeiro comentário; o que marcar (TikTok: gerado por IA; YouTube: não é para crianças, conteúdo alterado ou sintético = sim).
+3. Mande os três com `SendUserFile` (`display: "attach"`), pelo menos 30 min antes da hora do post, e diga a hora e a conta.
+4. Registre em `publicados.md` como "entregue ao dono"; troque por "publicado" + link quando ele disser que postou. Commit e push.
+
+## Agendar (SUSPENSO desde 27/12/2026; só volta se o dono pedir)
 1. `list_scheduled` (o horário está livre?) e `get_history` (o tema já saiu?).
 2. `create_media_upload` → PUT do mp4 → `complete_media_upload`. Depois a capa do mesmo jeito, por ÚLTIMO, logo antes do passo 3.
 3. `upload_video` com `scheduledDate` e `timezone: "America/Sao_Paulo"`:

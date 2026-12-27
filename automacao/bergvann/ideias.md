@@ -68,7 +68,7 @@ informação; pule para o próximo.
 - [x] B12 **[PUBLICADO 21/12]** [DOENÇA · feijão] Podridões de raiz (*Fusarium solani*, *Rhizoctonia solani*): sintomas, solo compactado
   e encharcado, rotação → RIZODERMA (p.20; eficácia comprovada no feijão segundo o catálogo) (fato: Embrapa Arroz e
   Feijão)
-- [ ] B13 [APLICAÇÃO/BICO] Drone na lavoura: o que muda (faixa, altura, volume de calda) e as regras do MAPA para
+- [x] B13 **[ENTREGUE 27/12, o dono posta à mão]** [APLICAÇÃO/BICO] Drone na lavoura: o que muda (faixa, altura, volume de calda) e as regras do MAPA para
   aplicação com drone (fato: Portaria MAPA nº 298/2021)
 - [x] B14 (coberto pelo reel P13 ARVATICO) [PRODUTO · soja] Nematoides: reboleira, raiz com galhas, análise de solo; biológico no tratamento de
   sementes e no sulco → CERTANO / ARVATICO (pp.18–19) (fato: Embrapa Soja, nematoides)

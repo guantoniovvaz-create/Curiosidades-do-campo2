@@ -46,6 +46,7 @@ Duração de 35 a 42 s; 1ª frase com a crença de quem assiste; um problema só
 do fim para o começo com som (sem silêncio, sem estalo, sem tranco). Falhou a emenda = GRAVE.
 
 ## Registro e resultado
+- **Desde 27/12/2026 o dono posta à mão** (o de 26/12 saiu pela ferramenta). Leve isso em conta ao comparar: mudou o jeito de postar junto com o molde.
 - Na linha de `automacao/publicados.md` e no resumo escreva **"MOLDE CURTO"**, com a 1ª frase e a ponte usada.
 - **Meta**: pelo menos 3 dos 10 acima de 5 mil views no YouTube. Olhe também a % média assistida (alvo 88% ou mais) e, no TikTok, quem ainda
   assiste aos 3 s (alvo 70% ou mais). Compare "você sabia" e série separados.

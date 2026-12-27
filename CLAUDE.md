@@ -24,6 +24,10 @@ Este arquivo tem só o que vale em todo vídeo. O detalhe fica em arquivos à pa
 ganha do resto do arquivo.
 
 ## Decisões do dono em vigor
+- **O DONO POSTA À MÃO (27/12/2026: "Começa a me enviar aqui os vídeos e eu vou postar manualmente").** Vale para as 3 contas até ele dizer o
+  contrário e ganha de tudo que falar em agendar ou publicar. **Não chame `upload_video` nem agende nada.** Vídeo pronto = mandar na conversa
+  com ele: vídeo 1080p, capa e texto do post (`automacao/regras/publicar.md`, "Entregar ao dono"). Vídeo postado à mão não aparece no
+  `get_history`: a lista de temas já usados passa a ser `get_history` **mais** `automacao/publicados.md` e `automacao/bergvann/publicados.md`.
 - **NOME DO CANAL (15/12/2026): "ROÇA CLIPS"** (YouTube + TikTok). A Bergvann (Instagram) não muda. Marca no rodapé das capas:
   "ROÇA CLIPS". Primeiro comentário termina com "Siga o Roça Clips para mais curiosidades do campo.".
 - **"CAUSOS DO ZÉ" / "CONTOS ANTIGOS DO SEU ZÉ" FORA DO AR (22/12/2026: "Vamos tirar o tema causos do seu Zé do ar").** Não faça mais
@@ -32,10 +36,7 @@ ganha do resto do arquivo.
   mundo…" e conta, como mistério, uma lenda que existe de verdade na boca do povo, **sem dizer de quem é**; só a última fala revela: "E aí?
   Você conhecia a história do Saci-Pererê?". Título, capa, hashtags, descrição, tags e primeiro comentário também não entregam o nome.
   Receita e fila em `automacao/nesse_mundo.md`; modelo `src/videos/mundoSaci` + `audio_saci/`. A rotina das 13h37 faz um por dia.
-- **NOITE DE 26/12/2026 JÁ OCUPADA (TikTok + YouTube).** O dono mandou postar o NT6 "Boi convidado" às **20h00** de 26/12, no lugar do vídeo
-  das 20h45. A rotina das 13h37 de 26/12 registra "dia já ocupado" e encerra. Vale só para esse dia; em 27/12 a noite volta às 20h45.
-- **RESERVADO PELO DONO: 27/12/2026, 12h10 (TikTok + YouTube).** O vídeo do tanque das carpas (um capim alimenta quatro
-  peixes) já está agendado (job 7da37d85db9a470ba36ea37e5ebc379d). A rotina das 7h37 de 27/12 registra "dia já ocupado" e encerra. Vale só para esse post.
+- **27/12/2026: os posts das 12h10 (carpas) e das 18h30 (drone, Bergvann) já foram entregues ao dono.** Não faça outro para esses horários.
 - **NATAL, 24 e 25/12/2026 (dono, 23/12: "para o conteúdo de amanhã 24 e do dia 25, busque por história de natal, para todos os canais"):**
   os posts das 12h10, 18h30 (Bergvann) e 20h45 desses dois dias saem de `automacao/natal_2026.md`, que tem a história, o rascunho e as fontes
   de cada um e **fura todas as filas**. Vale também para a rotina das 22h37 de 23 e de 24/12. No dia 26 tudo volta ao normal.
@@ -116,7 +117,8 @@ Piloto "O Zé enterrou 30 moringas": `src/videos/viralMoringa` (composição `Vi
 - **Tonho**: vizinho, boné vermelho, bigode, camisa azul; é quem aposta e zomba. Vila: roupas `OUT` de `ViralMoringa.tsx`.
 
 ## Rotina diária automática
-O dono autorizou (03/12) gerar sozinho, commitar, dar push na `main` e **publicar PÚBLICO, agendado**. Horários de Brasília:
+O dono autorizou (03/12) gerar sozinho, commitar e dar push na `main`. **Desde 27/12/2026 a rotina não publica: entrega o vídeo na conversa e o
+dono posta à mão.** Horários de Brasília (a hora do post é a que o dono usa para postar):
 
 | Rotina | Post | Onde |
 |---|---|---|
@@ -125,7 +127,7 @@ O dono autorizou (03/12) gerar sozinho, commitar, dar push na `main` e **publica
 | 22h37 | 18h30 do dia seguinte: seção **Reels da Bergvann** | só Instagram @bergvann_ |
 
 Nunca poste em outra conta, plataforma ou horário. Antes de começar, veja `list_scheduled` e `get_history`: horário já ocupado ou
-reservado = registre "dia já ocupado" e encerre. Depois siga `automacao/regras/producao.md` e, na hora do post,
+reservado = registre "dia já ocupado" e encerre. Depois siga `automacao/regras/producao.md` e, na hora de entregar,
 `automacao/regras/publicar.md`. Render: `scripts/render_paralelo.sh` (~42 min; o antigo levava ~2 h).
 **Travou de vez** (crédito da voz, Upload-Post fora, render quebrando): não invente. Registre `falhou: motivo` em
 `automacao/publicados.md`, faça push e avise o dono.

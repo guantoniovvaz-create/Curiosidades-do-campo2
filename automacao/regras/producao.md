@@ -76,7 +76,7 @@ Leia quando for produzir um vídeo. As regras de história e estilo estão no `C
   (pedaço da imagem que parou do nada) e `folhas_revisao.py` (folhas para o revisor), todos em `scripts/`.
 - Não poste com quadro preto/congelado fora do planejado, buraco de silêncio, fala errada ou personagem atravessando o cenário.
 
-## 8. Publicar → `automacao/regras/publicar.md`
+## 8. Entregar ao dono, que posta à mão → `automacao/regras/publicar.md`
 
 ## 9. Registrar e salvar
 - Marque o tema `[x]`; linha em `automacao/publicados.md` (data, episódio, pasta, duração, plataformas, request_id, status) e em
