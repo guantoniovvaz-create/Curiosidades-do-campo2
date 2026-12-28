@@ -16,7 +16,7 @@ const s26 = (t: number): Sprite[] => {
   const d = doze(t), cam = camera("s26", t), pG: V3 = [-0.42, 0, -0.62], pZ: V3 = [0.5, 0, -0.66], ab = eo((t - 36.5) / 0.42), tr = 2 * onda(t, 7) * Math.exp(-Math.max(0, t - 36.92) * 6);
   const X = 0.03, Y1 = 1.4, Hm = 0.47, Wm = 0.36, zP = -0.44; // papel de pé, virado para a câmera, entre os dois rostos
   const P = seq(d, { f: olha(K.calmo, 0.7, 0.2), vira: 0.4, cb: -3 }, [[36.95, 37.1, { f: olha(K.serio, 0.8, 0.5), cb: 3 }, "b"], [37.35, 37.5, { f: olha(K.sabe, 0.9, -0.1), vira: 0.6, cb: -4 }, "b"]]);
-  P.mD = maoNo(R_GUS, cam, [X - Wm * 0.54, Y1 - 0.05, zP], pG, P.q); P.mE = maoNo(R_GUS, cam, [X - Wm * 0.57, Y1 - 0.06 - Hm * ab * 0.62, zP], pG, P.q);
+  P.mD = maoNo(R_GUS, cam, [X - Wm * 0.47, Y1 - 0.045, zP], pG, P.q); P.mE = [-104, 186]; P.cD = -1;
   const Z = seq(d, { f: olha(K.ue, -0.8, 0.3), vira: -0.5, mE: [-112, 190], mD: [112, 190] }, [[36.62, 36.86, { q: [-34, -20], tr: -7, cb: -8, f: olha(K.desconfia, -0.9, 0.3), hat: [3, -10, -4] }, "b"], [37.12, 37.24, { f: olha(K.aiai, -0.9, 0.5), cb: -4 }, "b"], [37.5, 37.62, { q: [-30, -8], cb: 5, f: olha(K.pasmo, -0.8, 0.4) }, "b"]]);
   const ka = Math.round(ab * 10) / 10, un = Wm / 340, fp = naLinha(cam, [X, Y1, zP], un, 0);
   const pap: Sprite = { id: "papel", key: `pp${ka}`, w: 420, h: 560, pe: [210, 24], un: fp.un, pos: fp.pos, rotZ: rad(-3 + tr), sombra: 0, draw: (p) => papel(p, 40, 24, 340, 460, Math.max(0.12, ka)) };
@@ -40,7 +40,7 @@ const s30 = (t: number): Sprite[] => {
 };
 // ---------------- s31: de luva e óculos, o Zé solta a névoa na copa da laranjeira (45,1 a 46,9)
 const s31 = (t: number): Sprite[] => {
-  const d = doze(t), cam = camera("s31", t), pos: V3 = [0.12, 0, -0.8], liga = cl(ramp(t, 45.1, 45.1 + 0.22) - ramp(t, 46.9 - 0.12, 46.9 + 0.08)), v = onda(t, 0.55), P = seq(d, { f: K.foco, lid: 0, tr: 2, q: [0, 0], cb: 2 }, [[45.1, 45.24, { cb: -4, tr: -3 }, "b"], [45.95, 46.1, { cb: 3, tr: 1 }], [46.5, 46.66, { f: K.concorda, cb: -3 }]]);
+  const d = doze(t), cam = camera("s31", t), pos: V3 = [0.12, 0, -0.8], liga = cl(ramp(t, 45.1, 45.1 + 0.22) - ramp(t, 46.9 - 0.12, 46.9 + 0.08)), v = onda(t, 0.55), P = seq(d, { f: { ...K.foco, b: "dash" }, lid: 0, tr: 2, q: [0, 0], cb: 2 }, [[45.1, 45.24, { cb: -4, tr: -3 }, "b"], [45.95, 46.1, { cb: 3, tr: 1 }], [46.5, 46.66, { f: K.concorda, cb: -3 }]]);
   const a = -28 + 9 * v, M: P2 = [118, 34 + 8 * v]; P.mD = M; P.mE = [48, 128 + 12 * onda(t, 1.6)]; P.vento = 0.2;
   const L = 120, c0: P2 = [300 + P.q[0] + M[0] + Math.cos(rad(a)) * (L + 22), 0]; void c0;
   const ombY = 975 - 529, tip = (m: { D: P2 }): P2 => [m.D[0] + Math.cos(rad(a)) * (L + 22), m.D[1] + Math.sin(rad(a)) * (L + 22)], al = Math.round(a);
@@ -72,8 +72,8 @@ const s35 = (t: number): Sprite[] => {
   if (g > 0.75 && fim < 0.1) P.f = K.forcaP; P.q = [6 * g, -14 * (1 - g) * (1 - fim) + 16 * g]; P.tr += 7 * g;
   // cabeça da marreta em cima da tábua nova; a mão fica L para a esquerda
   const L = 150, un = UN, topoAlvo: V3 = [0.34 - (Math.sin(rad(ang)) * L) * un * 0.72 + 0.1 * (1 - g), topo + 0.2 + 0.14 * (1 - g) - 0.1 * fim, 0.265], A = maoNo(R_ZE, cam, topoAlvo, pos, P.q); P.mD = A; const s = rad(ang + 180); P.mE = [A[0] + Math.sin(s) * -0 - Math.sin(rad(ang)) * 62, A[1] + Math.cos(rad(ang)) * 62];
-  const an = Math.round(ang / 3) * 3, ed = emDois(deFrente, "ze", R_ZE, P, { hE: "segura", hD: "segura" }, { pos, larg: 1100, topo: 160, sy: 1, tag: `m${an}`, g: {} }, t, cam, 0.62), k = ed[1];
-  const c = { larg: 1100, topo: 160, sy: 1, pos: k.pos, un: k.un, sombra: 0, tag: `mm${an}`, g: { naD: (p: Pen, m: { D: P2 }) => marreta(p, m.D, an, L) } };
+  const an = Math.round(ang / 3) * 3, ed = emDois(deFrente, "ze", R_ZE, P, { hE: "segura", hD: "segura" }, { pos, larg: 1700, topo: 220, sy: 1, tag: `m${an}`, g: {} }, t, cam, 1.05), k = ed[1];
+  const c = { larg: 1700, topo: 220, sy: 1, pos: k.pos, un: k.un, sombra: 0, tag: `mm${an}`, g: { naD: (p: Pen, m: { D: P2 }) => marreta(p, m.D, an, L) } };
   return [bone("bone", [BONE[0], BONE[1], BONE[2]], { sy: 1 - 0.12 * (h(51.56) + h(51.97)) }), ed[0], deFrente("ze_b", R_ZE, P, { so: "bracos", hE: "segura", hD: "segura" }, c, t), ...estalo("e1", [0.36, topo + 0.02, 0.3], (t - 51.56) / 0.2, UN * 0.55), ...estalo("e2", [0.36, topo + 0.02, 0.3], (t - 51.97) / 0.2, UN * 0.6)];
 };
 // ---------------- s36: os dois debruçados olhando a água encostar na boca

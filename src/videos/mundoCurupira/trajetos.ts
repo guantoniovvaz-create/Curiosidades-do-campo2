@@ -24,6 +24,8 @@ export const cortes = (t: number) => GOLPES.filter((g) => t >= g).length;
 export const fecha = (t: number) => (t < 40 ? eo((t - 16.72) / 0.6) * (t < 16.72 ? 0 : 1) : 1 - ramp(t, 46.35, 47.15));
 /** moitas que tremem com o assobio: E (esquerda), D (direita, a do escuro, de onde saem as mãozinhas) */
 export const MOITA_E: V3 = [-3.9, 0, -0.9], MOITA_D: V3 = [2.35, 0, -0.3];
+/** nestes planos a moita da direita chega mais perto do novelo: braço de criança é curto */
+export const chegaMoita = (plano: string) => (plano === "s34" ? -0.42 : plano === "s35" ? -0.42 : 0);
 /** força do tremor de cada moita (0..1) */
 export const treme = (t: number) => ({ E: pulso(t, 13.5, 0.75), D: Math.max(pulso(t, 14.3, 0.65), pulso(t, 32.45, 1.2), pulso(t, 40.1, 0.5), 0.6 * pulso(t, 41.9, 0.8)), C: pulso(t, 15.0, 0.65) });
 const pulso = (t: number, a: number, d: number) => (t < a || t > a + d ? 0 : Math.sin((Math.PI * (t - a)) / d));

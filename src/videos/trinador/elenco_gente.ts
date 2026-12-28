@@ -13,7 +13,7 @@ export type { Cfg, Mais, P2, Pose, Rosto, Roupa };
 export const R_GUS: Roupa = { nome: "gus", sem: 4, manga: "curta", o: { jacket: "#d9bf84", pants: "#3b4f73", boots: "#4a3424", hat: "cap", cap: "#2f6b45", skin: "#e8b88e", buttons: "#8a7448" } };
 /** o Tonho depois do banho: roupa escura de molhada */
 export const R_MOLHADO: Roupa = { ...R_TONHO, nome: "tonho_molhado", o: { ...R_TONHO.o, jacket: "#2f568c", pants: "#382b20", cap: "#9c2f22" } };
-export const deFrente = (id: string, R: Roupa, P: Pose, x: Partial<Mais>, c: Cfg, t: number): Sprite => frente0(id, R, R.o.hat === "cap" && !P.careca && !P.hat[1] ? { ...P, hat: [P.hat[0], -13, P.hat[2]] } : P, x, { un: UN, ...c }, t); // boné um dedo mais alto: a aba tapava a sobrancelha
+export const deFrente = (id: string, R: Roupa, P: Pose, x: Partial<Mais>, c: Cfg, t: number): Sprite => frente0(id, R, !P.careca && !P.hat[1] ? { ...P, hat: [P.hat[0], R.o.hat === "cap" ? -13 : -12, P.hat[2]] } : P, x, { un: UN, ...c }, t); // boné um dedo mais alto: a aba tapava a sobrancelha
 export const deLado = (id: string, R: Roupa, P: Pose, x: Partial<Mais>, c: Cfg, t: number): Sprite => lado0(id, R, P, x, { un: UN, ...c, ...(R.manga === "curta" ? { g: { ...c.g, naE: (p, m) => { antebraco(p, R, P, m.E, P.cE, 4, 0.2); c.g?.naE?.(p, m); }, naD: (p, m) => { antebraco(p, R, P, m.D, P.cD, 0, 0); c.g?.naD?.(p, m); } } } : {}) }, t);
 /** manga curta no perfil: repinta de pele a metade de baixo do braço (mesma curva do braço de lado) */
 const antebraco = (p: Pen, R: Roupa, P: Pose, M: P2, c: number, dx0: number, esc: number) => {

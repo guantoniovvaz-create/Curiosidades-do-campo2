@@ -6,7 +6,7 @@ import { C, F, P2, Pose, R_TONHO, R_ZE, R_ZEL, R_ZEM, Roupa, desconta, deFrente,
 import { LAMP_Y, UN_NOV, brilhoLamp, cipo, folhinha, grudadas, lampiaoMao, novelo2d, noveloSprite, olhos } from "./elenco_coisas";
 import { MaoG, banho, luar, maoGrande, someNoEscuro } from "./elenco_maos";
 import { comLamp, cravado, doCartao } from "./elenco_dia";
-import { CIPO, NOVELO, NOVELO_R, T, novelo, tonhoX } from "./trajetos";
+import { CIPO, chegaMoita, NOVELO, NOVELO_R, T, novelo, tonhoX } from "./trajetos";
 import { GENTE, Lista, Sprite, V3, camera, cl, doze, eo, fala, mix, mola, naLinha, noCartao, olha, onda, passada, pulso, r2, ramp, ss, vivo } from "./elenco_util";
 
 /** o Tonho colado no lampião (s46): desconta um pouco do laranja da luz, para ficar igual ao Zé */
@@ -147,9 +147,9 @@ const entraNoPreto = (p: Pen, c: P2, ra: number, rb: number, W: number, H: numbe
 const RN = NOVELO_R / UN_NOV, GW = 3300, GH = 1700, GC: P2 = [560, 850]; // cartão comprido: cabe o braço até o buraco da moita
 const BURACO: V3 = [2.2, 0.36, 0.0]; // meio do preto da moita da direita
 /** as duas mãos vindo do buraco: de = quanto falta para encostar (m), ap = apalpa, ag = agarra. O braço vai até dentro do preto e só ali some */
-const duasDaDireita = (cam: V3, bola: V3, de: number, ap: number, ag: number, extra = 0): Sprite[] => {
+const duasDaDireita = (cam: V3, dx: number, bola: V3, de: number, ap: number, ag: number, extra = 0): Sprite[] => {
   const q = r2(ag, 1 / 5), a = r2(ap, 1 / 5), at: V3 = [bola[0] + de, bola[1], bola[2]], f1 = naLinha(cam, at, UN_NOV, FR - 0.06), f2 = naLinha(cam, at, UN_NOV, FR + 0.1), op = Math.round(cl(extra) * 10) / 10;
-  const B = noCartao(cam, BURACO, at, UN_NOV), al = (dy: number): P2 => [Math.max(GC[0] + 420, r2(GC[0] + B[0], 20)), r2(GC[1] - B[1], 20) + dy], a1 = al(-70), a2 = al(80), perto = r2(cl((a1[0] - GC[0] - 420) / 900), 0.1);
+  const B = noCartao(cam, [BURACO[0] + dx, BURACO[1], BURACO[2]], at, UN_NOV), al = (dy: number): P2 => [Math.max(GC[0] + 420, r2(GC[0] + B[0], 20)), r2(GC[1] - B[1], 20) + dy], a1 = al(-70), a2 = al(80), perto = r2(cl((a1[0] - GC[0] - 420) / 900), 0.1);
   const um = (id: string, key: string, f: { pos: V3; un: number }, c: P2, ang: number, alvo: P2): Sprite => ({ id, key: `${key}|${q}|${a}|${alvo[0]}|${alvo[1]}`, w: GW, h: GH, pe: GC, un: f.un, pos: f.pos, sombra: 0, aceso: true, opac: 1 - op, draw: (p) => { maoGrande(p, c, EM, ang, false, MZ(q > 0.5 ? "agarra" : "palma", ate(c, ang, false, alvo))); banho(p, "rgba(34,40,92,0.1)", GW, GH); luar(p, [GC[0], GC[1] - 330], 760, GW, GH); const g = p.g, s = g.createLinearGradient(GC[0] + 330, 0, alvo[0], 0); s.addColorStop(0, "rgba(10,8,26,0)"); s.addColorStop(1, "rgba(10,8,26,0.72)"); g.save(); g.globalCompositeOperation = "source-atop"; g.fillStyle = s; g.fillRect(0, 0, GW, GH); g.restore(); entraNoPreto(p, alvo, 150 + 60 * perto, 480 + 260 * perto, GW, GH); } });
   // a de trás vai por cima da bola; a da frente abraça o lado de cá
   return [um("mz_t", "t", f1, [GC[0] + 60 - 20 * q, GC[1] - RN - 22 + 20 * q - 60 * a], 12 - 26 * q + 16 * a, a1), um("mz_f", "f", f2, [GC[0] + RN + 6 - 30 * q, GC[1] + 46 + 34 * (1 - a) * (1 - q)], -6 - 10 * a + 8 * q, a2)];
@@ -157,11 +157,11 @@ const duasDaDireita = (cam: V3, bola: V3, de: number, ap: number, ag: number, ex
 const s34 = (t: number): Sprite[] => {
   const cam = camera("s34", t), N = novelo(t)!, B: V3 = [N.pos[0], NOVELO_R, N.pos[2]], out = noChao(cam, B, (N.giro * 180) / Math.PI);
   if (t < 40.33) return out;
-  const vem = mola((t - 40.35) / 0.16) * 0.55 + 0.45 * ss((t - 40.52) / 0.2), ap = t < T.pega ? 0.5 + 0.5 * onda(t, 5.5) : 0, ag = ss((t - T.pega + 0.05) / 0.08), [a, b] = duasDaDireita(cam, B, mix(0.62, 0.0, vem), ap, ag); return [out[0], a, ...out.slice(1), b];
+  const vem = mola((t - 40.35) / 0.16) * 0.55 + 0.45 * ss((t - 40.52) / 0.2), ap = t < T.pega ? 0.5 + 0.5 * onda(t, 5.5) : 0, ag = ss((t - T.pega + 0.05) / 0.08), [a, b] = duasDaDireita(cam, chegaMoita("s34"), B, mix(0.5, 0.0, vem), ap, ag); return [out[0], a, ...out.slice(1), b];
 };
 const s35 = (t: number): Sprite[] => {
-  const N = novelo(Math.min(t, 42.49)) ?? { pos: [2.3, 0, -0.2] as V3, giro: 0 }, cam = camera("s35", t), B: V3 = [N.pos[0], NOVELO_R, N.pos[2]], some = ramp(N.pos[0], 1.78, 2.14), tr = 0.02 * onda(t, 6) * (t > 41.3 && t < 42.1 ? 1 : 0); if (some >= 1) return [];
-  const [a, b] = duasDaDireita(cam, [B[0] + tr, B[1], B[2]], 0, 0, 1, some), out = noChao(cam, B, (N.giro * 180) / Math.PI, { opac: some > 0.02 ? 1 - Math.round(some * 10) / 10 : undefined }, 1 - some); return [...out.slice(0, -1), a, out[out.length - 1], b];
+  const N = novelo(Math.min(t, 42.49)) ?? { pos: [2.3, 0, -0.2] as V3, giro: 0 }, cam = camera("s35", t), B: V3 = [N.pos[0], NOVELO_R, N.pos[2]], some = ramp(N.pos[0], 1.42, 1.74), tr = 0.02 * onda(t, 6) * (t > 41.3 && t < 42.1 ? 1 : 0); if (some >= 1) return [];
+  const [a, b] = duasDaDireita(cam, chegaMoita("s35"), [B[0] + tr, B[1], B[2]], 0, 0, 1, some), out = noChao(cam, B, (N.giro * 180) / Math.PI, { opac: some > 0.02 ? 1 - Math.round(some * 10) / 10 : undefined }, 1 - some); return [...out.slice(0, -1), a, out[out.length - 1], b];
 };
 /** no escuro, de frente: as mãos dos dois lados da bola, os olhos atrás; o antebraço desce, o cotovelo dobra e tudo vira sombra até sair do quadro por baixo */
 const EW = 2700, EH = 2900, EC: P2 = [1350, 900], SOMBRA = "8,10,30";
@@ -171,7 +171,7 @@ const noEscuro = (plano: string, t: number, B: V3, giro: number, mao: { g: numbe
   const desenha = (parte: "tras" | "frente") => (p: Pen) => {
     const a1 = G * 0.8 - 6, a2 = G * 0.8 + 6, h1 = H(-1), h2 = H(1); maoGrande(p, h1, EM, a1, true, MZ("agarra", ate(h1, a1, true, fim(-1))), parte);
     if (cu > 0) { if (parte === "frente") { const c: P2 = [EC[0] + mix(330, 196, cu), EC[1] - 20 - 10 * cu]; maoGrande(p, c, EM, -10, false, MZ("aponta", ate(c, -10, false, fim(1)))); } } else maoGrande(p, h2, EM, a2, false, MZ("agarra", ate(h2, a2, false, fim(1))), parte);
-    banho(p, "rgba(34,40,92,0.1)", EW, EH); luar(p, [EC[0], EC[1] - 330], 760, EW, EH); const g = p.g, s = g.createRadialGradient(EC[0], EC[1] - 60, 430, EC[0], EC[1] - 60, 1000); s.addColorStop(0, `rgba(${SOMBRA},0)`); s.addColorStop(0.6, `rgba(${SOMBRA},0.78)`); s.addColorStop(1, `rgba(${SOMBRA},1)`); g.save(); g.globalCompositeOperation = "source-atop"; g.fillStyle = s; g.fillRect(0, 0, EW, EH); g.restore();
+    banho(p, "rgba(34,40,92,0.1)", EW, EH); luar(p, [EC[0], EC[1] - 330], 760, EW, EH); const g = p.g, s = g.createRadialGradient(EC[0], EC[1] - 60, 430, EC[0], EC[1] - 60, 1000); s.addColorStop(0, `rgba(${SOMBRA},0)`); s.addColorStop(0.6, `rgba(${SOMBRA},0.78)`); s.addColorStop(1, `rgba(${SOMBRA},1)`); g.save(); g.globalCompositeOperation = "source-atop"; g.fillStyle = s; g.fillRect(0, 0, EW, EH); g.restore(); someNoEscuro(p, EC, 500, 790, EW, EH);
   };
   const cart = (id: string, key: string, f: { pos: V3; un: number }, parte: "tras" | "frente"): Sprite => ({ id, key, w: EW, h: EH, pe: EC, un: f.un, pos: f.pos, sombra: 0, aceso: true, draw: desenha(parte) });
   return [olhos("olhos", E, o, { un }), cart("mz_t", `T${G}|${cu > 0 ? 1 : 0}`, f1, "tras"), noveloSprite("novelo", f0.pos, NOVELO_R, giro, { aceso: true, esc: 0.16, un: f0.un }), cart("mz_f", `F${G}|${cu}`, f2, "frente")];

@@ -10,7 +10,7 @@
 import * as THREE from "three";
 import { VENTO, bolota, haloTex, lamb, mesh, nevoa, rnd } from "../mundoBoi/pedra";
 import { Hora, Luz, Mundo, V3, cl, eo, mix, ramp } from "./contrato";
-import { ARVORE, CIPO, MOITA_D, MOITA_E, NOVELO, T, TRONO, brasa, cortes, fecha, hora, lampiao, treme } from "./trajetos";
+import { ARVORE, CIPO, chegaMoita, MOITA_D, MOITA_E, NOVELO, T, TRONO, brasa, cortes, fecha, hora, lampiao, treme } from "./trajetos";
 import { Ca, Caindo, CeuMata, Luzes, NOINK, Neblina, PALETA, Quadro, Raios, TAU, Tr, VAO, Vagas, arbustos, arco, chaoTex, cipoG, cipos, copas, ctex, dirVao, encara, fbm, folhedo, fundo, mCasca, mancha, parede, pinta, samambaias, taiobas, troncos } from "./cen_mata";
 import { Pegada, Pegadas } from "./cen_pegadas";
 import { Velha, galho, raioVelha } from "./cen_velha";
@@ -104,7 +104,7 @@ export class Clareira implements Mundo {
     // cortes: bem acesos no s21 e s23 (é por eles que se entende "a MESMA árvore"); sem lampião viram azul apagado
     const n = cortes(t), semLamp = noite && t >= T.apagou, perto = noite ? (plano === "s21" ? 0.26 + 0.24 * ramp(t, 23.9, 24.25) : plano === "s23" ? 0.24 : semLamp ? (breu ? 0 : 0.05) : 0.14) : 0.12, tr = treme(t); this.velha.update(t, n, perto, tr.C, semLamp ? "#8e9ed2" : noite ? "#ffe6c0" : "#ffffff", semLamp ? "#6478b8" : "#ffbe6a");
     // moitas e tampa da trilha
-    const sac = (G: THREE.Group, p: V3, k: number, s: number) => { G.position.set(p[0] + 0.05 * k * Math.sin(t * 52 + s), p[1], p[2] + 0.02 * k * Math.sin(t * 44)); G.rotation.set(0.03 * k * Math.sin(t * 41 + s), 0, 0.06 * k * Math.sin(t * 37 + s * 2)); G.scale.set(1 + 0.03 * k * Math.sin(t * 60), 1 + 0.05 * k * Math.sin(t * 48), 1); }; sac(this.mD, plano === "s28" ? [MOITA_D[0] - 0.42, 0, MOITA_D[2]] : MOITA_D, tr.D, 1); this.mDx.visible = ["s07", "s11", "s22", "s28", "s29", "s32", "s34", "s35"].includes(plano); sac(this.mE, MOITA_E, tr.E, 4);
+    const sac = (G: THREE.Group, p: V3, k: number, s: number) => { G.position.set(p[0] + 0.05 * k * Math.sin(t * 52 + s), p[1], p[2] + 0.02 * k * Math.sin(t * 44)); G.rotation.set(0.03 * k * Math.sin(t * 41 + s), 0, 0.06 * k * Math.sin(t * 37 + s * 2)); G.scale.set(1 + 0.03 * k * Math.sin(t * 60), 1 + 0.05 * k * Math.sin(t * 48), 1); }; sac(this.mD, plano === "s28" ? [MOITA_D[0] - 0.42, 0, MOITA_D[2]] : [MOITA_D[0] + chegaMoita(plano), 0, MOITA_D[2]], tr.D, 1); this.mDx.visible = ["s07", "s11", "s22", "s28", "s29", "s32", "s34", "s35"].includes(plano); sac(this.mE, MOITA_E, tr.E, 4);
     const fe = fecha(t); this.tampa.visible = fe > 0.002; for (const { o, s, d } of this.cresce) { const k = eo(cl((fe * 1.4 - d) / 0.95)), b = 1 + 0.12 * Math.sin(k * Math.PI); o.scale.set(s.x * Math.max(0.001, k), s.y * Math.max(0.001, k) * b, s.z * Math.max(0.001, k)); o.visible = k > 0.01; }
     // cipó: solta do galho e cai
     const pux = t - T.puxao, comCipo = !["s24", "s26"].includes(plano); this.cipoZ.visible = comCipo && pux < 0.2; this.toco.visible = pux >= 0.2; this.cipoZ.position.set(0, pux > 0 ? -5.5 * pux * pux * 6 : 0, 0); if (plano === "s29" && pux < 0) { const k = ramp(t, T.cipo - 0.05, T.puxao); this.cipoZ.rotation.z = 0.02 * k * Math.sin(t * 40); } else this.cipoZ.rotation.z = 0;
