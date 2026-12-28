@@ -46,3 +46,26 @@ Fonte: vidIQ, TikTok Brasil, posts de 21/11 a 21/12/2026 que mais passaram da m�
 ## O que muda
 - A fórmula de 16/12 continua valendo. Reforço: título em forma de pergunta e bicho com nome próprio.
 - Temas novos na fila MITOS DE MASSA: M07 (vaca e bezerro), M08 (tatu e os 4 gêmeos), M09 (galinha sem galo).
+
+# Pesquisa semanal (28/12/2026)
+
+Fonte: vidIQ, TikTok Brasil, posts de 29/11 a 27/12/2026 que mais passaram da média do criador, por views, 20 vídeos em cada busca
+("vida na roça / fazenda / animais da roça" e "animação curiosidades mitos você sabia"; 10 créditos).
+
+## O que está em alta
+- **Roça:** bicho que recebe o dono (galo na porteira, 2,5 mi, o maior da semana); fazendas mais caras de cantores (1,2 mi); salame da nona
+  (1,2 mi); carro de boi (1,1 mi); bicho atacando búfalo (1,1 mi); bezerro mamando (1,1 mi). **Parto de muitos bezerros** apareceu duas vezes
+  (quatro, 643 mil; três, 523 mil). Bicho com nome próprio continua (vaca Gisele, novilha Laiane). "Pra que serve um boi sinuelo?" 482 mil.
+- **Animação:** sobrenomes (2,1 mi) e nomes por geração (1,4 mi); **lenda e folclore em 5 dos 20** (lendas por estado 970 mil; Romãozinho 811 mil,
+  176 vezes a média do canal; Comadre Fulozinha 684 mil; benzedeira contra assombrações 600 mil; chupa-cabra 594 mil): reforça o "Nesse mundo".
+  Bicho explicado: lobo-guará (847 mil). "E se…?" (730 mil). 11 dos 20 têm até 83 s.
+
+## Hashtags que mais aparecem
+- Roça: #agro e #roça (3 vídeos cada), #fazenda e #pecuaria (2 cada). 9 dos 20 não usam nenhuma.
+- Animação/curiosidade: #curiosidades (6 vídeos), #historia, #animacao, #folclore e #terror (2 cada) + 1 tag do ASSUNTO.
+
+## O que muda
+- A fórmula de 16/12 continua valendo. No "Nesse mundo", #folclore só entra se não entregar a lenda (`nesse_mundo.md` manda).
+- Temas novos na fila MITOS DE MASSA: M10 (lobo-guará) e M11 (vaca com quatro bezerros). Ficaram em 2: só entrou o que tinha fonte.
+- Sugestão para o "Nesse mundo", **falta o ok do dono**: Romãozinho (Goiás; J. A. Teixeira, *Folclore Goiano*, 1941, citado por terceiros,
+  a conferir). Pedra no telhado e telha quebrada dão bons sinais, mas a lenda tem morte na família: contar sem mostrar isso.

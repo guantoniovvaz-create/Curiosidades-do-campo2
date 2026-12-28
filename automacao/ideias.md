@@ -92,3 +92,7 @@ Pode acrescentar mais no fim no mesmo padrão.
   quadrigêmeos idênticos de um só óvulo, poliembrionia — conferir em fonte científica)
 - [ ] M09 GALINHA BOTA OVO SEM GALO?! (pesquisa 21/12: galo/pintinho em alta; fato: bota, o galo só faz o ovo virar
   pintinho — conferir Embrapa Suínos e Aves)
+- [ ] M10 LOBO-GUARÁ É LOBO MAU?! (pesquisa 28/12: 847 mil views; fato: metade da comida dele é fruta, e a preferida é a lobeira, cerca de um terço
+  de tudo que ele come — Pesquisa FAPESP 04/2000, estudo de Motta Junior; reconferir a página antes do roteiro)
+- [ ] M11 VACA PODE TER 4 BEZERROS DE UMA VEZ?! (pesquisa 28/12: parto de quatro 643 mil, de três 523 mil; fato: pode, mas é raríssimo; a Univ. da
+  Flórida cita 1 em 700 mil e outras fontes 1 em 11 milhões: dizer "raríssimo", sem número, ou conferir melhor)
