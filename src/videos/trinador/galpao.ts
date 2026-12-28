@@ -84,7 +84,7 @@ export class Galpao implements Mundo {
   update(t: number, cam: THREE.Camera, plano: string): void {
     this.papel.visible = plano === "s27"; this.volta.forEach((v, i) => { const k = eo(cl((t - (i ? 38.86 : 38.42)) / 0.14)); v.visible = k > 0; v.scale.setScalar(1.5 - 0.5 * k); });
     this.fl.forEach(({ g, u }, i) => { const k = amarelou(i, t), d = t - (41.6 + i * 0.16); u.value = k > 0 ? (i === 3 ? 0.10 + 0.60 * (k / 0.67) : 0.06 + 1.1 * k) : 0; g.scale.setScalar(0.245 * (i < 4 && d > 0 && d < 0.32 ? 1 + 0.22 * Math.sin((d / 0.32) * Math.PI) : 1)); });
-    this.poe.update(t, 1, 0.03, cam); this.raios.forEach((m, i) => { (m.material as THREE.MeshBasicMaterial).opacity = (plano === "s27" ? (i ? 0.2 : 0.28) : plano === "s26" ? 0.07 : 0) * (1 + 0.1 * Math.sin(t * 0.9 + i)); }); this.vida.update(t, cam, plano); this.lampada.rotation.z = 0.03 * Math.sin(t * 1.3);
+    this.poe.update(t, plano === "s26" || plano === "s27" ? 1 : 0, 0.03, cam); /* no quadro só a poeira do feixe: um grão em cima da frase parecia acento */ this.raios.forEach((m, i) => { (m.material as THREE.MeshBasicMaterial).opacity = (plano === "s27" ? (i ? 0.2 : 0.28) : plano === "s26" ? 0.07 : 0) * (1 + 0.1 * Math.sin(t * 0.9 + i)); }); this.vida.update(t, cam, plano); this.lampada.rotation.z = 0.03 * Math.sin(t * 1.3);
   }
   luzes(): Luz[] { return []; }
   amb(p: THREE.Vector3): THREE.Color { void p; return new THREE.Color(1.02, 0.99, 0.95); }
