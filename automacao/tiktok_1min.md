@@ -29,6 +29,10 @@ Reserva: corda com óleo contra mosca (1,7 mi); lago que dá comida sem parar (1
 felp e v0ceanlmal ("você é…"), feito.assim, vocefez3d, professorkuca.ofc, bullettoon3d1, mildly.elsewhere, futureengineers6879, oldiron_explained,
 sr.novelas, vns95091, historiasdevidas4 (todas no TikTok).
 
+## Visual (dono, 28/12)
+Mesma animação 3D, mesmo nome (Roça Clips) e mesmo tema de roça do YouTube. Reaproveite Zé, Tonho e cenários prontos; personagem novo pode.
+T4 e T6 se passam na Europa: quem conta e reage é o Zé ou o Tonho, na roça, para não sair do tema.
+
 # OS 7 ROTEIROS (62 a 75 s no arquivo final; ajuste o texto se a voz sair fora disso)
 
 ## T1. O VELHO E A CHUVA  (prova: 3 mi, 1 mi e 592 mil)

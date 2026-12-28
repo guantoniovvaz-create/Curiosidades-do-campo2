@@ -45,6 +45,9 @@ ganha do resto do arquivo.
     folclore estão flopando"). **APROVADO** (dono, 28/12: "Vamos seguir esses modelos um para cada dia"):
     1 por dia a partir de 02/01, roteiros T1–T7 em `automacao/tiktok_1min.md`, entregue junto com o do YouTube. YouTube e TikTok nunca com o mesmo vídeo.
   - **Instagram (Bergvann)**: volta em 01/01, depois da renovação.
+  - **O que é igual e o que muda (dono, 28/12: "muda o tempo do vídeo e a história, desfecho e modelo, mas segue mesma animação e até mesmos personagem
+    se preferir, pode criar outros tbm, mas o nome do canal é o tema são os mesmo")**: IGUAL nos dois = animação 3D, nome Roça Clips e tema de roça.
+    MUDA = duração, história, desfecho e modelo de roteiro. Zé, Tonho e os cenários podem ser reaproveitados; personagem novo (nosso) é permitido.
   - **Ritmo a partir de 02/01**: 22h37 faz o do TikTok de amanhã; 3h37 faz o do YouTube de hoje; 12h37 entrega os dois juntos. Reel da Bergvann (volta
     em 01/01) e vídeo longo só depois dos dois, se o limite deixar: 3 por dia não cabem no gasto medido até hoje. Até 01/01 só sai vídeo do canal
     (milho em 29/12, TikTok + YouTube, e o que couber no limite). Se este item bater com outra linha deste arquivo, vale este.
