@@ -29,7 +29,8 @@ Segundo de cada palavra: `captions.json`; momentos-chave: `trajetos.ts` (`T`).
 
 ## Fatos e fontes (conferidos por busca em 27/12; as páginas não abrem direto desta máquina, a busca trouxe o trecho)
 - **Lei do Mínimo e o barril de tábuas**: a ripa mais curta define a capacidade — Epagri, "Leis básicas da fertilidade do solo"
-  (https://ciram.epagri.sc.gov.br/ciram_arquivos/cebola/acervo/Leis_Basicas_da_Fertilidade_do_Solo.pdf). Ressalva da Embrapa Arroz e Feijão: a lei é uma
+  (https://ciram.epagri.sc.gov.br/ciram_arquivos/cebola/acervo/Leis_Basicas_da_Fertilidade_do_Solo.pdf) para a lei; a comparação do barril está na revista
+  da Epagri (https://publicacoes.epagri.sc.gov.br/rac/article/download/1098/989/6761). Ressalva da Embrapa Arroz e Feijão: a lei é uma
   simplificação, porque outros fatores também limitam; por isso a voz fala de nutriente, e o post manda fazer análise.
 - **Zinco e manganês são os que mais faltam no laranjal**: levantamento do IAC com amostras de folha: abaixo do adequado, 36,7% em zinco, 22,4% em manganês e
   8,2% em boro; a correção de zinco e de manganês "deve ser feita via pulverização foliar" — Notícias Agrícolas (https://www.noticiasagricolas.com.br/noticia/267544)

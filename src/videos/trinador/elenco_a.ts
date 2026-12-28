@@ -50,7 +50,7 @@ const s06 = (t: number): Sprite[] => {
 // ---------------- s07: atrás da folha, o olhão do Zé; o dedo encosta na folha (8,67)
 const s07 = (t: number): Sprite[] => {
   const d = doze(t), P = seq(d, { f: olha(F("shock", [-6, -4], "dash", { ro: 1.05 }), -0.5, -0.4), vira: -0.4, q: [-4, -40], cb: 5, mE: [-60, 210], hat: [0, -30, 0] }, [[7.8, 8.0, { q: [0, -18], cb: -3 }, "b"], [8.5, 8.68, { cb: 6, f: olha(K.aiai, -0.3, -0.2) }], [8.95, 9.1, { q: [-16, -12], f: olha(K.caiu, -0.3, 0), cb: 9 }]]);
-  return [deFrente("ze", R_ZE, P, {}, { pos: [-0.76, 0.72, -1.08], un: UN * 0.65, larg: 900 }, t)];
+  return [deFrente("ze", R_ZE, P, {}, { pos: [-0.755, 0.75, -1.08], un: UN * 0.65, larg: 900 }, t)];
 };
 // ---------------- s08: o doutor chega empurrando o barril; em 10,8 põe de pé; o Zé coça a cabeça
 const s08 = (t: number): Sprite[] => {
@@ -97,7 +97,7 @@ const s12 = (t: number): Sprite[] => {
   const topoB = noCartao(cam, Pb, pos, UN), alvoH: P2 = solto ? [topoB[0] - 40, topoB[1] + 34] : [mix(-150, -104, sb), mix(430, 786, sb)], volta = ss((d - 15.18) / 0.22); P.mE = maoEm(R_TONHO, P.q, [mix(alvoH[0], -128, volta), mix(alvoH[1], 420, volta)]);
   if (!solto) P.hat = [-4 * sb, -14 * sb, -6 * sb]; else P.careca = true;
   const out = [deFrente("tonho", R_TONHO, P, { hE: volta > 0.5 ? "punho" : "segura", hD: "punho" }, { pos, larg: 1100, topo: 220, sy: 1 }, t)];
-  if (solto) { const as = pulso(t, põe, 0.04, 10); out.push(bone("bone", k < 1 ? Pb : BONE, { rotZ: mix(0.25, 0, k) + 0.5 * Math.sin(Math.PI * k), sy: 1 - 0.2 * as, sx: 1 + 0.12 * as })); if (volta < 0.5) out.push({ id: "maoB", key: "mb", w: 160, h: 160, pe: [80, 80], un: UN, pos: doCartao(cam, pos, alvoH, 0.2), sombra: 0, draw: (p) => mao(p, [80, 80], -0.8, "segura", R_TONHO.o.skin!, -1) }); } // a mão por cima do boné
+  if (solto) { const as = pulso(t, põe, 0.04, 10); out.push(bone("bone", k < 1 ? Pb : BONE, { rotZ: mix(0.25, 0, k) + 0.5 * Math.sin(Math.PI * k), sy: 1 - 0.2 * as, sx: 1 + 0.12 * as })); if (volta < 0.5) out.push({ id: "maoB", key: "mb", w: 160, h: 160, pe: [80, 80], un: UN * 0.8, pos: doCartao(cam, pos, alvoH, 0.56), sombra: 0, draw: (p) => maoP(p, [80, 80], -0.8, "segura", R_TONHO.o.skin!, -1) }); } // a mão por cima do boné
   return out;
 };
 // ---------------- s13: careca, convencido, um dedo para cima: "Isso eu encho num minuto!"

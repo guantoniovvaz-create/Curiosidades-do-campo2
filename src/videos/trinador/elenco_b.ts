@@ -28,7 +28,7 @@ const s17 = (t: number): Sprite[] => {
   const d = doze(t), sac = t > 21.14 && t < 21.5 ? onda(t, 6) : 0;
   const P = seq(d, { f: olha(K.ue, -0.3, 0.9), vira: -0.2, careca: true, mE: [-120, 150], mD: [120, 150], fE: true, fD: true, q: [0, 4] }, [[21.04, 21.16, { pe: [[-40, -74], [4, 0]], pg: [18, 0], q: [14, -4], tr: 6, mE: [-176, 60], mD: [176, 70], f: olha(K.bufa, 0, 0) }, "b"], [21.46, 21.56, { pe: [[-22, 0], [22, 0]], pg: [0, 0], q: [0, 10], tr: 0 }], [21.56, 21.76, { q: [4, 176], tr: -3, cb: -3, cd: [0, 20], pe: [[-46, 0], [40, 0]], mE: [-94, 176], mD: [104, 172], vira: -0.7, f: olha(K.bravo, -0.9, 0.7) }, "b"], [21.95, 22.05, { f: olha(K.irrita, -0.9, 0.7), cb: -7, cd: [-6, 26] }, "b"], [22.26, 22.36, { cb: 3 }]]);
   if (sac) P.pe = [[P.pe[0][0] + 10 * sac, P.pe[0][1]], P.pe[1]];
-  return [deFrente("tonho", R_TONHO, P, { hE: "punho", hD: "punho" }, { pos: [0.66, 0, -0.72], larg: 1000, sy: 1, tag: `s${Math.round(((t * 0.9) % 1) * 8)}`, g: { rosto: suorFrente((t * 0.9) % 1) } }, t), bone("bone", [BONE[0] - 0.09, BONE[1], BONE[2]])]; // boné um palmo para a esquerda: a aba passava na boca dele;
+  return [deFrente("tonho", R_TONHO, P, { hE: "punho", hD: "punho" }, { pos: [0.61, 0, -0.71], larg: 1000, sy: 1, tag: `s${Math.round(((t * 0.9) % 1) * 8)}`, g: { rosto: suorFrente((t * 0.9) % 1) } }, t), bone("bone", [BONE[0] - 0.09, BONE[1], BONE[2]])]; // boné um palmo para a esquerda: a aba passava na boca dele;
 };
 // ---------------- s18: manda o caminhão-pipa vir, triunfante; o Zé tapa um olho
 const s18 = (t: number): Sprite[] => {
@@ -65,7 +65,7 @@ const LF = 128; // a mesma folha que pendia do galho (0,26 m)
 const s21 = (t: number): Sprite[] => {
   const d = t, pos: V3 = [-0.2, 0, -0.78], cam = camera("s21", t), tem = t >= 27.1, k = ss((t - 27.16) / 0.34), pux = pulso(t, 27.1, 0.05, 7);
   const P = seq(doze(t), { f: olha(K.calmo, -0.6, -0.4), vira: -0.5, tr: 0, mE: [-116, 180], mD: [112, 190], fE: true }, [[26.55, 26.8, { cb: -5, tr: -4, q: [-8, 0] }], [27.02, 27.1, { tr: 3, cb: 2 }], [27.12, 27.24, { tr: 5, q: [8, -4], cb: 4 }, "b"], [27.4, 27.56, { vira: -0.35, f: olha(K.serio, -0.8, 0.5), cb: -5, tr: -5, q: [-20, 0] }], [27.74, 27.88, { f: olha(K.sabe, 0, 0), vira: 0.1, cb: 4 }, "b"]]);
-  const al = maoNo(R_GUS, cam, [FOLHA[0] + 0.015, FOLHA[1] - 0.03, FOLHA[2]], pos, P.q), ch = ss((d - 26.56) / 0.3), rep: P2 = [-116, 180], perto: P2 = [-188, -34]; P.mE = tem ? [mix(al[0] - 6, perto[0], k), mix(al[1] + 26 * pux, perto[1], k)] : [mix(rep[0], al[0], ch), mix(rep[1], al[1], ch)];
+  const al = maoNo(R_GUS, cam, [FOLHA[0] - 0.112, FOLHA[1] + 0.03, FOLHA[2]], pos, P.q), ch = ss((d - 26.56) / 0.3), rep: P2 = [-116, 180], perto: P2 = [-188, -34]; P.mE = tem ? [mix(al[0] - 6, perto[0], k), mix(al[1] + 26 * pux, perto[1], k)] : [mix(rep[0], al[0], ch), mix(rep[1], al[1], ch)];
   const ang = Math.round((mix(-30, 8, k) + 16 * onda(t, 5) * Math.exp(-(t - 27.1) * 5) + 3 * onda(t, 0.9)) / 3) * 3;
   return [deFrente("gus", R_GUS, P, { hE: ch > 0.7 ? "segura" : "aberta" }, { pos, larg: 1000, topo: 200, sy: 1, tag: tem ? `f${ang}` : "", g: tem ? { naE: (p, m) => folha(p, [m.E[0] + 4, m.E[1] + 22], ang, LF) } : {} }, t), boneF(), ...respFolhas(t)];
 };
