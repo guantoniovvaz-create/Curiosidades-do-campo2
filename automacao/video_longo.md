@@ -37,3 +37,12 @@ São umas 9 etapas, ou seja, perto de 9 a 12 dias por vídeo. Medir no primeiro 
 - [ ] L4 **O boi que quis ser cantor sertanejo.** Rádio, ensaio desastroso, porco empresário, trava no palco, a galinha canta junto. Pede música própria.
 - Conferido no vidIQ em 28/12: não apareceram os vídeos brasileiros de "galinha humilhada" com 400 mil a 1,2 milhão que o texto cita; os parecidos com
   muita view são infantis, da Índia ou em inglês. Risco: vídeo classificado como infantil perde comentário e anúncio personalizado.
+
+## Pesquisa de 28/12/2026: como gastar menos (PROPOSTA, esperando o ok do dono)
+- Medido no `MundoSaci`, 12 quadros, 4 navegadores ao mesmo tempo (inclui a abertura do navegador): completo 37–43 s; sem desfoque de lente
+  18–21 s; sem desfoque, contorno e suavização 12–14 s (feio: some o contorno). `SCALE` 0,75 ou 0,5 NÃO acelera (o 3D continua no tamanho cheio).
+- Fundo pronto (imagem do cenário já renderizada) + figura por cima: 240 quadros em 31 s em um navegador. É teste simples, sem boneco de verdade.
+- Render gasta tempo, quase não gasta limite. O limite vai em agente, rodada de revisão e conversa comprida (cada passo relê a conversa toda).
+- Método proposto, "teatro de bonecos": cenário 3D vira fundo pronto por câmera; bonecos 2D com poses prontas por cima; 30–40 planos repetindo
+  os mesmos fundos; um agente por etapa, revisor uma vez por bloco, conversa nova por etapa. Imagem parada com voz por cima NÃO serve para monetizar.
+- Primeiro só a parte 1 (~1 min), anotando o uso antes e depois. Só siga se couber junto com os Shorts.
