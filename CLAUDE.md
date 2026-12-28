@@ -45,6 +45,8 @@ ganha do resto do arquivo.
     folclore estão flopando"). **APROVADO** (dono, 28/12: "Vamos seguir esses modelos um para cada dia"):
     1 por dia a partir de 02/01, roteiros T1–T7 em `automacao/tiktok_1min.md`, entregue junto com o do YouTube. YouTube e TikTok nunca com o mesmo vídeo.
   - **Instagram (Bergvann)**: volta em 01/01, depois da renovação.
+  - **29/12/2026 (dono, 28/12: "solta os vídeos amanhã, o do YouTube e do TikTok")**: YouTube = milho; TikTok = T1 "O velho e a chuva", só se couber
+    no limite depois do milho (até 97% da semana). Não coube: T1 fica para 02/01 e o milho vai também no TikTok nesse dia. Ganha das linhas abaixo.
   - **O que é igual e o que muda (dono, 28/12: "muda o tempo do vídeo e a história, desfecho e modelo, mas segue mesma animação e até mesmos personagem
     se preferir, pode criar outros tbm, mas o nome do canal é o tema são os mesmo")**: IGUAL nos dois = animação 3D, nome Roça Clips e tema de roça.
     MUDA = duração, história, desfecho e modelo de roteiro. Zé, Tonho e os cenários podem ser reaproveitados; personagem novo (nosso) é permitido.
