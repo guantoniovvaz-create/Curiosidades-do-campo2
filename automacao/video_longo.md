@@ -14,8 +14,10 @@ prontos, aí o tempo restante trabalha no vídeo mais longo". Objetivo dele: mon
 
 ## Em produção: 01 "Por que dormir na roça antigamente…" (`episodios/longo-01-dormir-na-roca/ROTEIRO.md`)
 - [x] 0. Roteiro escrito (28/12/2026)
-- [ ] 0b. **Ok do dono no roteiro** ← parado aqui
+- [x] 0b. Ok do dono no roteiro (28/12/2026: "Vamos seguir a sua ordem")
 - [ ] 1. Conferir as fontes que faltam; voz, legenda e tempo de cada fala
+  (28/12: fontes conferidas; 82 falas geradas em `audio_dormir/lines/`, que não vai ao Git: `python3 gen.py` refaz. Falta conferir a voz,
+  alinhar, juntar e fazer a legenda. PAUSADO: o dono escreveu "Mas antes de tudo" e vai dizer o que quer antes.)
 - [ ] 2. Lista de planos e contrato; cenários (quarto, cozinha, terreiro, varanda)
 - [ ] 3. Personagens, objetos e acabamento
 - [ ] 4. Parte 1: animar, renderizar e **mostrar ao dono**
@@ -27,7 +29,7 @@ prontos, aí o tempo restante trabalha no vídeo mais longo". Objetivo dele: mon
 
 São umas 9 etapas, ou seja, perto de 9 a 12 dias por vídeo. Medir no primeiro antes de prometer data.
 
-## Ideias guardadas (texto que o dono colou em 28/12/2026; falta ele escolher a ordem)
+## Ideias guardadas (texto que o dono colou em 28/12/2026; ordem aprovada por ele: L2, depois L3, depois L4)
 - [ ] L2 **Quem está roubando o milho da fazenda?** O fazendeiro acusa a galinha; interrogatório do porco, do boi (dormindo) e do pato (nervoso);
   armadilha de noite com farinha no chão e sininho; virada: era o próprio fazendeiro, sonâmbulo. A galinha vira a detetive da fazenda.
 - [ ] L3 **A galinha que salvou a fazenda na seca.** O boi patrão raciona a água e expulsa a galinha; ela acha pegada úmida e uma nascente atrás das

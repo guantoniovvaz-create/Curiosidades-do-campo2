@@ -1,6 +1,6 @@
 # Vídeo longo 01 — "Por que dormir na roça antigamente era muito mais estranho do que parece"
 
-**Situação (28/12/2026): roteiro esperando o ok do dono. Não gravar voz nem animar antes disso.**
+**Situação (28/12/2026): roteiro aprovado pelo dono.** A parte 1 animada vai para ele ver antes do resto.
 YouTube, vídeo normal: deitado, 1920x1080, 30 fps, 8 a 10 min (mínimo 8:05, por causa do anúncio no meio). Só o narrador "Voz 1".
 Exceções às regras dos Shorts: duração e proporção. O resto do estilo (legenda, nada escrito por cima, luz de cinema) continua.
 
@@ -81,7 +81,7 @@ Ele olhou pros olhos. Os olhos olharam pra ele. Era a cabra. Mas o Tonho só sou
 
 Ele fechou a porta, bem devagarinho. E foi aí que o pé dele bateu em alguma coisa, debaixo da cama. Clang.
 
-O penico! A maior invenção da noite. Ferro esmaltado, uma asinha do lado, e a coragem de não precisar sair. Dormia debaixo da cama, e ninguém comentava. Só tinha uma regra na casa inteira: de manhã, alguém levava embora. E esse alguém era sempre o caçula.
+O penico! A maior invenção da noite. Ferro esmaltado, uma asinha do lado, e a coragem de não precisar sair. Dormia debaixo da cama, e ninguém comentava. Só tinha uma regra na casa inteira: de manhã, alguém levava embora. E adivinha pra quem sobrava? Pro caçula.
 
 O Tonho abraçou o penico como se fosse troféu. Problema resolvido. Deitou.
 
@@ -156,10 +156,10 @@ Crec. Crec. Crec.
 | 1960: luz elétrica em 8,4% dos 7,1 milhões de domicílios rurais | artigo na Redalyc citando o Censo do IBGE de 1960 | achado em busca; abrir e anotar o título |
 | Colchão de saco de pano com palha de milho, capim ou paina; barulho; abertura lateral para remexer; trocar na colheita | memórias e rádios do Sul (Campeiro FM, São Joaquim Online, ABC Mais, Assembleia do PR) | são relatos: dizer "muita família", nunca "todo mundo" |
 | Banheiro fora de casa | UAI; Anais do Museu Paulista (Scielo) | ok |
-| Penico debaixo da cama; era o caçula que levava | só texto de humor até agora | **falta fonte**; a regra do caçula é piada nossa: trocar se não couber |
+| Penico debaixo da cama, porque o banheiro era longe | Museu do Nordeste Barão de Jeremoabo (casas rurais); Wikipédia: uso no campo até meados do séc. XX | ok; o caçula é piada |
 | Nariz preto de fuligem | memória pessoal | dito como "quem viveu conta" |
 | Telhado estala com a troca de temperatura | Olhar Digital, Catraca Livre (engenheiro) | ok |
-| Barbeiro se esconde em fresta de parede; doença de Chagas, 1909, Lassance (MG) | Fiocruz, Ministério da Saúde, FAPESP | ok; **confirmar "sai de noite"** na Fiocruz |
+| Barbeiro se esconde em fresta de parede; doença de Chagas, 1909, Lassance (MG) | Fiocruz, Ministério da Saúde, FAPESP | ok; hábito noturno confirmado no atlas do Instituto Oswaldo Cruz |
 | As duas versões do nome "barbeiro" | Revista de Patologia Tropical (UFG) | ok, contadas como versões |
 | Primeiro e segundo sono; há discussão | Roger Ekirch; Yetish e outros (2015) | ok, com a ressalva na fala |
 | Galo canta ~2 h antes da luz e segue o relógio interno | Shimmura e Yoshimura, Current Biology, 2013 | ok |
