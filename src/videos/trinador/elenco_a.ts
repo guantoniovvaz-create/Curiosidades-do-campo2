@@ -49,8 +49,8 @@ const s06 = (t: number): Sprite[] => {
 };
 // ---------------- s07: atrás da folha, o olhão do Zé; o dedo encosta na folha (8,67)
 const s07 = (t: number): Sprite[] => {
-  const d = doze(t), P = seq(d, { f: olha(F("shock", [-6, -4], "dash", { ro: 1.05 }), -0.5, -0.4), vira: -0.4, q: [-4, -40], cb: 5, mE: [-60, 210] }, [[7.8, 8.0, { q: [0, -18], cb: -3 }, "b"], [8.5, 8.68, { cb: 6, f: olha(K.aiai, -0.3, -0.2) }], [8.95, 9.1, { q: [-16, -12], f: olha(K.caiu, -0.3, 0), cb: 9 }]]);
-  return [deFrente("ze", R_ZE, P, {}, { pos: [-0.723, 0.404, -1.08], un: UN * 0.831, larg: 900 }, t)];
+  const d = doze(t), P = seq(d, { f: olha(F("shock", [-6, -4], "dash", { ro: 1.05 }), -0.5, -0.4), vira: -0.4, q: [-4, -40], cb: 5, mE: [-60, 210], hat: [0, -30, 0] }, [[7.8, 8.0, { q: [0, -18], cb: -3 }, "b"], [8.5, 8.68, { cb: 6, f: olha(K.aiai, -0.3, -0.2) }], [8.95, 9.1, { q: [-16, -12], f: olha(K.caiu, -0.3, 0), cb: 9 }]]);
+  return [deFrente("ze", R_ZE, P, {}, { pos: [-0.76, 0.72, -1.08], un: UN * 0.65, larg: 900 }, t)];
 };
 // ---------------- s08: o doutor chega empurrando o barril; em 10,8 põe de pé; o Zé coça a cabeça
 const s08 = (t: number): Sprite[] => {
@@ -97,7 +97,7 @@ const s12 = (t: number): Sprite[] => {
   const topoB = noCartao(cam, Pb, pos, UN), alvoH: P2 = solto ? [topoB[0] - 40, topoB[1] + 34] : [mix(-150, -104, sb), mix(430, 786, sb)], volta = ss((d - 15.18) / 0.22); P.mE = maoEm(R_TONHO, P.q, [mix(alvoH[0], -128, volta), mix(alvoH[1], 420, volta)]);
   if (!solto) P.hat = [-4 * sb, -14 * sb, -6 * sb]; else P.careca = true;
   const out = [deFrente("tonho", R_TONHO, P, { hE: volta > 0.5 ? "punho" : "segura", hD: "punho" }, { pos, larg: 1100, topo: 220, sy: 1 }, t)];
-  if (solto) { const as = pulso(t, põe, 0.04, 10); out.push(bone("bone", k < 1 ? Pb : BONE, { rotZ: mix(0.25, 0, k) + 0.5 * Math.sin(Math.PI * k), sy: 1 - 0.2 * as, sx: 1 + 0.12 * as })); }
+  if (solto) { const as = pulso(t, põe, 0.04, 10); out.push(bone("bone", k < 1 ? Pb : BONE, { rotZ: mix(0.25, 0, k) + 0.5 * Math.sin(Math.PI * k), sy: 1 - 0.2 * as, sx: 1 + 0.12 * as })); if (volta < 0.5) out.push({ id: "maoB", key: "mb", w: 160, h: 160, pe: [80, 80], un: UN, pos: doCartao(cam, pos, alvoH, 0.2), sombra: 0, draw: (p) => mao(p, [80, 80], -0.8, "segura", R_TONHO.o.skin!, -1) }); } // a mão por cima do boné
   return out;
 };
 // ---------------- s13: careca, convencido, um dedo para cima: "Isso eu encho num minuto!"
@@ -114,7 +114,7 @@ const s14 = (t: number): Sprite[] => {
   const d = doze(t), sb = ss((t - 17.02) / 0.3), vi = ss((t - 17.32) / 0.2), ang = mix(8, 112, vi) - 40 * ramp(t, 18.0, 18.2) + 3 * onda(t, 1.8) * vi;
   const N = seq(d, { f: K.esforco, vira: -0.4, tr: -4, q: [0, 14], careca: true }, [[17.3, 17.44, { tr: -8, q: [-16, -8], cb: 4 }, "b"], [17.52, 17.64, { f: K.plateia, vira: 0.05, cb: -5 }, "b"], [18.0, 18.1, { f: K.convence2, cb: 4 }]]);
   const Z = seq(d, { f: olha(K.ue, 0.9, -0.2), vira: 0.6, mE: [-112, 190], mD: [112, 190] }, [[17.55, 17.7, { cb: 5, f: olha(K.desconfia, 0.9, 0.3) }, "b"]]), G = seq(d, { f: olha(K.calmo, 0.8, 0), vira: 0.4, ...CRUZA }, [[17.7, 17.85, { cb: 4, f: olha(K.sabe, 0.8, 0) }]]);
-  return [...plateiaBarril(t, Z, G, [-0.34, 0, -0.72], [0.0, 0, -1.35]), ...viraBalde({ id: "tonho", R: R_TONHO, P: N, pos: [0.6, 0, -0.42], plano: "s14", lado: -1, bico: [0.08, 1.3, -0.05], ang, sobe: [-26 * (1 - sb), -90 * (1 - sb) + 14 * (1 - vi)], jato: { ini: (t - 17.44) * 7, fim: ramp(t, 17.95, 18.2) * 0.9, y1: 0.4, z: -0.05 } }, t), bone("bone", BONE), ...respingo("rsp", [0.0, 1.12, 0.1], UN * 0.7, (t - 17.6) / 0.42, { n: 9, sem: 5, forca: 0.8 })];
+  return [...plateiaBarril(t, Z, G, [-0.34, 0, -0.72], [0.0, 0, -1.35]).slice(1), ...viraBalde({ id: "tonho", R: R_TONHO, P: N, pos: [0.6, 0, -0.42], plano: "s14", lado: -1, bico: [0.08, 1.3, -0.05], ang, sobe: [-26 * (1 - sb), -90 * (1 - sb) + 14 * (1 - vi)], jato: { ini: (t - 17.44) * 7, fim: ramp(t, 17.95, 18.2) * 0.9, y1: 0.4, z: -0.05 } }, t), bone("bone", BONE), ...respingo("rsp", [0.0, 1.12, 0.1], UN * 0.7, (t - 17.6) / 0.42, { n: 9, sem: 5, forca: 0.8 })];
 };
 void folha; void BARRIL; void pegas;
 export const A: Lista = { s01, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14 };

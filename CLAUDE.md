@@ -9,7 +9,6 @@ Este arquivo tem só o que vale em todo vídeo. O detalhe fica em arquivos à pa
 | Produzir um vídeo (preparo, voz, animação, som, render, QA, registro) | `automacao/regras/producao.md` (passos 1–7, 9 e 10) |
 | Fazer capa, texto do post e entregar ao dono | `automacao/regras/publicar.md` (é o "passo 8", com a CAPA 3D POR IA) |
 | Reel da Bergvann | `automacao/regras/bergvann.md` + `automacao/bergvann/roteiros.md` |
-| **Post das 12h10 de 26/12/2026 a 04/01/2027 (MOLDE CURTO)** | `automacao/molde_curto_12h10.md` |
 | Série "A Fazenda do Zé" | `automacao/serie_fazenda.md` |
 | "Nesse mundo" (20h45): receita e fila | `automacao/nesse_mundo.md` |
 | **Posts de 24 e 25/12/2026 (Natal)** | `automacao/natal_2026.md` |
@@ -33,20 +32,19 @@ ganha do resto do arquivo.
   "ROÇA CLIPS". Primeiro comentário termina com "Siga o Roça Clips para mais curiosidades do campo.".
 - **"CAUSOS DO ZÉ" / "CONTOS ANTIGOS DO SEU ZÉ" FORA DO AR (22/12/2026: "Vamos tirar o tema causos do seu Zé do ar").** Não faça mais
   vídeo desse tema nem use a fila `automacao/causos.md`, a tag #causosdoze ou o "Siga… para mais Causos do Zé". Os já publicados ficam.
+- **SÓ 2 VÍDEOS POR DIA (dono, 28/12/2026: "Vamos mudar e deixar só 2 vídeos mesmo"):** 1 do canal às **20h45** ("Nesse mundo", TikTok +
+  YouTube) e 1 reel da Bergvann às **18h30** (Instagram). **O post das 12h10 acabou**, e com ele o "você sabia", a série "A Fazenda do Zé" e o
+  teste do MOLDE CURTO ficam guardados (filas e receitas continuam nos arquivos, para se o dono pedir). Esta linha ganha de qualquer texto que
+  ainda fale em 12h10. Motivo: o limite de uso da conta acabava todo dia. Pela mesma razão: pedido curto para os agentes, menos rodada de
+  teste e conserto pequeno feito sem chamar agente; a revisão final não diminui.
 - **20h45 = "NESSE MUNDO", FORMATO FIXO (aprovado pelo dono em 23/12/2026).** Todo dia, no TikTok e no YouTube: o vídeo começa com "Nesse
   mundo…" e conta, como mistério, uma lenda que existe de verdade na boca do povo, **sem dizer de quem é**; só a última fala revela: "E aí?
   Você conhecia a história do Saci-Pererê?". Título, capa, hashtags, descrição, tags e primeiro comentário também não entregam o nome.
-  Receita e fila em `automacao/nesse_mundo.md`; modelo `src/videos/mundoSaci` + `audio_saci/`. A rotina das 13h37 faz um por dia.
+  Receita e fila em `automacao/nesse_mundo.md`; modelo `src/videos/mundoSaci` + `audio_saci/`. A rotina das 7h37 faz um por dia.
 - **27/12/2026: os posts das 12h10 (carpas) e das 18h30 (drone, Bergvann) já foram entregues ao dono.** Não faça outro para esses horários.
 - **NATAL, 24 e 25/12/2026 (dono, 23/12: "para o conteúdo de amanhã 24 e do dia 25, busque por história de natal, para todos os canais"):**
   os posts das 12h10, 18h30 (Bergvann) e 20h45 desses dois dias saem de `automacao/natal_2026.md`, que tem a história, o rascunho e as fontes
   de cada um e **fura todas as filas**. Vale também para a rotina das 22h37 de 23 e de 24/12. No dia 26 tudo volta ao normal.
-- **12h10**: alterna dia sim, dia não o "você sabia" e a série "A FAZENDA DO ZÉ". O "como fazer" (fila F01…) e o esquema de rebobinar
-  saíram.
-- **TESTE DO MOLDE CURTO, SÓ NO 12h10, de 26/12/2026 a 04/01/2027 (dono, 23/12/2026: "Sim só no de 12"):** 35–42 s, 1ª frase que mexe com a
-  crença de quem assiste, um problema só e o fim emendando no começo (sem rebobinar). Receita, temas e frases em
-  `automacao/molde_curto_12h10.md`; nesses dias, no 12h10, ele ganha das regras virais 1, 6 e 7 e do "sem loop"/"~60 s" de qualquer outro
-  arquivo ou do texto da tarefa agendada. 20h45 e Bergvann não mudam. Escreva "MOLDE CURTO" em `automacao/publicados.md`.
 - **JEITO DE PRODUZIR FIXO (23/12/2026: "Vamos seguir agora tudo que acrescentamos para os próximos vídeos"):** vale em todo vídeo, das 3
   contas e da rotina: conferência do roteiro antes de gravar, render com `scripts/render_paralelo.sh`, junção com
   `scripts/junta_trechos.py`, os 4 exames (com `movimento_qa.py`) e agente da capa no modelo mais barato. Se o texto da tarefa agendada
@@ -123,8 +121,7 @@ dono posta à mão.** Horários de Brasília (a hora do post é a que o dono usa
 
 | Rotina | Post | Onde |
 |---|---|---|
-| 7h37 | 12h10 | TikTok + YouTube |
-| 13h37 | 20h45: "Nesse mundo" | TikTok + YouTube |
+| 7h37 | 20h45 do mesmo dia: "Nesse mundo" | TikTok + YouTube |
 | 22h37 | 18h30 do dia seguinte: seção **Reels da Bergvann** | só Instagram @bergvann_ |
 
 Nunca publique nem agende. Antes de começar, veja `automacao/publicados.md`, `automacao/bergvann/publicados.md` e `get_history` (só leitura): horário já

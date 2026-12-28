@@ -62,7 +62,7 @@ e `python3 scripts/thumb.py --img out/capa_art.png --art --text "LINHA 1|LINHA 2
      youtubeSelfDeclaredMadeForKids: false, youtubeDefaultLanguage: "pt-BR", youtubeDefaultAudioLanguage: "pt-BR", tiktokTitle,
      youtubeTags, youtubeThumbnailUrl, tiktokCoverImageUrl }` (as duas capas = `media_url` do jpg).
    - **Bergvann**: `platforms: ["instagram"]`, `instagramMediaType: "REELS"`, `instagramShareToFeed: true`, `instagramCoverUrl`.
-   - Horário: antes das 11h40 → 12h10 de hoje; antes das 20h15 → 20h45 de hoje; senão → 12h10 de amanhã. Já ocupado: o seguinte.
+   - Horário: canal só às 20h45 (o 12h10 acabou em 28/12/2026): antes das 20h15 → hoje; senão → amanhã. Já ocupado: o seguinte.
      Pronto depois do horário: daqui a 15 min, e avise no resumo.
 4. Confira com `get_scheduled_post` (capa guardada, textos, horário). Se a plataforma recusar a capa, o post segue e você registra.
    Se falhar, registre o erro; não repita o upload em loop.

@@ -16,11 +16,11 @@ const s26 = (t: number): Sprite[] => {
   const d = doze(t), cam = camera("s26", t), pG: V3 = [-0.42, 0, -0.62], pZ: V3 = [0.5, 0, -0.66], ab = eo((t - 36.5) / 0.42), tr = 2 * onda(t, 7) * Math.exp(-Math.max(0, t - 36.92) * 6);
   const X = 0.03, Y1 = 1.4, Hm = 0.47, Wm = 0.36, zP = -0.44; // papel de pé, virado para a câmera, entre os dois rostos
   const P = seq(d, { f: olha(K.calmo, 0.7, 0.2), vira: 0.4, cb: -3 }, [[36.95, 37.1, { f: olha(K.serio, 0.8, 0.5), cb: 3 }, "b"], [37.35, 37.5, { f: olha(K.sabe, 0.9, -0.1), vira: 0.6, cb: -4 }, "b"]]);
-  P.mD = maoNo(R_GUS, cam, [X - 0.04, Y1 + 0.005, zP], pG, P.q); P.mE = maoNo(R_GUS, cam, [X - Wm * 0.46, Y1 - 0.08 - Hm * ab * 0.8, zP], pG, P.q);
+  P.mD = maoNo(R_GUS, cam, [X - Wm * 0.47, Y1 - 0.05, zP], pG, P.q); P.mE = maoNo(R_GUS, cam, [X - Wm * 0.5, Y1 - 0.06 - Hm * ab * 0.62, zP], pG, P.q);
   const Z = seq(d, { f: olha(K.ue, -0.8, 0.3), vira: -0.5, mE: [-112, 190], mD: [112, 190] }, [[36.62, 36.86, { q: [-34, -20], tr: -7, cb: -8, f: olha(K.desconfia, -0.9, 0.3), hat: [3, -10, -4] }, "b"], [37.12, 37.24, { f: olha(K.aiai, -0.9, 0.5), cb: -4 }, "b"], [37.5, 37.62, { q: [-30, -8], cb: 5, f: olha(K.pasmo, -0.8, 0.4) }, "b"]]);
   const ka = Math.round(ab * 10) / 10, un = Wm / 340, fp = naLinha(cam, [X, Y1, zP], un, 0);
   const pap: Sprite = { id: "papel", key: `pp${ka}`, w: 420, h: 560, pe: [210, 24], un: fp.un, pos: fp.pos, rotZ: rad(-3 + tr), sombra: 0, draw: (p) => papel(p, 40, 24, 340, 460, Math.max(0.12, ka)) };
-  return [deFrente("ze", R_ZE, Z, { hE: "punho", hD: "punho" }, { pos: pZ, larg: 900, topo: 160 }, t), pap, ...emDois(deFrente, "gus", R_GUS, P, { hD: "segura", hE: "segura" }, { pos: pG, larg: 1000, topo: 120, sy: 1 }, t, cam, 0.26)];
+  return [deFrente("ze", R_ZE, Z, { hE: "punho", hD: "punho" }, { pos: pZ, larg: 900, topo: 160 }, t), pap, ...emDois(deFrente, "gus", R_GUS, P, { hD: "segura", hE: "segura" }, { pos: pG, larg: 1000, topo: 120, sy: 1 }, t, cam, 0.5)];
 };
 // ---------------- s27: o dedo desce no papel da bancada: Zn (38,38) e Mn (38,82)
 export const PAPEL = { zn: [0.078, 0.925, 0.115] as V3, mn: [0.117, 0.925, 0.115] as V3 };
@@ -72,13 +72,13 @@ const s35 = (t: number): Sprite[] => {
   if (g > 0.75 && fim < 0.1) P.f = K.forcaP; P.q = [6 * g, -14 * (1 - g) * (1 - fim) + 16 * g]; P.tr += 7 * g;
   // cabeça da marreta em cima da tábua nova; a mão fica L para a esquerda
   const L = 150, un = UN, topoAlvo: V3 = [0.34 - (Math.sin(rad(ang)) * L) * un * 0.72 + 0.1 * (1 - g), topo + 0.2 + 0.14 * (1 - g) - 0.1 * fim, 0.265], A = maoNo(R_ZE, cam, topoAlvo, pos, P.q); P.mD = A; const s = rad(ang + 180); P.mE = [A[0] + Math.sin(s) * -0 - Math.sin(rad(ang)) * 62, A[1] + Math.cos(rad(ang)) * 62];
-  const an = Math.round(ang / 3) * 3, ed = emDois(deFrente, "ze", R_ZE, P, { hE: "segura", hD: "segura" }, { pos, larg: 1100, topo: 160, sy: 1, tag: `m${an}`, g: {} }, t, cam, 1.45), k = ed[1];
+  const an = Math.round(ang / 3) * 3, ed = emDois(deFrente, "ze", R_ZE, P, { hE: "segura", hD: "segura" }, { pos, larg: 1100, topo: 160, sy: 1, tag: `m${an}`, g: {} }, t, cam, 0.62), k = ed[1];
   const c = { larg: 1100, topo: 160, sy: 1, pos: k.pos, un: k.un, sombra: 0, tag: `mm${an}`, g: { naD: (p: Pen, m: { D: P2 }) => marreta(p, m.D, an, L) } };
   return [bone("bone", [BONE[0], BONE[1], BONE[2]], { sy: 1 - 0.12 * (h(51.56) + h(51.97)) }), ed[0], deFrente("ze_b", R_ZE, P, { so: "bracos", hE: "segura", hD: "segura" }, c, t), ...estalo("e1", [0.36, topo + 0.02, 0.3], (t - 51.56) / 0.2, UN * 0.55), ...estalo("e2", [0.36, topo + 0.02, 0.3], (t - 51.97) / 0.2, UN * 0.6)];
 };
 // ---------------- s36: os dois debruçados olhando a água encostar na boca
 const s36 = (t: number): Sprite[] => {
-  const d = doze(t), Z = seq(d, { f: olha(K.entende0, 0.4, 1), vira: 0.3, tr: 6, q: [0, 88], mE: [-70, 130], mD: [84, 128], cb: 6, hat: [2, -8, 3] }, [[52.6, 52.74, { f: olha(K.entende, 0.4, 0.9), q: [0, 70], cb: 2 }, "b"], [53.05, 53.2, { f: olha(K.pasmo, 0.4, 0.8), cb: 8, q: [2, 82] }], [53.45, 53.56, { f: olha(K.feliz, 0, 0), q: [-4, 64], cb: -5 }, "b"]]);
+  const d = doze(t), Z = seq(d, { f: olha(K.entende0, 0.4, 1), vira: 0.3, tr: 6, q: [0, 88], mE: [-70, 130], mD: [84, 128], cb: 6, hat: [2, -8, 3] }, [[52.6, 52.74, { f: olha(K.entende, 0.4, 0.9), q: [0, 70], cb: 2 }, "b"], [53.05, 53.2, { f: olha(K.pasmo, 0.4, 0.8), cb: 8, q: [2, 82], hat: [2, -30, 3] }], [53.45, 53.56, { f: olha(K.feliz, 0, 0), q: [-4, 64], cb: -5 }, "b"]]);
   const G = seq(d, { f: olha(K.calmo, -0.5, 1), vira: -0.3, tr: -5, q: [0, 70], mE: [-84, 130], mD: [70, 130], cb: -5 }, [[52.75, 52.9, { f: olha(K.orgulho, -0.5, 0.8), cb: 3 }, "b"], [53.3, 53.42, { f: olha(K.sabe, -0.6, 0), cb: -5, q: [4, 60], vira: -0.45 }, "b"]]);
   return [deFrente("gus", R_GUS, G, { hE: "segura", hD: "segura" }, { pos: [0.22, 0, -0.88], larg: 900, topo: 120 }, t), deFrente("ze", R_ZE, Z, { hE: "segura", hD: "segura" }, { pos: [-0.47, 0, -0.86], larg: 900, topo: 160 }, t), bone("bone", BONE)];
 };
@@ -87,7 +87,7 @@ const s36 = (t: number): Sprite[] => {
 const bocaTomba = (t: number): P2 => { const a = tomba(t); return [0.34 - 0.34 * Math.cos(a) + 1.1 * Math.sin(a), 0.34 * Math.sin(a) + 1.1 * Math.cos(a)]; };
 /** a onda de desenho: sai da boca do barril (B), sobe por cima do Tonho (cobre inteiro em 55,37) e desaba. Folha de 1300x1300, chão em y 1190, Tonho em x 760 */
 const ondaD = (p: Pen, k: number, cai: number, fase: number, B: P2) => {
-  const chao = 1190, x0 = mix(B[0] - 70, 400, ss(k * 1.5)), x1 = mix(B[0] + 70, 985, k), yb = mix(B[1] + 110, chao, ss(k * 1.8)), topo = mix(B[1] - 60, 250, ss(k * 1.05)) + cai * 800, h = yb - topo, tb = (i: number, a: number) => a * Math.sin(i * 1.9 + fase * 6.283);
+  const chao = 1190, x0 = mix(B[0] - 70, 400, ss(k * 1.5)), x1 = mix(B[0] + 70, 985, k), yb = chao, topo = mix(B[1] - 60, 250, ss(k * 1.05)) + cai * 800, h = yb - topo, tb = (i: number, a: number) => a * Math.sin(i * 1.9 + fase * 6.283);
   const costa: P2[] = [[x0, yb]], crista: P2[] = []; for (let i = 1; i <= 7; i++) { const s = i / 7; costa.push([mix(x0 - 34 * k, x1 - 120, Math.pow(s, 1.25)) + tb(i, 7), yb - h * Math.pow(Math.sin(s * 1.5708), 0.8) + tb(i + 3, 7 + 14 * cai)]); }
   if (cai < 0.4) crista.push([x1 - 30, topo + h * 0.0], [x1 + 60, topo + h * 0.1], [x1 + 104, topo + h * 0.26], [x1 + 78, topo + h * 0.38], [x1 + 40, topo + h * 0.34], [x1 + 24, topo + h * 0.5], [x1 + 50, topo + h * 0.76], [x1 + 110 * k, yb]);
   else crista.push([x1 - 20, topo + h * 0.08], [x1 + 70, topo + h * 0.4], [x1 + 130, topo + h * 0.72], [x1 + 190, yb]);
@@ -121,7 +121,7 @@ const s37 = (t: number): Sprite[] => {
   const c = { pos, larg: 1100, topo: 200, sy: 1 }, L: Sprite[] = [deFrente("gus", R_GUS, G, { hD: d > 55.5 ? "palma" : "punho", gD: -10 }, { pos: [0.12, 0, -1.1], larg: 900 }, t), deFrente("ze", R_ZE, Z2, { hE: d > 55.46 ? "palma" : "punho", hD: d > 55.46 ? "palma" : "punho" }, { pos: [-0.36, 0, -0.7], larg: 900 }, t),
     deFrente("tonho", R, P, { hE: t < 54.5 ? (d > 54.3 ? "segura" : "aberta") : boneMao ? "segura" : "aberta", hD: molh || d > 54.76 ? "aberta" : "punho", so: undefined }, { ...c, tag: `${boneMao ? "b" : ""}${molh ? Math.round(((t * 1.7) % 1) * 8) : ""}`, g: { frente: (p, m) => { if (boneMao) { boneNaMao(p, [m.E[0] + 4, m.E[1] - 4]); mao(p, m.E, m.aE, "segura", R.o.skin!, -1); } if (molh) pinga(p, 300 + P.q[0], 440 + P.q[1], (t * 1.7) % 1); } } }, t), ...B];
   // onda e gotas grossas na frente dele
-  const k = ramp(t, 55.03, 55.37), cai = ss((t - 55.4) / 0.34); if (t > 55.03 && cai < 0.97) { const kk = Math.round(k * 14) / 14, cc = Math.round(cai * 10) / 10, f = Math.round(t * 15) % 6, o = naLinha(cam, [0.95, 0, -0.1], UN, 0.95), bo = bocaTomba(Math.min(t, 55.37)), Bo: P2 = [Math.round(760 + (bo[0] - 0.95) / UN), Math.round(1190 - bo[1] / UN)]; L.push({ id: "onda", key: `od${kk}|${cc}|${f}|${Bo[0]}`, w: 1300, h: 1300, pe: [760, 1190], un: o.un, pos: o.pos, sombra: 0, draw: (p) => ondaD(p, kk, cc, f / 6, Bo) }); }
+  const k = ramp(t, 55.07, 55.37), cai = ss((t - 55.4) / 0.34); if (t > 55.08 && cai < 0.97) { const kk = Math.round(k * 14) / 14, cc = Math.round(cai * 10) / 10, f = Math.round(t * 15) % 6, o = naLinha(cam, [0.95, 0, -0.1], UN, 0.95), bo = bocaTomba(Math.min(t, 55.37)), Bo: P2 = [Math.round(760 + (bo[0] - 0.95) / UN), Math.round(1190 - bo[1] / UN)]; L.push({ id: "onda", key: `od${kk}|${cc}|${f}|${Bo[0]}`, w: 1300, h: 1300, pe: [760, 1190], un: o.un, pos: o.pos, sombra: 0, draw: (p) => ondaD(p, kk, cc, f / 6, Bo) }); }
   L.push(...respingo("og1", naLinha(cam, [1.3, 1.5, -0.1], UN, 1.0).pos, UN * 1.2, t < 55.46 ? 0 : (t - 55.34) / 0.5, { n: 14, sem: 31, forca: 1.5, r: 19, abre: 150 }), ...respingo("og2", naLinha(cam, [0.85, 0.12, -0.1], UN, 1.0).pos, UN * 1.0, t < 55.54 ? 0 : (t - 55.42) / 0.6, { n: 14, sem: 47, forca: 1.2, r: 20, abre: 120, chao: 0.1 / UN }));
   return L;
 };
@@ -130,13 +130,13 @@ const boneNaMao = (p: Pen, M: P2) => { p.g.save(); p.g.translate(M[0], M[1]); p.
 /** pingos escorrendo do molhado: ombro (x, y) */
 const pinga = (p: Pen, x: number, y: number, k: number) => { for (let i = 0; i < 9; i++) { const q = (k + rnd(i + 3)) % 1, s = (i % 2 ? 1 : -1) * (70 + 90 * rnd(i + 8)), y0 = y - 90 + 330 * rnd(i + 13); gota(p, x + s, y0 + 190 * q * q, 10 - 4 * q, 0, 6); } };
 // ---------------- s38: rótulo do saco; o Zé concorda; o Tonho de toalha espirra (58,1)
-const toalha = (p: Pen, x: number, y: number, a: number) => { // x, y = meio dos ombros
-  const q = suave([[x - 52, y - 26], [x - 104, y - 4], [x - 142, y + 70], [x - 150, y + 190], [x - 132 + a, y + 306], [x - 60, y + 322], [x + 10, y + 300], [x + 74, y + 326], [x + 138 + a, y + 300], [x + 150, y + 186], [x + 142, y + 66], [x + 104, y - 6], [x + 54, y - 26], [x + 6, y + 22]]);
-  p.poly(q, "#fbf3e2", 11); p.clip(q, () => { for (const o of [226, 262]) p.stroke([[x - 170, y + o + 6], [x - 60, y + o + 20], [x + 20, y + o - 4], [x + 170, y + o + 6]], 18, "#d8564a"); p.poly([[x + 70, y - 60], [x + 190, y - 60], [x + 190, y + 340], [x + 104, y + 340]], "rgba(150,120,90,0.25)", 0); p.stroke([[x + 6, y + 20], [x - 14, y + 130], [x + 4, y + 310]], 8); p.stroke([[x - 96, y + 40], [x - 104, y + 170]], 6, "#cdbb9c"); p.stroke([[x + 92, y + 50], [x + 100, y + 180]], 6, "#cdbb9c"); }); p.poly(q, null, 11);
+const toalha = (p: Pen, x: number, y: number, a: number) => { // x, y = meio dos ombros: toalha enrolada na nuca, com as duas pontas caídas no peito
+  for (const s of [-1, 1]) { const q = suave([[x + s * 36, y - 30], [x + s * 92, y - 14], [x + s * 116, y + 40], [x + s * 112 + a, y + 128], [x + s * 106 + a, y + 196], [x + s * 74 + a, y + 204], [x + s * 42 + a, y + 194], [x + s * 44, y + 110], [x + s * 40, y + 34]]);
+    p.poly(q, "#fbf3e2", 11); p.clip(q, () => { for (const o of [140, 166]) p.stroke([[x + s * 20 + a, y + o], [x + s * 140 + a, y + o + 6]], 13, "#d8564a"); p.stroke([[x + s * 74, y + 10], [x + s * 78, y + 116]], 6, "#cdbb9c"); }); p.poly(q, null, 11); for (let i = 0; i < 4; i++) p.stroke([[x + s * (52 + i * 15) + a, y + 202], [x + s * (52 + i * 15) + a, y + 216]], 6); }
 };
 const s38 = (t: number): Sprite[] => {
   const d = doze(t), ent = eo((t - 56.05) / 0.3), ded = ss((t - 56.7) / 0.17), tq = pulso(t, 56.87, 0.05, 10) + pulso(t, 57.32, 0.05, 10), P = seq(d, { f: K.explica, cb: 2, vira: 0 }, [[56.62, 56.76, { f: olha(K.sabe, 0.1, 0.6), cb: 4 }], [57.02, 57.16, { f: K.explica, cb: -4 }, "b"], [57.66, 57.8, { f: olha(K.orgulho, 0, 0), cb: 0 }], [58.12, 58.24, { f: olha(K.ue, 0.9, 0), vira: 0.4, cb: 6 }, "b"], [58.56, 58.7, { f: olha(K.sabe, 0, 0), vira: 0, cb: -3 }, "b"]]);
-  const w = 226, X = 300 + P.q[0], Y = 975 - 300 + P.q[1] - 6 * ent, ang = Math.round(2 * onda(t, 0.5)); P.mE = [-118, 205]; const des = mix(56, 40, tq); P.mD = [mix(120, 124, ded) + (ded > 0.5 ? (des - 40) * 0.9 : 0), mix(205, 104, ded)]; P.fD = false; P.cD = ded > 0.05 ? 1 : 0;
+  const w = 172, X = 300 + P.q[0], Y = 975 - 318 + P.q[1] - 6 * ent, ang = Math.round(2 * onda(t, 0.5)); P.mE = [-92, 205]; const des = mix(56, 40, tq); P.mD = [mix(94, 98, ded) + (ded > 0.5 ? (des - 40) * 0.9 : 0), mix(205, 104, ded)]; P.fD = false; P.cD = ded > 0.05 ? 1 : 0;
   const Z = seq(d, { f: K.concorda, vira: 0.3, mE: [-112, 190], mD: [112, 190], q: [0, 0] }, [[56.6, 56.74, { q: [0, 9], cb: 6, f: olha(K.concorda, 0.7, 0.3) }], [56.8, 56.94, { q: [0, 0], cb: -3 }], [57.0, 57.12, { q: [0, 9], cb: 6 }], [57.2, 57.34, { q: [0, 0], cb: -2 }], [58.12, 58.24, { f: olha(K.pasmo, 0.9, 0), q: [-8, -10], cb: -5 }, "b"], [58.5, 58.64, { f: K.ri, cb: 5, q: [0, 0] }, "b"]]);
   const E = 58.1, fr = 1.6 * onda(t, 11), N = seq(d, { f: K.funga, vira: -0.1, mE: [-34, 100], mD: [34, 106], cE: 1, cD: 1, fE: true, fD: true, hat: [18, -6, 22], cb: -4, q: [0, 10] }, [[56.7, 56.84, { f: K.encharcado, cb: 3 }], [57.36, 57.5, { f: K.funga, cb: -5 }], [57.66, 57.96, { f: K.vai, cb: -14, q: [6, -8], tr: 4 }], [58.02, 58.1, { f: K.atchim, cb: 17, q: [-8, 26], tr: -7 }, "x"], [58.4, 58.56, { f: K.encharcado, cb: 0, q: [0, 12], tr: 0 }, "b"], [58.78, 58.9, { f: K.funga, cb: -6 }]]); N.q = [N.q[0] + (t < 57.6 || t > 58.6 ? fr : 0), N.q[1]];
   const kp = (t * 1.3) % 1, pT: V3 = [0.6, 0, -0.42];

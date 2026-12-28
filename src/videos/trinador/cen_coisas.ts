@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { NOINK, Pancada, Pt, TAU, U, ao, bolota, box, ctex, cylG, instancia, lamb, latheG, mergeGeometries, mesh, rep, rnd, tabuaX } from "./cen_base";
 import { Jorro } from "./cen_jorro";
 import { V3, cl, eo, mix, ramp, ss } from "./contrato";
-import { ALTO, BICO, VAZA, jato, pipaX } from "./trajetos";
+import { ALTO, BICO as BICO0, VAZA, jato, pipaX, nivel } from "./trajetos";
 
 // ---------------- adubo: monte de grão branco-rosado
 const aduboTex = () => ctex("triAdubo", 512, 512, (g, r) => { g.fillStyle = "#e2c4c4"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 2600; i++) { const x = r() * 512, y = r() * 512, s = U(r, 4, 9), c = ["#fff4f2", "#f6dcd8", "#eec4c4", "#e0a8ae", "#ffffff", "#d8a0a0"][Math.floor(r() * 6)]; for (const a of [0, 512, -512]) for (const b of [0, 512, -512]) { if (x + a < -12 || x + a > 524 || y + b < -12 || y + b > 524) continue; g.fillStyle = "rgba(120,60,66,0.45)"; g.beginPath(); g.arc(x + a + 1.3, y + b + 2, s, 0, TAU); g.fill(); g.fillStyle = c; g.beginPath(); g.arc(x + a, y + b, s, 0, TAU); g.fill(); g.fillStyle = "rgba(255,255,255,0.7)"; g.beginPath(); g.arc(x + a - s * 0.3, y + b - s * 0.35, s * 0.32, 0, TAU); g.fill(); } } });
@@ -73,6 +73,9 @@ export class Pipa {
 /** jato da mangueira: sai do BICO e cai dentro da boca */
 export class JatoMang {
   private j = new Jorro(); g = this.j.g;
-  update(t: number) { const k = jato(t); this.g.visible = k > 0.02; if (k <= 0.02) return; const dx = 0.02 - BICO[0], dz = -0.02 - BICO[2], D = Math.hypot(dx, dz), v = 3.4, tq = D / v, vy = (ALTO - 0.06 - BICO[1]) / tq + 4.9 * tq, b = 0.02 * Math.sin(t * 31); this.j.update(t, { o: [BICO[0], BICO[1] + b, BICO[2]], dir: Math.atan2(dx, dz), v, vy: vy + b * 6, w0: 0.075 * k, w1: 0.17 * k, e0: 0.075 * k, e1: 0.15 * k, dentro: 0.02, chao: ALTO - 0.08, ate: cl((t - 23.88) / 0.14), rasga: 0.35, fios: 6, fio: 0.009 }); }
+  update(t: number) {
+    // s36: a mangueira (fora do quadro) enche o barril consertado; no s20 o jato também vem de fora do quadro, nunca do meio do céu
+    if (t >= 52.05 && t < 53.6) { const k = 1 - ramp(t, 53.3, 53.55), o: V3 = [-0.85, 1.95, 0.1], dx = -0.02 - o[0], dz = -0.02 - o[2], D = Math.hypot(dx, dz), v = 2.6, tq = D / v, a = Math.max(0.55, nivel(t)); this.g.visible = k > 0.02; if (k > 0.02) this.j.update(t, { o, dir: Math.atan2(dx, dz), v, vy: (a - o[1]) / tq + 4.9 * tq, w0: 0.05 * k, w1: 0.08 * k, e0: 0.05 * k, e1: 0.08 * k, dentro: 0.02, chao: a - 0.02, ate: 1, rasga: 0.3, fios: 5, fio: 0.007 }); return; }
+    const k = jato(t), BICO: V3 = t >= 25.03 ? [1.5, 2.3, -1.0] : BICO0; this.g.visible = k > 0.02; if (k <= 0.02) return; const dx = 0.02 - BICO[0], dz = -0.02 - BICO[2], D = Math.hypot(dx, dz), v = 3.4, tq = D / v, vy = (ALTO - 0.06 - BICO[1]) / tq + 4.9 * tq, b = 0.02 * Math.sin(t * 31); this.j.update(t, { o: [BICO[0], BICO[1] + b, BICO[2]], dir: Math.atan2(dx, dz), v, vy: vy + b * 6, w0: 0.075 * k, w1: 0.17 * k, e0: 0.075 * k, e1: 0.15 * k, dentro: 0.02, chao: ALTO - 0.08, ate: cl((t - 23.88) / 0.14), rasga: 0.35, fios: 6, fio: 0.009 }); }
 }
 export { ramp };

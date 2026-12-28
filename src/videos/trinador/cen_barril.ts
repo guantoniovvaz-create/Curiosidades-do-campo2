@@ -55,7 +55,7 @@ export class Barril {
   }
   mata(cor: string) { this.poca.mata(cor); this.poca2.mata(cor); }
   update(t: number, plano: string) {
-    const G = this.corpo, no38 = plano === "s38", V = temBarril(t); G.visible = V; this.mundo.visible = V || t < 4.38; void this.corda;
+    const G = this.corpo, no38 = plano === "s38", V = temBarril(t); G.visible = V && !no38; /* no fim o barril já tombou: não volta a ficar em pé */ this.mundo.visible = V || t < 4.38; void this.corda;
     // ---- pose
     G.position.set(0, 0, 0); G.rotation.set(0, 0, 0); const K = vaza(t), J = jato(t), an = tomba(t);
     if (no38) G.position.set(...LUGAR38);
@@ -64,16 +64,16 @@ export class Barril {
     else if (an > 0) { const f = new THREE.Vector3(Math.cos(Math.PI / 6), 0, -Math.sin(Math.PI / 6)), p = f.clone().multiplyScalar(R_BOCA); G.quaternion.setFromAxisAngle(new THREE.Vector3(f.z, 0, -f.x), an); G.position.copy(p).sub(p.clone().applyQuaternion(G.quaternion)); }
     else if (J > 0) { G.rotation.set(0.012 * J * Math.sin(t * 71), 0, 0.014 * J * Math.sin(t * 59 + 1)); G.position.set(0.006 * J * Math.sin(t * 83), 0.004 * J * Math.abs(Math.sin(t * 65)), 0); }
     else for (const a of [51.56, 51.97]) { const d = t - a; if (d > 0 && d < 0.4) { G.rotation.z = 0.022 * Math.exp(-d * 11) * Math.sin(d * 60); G.scale.y = 1; } }
-    G.updateMatrixWorld(); this.som.visible = V && an < 0.05; this.som.position.set(G.position.x, 0.013, G.position.z + (t >= 9.3 && t < 10.7 ? 0.45 : 0)); // sombra de contato
+    G.updateMatrixWorld(); this.som.visible = V && !no38 && an < 0.05; this.som.position.set(G.position.x, 0.013, G.position.z + (t >= 9.3 && t < 10.7 ? 0.45 : 0)); // sombra de contato
     // ---- tábua nova
     const c = conserto(t); this.nova.visible = c > 0; if (c > 0) { let y = (1 - c) * 0.55; for (const [a, de] of [[51.56, 0.72], [51.97, 0.88]]) { const d = t - a; if (d >= 0 && d < 0.05) y = mix((1 - de) * 0.55, y, d / 0.05); } if (t < 51.45) y += 0.10 * (1 - ss(cl((t - 51.25) / 0.14))); this.nova.position.y = y; } { const f = c > 0 && c < 1 ? 1 + 0.11 * Math.min(0.62, this.nova.position.y * 5.2) : 1; this.arcoC.scale.set(f, 1, f); } // o arco afrouxa para a tábua nova entrar
     const mol = (t < 4.38 ? 1 : t < 18.45 ? 0 : t < 51 ? ramp(t, 18.5, 18.8) : 0.5); this.molhada.color.setRGB(mix(1, 0.62, mol), mix(1, 0.56, mol), mix(1, 0.55, mol));
     // ---- água de dentro
     const seco = t >= 4.38 && t < 17.3, y = an > 0 ? mix(nivel(t), 0.5, cl(an / 1.1)) : nivel(t), cheia = y > ALTO - 0.02; this.ag.m.visible = !seco && !(t >= 9.3 && t < 11); this.ag.m.position.y = Math.min(y, ALTO + 0.002);
-    const cai: [number, number] = t < 4.4 ? [-0.1, 0.02] : t < 19 ? [0.12, -0.06] : [0.05 + 0.1 * Math.sin(t * 6), -0.05], forca = t < 1.6 ? 0.9 : t < 3.1 ? 0.3 : t < 4.38 ? 1 : t < 17.4 ? 0 : t < 18.55 ? 1 : t < 19.95 ? 0.25 : t < 21 ? 1 : t < 22.4 ? 0.2 : J > 0 ? 1.5 * J : t > 52.1 && t < 53.4 ? 0.35 : 0, mexe = 0.12 + 0.8 * forca + (cheia ? 0.18 : 0);
+    const cai: [number, number] = t < 4.4 ? [-0.1, 0.02] : t < 19 ? [0.12, -0.06] : t > 52 ? [-0.02, -0.02] : [0.05 + 0.1 * Math.sin(t * 6), -0.05], forca = t < 1.6 ? 0.9 : t < 3.1 ? 0.3 : t < 4.38 ? 1 : t < 17.4 ? 0 : t < 18.55 ? 1 : t < 19.95 ? 0.25 : t < 21 ? 1 : t < 22.4 ? 0.2 : J > 0 ? 1.5 * J : t > 52.1 && t < 53.4 ? 0.8 : 0, mexe = 0.12 + 0.8 * forca + (cheia ? 0.18 : 0);
     this.ag.set(t, raio(Math.min(y, ALTO)) - (cheia ? 0.012 : ESP + 0.002), mexe, cai, forca, cheia ? 0.02 + 0.006 * Math.sin(t * 7) : 0);
     // ---- transborda
-    const tr = no38 ? 0.3 : t < 53.55 ? 0 : 0.9 * ramp(t, 53.55, 54.2) * (an > 0.5 ? 0 : 1); this.esc.update(t, tr, no38 ? 1.2 : (t - 53.5) / 0.55);
+    const tr = no38 ? 0 : t < 53.55 ? 0 : 0.9 * ramp(t, 53.55, 54.2) * (an > 0.5 ? 0 : 1); this.esc.update(t, tr, no38 ? 1.2 : (t - 53.5) / 0.55);
     // ---- jorro pela tábua curta
     const alaga = ss(cl((t - 24.2) / 1.6)) * (t < 27 ? 1 : 1 - ramp(t, 27, 29)), agY = 0.012 + 0.075 * alaga; this.esp.g.visible = this.espB.g.visible = false;
     const lev = []; const vivo = K > 0.015 && c === 0 && !no38; this.jorro.g.visible = vivo; let onde: V3 = [Math.sin(ANG) * 0.8, 0, Math.cos(ANG) * 0.8];

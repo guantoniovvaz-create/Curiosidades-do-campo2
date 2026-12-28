@@ -19,7 +19,7 @@ const s16 = (t: number): Sprite[] => {
   const PER = 0.35, w = (t - 19.9) / PER, n = Math.floor(w), f = w - n, sobeK = ss(f / 0.3), vi = ss((f - 0.2) / 0.22), sai = ss((f - 0.78) / 0.22), ang = mix(6, 114, vi) - 50 * sai, d = t;
   const N: Pose = soma(pose({ f: n % 3 === 0 ? K.afoba : n % 3 === 1 ? K.esforco : K.bufa, vira: -0.35, careca: true, q: [12 - 26 * vi + 14 * sai, 26 - 34 * vi + 30 * sai], tr: 6 - 16 * vi + 9 * sai, cb: 6 * vi, pe: [[-14, 0], [14, f < 0.3 ? -26 * Math.sin(f * 10.4) : 0]] }), {});
   const olho = 0.9 - 0.7 * f, Z = seq(doze(t), { f: olha(K.pasmo, olho, -0.4 + 0.7 * f), vira: 0.6, mE: [-112, 186], mD: [112, 186] }, [[20.5, 20.64, { f: olha(K.aiai, 0.8, 0.5), cb: 5 }, "b"]]), G = pose({ f: olha(d > 20.5 ? K.sabe : K.calmo, 0.7, 0), vira: 0.4, cb: 3 * onda(t, 1.4), ...CRUZA });
-  return [...plateiaBarril(t, Z, G, [-0.66, 0, -0.6], [-0.2, 0, -1.25]),
+  return [...plateiaBarril(t, Z, G, [-0.66, 0, -0.6], [-0.2, 0, -1.25]).slice(1), // só o Zé olhando: o balde tapava o rosto do doutor
     ...viraBalde({ id: "tonho", R: R_TONHO, P: N, pos: [0.62, 0, -0.42], plano: "s16", lado: -1, bico: [0.08, 1.3, -0.05], ang, sobe: [-24 * (1 - sobeK) - 70 * sai, -120 * (1 - sobeK) - 60 * sai], agua: f > 0.72 ? 0 : 1, jato: { ini: (f - 0.36) * 4, fim: ss((f - 0.66) / 0.34) * 0.95, y1: 0.5, z: -0.05, larg: 96 }, tag: `s${Math.round(((t * 1.6) % 1) * 8)}`, c: { g: { rosto: suorFrente((t * 1.6) % 1) } } }, t),
     boneF(), ...respingo("rsp", [0.0, 1.12, 0.12], UN * 0.8, cl(((f + 0.52) % 1) * 0.98 + 0.01), { n: 11, sem: 7 + (n % 3), forca: 0.9 })];
 };
@@ -28,7 +28,7 @@ const s17 = (t: number): Sprite[] => {
   const d = doze(t), sac = t > 21.14 && t < 21.5 ? onda(t, 6) : 0;
   const P = seq(d, { f: olha(K.ue, -0.3, 0.9), vira: -0.2, careca: true, mE: [-120, 150], mD: [120, 150], fE: true, fD: true, q: [0, 4] }, [[21.04, 21.16, { pe: [[-40, -74], [4, 0]], pg: [18, 0], q: [14, -4], tr: 6, mE: [-176, 60], mD: [176, 70], f: olha(K.bufa, 0, 0) }, "b"], [21.46, 21.56, { pe: [[-22, 0], [22, 0]], pg: [0, 0], q: [0, 10], tr: 0 }], [21.56, 21.76, { q: [4, 176], tr: -3, cb: -3, cd: [0, 20], pe: [[-46, 0], [40, 0]], mE: [-94, 176], mD: [104, 172], vira: -0.7, f: olha(K.bravo, -0.9, 0.7) }, "b"], [21.95, 22.05, { f: olha(K.irrita, -0.9, 0.7), cb: -7, cd: [-6, 26] }, "b"], [22.26, 22.36, { cb: 3 }]]);
   if (sac) P.pe = [[P.pe[0][0] + 10 * sac, P.pe[0][1]], P.pe[1]];
-  return [deFrente("tonho", R_TONHO, P, { hE: "punho", hD: "punho" }, { pos: [0.46, 0, -0.62], larg: 1000, sy: 1, tag: `s${Math.round(((t * 0.9) % 1) * 8)}`, g: { rosto: suorFrente((t * 0.9) % 1) } }, t), boneF()];
+  return [deFrente("tonho", R_TONHO, P, { hE: "punho", hD: "punho" }, { pos: [0.66, 0, -0.72], larg: 1000, sy: 1, tag: `s${Math.round(((t * 0.9) % 1) * 8)}`, g: { rosto: suorFrente((t * 0.9) % 1) } }, t), bone("bone", [BONE[0] - 0.09, BONE[1], BONE[2]])]; // boné um palmo para a esquerda: a aba passava na boca dele;
 };
 // ---------------- s18: manda o caminhão-pipa vir, triunfante; o Zé tapa um olho
 const s18 = (t: number): Sprite[] => {
@@ -48,7 +48,7 @@ const s19 = (t: number): Sprite[] => {
   const forte = ramp(t, 23.86, 24.05), tr = forte * onda(t, 9), tr2 = forte * onda(t, 6.7, 0.3), pos: V3 = [0.9 + 0.012 * tr, 0, -0.9], cam = camera("s19", t), d = doze(t), B = noCartao(cam, BICO, pos, UN);
   const P = seq(d, { f: K.convence2, vira: -0.4, careca: true, tr: 4, q: [0, 6] }, [[23.84, 23.96, { f: K.sacode, tr: 7, q: [12, 22], cb: -4, pe: [[-34, 0], [40, 0]] }, "b"], [24.35, 24.5, { f: K.sacode2, cb: 5 }], [24.72, 24.84, { f: K.sacode, tr: 6, cb: -3 }]]);
   P.q = [P.q[0] + 7 * tr2, P.q[1] + 6 * tr]; P.tr += 2.4 * tr; P.cb += 5 * tr2; P.cd = [6 * tr, 5 * tr2]; P.vento = 0.5 * forte + 0.3 * tr;
-  const E: P2 = [B[0] + 26 + 5 * tr2, B[1] - 232 + 8 * tr], D: P2 = [B[0] + 74 + 7 * tr, B[1] - 330 + 6 * tr2]; P.mE = maoEm(R_TONHO, P.q, E); P.mD = maoEm(R_TONHO, P.q, D);
+  const E: P2 = [B[0] + 26 + 5 * tr2, B[1] - 232 + 8 * tr], D: P2 = [B[0] + 74 + 7 * tr, B[1] - 330 + 6 * tr2]; const mE: P2 = [B[0] + 12 + 3 * tr2, B[1] - 74 + 6 * tr], mD: P2 = [B[0] + 22 + 5 * tr, B[1] - 150 + 5 * tr2]; P.mE = maoEm(R_TONHO, P.q, mE); P.mD = maoEm(R_TONHO, P.q, mD); // as duas mãos no cano, acima do boné
   const c = (q: P2): P2 => [300 + q[0], 975 - q[1]], k = Math.round(t * 30);
   return [deFrente("tonho", R_TONHO, P, { hE: "segura", hD: "segura" }, { pos, larg: 1500, topo: 220, sy: 1, tag: `mg${k}`, g: { tras: (p) => cobra(p, curva(LADO, [430, 800], [300, 740], 10)), meio: (p) => mangueira(p, c(B), c(E), c(D)), frente: (p, m) => { mao(p, m.E, m.aE - 0.6, "segura", R_TONHO.o.skin!, -1); mao(p, m.D, m.aD, "segura", R_TONHO.o.skin!, 1); } } }, t), boneF(),
     ...(t > 24.0 ? respingo("rsp", [0.02, 1.14, 0.1], UN, ((t * 2.6) % 1) * 0.7 + 0.29, { n: 12, sem: 20 + Math.floor(t * 2.6), forca: 1.1, abre: 80 }) : [])];
@@ -58,12 +58,12 @@ const s20 = (t: number): Sprite[] => {
   const d = doze(t), P = seq(d, { f: K.sacode2, vira: -0.3, careca: true, mE: [-150, 130], mD: [150, 130], fE: true, fD: true, tr: 4, q: [0, 6] }, [[25.3, 25.42, { f: olha(K.ue, -0.6, 0.8), vira: -0.5, cb: -4, mE: [-122, 196], mD: [122, 196], tr: 0 }, "b"], [25.54, 25.66, { f: olha(K.queixo, -0.4, 0.5), q: [0, -12], cd: [0, -8], vira: -0.2 }, "b"], [25.72, 25.9, { q: [0, 12], cd: [0, 8], mE: [-104, 226], mD: [104, 226], f: olha(K.queixo, 0, 0) }], [26.12, 26.24, { cb: 5 }]]);
   const h = onda(t, 1.9), Z = seq(d, { f: K.pasmo, vira: 0.3, mE: [-120, 96], mD: [120, 96], fE: true, fD: true }, [[25.6, 25.75, { f: olha(K.aiai, 0.6, 0.6) }]]); Z.pe = [[-6, h > 0 ? -86 * h : 0], [6, h < 0 ? 86 * h : 0]]; Z.pg = [h > 0 ? 24 : 0, h < 0 ? 24 : 0]; Z.q = [10 * h, -10 * Math.abs(h)]; Z.tr = 5 * h;
   const ag = (sem: number) => (p: Pen) => naAgua(p, 300, 906, 176, ((Math.round(t * 12) % 8) + sem) / 8), tg = `${Math.round(t * 12) % 8}`;
-  return [deFrente("tonho", R_TONHO, P, { hE: "aberta", hD: "aberta" }, { pos: [-0.26, 0, -2.3], larg: 1000, sy: 1, sombra: 0, tag: tg, g: { frente: ag(0) } }, t), deFrente("ze", R_ZE, Z, { hE: "punho", hD: "punho" }, { pos: [0.2, 0, -2.6], larg: 1000, sy: 1, sombra: 0, tag: tg, g: { frente: ag(3) } }, t), bone("bone", [BONE[0], BONE[1] + 0.01, BONE[2]], { rotZ: -0.3 * ss((t - 25.2) / 0.25) + 0.05 * onda(t, 3.1) })];
+  return [deFrente("tonho", R_TONHO, P, { hE: "aberta", hD: "aberta" }, { pos: [-0.11, 0, -2.38], larg: 1000, sy: 1, sombra: 0, tag: tg, g: { frente: ag(0) } }, t), deFrente("ze", R_ZE, Z, { hE: "punho", hD: "punho" }, { pos: [0.34, 0, -2.67], larg: 1000, sy: 1, sombra: 0, tag: tg, g: { frente: ag(3) } }, t), bone("bone", [BONE[0] - 0.08, BONE[1] + 0.01, BONE[2]], { rotZ: -0.3 * ss((t - 25.2) / 0.25) + 0.05 * onda(t, 3.1) })];
 };
 // ---------------- s21: o doutor arranca a folha amarela do galho (27,1) e traz para perto
-const LF = 170; // folha de 0,36 m na mão dele: exagero para ler no celular
+const LF = 128; // a mesma folha que pendia do galho (0,26 m)
 const s21 = (t: number): Sprite[] => {
-  const d = t, pos: V3 = [-0.3, 0, -0.78], cam = camera("s21", t), tem = t >= 27.1, k = ss((t - 27.16) / 0.34), pux = pulso(t, 27.1, 0.05, 7);
+  const d = t, pos: V3 = [-0.2, 0, -0.78], cam = camera("s21", t), tem = t >= 27.1, k = ss((t - 27.16) / 0.34), pux = pulso(t, 27.1, 0.05, 7);
   const P = seq(doze(t), { f: olha(K.calmo, -0.6, -0.4), vira: -0.5, tr: 0, mE: [-116, 180], mD: [112, 190], fE: true }, [[26.55, 26.8, { cb: -5, tr: -4, q: [-8, 0] }], [27.02, 27.1, { tr: 3, cb: 2 }], [27.12, 27.24, { tr: 5, q: [8, -4], cb: 4 }, "b"], [27.4, 27.56, { vira: -0.35, f: olha(K.serio, -0.8, 0.5), cb: -5, tr: -5, q: [-20, 0] }], [27.74, 27.88, { f: olha(K.sabe, 0, 0), vira: 0.1, cb: 4 }, "b"]]);
   const al = maoNo(R_GUS, cam, [FOLHA[0] + 0.015, FOLHA[1] - 0.03, FOLHA[2]], pos, P.q), ch = ss((d - 26.56) / 0.3), rep: P2 = [-116, 180], perto: P2 = [-188, -34]; P.mE = tem ? [mix(al[0] - 6, perto[0], k), mix(al[1] + 26 * pux, perto[1], k)] : [mix(rep[0], al[0], ch), mix(rep[1], al[1], ch)];
   const ang = Math.round((mix(-30, 8, k) + 16 * onda(t, 5) * Math.exp(-(t - 27.1) * 5) + 3 * onda(t, 0.9)) / 3) * 3;

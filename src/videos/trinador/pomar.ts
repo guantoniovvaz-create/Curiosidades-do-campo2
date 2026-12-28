@@ -66,7 +66,7 @@ export class Pomar implements Mundo {
   update(t: number, cam: THREE.Camera, plano: string): void {
     VENTO.value = t; this.look(saude(t) > 0.5); this.pais.update(t); this.fauna.update(t, plano); this.cata.g.visible = plano !== "s11"; this.cata.update(t); this.fumo.update(t, cam); if (this.est === 1) this.cint.update(t, cam); this.barril.update(t, plano); this.baldes.update(t); this.pipa.update(t, cam); this.jato.update(t);
     // folha herói: grande no s07; some quando o doutor arranca (27,1)
-    this.folha.g.visible = saude(t) < 0.5; this.folha.update(t, plano === "s07", t < 27.1, plano === "s21" ? ss(cl((t - 26.85) / 0.25)) : 0);
+    this.folha.g.visible = saude(t) < 0.5; this.folha.update(t, plano === "s07", t < 27.1, plano === "s21" ? ss(cl((t - 26.85) / 0.25)) : 0, plano === "s21");
     // folhas caindo no s02 (e uma ou outra depois)
     { const M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), L: [number, number, number, number][] = [[1.55, -0.62, 1.52, -0.62], [1.75, -1.32, 1.62, -0.72], [1.2, -0.92, 1.9, -0.6], [2.0, -0.78, 1.3, -0.7], [4.9, -0.5, 1.7, -0.8], [26.95, -0.9, 1.5, -0.7], [27.15, -0.4, 1.25, -0.85]]; L.forEach(([t0, x, y, z], i) => { const d = t - t0, viva = d > 0 && d < 2.4 && plano !== "s01" && plano !== "s03", Y = y - 0.62 * d - 0.05 * Math.sin(d * 7); M.compose(new THREE.Vector3(x + 0.16 * Math.sin(d * 4.2 + i) + 0.06 * d, Math.max(0.02, Y), z + 0.08 * Math.cos(d * 3.4 + i)), q.setFromEuler(e.set(0.5 * Math.sin(d * 5 + i), 0.7 * Math.sin(d * 3 + i * 2), -0.6 + 1.1 * Math.sin(d * 4.2 + i + 0.8))), new THREE.Vector3().setScalar(viva ? 0.17 : 0.0001)); this.caidas.setMatrixAt(i, M); }); this.caidas.instanceMatrix.needsUpdate = true; }
     // s05: monte cresce a cada pá; s06: carroças viram
