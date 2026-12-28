@@ -43,7 +43,8 @@ ganha do resto do arquivo.
 - **SEMANA DA CARPA, 7 VÍDEOS (dono, 28/12/2026: "os roteiros para o próximos dias está okey"):** o vídeo do canal sai de `automacao/semana_2027-01-02.md`,
   na ordem de lá, no **MOLDE CURTO** (35 a 42 s, fim que emenda no começo; ganha das REGRAS VIRAIS 1, 6 e 7 e do teste de duração). Roteiro já
   aprovado: só ajuste o que a conferência de fato ou a voz exigir. O "Nesse mundo" fica guardado e volta (N03) quando os 7 acabarem.
-  Se o milho deixar a semana em 90% ou menos, o "Peixe no arroz" é adiantado para 30/12 e a fila anda.
+  **Sobrou limite, adianta a agenda** (dono, 28/12: "Se sobrar os limite a gente adianta a a agenda"): depois de cada vídeo entregue até 01/01, com a
+  semana em 90% ou menos, faça o próximo roteiro da fila para o dia seguinte (30/12 arroz, 31/12 ímã…), e a fila anda.
 - **20h45 = "NESSE MUNDO", FORMATO FIXO (aprovado pelo dono em 23/12/2026; guardado durante a semana da carpa).** Todo dia, no TikTok e no YouTube: o vídeo começa com "Nesse
   mundo…" e conta, como mistério, uma lenda que existe de verdade na boca do povo, **sem dizer de quem é**; só a última fala revela: "E aí?
   Você conhecia a história do Saci-Pererê?". Título, capa, hashtags, descrição, tags e primeiro comentário também não entregam o nome.
