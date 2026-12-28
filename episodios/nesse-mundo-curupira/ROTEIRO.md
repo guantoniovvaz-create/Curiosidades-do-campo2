@@ -1,7 +1,7 @@
-# "NESSE MUNDO" N02 — o rastro que fica mais longe (27/12/2026, 20h45, TikTok + YouTube)
+# "NESSE MUNDO" N02 — o rastro que fica mais longe (28/12/2026, 20h45, TikTok + YouTube)
 
 Lenda: **Curupira**. O nome só aparece na última palavra da última fala: nada de nome, cabelo vermelho ou pé virado em título, capa, hashtag,
-descrição, tag, primeiro comentário ou placa. Dia ímpar = "TESTE normal" (40–62 s).
+descrição, tag, primeiro comentário ou placa. Feito como "TESTE normal" (40–62 s) para 27/12; saiu em 28/12, dia par, e conta como "TESTE 60–75 s" (60,07 s).
 
 - Composição `MundoCurupira` (`src/videos/mundoCurupira`), áudio `audio_curupira/`, 60,04 s (1802 quadros), 178 palavras, narrador "Voz 1".
 - **A graça**: a pegada tem os dedos para um lado, então o Tonho segue para esse lado; só que o dono dela tem o pé virado para trás e foi para o
@@ -134,7 +134,7 @@ dono do lugar. Não parecido com desenho de outra obra (nem com o Sítio do Pica
 Mata viva de dia (passarinho, cigarra), viola lenta; machadada seca com eco; o **assobio** é a marca: agudo, duas notas, vindo da esquerda, da direita e de cima (panorama); drone quando a trilha some; baião torto
 nos três "andou"; noite de grilo e coruja; respiro quase mudo de 39,2 a 40,3; kalimba curiosa nas mãozinhas; respiro antes de "E aí?"; baião alegre no fim e um assobio para fechar.
 
-## Texto do post (27/12/2026, 20h45, TikTok + YouTube) — o dono posta à mão
+## Texto do post (28/12/2026, 20h45, TikTok + YouTube) — o dono posta à mão
 - **Título**: `RASTRO DE QUEM?! #misterio #roça #historia #folclore #shorts` (no TikTok, `#aprendanotiktok` no lugar de `#shorts`)
 - **Descrição**: Nesse mundo tem um rastro que, quanto mais você segue, mais longe fica. O Tonho entrou na mata de machado, ouviu um assobio que vinha de todo lado, seguiu uma pegada de criança… e saiu na
   mesma árvore. Quem passou por ali? Assista até o fim.

@@ -33,7 +33,7 @@ Os sinais abaixo foram conferidos por busca em 23/12/2026. Quem conduz confere d
 (10/12, como causo) e Saci (23/12). Não refaça.** Datas especiais (Natal) furam a fila: ver o `CLAUDE.md`.
 
 - [x] N01 **Saci-Pererê** — piloto, 23/12/2026 20h00.
-- [ ] N02 **Curupira** — "Nesse mundo tem um rastro que, quanto mais você segue, mais longe fica." Sinais: pegada que vai para o lado errado,
+- [x] N02 (entregue 28/12/2026) **Curupira** — "Nesse mundo tem um rastro que, quanto mais você segue, mais longe fica." Sinais: pegada que vai para o lado errado,
   assobio que vem de todo canto, quem entra na mata para derrubar ou caçar demais anda em roda. Pistas finais: cabelo vermelho, pés virados
   para trás. Fontes: Toda Matéria, National Geographic Brasil, Significados. (Não confundir com a Caipora, que não tem o pé virado.)
 - [ ] N03 **Mula sem Cabeça** — "Nesse mundo tem um bicho que corre pegando fogo e não se queima." Sinais: na noite de quinta para sexta, galope
