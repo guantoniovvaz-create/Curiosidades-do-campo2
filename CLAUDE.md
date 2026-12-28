@@ -36,6 +36,17 @@ ganha do resto do arquivo.
   "ROÇA CLIPS". Primeiro comentário termina com "Siga o Roça Clips para mais curiosidades do campo.".
 - **"CAUSOS DO ZÉ" / "CONTOS ANTIGOS DO SEU ZÉ" FORA DO AR (22/12/2026: "Vamos tirar o tema causos do seu Zé do ar").** Não faça mais
   vídeo desse tema nem use a fila `automacao/causos.md`, a tag #causosdoze ou o "Siga… para mais Causos do Zé". Os já publicados ficam.
+- **UM CONTEÚDO DIFERENTE PARA CADA CANAL (dono, 28/12/2026, fim da tarde: "vamos ter que criar um vídeo para o TikTok com mais de 1min para buscar a
+  monetização", "No YouTube o estilo que já estamos fazendo", "vão ser dois conteúdo diferente para se criar uma para cada canal"; Insta parado "até restaurar
+  o limite"):** ganha do que vier abaixo dizendo "TikTok + YouTube" para o mesmo vídeo.
+  - **YouTube**: 1 por dia, semana da carpa (molde curto).
+  - **TikTok**: vídeo próprio, **sempre com mais de 1 minuto: 62 a 75 s no arquivo final** (nunca 60 s cravados), história completa, sem fim em loop, conteúdo
+    original e sem propaganda. PROPOSTA, esperando o ok do dono: usar o "Nesse mundo" (N03 Mula sem Cabeça em diante).
+  - **Instagram (Bergvann)**: volta em 01/01, depois da renovação.
+  - PROPOSTA de ritmo, esperando o ok: 2 vídeos por dia, YouTube todo dia + TikTok num dia e Bergvann no outro (3 por dia não cabem no limite).
+    Enquanto ele não responder, siga este ritmo. Até 01/01 só sai vídeo do canal (milho em 29/12 e o que couber no limite).
+  - Situação do TikTok em 28/12: 82 seguidores e 16,4 mil views em 30 dias. O programa de recompensas pede, segundo sites de fora, 10 mil seguidores
+    e 100 mil views em 30 dias. Regra sobre vídeo feito com IA: as fontes se contradizem; conferir no TikTok Studio.
 - **2 VÍDEOS CURTOS POR DIA, A PARTIR DE 01/01/2027:** 1 do canal às **20h45** (TikTok + YouTube) e 1 reel da Bergvann às **18h30** (Instagram). O post das
   12h10 acabou (dono, 28/12: "deixar só 2 vídeos mesmo"). **Até a renovação do limite (01/01, 11h) não tem reel da Bergvann**, só o do canal (dono, 28/12:
   "Vamos tirar o vídeos programando para o insta e deixamos o do short só" e, logo depois, "O vídeo do insta volta no dia 1 quando renovar o limite
