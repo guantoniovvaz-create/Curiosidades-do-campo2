@@ -12,14 +12,12 @@ As três já disparam na conversa nova; as antigas estão desligadas, não apaga
 ## 2. Próximos vídeos
 Os dois de 28/12 já foram entregues ao dono (barril 18h30 e Curupira 20h45). Não refaça.
 - **29/12, 18h30, Bergvann:** o próximo da fila é o P09 NUELLO AZO (`automacao/bergvann/ideias.md`).
-- **29/12, 20h45:** perguntei se o teste do milho (C1, `automacao/comedia_roca.md`) entra no lugar do "Nesse mundo". **Sem resposta ainda**; sem ela,
-  segue o N03 Mula sem Cabeça (`automacao/nesse_mundo.md`).
+- **29/12, 20h45:** piloto do milho (C1, `automacao/comedia_roca.md`), ok do dono em 28/12. Em 30/12 segue o N03 Mula sem Cabeça.
+- Entrega dos dois entre 12h30 e 17h, todo dia.
 
 ## 3. Perguntas em aberto (não vire regra sem o dono dizer)
-- "Entregar os vídeos até as 17h" (28/12): só hoje ou todo dia?
-- Romãozinho na fila do "Nesse mundo"? (`automacao/hashtags.md`, pesquisa de 28/12)
-- Comédia da roça: texto na tela e fala de personagem fogem das regras de hoje; decidir no teste.
-- Ele postou à mão as carpas e o drone de 27/12, o Curupira e o barril de 28/12? Quando ele contar, mude para "publicado" com o link.
+- Comédia da roça: depois do piloto, perguntar se o formato (com texto na tela e fala de personagem) continua.
+- Carpas, drone, Curupira e barril: o dono disse em 28/12 que já postou; faltam os links.
 - A assinatura do Upload-Post não foi paga: o envio por lá para em 02/01/2027. Não atrapalha, porque o dono posta à mão.
 
 ## 4. Atalhos aprendidos

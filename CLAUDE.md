@@ -12,7 +12,7 @@ Este arquivo tem só o que vale em todo vídeo. O detalhe fica em arquivos à pa
 | Série "A Fazenda do Zé" | `automacao/serie_fazenda.md` |
 | "Nesse mundo" (20h45): receita e fila | `automacao/nesse_mundo.md` |
 | **Posts de 24 e 25/12/2026 (Natal)** | `automacao/natal_2026.md` |
-| Comédia da roça (ideias do dono de 28/12, guardadas; falta ele dizer o horário) | `automacao/comedia_roca.md` |
+| Comédia da roça (piloto C1 em 29/12, 20h45; C2 e C3 guardadas) | `automacao/comedia_roca.md` |
 | Escolher tema do "você sabia" | `automacao/ideias.md` (REGRA DE ESCOLHA DE TEMA e fila MITOS DE MASSA) |
 | **Conversa nova: o que estava em andamento** | `automacao/passagem_conversa.md` |
 | Papel de cada agente | `automacao/agentes/{cenario,personagens,acabamento,capa,revisor}.md` |
@@ -43,6 +43,11 @@ ganha do resto do arquivo.
   mundo…" e conta, como mistério, uma lenda que existe de verdade na boca do povo, **sem dizer de quem é**; só a última fala revela: "E aí?
   Você conhecia a história do Saci-Pererê?". Título, capa, hashtags, descrição, tags e primeiro comentário também não entregam o nome.
   Receita e fila em `automacao/nesse_mundo.md`; modelo `src/videos/mundoSaci` + `audio_saci/`. A rotina das 7h37 faz um por dia.
+- **ENTREGA ENTRE 12h30 E 17h, TODO DIA (dono, 28/12/2026: "vale para todos os dias, quero que você me entregue entre 12:30 e 17h o prazo de
+  entrega dos vídeos, e são 2 vídeos"):** os 2 vídeos do dia chegam ao dono nessa janela. A hora do post não muda (18h30 e 20h45). Ficou pronto
+  antes das 12h30 (o da Bergvann, feito de madrugada): guarde e entregue às 12h30. Vai passar das 17h: avise antes, dizendo o que falta.
+- **29/12/2026, 20h45 = PILOTO DA COMÉDIA, C1 "QUEM COMEU O MILHO?!" (dono, 28/12: "Vamos com o milho"),** no lugar do "Nesse mundo" só nesse
+  dia. Receita e exceções em `automacao/comedia_roca.md`. Em 30/12 volta o "Nesse mundo" (N03).
 - **27/12/2026: os posts das 12h10 (carpas) e das 18h30 (drone, Bergvann) já foram entregues ao dono.** Não faça outro para esses horários.
 - **NATAL, 24 e 25/12/2026 (dono, 23/12: "para o conteúdo de amanhã 24 e do dia 25, busque por história de natal, para todos os canais"):**
   os posts das 12h10, 18h30 (Bergvann) e 20h45 desses dois dias saem de `automacao/natal_2026.md`, que tem a história, o rascunho e as fontes
@@ -121,12 +126,12 @@ Piloto "O Zé enterrou 30 moringas": `src/videos/viralMoringa` (composição `Vi
 O dono autorizou (03/12) gerar sozinho, commitar e dar push na `main`. **Desde 27/12/2026 a rotina não publica: entrega o vídeo na conversa e o
 dono posta à mão.** Horários de Brasília (a hora do post é a que o dono usa para postar):
 
-| Rotina | Post | Onde |
+| Rotina (começa a produzir) | Post | Onde |
 |---|---|---|
 | 7h37 | 20h45 do mesmo dia: "Nesse mundo" | TikTok + YouTube |
 | 22h37 | 18h30 do dia seguinte: seção **Reels da Bergvann** | só Instagram @bergvann_ |
 
-Nunca publique nem agende. Antes de começar, veja `automacao/publicados.md`, `automacao/bergvann/publicados.md` e `get_history` (só leitura): horário já
+Os dois são entregues ao dono entre 12h30 e 17h do dia do post. Nunca publique nem agende. Antes de começar, veja `automacao/publicados.md`, `automacao/bergvann/publicados.md` e `get_history` (só leitura): horário já
 entregue ou reservado = registre "dia já ocupado" e encerre. Depois siga `automacao/regras/producao.md` e, na hora de entregar,
 `automacao/regras/publicar.md`. Render: `scripts/render_paralelo.sh` (~42 min; o antigo levava ~2 h).
 **Travou de vez** (crédito da voz, Upload-Post fora, render quebrando): não invente. Registre `falhou: motivo` em

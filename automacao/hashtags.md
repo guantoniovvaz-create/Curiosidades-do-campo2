@@ -67,5 +67,5 @@ Fonte: vidIQ, TikTok Brasil, posts de 29/11 a 27/12/2026 que mais passaram da m�
 ## O que muda
 - A fórmula de 16/12 continua valendo. No "Nesse mundo", #folclore só entra se não entregar a lenda (`nesse_mundo.md` manda).
 - Temas novos na fila MITOS DE MASSA: M10 (lobo-guará) e M11 (vaca com quatro bezerros). Ficaram em 2: só entrou o que tinha fonte.
-- Sugestão para o "Nesse mundo", **falta o ok do dono**: Romãozinho (Goiás; J. A. Teixeira, *Folclore Goiano*, 1941, citado por terceiros,
+- Sugestão para o "Nesse mundo", **ok do dono em 28/12/2026, na fila como N17**: Romãozinho (Goiás; J. A. Teixeira, *Folclore Goiano*, 1941, citado por terceiros,
   a conferir). Pedra no telhado e telha quebrada dão bons sinais, mas a lenda tem morte na família: contar sem mostrar isso.

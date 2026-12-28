@@ -1,11 +1,11 @@
 # Comédia da roça — ideias do dono (28/12/2026)
 
 O dono mandou estas três ideias para os próximos vídeos. **Formato novo:** 20–35 s, cinco cenas, piada visual com bicho, virada no último segundo.
-Situação: guardadas. Falta ele dizer em que horário entram (hoje o 20h45 é do "Nesse mundo" e são só 2 vídeos por dia).
-O primeiro é piloto: vai para o dono ver antes de virar vídeo de verdade.
+Situação (28/12/2026, "Vamos com o milho"): **C1 é o piloto de 29/12, 20h45, TikTok + YouTube**, entregue ao dono entre 12h30 e 17h. C2 e C3 ficam
+guardadas até ele dizer o que achou. O formato não vira regra sem o ok dele.
 
-**A decidir no piloto, porque difere das regras de hoje:** texto na tela no começo e no fim (a regra atual só aceita a legenda) e fala de personagem
-(hoje só o narrador tem voz). Fazendeiro = Seu Zé. Equipe de 5 agentes, capa 3D por IA e revisor final valem igual.
+**Exceções que valem só no piloto C1, porque estão no roteiro que o dono mandou e escolheu:** 20–35 s (o teste de duração do 20h45 não se aplica),
+texto na tela no começo e no fim, e as falas dos personagens. O revisor não reprova por isso. Pergunte ao dono depois se vira regra. Fazendeiro = Seu Zé. Equipe de 5 agentes, capa 3D por IA e revisor final valem igual.
 
 ## Fila
 - [ ] **C1 QUEM COMEU O MILHO?!** (#milho #roça #animação #shorts)

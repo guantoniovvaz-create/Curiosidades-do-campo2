@@ -50,7 +50,8 @@ e `python3 scripts/thumb.py --img out/capa_art.png --art --text "LINHA 1|LINHA 2
    - **capa** em jpg;
    - **texto** em txt, pronto para copiar: dia, hora e conta; legenda do TikTok; título, descrição e tags do YouTube (ou a legenda do Instagram);
      primeiro comentário; o que marcar (TikTok: gerado por IA; YouTube: não é para crianças, conteúdo alterado ou sintético = sim).
-3. Mande os três com `SendUserFile` (`display: "attach"`), pelo menos 30 min antes da hora do post, e diga a hora e a conta.
+3. Mande os três com `SendUserFile` (`display: "attach"`), **entre 12h30 e 17h do dia do post** (dono, 28/12/2026; todo dia), e diga a hora e a
+   conta. Pronto antes das 12h30: guarde a pasta, marque `send_later` para 12h33 e só então entregue. Se os arquivos sumirem, refaça o render pelo código salvo.
 4. Registre em `publicados.md` como "entregue ao dono"; troque por "publicado" + link quando ele disser que postou. Commit e push.
 
 ## Agendar (SUSPENSO desde 27/12/2026; só volta se o dono pedir)

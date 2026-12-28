@@ -1,6 +1,6 @@
 # "NESSE MUNDO" — formato fixo das 20h45 (TikTok + YouTube)
 
-Aprovado pelo dono em 23/12/2026 ("Sim pode fazer"). Um por dia, feito pela rotina das 13h37. Modelo: piloto do Saci
+Aprovado pelo dono em 23/12/2026 ("Sim pode fazer"). Um por dia, feito pela rotina das 7h37. Modelo: piloto do Saci
 (`episodios/piloto-nesse-mundo-saci/ROTEIRO.md`, `src/videos/mundoSaci`, composição `MundoSaci`, `audio_saci/`).
 Estilo, voz, equipe de agentes, render e revisão são os do `CLAUDE.md`. Aqui está só o que é deste formato.
 
@@ -64,6 +64,8 @@ Ainda sem conferir (pesquise as 2 fontes e escreva o gancho antes de usar):
 - [ ] N13 Cobra-Grande
 - [ ] N14 Mapinguari
 - [ ] N15 Vitória-régia
+- [ ] N17 Romãozinho (ok do dono em 28/12/2026; Goiás; J. A. Teixeira, *Folclore Goiano*, 1941, a conferir). Pedra no telhado e telha quebrada dão
+  bons sinais; a lenda tem morte na família: contar sem mostrar isso.
 - [ ] N16 Negrinho do Pastoreio (fala de escravidão: só com roteiro muito cuidadoso e o ok do dono)
 
 Quando sobrarem 3 na fila, a rotina avisa o dono no resumo e propõe mais (lendas de outros países também servem).
