@@ -3,12 +3,11 @@
 O dono pediu para continuar em outra conversa ("depois que termina o vídeo vamos fazer em outro"), porque a antiga ficou muito comprida e
 gasta mais do limite. Regras, receitas, filas e código já estão no repositório: comece pelo `CLAUDE.md`. Aqui só o que estava em andamento.
 
-## 1. Primeiro: trazer as tarefas agendadas para a conversa nova
-As três estão presas à conversa antiga e continuam acordando ela. Na nova, com o pedido do dono: crie cada uma com o MESMO texto (leia com
-`get_trigger`), disparando na conversa nova, confira que ficou certa e só então **desligue** a antiga (`enabled=false`). Não apague.
-- `trig_012mAht4yYXZYbixfkk4E3e1`: vídeos do dia, 7h37 e 22h37 (Brasília). **É a urgente: a próxima é 28/12 às 22h37.**
-- `trig_01SLK6Kp3Q8qih32Fsx4keNa`: pesquisa semanal, segunda 9h43 (10 créditos do vidIQ). A de 28/12 já foi feita.
-- `trig_01CsrzUPEXiJq3aB36t6hhmJ`: resultado dos testes, uma vez, 06/01/2027 10h13.
+## 1. Tarefas agendadas: FEITO em 28/12/2026, 11h52 (não repita)
+As três já disparam na conversa nova; as antigas estão desligadas, não apagadas.
+- `trig_014oA7VYM6pixKPTXhuivZWh`: vídeos do dia, 7h37 e 22h37 (Brasília).
+- `trig_01VKACJ4g4Vh4ynib2VGnAdV`: pesquisa semanal, segunda 9h43 (10 créditos do vidIQ). Próxima: 04/01/2027.
+- `trig_013ESAvfkShd1Tf2DRZGUY43`: resultado dos testes, uma vez, 06/01/2027 10h13.
 
 ## 2. Próximos vídeos
 Os dois de 28/12 já foram entregues ao dono (barril 18h30 e Curupira 20h45). Não refaça.
