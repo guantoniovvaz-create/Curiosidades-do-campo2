@@ -29,7 +29,9 @@ export const ANG = (52 * Math.PI) / 180;
 /** ponto do topo da tábua curta (de onde a água vaza) */
 export const VAZA: V3 = [Math.sin(ANG) * 0.43, CURTA, Math.cos(ANG) * 0.43];
 /** antes de 10,2 s (menos no gancho) o barril ainda não chegou; no s08 ele vem rolando na mão do Doutor Gustavo: x do centro, giro em rad */
-export const temBarril = (t: number) => t < 4.38 || t >= 9.3;
+/** s31 (44,95–47): o Zé pulveriza em outro canto do pomar, sem barril, poça nem boné na frente dele */
+export const semBarril31 = (t: number) => t >= 44.95 && t < 47;
+export const temBarril = (t: number) => t < 4.38 || (t >= 9.3 && !semBarril31(t));
 export const rola = (t: number) => { const k = ss(cl((t - 9.3) / 1.5)); return { x: mix(-1.7, 0, k), giro: (mix(1.7, 0, k)) / R_BARRIGA, deitado: t < 10.8 }; };
 /** tábua nova: 0 = curta, 1 = inteira no lugar (batida de martelo em 51,56 e 51,97) */
 export const conserto = (t: number) => (t < 51.25 ? 0 : t < 51.56 ? 0.72 : t < 51.97 ? 0.88 : 1);
@@ -46,7 +48,7 @@ export const nivel = (t: number) => {
 /** força da água que vaza pela tábua curta, 0..1 (1 = cachoeira do caminhão-pipa) */
 export const vaza = (t: number) => (t < 0.3 ? 0.35 : t < 4.38 ? 0.4 + 0.25 * ramp(t, 3.5, 3.75) : t < 18.45 ? 0 : t < 19.95 ? 0.35 : t < 22.5 ? 0.55 : t < 26.45 ? mix(0.3, 1, ramp(t, 23.95, 24.5)) : t < 30.6 ? 0.12 * (1 - ramp(t, 28.5, 30.4)) : 0);
 /** poça de lama no chão, raio em m */
-export const poca = (t: number) => (t < 4.38 ? 0.9 : t < 18.5 ? 0 : t < 51.2 ? mix(0.35, 2.3, ramp(t, 18.6, 26)) : 0.9);
+export const poca = (t: number) => (semBarril31(t) ? 0 : t < 4.38 ? 0.9 : t < 18.5 ? 0 : t < 51.2 ? mix(0.35, 2.3, ramp(t, 18.6, 26)) : 0.9);
 /** jato da mangueira do caminhão-pipa: sai de BICO e cai na boca do barril; 0 = fechado */
 export const BICO: V3 = [0.62, 1.62, -0.95];
 export const jato = (t: number) => (t < 23.85 || t > 26.45 ? 0 : ramp(t, 23.9, 24.2));
