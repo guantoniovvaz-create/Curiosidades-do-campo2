@@ -32,7 +32,7 @@ informação; pule para o próximo.
 - [x] P05 **[PUBLICADO 18/12]** [PRODUTO · soja/milho] AVAKITT NEO — "A raiz emprestada"
 - [x] P06 **[PUBLICADO 20/12]** [PRODUTO · café/hortaliças] VIVA BR — "Muda no sol quente"
 - [x] P07 **[PUBLICADO agendado 22/12 18h30]** [PRODUTO · soja] ALFANUTRITEK SOJA CoMo — "A peça que faltou na fábrica"
-- [ ] P08 [PRODUTO · citros/soja] TRINADOR MZ + TRINADOR K MAX — "A tábua mais curta"
+- [x] P08 (entregue 28/12/2026) [PRODUTO · citros/soja] TRINADOR MZ + TRINADOR K MAX — "A tábua mais curta"
 - [ ] P09 [PRODUTO · milho/trigo] NUELLO AZO — "A bactéria que não faz nódulo"
 - [ ] P10 [PRODUTO · grandes culturas] OPIFOL VEGETATIVO + OPIFOL MATURAÇÃO — "Comida de criança e de atleta"
 - [ ] P11 [PRODUTO · soja/milho] MEGAFOL BR — "Depois da pedra"

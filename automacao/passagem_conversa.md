@@ -11,6 +11,7 @@ As três estão presas à conversa antiga e continuam acordando ela. Na nova, co
 - `trig_01CsrzUPEXiJq3aB36t6hhmJ`: resultado dos testes, uma vez, 06/01/2027 10h13.
 
 ## 2. Próximos vídeos
+Os dois de 28/12 já foram entregues ao dono (barril 18h30 e Curupira 20h45). Não refaça.
 - **29/12, 18h30, Bergvann:** o próximo da fila é o P09 NUELLO AZO (`automacao/bergvann/ideias.md`).
 - **29/12, 20h45:** perguntei se o teste do milho (C1, `automacao/comedia_roca.md`) entra no lugar do "Nesse mundo". **Sem resposta ainda**; sem ela,
   segue o N03 Mula sem Cabeça (`automacao/nesse_mundo.md`).
