@@ -26,3 +26,12 @@ prontos, aí o tempo restante trabalha no vídeo mais longo". Objetivo dele: mon
 - [ ] 9. Capa, texto do post e entrega (o arquivo passa do tamanho dos Shorts: combinar com o dono como mandar)
 
 São umas 9 etapas, ou seja, perto de 9 a 12 dias por vídeo. Medir no primeiro antes de prometer data.
+
+## Ideias guardadas (texto que o dono colou em 28/12/2026; falta ele escolher a ordem)
+- [ ] L2 **Quem está roubando o milho da fazenda?** O fazendeiro acusa a galinha; interrogatório do porco, do boi (dormindo) e do pato (nervoso);
+  armadilha de noite com farinha no chão e sininho; virada: era o próprio fazendeiro, sonâmbulo. A galinha vira a detetive da fazenda.
+- [ ] L3 **A galinha que salvou a fazenda na seca.** O boi patrão raciona a água e expulsa a galinha; ela acha pegada úmida e uma nascente atrás das
+  pedras, ajuda um pintinho, ninguém acredita, ela leva o fazendeiro; festa, o boi pede desculpa. Vira a guardiã da água.
+- [ ] L4 **O boi que quis ser cantor sertanejo.** Rádio, ensaio desastroso, porco empresário, trava no palco, a galinha canta junto. Pede música própria.
+- Conferido no vidIQ em 28/12: não apareceram os vídeos brasileiros de "galinha humilhada" com 400 mil a 1,2 milhão que o texto cita; os parecidos com
+  muita view são infantis, da Índia ou em inglês. Risco: vídeo classificado como infantil perde comentário e anúncio personalizado.
