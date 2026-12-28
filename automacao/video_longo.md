@@ -46,3 +46,12 @@ São umas 9 etapas, ou seja, perto de 9 a 12 dias por vídeo. Medir no primeiro 
 - Método proposto, "teatro de bonecos": cenário 3D vira fundo pronto por câmera; bonecos 2D com poses prontas por cima; 30–40 planos repetindo
   os mesmos fundos; um agente por etapa, revisor uma vez por bloco, conversa nova por etapa. Imagem parada com voz por cima NÃO serve para monetizar.
 - Primeiro só a parte 1 (~1 min), anotando o uso antes e depois. Só siga se couber junto com os Shorts.
+
+## Monetização do YouTube, conferida em 28/12/2026 (ganha de número mais antigo neste arquivo)
+- **Muda em 01/02/2027** (Ajuda do YouTube, support.google.com/youtube/answer/12843009, lida por busca): anúncio passa a pedir 1.000 inscritos e
+  8.000 horas em 365 dias OU 20 milhões de views válidas de Shorts em 90 dias. Até lá: 4.000 horas ou 10 milhões.
+- Degrau menor (apoio dos fãs), segundo guias de fora: 500 inscritos, 3 vídeos em 90 dias e 3.000 horas ou 3 milhões de views de Shorts; não mudaria.
+- Canal em 28/12: 440 inscritos; 111 mil views válidas de Shorts em 90 dias, ainda sem contar a carpa. Views válidas são perto da metade das que aparecem.
+- Conta (suposição: 4 min assistidos por pessoa): 8.000 h = 120 mil views de vídeo longo; 3.000 h = 45 mil. Por isso o longo é o caminho do dinheiro
+  e o Short serve para trazer inscrito.
+- IA não é proibida; conteúdo repetitivo ou feito em massa fica fora. Cada vídeo com história própria.
