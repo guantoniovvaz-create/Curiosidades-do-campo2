@@ -14,6 +14,7 @@ Este arquivo tem só o que vale em todo vídeo. O detalhe fica em arquivos à pa
 | **Posts de 24 e 25/12/2026 (Natal)** | `automacao/natal_2026.md` |
 | Comédia da roça (ideias do dono de 28/12, guardadas; falta ele dizer o horário) | `automacao/comedia_roca.md` |
 | Escolher tema do "você sabia" | `automacao/ideias.md` (REGRA DE ESCOLHA DE TEMA e fila MITOS DE MASSA) |
+| **Conversa nova: o que estava em andamento** | `automacao/passagem_conversa.md` |
 | Papel de cada agente | `automacao/agentes/{cenario,personagens,acabamento,capa,revisor}.md` |
 | Pose de ação, medidas do traço | `ESTILO_2D.md` (os formatos antigos dele não valem mais) |
 | Estudo por trás do modelo | `automacao/estudo_metodo_viral.md` |
