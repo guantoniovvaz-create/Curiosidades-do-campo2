@@ -79,7 +79,7 @@ const s22 = (t: number): Sprite[] => {
   const LG = 200, alto = VAZA[1] - 0.105 + LG * UN * 1.0, alvo: V3 = [VAZA[0] + 0.0, alto + 0.05 * bat, VAZA[2] + 0.05], A = maoNo(R_GUS, cam, alvo, pG, P.q), Q: P2 = [mix(130, A[0], k), mix(40, A[1], k) - 40 * Math.sin(Math.PI * k)]; P.mD = Q;
   const ang = Math.round((mix(20, 180, k) + 2.5 * onda(t, 1.1)) / 2) * 2, perto = naLinha(cam, pG, UN, 1.2), c = { larg: 1300, topo: 120, sy: 1 };
   const Z = seq(d, { f: olha(K.coca, -0.9, 0.4), vira: -0.6, mE: [-110, 176], mD: [104, -124], fD: true, tr: 2, hat: [2, -6, 5] }, [[28.9, 29.1, { f: olha(K.entende0, -0.9, 0.7), cb: -6, mD: [116, 120] }], [29.28, 29.4, { cb: -10, q: [-10, 8] }], [29.56, 29.68, { f: olha(K.entende, -0.7, 0.6), q: [0, -16], cb: 3, hat: [2, -20, 8], mE: [-150, 70], mD: [150, 60] }, "b"], [29.84, 30.0, { q: [0, 2], hat: [0, 0, 0] }], [30.14, 30.28, { f: { ...K.entende, b: "o", olhar: [0, 0] }, vira: -0.1, cb: -3 }, "b"]]);
-  return [deFrente("ze", R_ZE, Z, { hE: d > 29.56 ? "aberta" : "punho", hD: d > 28.95 && d < 29.56 ? "punho" : "aberta", gD: -30 }, { pos: [0.1, 0, -1.15], larg: 900, topo: 140 }, t),
+  return [deFrente("ze", R_ZE, Z, { hE: d > 29.56 ? "aberta" : "punho", hD: d > 28.95 && d < 29.56 ? "punho" : "aberta", gD: -30 }, { pos: [0.1, 0.09, -1.15], larg: 900, topo: 140 }, t),
     deFrente("gus", R_GUS, P, { so: "corpo" }, { pos: pG, ...c }, t), deFrente("gus_b", R_GUS, P, { so: "bracos", hD: "segura", hE: "punho" }, { ...c, pos: perto.pos, un: perto.un, sombra: 0, tag: `f${ang}`, g: { naD: (p, m) => folha(p, [m.D[0], m.D[1] - 2], ang, LG) } }, t), boneF()];
 };
 void F; void doCartao; void rad; void risada; void gota;

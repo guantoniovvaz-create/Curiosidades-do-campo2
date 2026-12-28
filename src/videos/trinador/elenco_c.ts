@@ -13,10 +13,10 @@ import { Lista, Sprite, UN, V3, camera, cl, doze, eo, maoNo, mix, naLinha, olha,
 const LUVA = "#3f9a5a";
 // ---------------- s26: o doutor desenrola o resultado da análise; o Zé espicha o pescoço
 const s26 = (t: number): Sprite[] => {
-  const d = doze(t), cam = camera("s26", t), pG: V3 = [-0.42, 0, -0.62], pZ: V3 = [0.5, 0, -0.66], ab = eo((t - 36.5) / 0.42), tr = 2 * onda(t, 7) * Math.exp(-Math.max(0, t - 36.92) * 6);
+  const d = doze(t), cam = camera("s26", t), pG: V3 = [-0.42, 0, -0.62], pZ: V3 = [0.5, 0, -0.66], ab = eo((t - 36.1) / 0.36), tr = 2 * onda(t, 7) * Math.exp(-Math.max(0, t - 36.92) * 6);
   const X = 0.03, Y1 = 1.4, Hm = 0.47, Wm = 0.36, zP = -0.44; // papel de pé, virado para a câmera, entre os dois rostos
   const P = seq(d, { f: olha(K.calmo, 0.7, 0.2), vira: 0.4, cb: -3 }, [[36.95, 37.1, { f: olha(K.serio, 0.8, 0.5), cb: 3 }, "b"], [37.35, 37.5, { f: olha(K.sabe, 0.9, -0.1), vira: 0.6, cb: -4 }, "b"]]);
-  P.mD = maoNo(R_GUS, cam, [X - Wm * 0.47, Y1 - 0.045, zP], pG, P.q); P.mE = [-104, 186]; P.cD = -1;
+  P.mD = maoNo(R_GUS, cam, [X - Wm * 0.53, Y1 - 0.24, zP], pG, P.q); P.mE = [-104, 186]; P.cD = 0.35;
   const Z = seq(d, { f: olha(K.ue, -0.8, 0.3), vira: -0.5, mE: [-112, 190], mD: [112, 190] }, [[36.62, 36.86, { q: [-34, -20], tr: -7, cb: -8, f: olha(K.desconfia, -0.9, 0.3), hat: [3, -10, -4] }, "b"], [37.12, 37.24, { f: olha(K.aiai, -0.9, 0.5), cb: -4 }, "b"], [37.5, 37.62, { q: [-30, -8], cb: 5, f: olha(K.pasmo, -0.8, 0.4) }, "b"]]);
   const ka = Math.round(ab * 10) / 10, un = Wm / 340, fp = naLinha(cam, [X, Y1, zP], un, 0);
   const pap: Sprite = { id: "papel", key: `pp${ka}`, w: 420, h: 560, pe: [210, 24], un: fp.un, pos: fp.pos, rotZ: rad(-3 + tr), sombra: 0, draw: (p) => papel(p, 40, 24, 340, 460, Math.max(0.12, ka)) };
