@@ -12,14 +12,14 @@ const v = (p: V3) => new THREE.Vector3(...p);
 /** feixe de sol: fatias paralelas que saem de uma abertura (centro, meia altura e meia largura) e somem no fim */
 class Feixe {
   g = new THREE.Group(); private u = { uT: { value: 0 }, uOp: { value: 1 }, cor: { value: new THREE.Color() } };
-  constructor(de: V3, ate: V3, alto: V3, lado: V3, n: number, op: number, cor: string, abre = 1.3, vaos = 2) {
+  constructor(de: V3, ate: V3, alto: V3, lado: V3, n: number, private op: number, cor: string, abre = 1.3, vaos = 2) {
     const P: number[] = [], T: number[] = [], I: number[] = [], A = v(de), B = v(ate), H = v(alto), L = v(lado); for (let i = 0; i < n; i++) { const q = n > 1 ? i / (n - 1) - 0.5 : 0, k = P.length / 3; for (const [e, s] of [[0, -1], [0, 1], [1, -1], [1, 1]]) { const f = e ? abre : 1, p = (e ? B : A).clone().addScaledVector(L, q * 2 * f).addScaledVector(H, s * f); P.push(p.x, p.y, p.z); T.push(e, (s + 1) / 2, i * 1.7); } I.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("luz", new THREE.Float32BufferAttribute(T, 3)); g.setIndex(I); this.u.uOp.value = op; this.u.cor.value.set(cor);
     const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: this.u, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, vertexShader: "attribute vec3 luz; varying vec3 vL; void main(){ vL = luz; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
       fragmentShader: `uniform float uT, uOp; uniform vec3 cor; varying vec3 vL; ${RUIDO} void main(){ float u = vL.x, w = vL.y, b = pow(max(0.0,sin(3.14159*w)),0.55); float vao = 0.55+0.45*abs(sin(3.14159*w*${vaos.toFixed(1)})); float po = 0.62+0.55*vn(vec2(u*5.0-uT*0.10+vL.z, w*3.0+uT*0.06))*(0.6+0.8*vn(vec2(u*13.0-uT*0.16, w*9.0+vL.z)));
         float a = b*vao*po*smoothstep(0.0,0.03,u)*pow(1.0-u,0.75); gl_FragColor = vec4(cor, a*uOp); }` })); m.layers.set(NOINK); m.frustumCulled = false; m.renderOrder = 0.7; this.g.add(m); void TAU;
   }
-  update(t: number, k = 1) { this.u.uT.value = t; void k; }
+  update(t: number, k = 1) { this.u.uT.value = t; this.u.uOp.value = this.op * k; }
 }
 /** grãos de poeira presos dentro de um feixe */
 class PoeiraFeixe {
@@ -65,6 +65,6 @@ export class GalpaoVida {
     this.mancha = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.22), new THREE.MeshBasicMaterial({ map: haloTex(), color: "#ffd890", transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); this.mancha.rotation.x = -Math.PI / 2; this.mancha.position.set(-0.42, 0.775, -1.80); this.mancha.layers.set(NOINK); this.mancha.renderOrder = 0.6; R.add(this.mancha);
   }
   update(t: number, cam: THREE.Camera, plano: string) {
-    const s27 = plano === "s27"; for (const f of this.fx) { f.g.visible = !s27; f.update(t); } this.po.m.visible = !s27; if (!s27) this.po.update(t, cam); const c = 1 + 0.10 * Math.sin(t * 11) + 0.07 * Math.sin(t * 23 + 1); this.chama.scale.set(1, c, 1); (this.halo.material as THREE.MeshBasicMaterial).opacity = 0.52 + 0.10 * c; encara(this.halo, cam); for (const { o, s } of this.balanca) o.rotation.z = 0.022 * Math.sin(t * 1.25 + s);
+    const s27 = plano === "s27"; const qd = plano === "s28" || plano === "s29" || plano === "s30"; /* no quadro-negro o sol mais fraco: senão lava as mudinhas */ this.fx.forEach((f, i) => { f.g.visible = !s27; f.update(t, qd ? (i ? 0.75 : 0.3) : 1); }); this.po.m.visible = !s27; if (!s27) this.po.update(t, cam); const c = 1 + 0.10 * Math.sin(t * 11) + 0.07 * Math.sin(t * 23 + 1); this.chama.scale.set(1, c, 1); (this.halo.material as THREE.MeshBasicMaterial).opacity = 0.52 + 0.10 * c; encara(this.halo, cam); for (const { o, s } of this.balanca) o.rotation.z = 0.022 * Math.sin(t * 1.25 + s);
   }
 }

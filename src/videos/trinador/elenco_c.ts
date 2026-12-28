@@ -33,10 +33,10 @@ const s27 = (t: number): Sprite[] => {
 const s30 = (t: number): Sprite[] => {
   const d = t, cam = camera("s30", t), pG: V3 = [-0.38, 0, -0.62], w = 0.4, k = ss((d - 43.5) / 0.6), chao = 0.921, S: V3 = [mix(0.22, 0.16, k), chao + (1 - Math.pow(k, 1.6)) * 0.1 + 0.03 * Math.sin(Math.PI * k), -0.06], q = pulso(t, 44.1 + 0.02, 0.05, 11), tp = pulso(t, 44.42, 0.05, 12) + pulso(t, 44.68, 0.05, 12);
   const sy = 1 - 0.07 * q - 0.02 * tp;
-  const P = seq(doze(t), { f: olha(K.segura, 0.6, 0.2), vira: 0.4, tr: 2, q: [10, -6], cb: 3 }, [[44.04, 44.14, { q: [6, 10], cb: 5 }], [44.2, 44.34, { q: [0, 0], cb: -5, tr: 0, vira: 0.2, f: olha(K.orgulho, 0.5, 0.1) }, "b"], [44.62, 44.74, { f: olha(K.sabe, 0, 0), vira: 0.05, cb: 3 }, "b"]]);
-  const so = ss((d - 44.16) / 0.18), mD = maoNo(R_GUS, cam, [S[0] - w * (0.47 + 0.16 * so * (1 - tp)), S[1] + 0.33, S[2]], pG, P.q), mE = maoNo(R_GUS, cam, [S[0] - w * 0.46, S[1] + 0.07, S[2]], pG, P.q), ci = maoNo(R_GUS, cam, [-0.38, 1.0, -0.4], pG, P.q);
-  P.mD = mD; P.mE = [mix(mE[0], ci[0], so), mix(mE[1], ci[1], so)];
-  return [...emDois(deFrente, "gus", R_GUS, P, { hD: "palma", hE: so > 0.6 ? "punho" : "palma", gD: 0 }, { pos: pG, larg: 1000, topo: 120, sy: 1 }, t, cam, 0.98), saco("saco", "mz", S, w, { sy, sx: 1 + 0.05 * q, rotZ: 0.05 * (1 - k) - 0.022 * tp })];
+  const P = seq(doze(t), { f: olha(K.sabe, 0.6, 0.2), vira: 0.4, tr: 2, q: [10, -6], cb: 3 }, [[44.04, 44.14, { q: [6, 10], cb: 5 }], [44.2, 44.34, { q: [0, 0], cb: -5, tr: 0, vira: 0.2, f: olha(K.orgulho, 0.5, 0.1) }, "b"], [44.62, 44.74, { f: olha(K.sabe, 0, 0), vira: 0.05, cb: 3 }, "b"]]);
+  const so = ss((d - 44.16) / 0.18), mD = maoNo(R_GUS, cam, [S[0] - w * (0.47 + 0.16 * so * (1 - tp)), S[1] + 0.33, S[2]], pG, P.q), mE = maoNo(R_GUS, cam, [S[0] - w * 0.46, S[1] + 0.07, S[2]], pG, P.q), ci = maoNo(R_GUS, cam, [-0.62, 0.98, -0.42], pG, P.q);
+  P.mD = mD; P.mE = ci; void mE;
+  return [...emDois(deFrente, "gus", R_GUS, P, { hD: "palma", hE: "punho", gD: 0 }, { pos: pG, larg: 1000, topo: 120, sy: 1 }, t, cam, 0.98), saco("saco", "mz", S, w, { sy, sx: 1 + 0.05 * q, rotZ: 0.05 * (1 - k) - 0.022 * tp })];
 };
 // ---------------- s31: de luva e óculos, o Zé solta a névoa na copa da laranjeira (45,1 a 46,9)
 const s31 = (t: number): Sprite[] => {

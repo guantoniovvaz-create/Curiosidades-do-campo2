@@ -39,7 +39,7 @@ const s18 = (t: number): Sprite[] => {
 };
 // ---------------- s19: segura o bico da mangueira com as duas mãos, sacudido
 /** a mangueira do caminhão sobe do chão por trás dele (ponta do cenário em 0,92 0,5 -1,12), dá a volta no quadril e chega às mãos */
-const LADO: P2 = [440, 690], cobra = (p: Pen, q: P2[]) => { p.stroke(q, 58); p.stroke(q, 40, "#3a4d6e"); p.stroke(q.map(([x, y]) => [x - 9, y - 6] as P2), 9, "#8299bd"); };
+const LADO: P2 = [440, 690], cobra = (p: Pen, q: P2[]) => { p.stroke(q, 58); p.stroke(q, 40, "#3f8a3a"); p.stroke(q.map(([x, y]) => [x - 9, y - 6] as P2), 9, "#a9dc8c"); };
 const mangueira = (p: Pen, B: P2, E: P2, D: P2) => {
   cobra(p, [...curva(E, [mix(E[0], D[0], 0.5) + 6, mix(E[1], D[1], 0.5)], D, 8), ...curva(D, [D[0] + 40, D[1] + 190], LADO, 12).slice(1)]);
   const cano: P2[] = [[E[0], E[1] + 10], [mix(E[0], B[0], 0.45), mix(E[1], B[1], 0.5)], B]; p.stroke(cano, 44); p.stroke(cano, 26, "#c9a03a"); p.stroke(cano.map(([x, y]) => [x - 6, y] as P2), 6, "#fbe7a6"); p.dot(B[0], B[1], 24); p.dot(B[0], B[1], 13, "#8a6a1c");
@@ -51,7 +51,7 @@ const s19 = (t: number): Sprite[] => {
   const E: P2 = [B[0] + 26 + 5 * tr2, B[1] - 232 + 8 * tr], D: P2 = [B[0] + 74 + 7 * tr, B[1] - 330 + 6 * tr2]; P.mE = maoEm(R_TONHO, P.q, E); P.mD = maoEm(R_TONHO, P.q, D);
   const c = (q: P2): P2 => [300 + q[0], 975 - q[1]], k = Math.round(t * 30);
   return [deFrente("tonho", R_TONHO, P, { hE: "segura", hD: "segura" }, { pos, larg: 1500, topo: 220, sy: 1, tag: `mg${k}`, g: { tras: (p) => cobra(p, curva(LADO, [430, 800], [300, 740], 10)), meio: (p) => mangueira(p, c(B), c(E), c(D)), frente: (p, m) => { mao(p, m.E, m.aE - 0.6, "segura", R_TONHO.o.skin!, -1); mao(p, m.D, m.aD, "segura", R_TONHO.o.skin!, 1); } } }, t), boneF(),
-    ...(t > 24.0 ? respingo("rsp", [0.02, 1.14, 0.1], UN, ((t * 2.6) % 1) * 0.98 + 0.01, { n: 12, sem: 20 + Math.floor(t * 2.6), forca: 1.1, abre: 80 }) : [])];
+    ...(t > 24.0 ? respingo("rsp", [0.02, 1.14, 0.1], UN, ((t * 2.6) % 1) * 0.7 + 0.29, { n: 12, sem: 20 + Math.floor(t * 2.6), forca: 1.1, abre: 80 }) : [])];
 };
 // ---------------- s20: água na canela, queixo caído (25,6); o Zé pula de um pé para o outro
 const s20 = (t: number): Sprite[] => {
