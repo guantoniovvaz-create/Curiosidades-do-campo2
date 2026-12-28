@@ -65,7 +65,7 @@ export class Pipa {
     this.mang = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.18, 1.08, -4.1], [-0.12, 0.9, -4.0], [-0.3, 0.3, -3.7], [-0.1, 0.05, -3.2], [0.5, 0.045, -2.8], [1.15, 0.045, -2.3], [1.25, 0.05, -1.7], [1.0, 0.12, -1.25], [0.92, 0.5, -1.12]].map((p) => new THREE.Vector3(...(p as V3)))), 60, 0.042, 9), lamb({ color: "#3f8a3a" })); R.add(this.mang);
   }
   update(t: number, cam: THREE.Camera) {
-    const v = t >= 22.4 && t < 30.55, x = pipaX(t); this.g.visible = v; this.mang.visible = t >= 23.8 && t < 26.45; for (const p of this.po) p.g.visible = false; if (!v) return; const d = t - 23.6, an = t < 23.6 ? 1 : 0, J = jato(t); this.g.position.x = x; for (const w of this.rodas) w.rotation.z = -x / 0.4;
+    const v = t >= 22.4 && t < 30.55, x = pipaX(t); this.g.visible = v; this.mang.visible = t >= 23.8 && t < 25.03; for (const p of this.po) p.g.visible = false; if (!v) return; const d = t - 23.6, an = t < 23.6 ? 1 : 0, J = jato(t); this.g.position.x = x; for (const w of this.rodas) w.rotation.z = -x / 0.4;
     this.corpo.position.y = 0.012 * Math.sin(t * 37) * an + 0.004 * Math.sin(t * 44) * (0.5 + J); this.corpo.rotation.z = d > 0 ? 0.022 * Math.exp(-d * 5) * Math.cos(d * 17) : 0.006 * Math.sin(t * 21);
     this.po[0].update(cam, [x - 0.6, 0.1, -3.5], (t - 22.5) % 0.55, 0.9, 0.65 * (t < 23.7 ? 1 : 0), 0.55); this.po[1].update(cam, [x - 0.2, 0.1, -3.4], t - 23.45, 1.3, 0.85, 1.0);
   }
@@ -74,8 +74,8 @@ export class Pipa {
 export class JatoMang {
   private j = new Jorro(); g = this.j.g;
   update(t: number) {
-    // s36: a mangueira (fora do quadro) enche o barril consertado; no s20 o jato também vem de fora do quadro, nunca do meio do céu
+    // s36: a mangueira (fora do quadro) enche o barril consertado
     if (t >= 52.39 && t < 53.6) { const k = 1 - ramp(t, 53.3, 53.55), o: V3 = [-0.85, 1.95, 0.1], dx = -0.02 - o[0], dz = -0.02 - o[2], D = Math.hypot(dx, dz), v = 2.6, tq = D / v, a = Math.max(0.55, nivel(t)); this.g.visible = k > 0.02; if (k > 0.02) this.j.update(t, { o, dir: Math.atan2(dx, dz), v, vy: (a - o[1]) / tq + 4.9 * tq, w0: 0.05 * k, w1: 0.08 * k, e0: 0.05 * k, e1: 0.08 * k, dentro: 0.02, chao: a - 0.02, ate: 1, rasga: 0.3, fios: 5, fio: 0.007 }); return; }
-    const k = jato(t), BICO: V3 = t >= 25.03 ? [1.5, 2.3, -1.0] : BICO0; this.g.visible = k > 0.02; if (k <= 0.02) return; const dx = 0.02 - BICO[0], dz = -0.02 - BICO[2], D = Math.hypot(dx, dz), v = 3.4, tq = D / v, vy = (ALTO - 0.06 - BICO[1]) / tq + 4.9 * tq, b = 0.02 * Math.sin(t * 31); this.j.update(t, { o: [BICO[0], BICO[1] + b, BICO[2]], dir: Math.atan2(dx, dz), v, vy: vy + b * 6, w0: 0.075 * k, w1: 0.17 * k, e0: 0.075 * k, e1: 0.15 * k, dentro: 0.02, chao: t >= 25.03 ? 0.56 : ALTO - 0.08, ate: cl((t - 23.88) / 0.14), rasga: 0.35, fios: 6, fio: 0.009 }); }
+    const k = jato(t), BICO: V3 = BICO0; this.g.visible = k > 0.02; if (k <= 0.02) return; const dx = 0.02 - BICO[0], dz = -0.02 - BICO[2], D = Math.hypot(dx, dz), v = 3.4, tq = D / v, vy = (ALTO - 0.06 - BICO[1]) / tq + 4.9 * tq, b = 0.02 * Math.sin(t * 31); this.j.update(t, { o: [BICO[0], BICO[1] + b, BICO[2]], dir: Math.atan2(dx, dz), v, vy: vy + b * 6, w0: 0.075 * k, w1: 0.17 * k, e0: 0.075 * k, e1: 0.15 * k, dentro: 0.02, chao: ALTO - 0.08, ate: cl((t - 23.88) / 0.14), rasga: 0.35, fios: 6, fio: 0.009 }); }
 }
 export { ramp };

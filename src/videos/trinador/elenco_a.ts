@@ -27,7 +27,7 @@ const s03 = (t: number): Sprite[] => {
 const s04 = (t: number): Sprite[] => {
   const d = doze(t), ang = mix(30, 112, ss((t - 3.08) / 0.3)) + 3 * onda(t, 1.7), Z = seq(d, { f: olha(K.forcaP, 0.5, 0.4), vira: 0.5, tr: 6, q: [14, 6] }, [[3.36, 3.5, { f: olha(K.doido, 0.8, 0.9), cb: 4, q: [22, -4] }, "b"]]);
   const pula = cl((t - 3.76) / 0.34), N = seq(d, { f: K.gargalha, vira: -0.4, mE: [-60, 190], mD: [30, 168], fD: true }, [[3.74, 3.84, { f: K.sacode, mE: [-160, 40], mD: [170, 30], q: [0, -14], pe: [[-14, -70], [10, 0]], pg: [-20, 0], tr: 8 }, "b"], [4.04, 4.2, { pe: [[-10, 0], [10, 0]], pg: [0, 0], q: [0, 14], f: olha(K.ue, -0.6, 0.9) }]]);
-  return [...viraBalde({ id: "ze", R: R_ZE, P: Z, pos: [-0.8, 0, -0.32], plano: "s04", lado: 1, bico: [-0.06, 1.4, -0.05], ang, sobe: [-40 * (1 - ss((t - 3.08) / 0.3)), 30 * (1 - ss((t - 3.08) / 0.3))], jato: { ini: (t - 3.3) * 6, fim: 0, y1: 0.5, z: -0.05 } }, t),
+  return [...viraBalde({ id: "ze", R: R_ZE, P: Z, pos: [-0.84, 0, -0.32], plano: "s04", lado: 1, bico: [0.0, 1.4, -0.05], ang, sobe: [-40 * (1 - ss((t - 3.08) / 0.3)), 30 * (1 - ss((t - 3.08) / 0.3))], jato: { ini: (t - 3.3) * 6, fim: 0, y1: 0.5, z: -0.05 } }, t),
     deFrente("tonho", R_TONHO, soma(N, t < 3.74 ? risada(t, 1) : {}), { hE: t > 3.74 ? "aberta" : "punho", hD: t > 3.74 ? "aberta" : "palma" }, { pos: [mix(0.2, 0.34, ss(pula)), 0.1 * 4 * pula * (1 - pula), -0.85], larg: 900 }, t)];
 };
 // ---------------- s05: duas pás de adubo no pé da laranjeira
@@ -50,7 +50,8 @@ const s06 = (t: number): Sprite[] => {
 // ---------------- s07: atrás da folha, o olhão do Zé; o dedo encosta na folha (8,67)
 const s07 = (t: number): Sprite[] => {
   const d = doze(t), P = seq(d, { f: olha(F("shock", [-6, -4], "dash", { ro: 1.05 }), -0.5, -0.4), vira: -0.4, q: [-4, -40], cb: 5, mE: [-60, 210], hat: [0, -30, 0] }, [[7.8, 8.0, { q: [0, -18], cb: -3 }, "b"], [8.5, 8.68, { cb: 6, f: olha(K.aiai, -0.3, -0.2) }], [8.95, 9.1, { q: [-16, -12], f: olha(K.caiu, -0.3, 0), cb: 9 }]]);
-  return [deFrente("ze", R_ZE, P, {}, { pos: [-0.755, 0.722, -1.08], un: UN * 0.65, larg: 900 }, t)];
+  const at = naLinha([-0.35, 1.7, 0.15], [-1.34, 0, -3.1], UN, 2.24); // de pé no chão lá atrás, trazido na linha da câmera para nenhum galho tapar
+  return [deFrente("ze", R_ZE, P, {}, { pos: at.pos, un: at.un, larg: 900, sombra: 0 }, t)];
 };
 // ---------------- s08: o doutor chega empurrando o barril; em 10,8 põe de pé; o Zé coça a cabeça
 const s08 = (t: number): Sprite[] => {

@@ -1,7 +1,7 @@
 // OBJETOS na mão da gente: balde com alça, jato e respingo de água, folha amarela de nervura verde, boné, pá, marreta, pulverizador, papel da análise.
 // Ângulo em graus, 0 = de pé, + = tomba para a direita da tela. Coordenadas do desenho: x para a direita, y para baixo.
 import { INK, Pen, mix, shade } from "../pisa/toon";
-import { P2, boneSolto, curva, elipse, gira, rad } from "../mundoSaci/elenco_corpo";
+import { P2, afina, boneSolto, curva, elipse, gira, rad } from "../mundoSaci/elenco_corpo";
 import { suave, tubo } from "../mundoBoi/elenco_bichos";
 import { UN, Sprite, V3, cl, emZ, mix as mx, ramp, rnd } from "./elenco_util";
 
@@ -113,7 +113,7 @@ export const nevoa = (id: string, pos: V3, un: number, o: { L?: number; abre?: n
     g.restore(); } };
 };
 /** óculos de proteção (de lado) e luva por cima da mão já desenhada */
-export const oculosLado = (p: Pen, u: number) => { p.stroke([[300 - 48 * u, 300 - 3 * u], [300 + 14 * u, 300 - 2 * u]], 9 * u); p.stroke([[300 - 48 * u, 300 - 3 * u], [300 + 14 * u, 300 - 2 * u]], 5 * u, "#39424e"); const q = suave([[300 + 12 * u, 300 - 13 * u], [300 + 42 * u, 300 - 14 * u], [300 + 46 * u, 300 - 2 * u], [300 + 40 * u, 300 + 13 * u], [300 + 14 * u, 300 + 13 * u], [300 + 9 * u, 300]]); p.poly(q, "rgba(178,228,246,0.42)", 6 * u); p.stroke([...q, q[0]], 2.6 * u, "#f2f6f8"); p.stroke([[300 + 19 * u, 300 - 8 * u], [300 + 15 * u, 300 + 4 * u]], 2.6 * u, "rgba(255,255,255,0.9)"); };
+export const oculosLado = (p: Pen, u: number) => { p.g.save(); p.g.translate(0, -4 * u); p.stroke([[300 - 48 * u, 300 - 3 * u], [300 + 14 * u, 300 - 2 * u]], 9 * u); p.stroke([[300 - 48 * u, 300 - 3 * u], [300 + 14 * u, 300 - 2 * u]], 5 * u, "#39424e"); const q = suave([[300 + 12 * u, 300 - 13 * u], [300 + 42 * u, 300 - 14 * u], [300 + 46 * u, 300 - 2 * u], [300 + 40 * u, 300 + 13 * u], [300 + 14 * u, 300 + 13 * u], [300 + 9 * u, 300]]); p.poly(q, "rgba(178,228,246,0.42)", 6 * u); p.stroke([...q, q[0]], 2.6 * u, "#f2f6f8"); p.stroke([[300 + 19 * u, 300 - 8 * u], [300 + 15 * u, 300 + 4 * u]], 2.6 * u, "rgba(255,255,255,0.9)"); p.g.restore(); afina(p, [300 + 46 * u, 300 + 16.5 * u], [300 + 22 * u, 300 + 20 * u], 6.4 * u, 2 * u, "#3a2a20"); };
 
 // ---------------- papel da análise (mesma ordem do papel da bancada): N P K Ca Mg altos e verdes, Zn e Mn baixos e vermelhos
 export const papel = (p: Pen, x: number, y: number, w: number, h: number, abre = 1) => {

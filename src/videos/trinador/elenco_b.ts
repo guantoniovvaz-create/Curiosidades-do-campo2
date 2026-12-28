@@ -1,6 +1,6 @@
 // ATUAÇÃO, parte 2 (s15–s22): as três escaladas do Tonho (um balde, dez baldes, caminhão-pipa) e a virada do doutor com a folha amarela.
 import type { Pen } from "../pisa/toon";
-import { BONE, balde, bone, folha, gota, naAgua, respingo } from "./elenco_coisas";
+import { BONE, balde, bone, folha, gota, respingo } from "./elenco_coisas";
 import { CRUZA, F, K, P2, Pose, R_GUS, R_TONHO, R_ZE, deFrente, mao, maoEm, pose, rad, risada, seq, soma, suorFrente, viraBalde } from "./elenco_gente";
 import { plateiaBarril } from "./elenco_a";
 import { falando } from "../mundoCurupira/elenco_corpo";
@@ -56,9 +56,8 @@ const s19 = (t: number): Sprite[] => {
 // ---------------- s20: água na canela, queixo caído (25,6); o Zé pula de um pé para o outro
 const s20 = (t: number): Sprite[] => {
   const d = doze(t), P = seq(d, { f: K.sacode2, vira: -0.3, careca: true, mE: [-150, 130], mD: [150, 130], fE: true, fD: true, tr: 4, q: [0, 6] }, [[25.3, 25.42, { f: olha(K.ue, -0.6, 0.8), vira: -0.5, cb: -4, mE: [-122, 196], mD: [122, 196], tr: 0 }, "b"], [25.54, 25.66, { f: olha(K.queixo, -0.4, 0.5), q: [0, -12], cd: [0, -8], vira: -0.2 }, "b"], [25.72, 25.9, { q: [0, 12], cd: [0, 8], mE: [-104, 226], mD: [104, 226], f: olha(K.queixo, 0, 0) }], [26.12, 26.24, { cb: 5 }]]);
-  const h = onda(t, 1.9), Z = seq(d, { f: K.pasmo, vira: 0.3, mE: [-120, 96], mD: [120, 96], fE: true, fD: true }, [[25.6, 25.75, { f: olha(K.aiai, 0.6, 0.6) }]]); Z.pe = [[-6, h > 0 ? -86 * h : 0], [6, h < 0 ? 86 * h : 0]]; Z.pg = [h > 0 ? 24 : 0, h < 0 ? 24 : 0]; Z.q = [10 * h, -10 * Math.abs(h)]; Z.tr = 5 * h;
-  const ag = (sem: number) => (p: Pen) => naAgua(p, 300, 906, 176, ((Math.round(t * 12) % 8) + sem) / 8), tg = `${Math.round(t * 12) % 8}`;
-  return [deFrente("tonho", R_TONHO, P, { hE: "aberta", hD: "aberta" }, { pos: [-0.11, 0, -2.38], larg: 1000, sy: 1, sombra: 0, tag: tg, g: { frente: ag(0) } }, t), deFrente("ze", R_ZE, Z, { hE: "punho", hD: "punho" }, { pos: [0.34, 0, -2.67], larg: 1000, sy: 1, sombra: 0, tag: tg, g: { frente: ag(3) } }, t), bone("bone", [BONE[0] - 0.08, BONE[1] + 0.01, BONE[2]], { rotZ: -0.3 * ss((t - 25.2) / 0.25) + 0.05 * onda(t, 3.1) })];
+  const h = onda(t, 1.9), Z = seq(d, { f: K.pasmo, vira: 0.3, mE: [-120, 96], mD: [120, 96], fE: true, fD: true }, [[25.6, 25.75, { f: olha(K.aiai, 0.6, 0.6) }]]); Z.q = [6 * h, -8 * Math.abs(h)]; Z.tr = 4 * h;
+  return [deFrente("tonho", R_TONHO, P, { hE: "aberta", hD: "aberta" }, { pos: [-0.11, 0, -2.38], larg: 1000, sy: 1 }, t), deFrente("ze", R_ZE, Z, { hE: "punho", hD: "punho" }, { pos: [0.34, 0, -2.67], larg: 1000, sy: 1 }, t), bone("bone", [BONE[0] - 0.08, BONE[1] + 0.01, BONE[2]], { rotZ: -0.3 * ss((t - 25.2) / 0.25) + 0.05 * onda(t, 3.1) })];
 };
 // ---------------- s21: o doutor arranca a folha amarela do galho (27,1) e traz para perto
 const LF = 128; // a mesma folha que pendia do galho (0,26 m)

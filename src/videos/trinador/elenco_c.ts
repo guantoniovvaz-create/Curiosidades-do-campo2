@@ -67,7 +67,7 @@ const s34 = (t: number): Sprite[] => {
 };
 // ---------------- s35: marreta na tábua nova (51,56 e 51,97)
 const s35 = (t: number): Sprite[] => {
-  const cam = camera("s35", t), pos: V3 = [-0.55, 0, -0.62], h = (a: number) => pulso(t, a, 0.04, 9), topo = ALTO + (t < 51.56 ? 0.154 : t < 51.97 ? 0.066 : 0), golpe = (a: number, ini: number) => (t < a ? Math.pow(cl((t - ini) / (a - ini)), 2.4) : 1 - ss((t - a - 0.04) / 0.16));
+  const cam = camera("s35", t), pos: V3 = [-0.62, 0, -0.05], h = (a: number) => pulso(t, a, 0.04, 9), topo = ALTO + (t < 51.56 ? 0.154 : t < 51.97 ? 0.066 : 0), golpe = (a: number, ini: number) => (t < a ? Math.pow(cl((t - ini) / (a - ini)), 2.4) : 1 - ss((t - a - 0.04) / 0.16));
   const g = t < 51.66 ? golpe(51.56, 51.36) : golpe(51.97, 51.78), fim = ss((t - 52.06) / 0.18), ang = mix(mix(38, 90, g), 40, fim), P = seq(doze(t), { f: K.foco, vira: 0.3, cb: 4, tr: 2 }, [[52.04, 52.16, { f: olha(K.orgulho, 0.3, 0), cb: -6, vira: 0.1 }, "b"]]);
   if (g > 0.75 && fim < 0.1) P.f = K.forcaP; P.q = [6 * g, -14 * (1 - g) * (1 - fim) + 16 * g]; P.tr += 7 * g;
   // cabeça da marreta em cima da tábua nova; a mão fica L para a esquerda

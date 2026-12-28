@@ -51,11 +51,11 @@ export const vaza = (t: number) => (t < 0.3 ? 0.35 : t < 4.38 ? 0.4 + 0.25 * ram
 export const poca = (t: number) => (semBarril31(t) ? 0 : t < 4.38 ? 0.9 : t < 18.5 ? 0 : t < 51.2 ? mix(0.35, 2.3, ramp(t, 18.6, 26)) : 0.9);
 /** jato da mangueira do caminhão-pipa: sai de BICO e cai na boca do barril; 0 = fechado */
 export const BICO: V3 = [0.62, 1.62, -0.95];
-export const jato = (t: number) => (t < 23.85 || t > 26.45 ? 0 : ramp(t, 23.9, 24.2));
+export const jato = (t: number) => (t < 23.85 || t >= 25.03 ? 0 : ramp(t, 23.9, 24.2)); // no s20 a mangueira já caiu da mão: fica só a cachoeira pela tábua curta
 /** o caminhão-pipa entra pela direita, atrás do barril, de ré: x do centro do tanque (z = -4,2) */
 export const pipaX = (t: number) => (t < 22.5 ? 14 : mix(6.5, 1.7, ss(cl((t - 22.5) / 1.1))));
 /** transbordo final: a água passa da borda (53,6) e o barril tomba para a DIREITA em cima do Tonho (54,9 a 55,37); ângulo em rad */
-export const tomba = (t: number) => (t < 54.75 || t >= 56.05 ? 0 : 1.25 * Math.pow(cl((t - 54.75) / 0.6), 2));
+export const tomba = (t: number) => (t < 54.75 || t >= 56.05 ? 0 : 1.5 * Math.pow(cl((t - 54.75) / 0.6), 2));
 /** a onda que cobre o Tonho, 0..1 (o pico é a palavra "banho", 55,37) */
 export const onda = (t: number) => (t < 55.05 || t >= 56.05 ? 0 : ramp(t, 55.05, 55.4) * (1 - 0.6 * ramp(t, 55.7, 56.05)));
 
