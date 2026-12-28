@@ -50,7 +50,7 @@ const s06 = (t: number): Sprite[] => {
 // ---------------- s07: atrás da folha, o olhão do Zé; o dedo encosta na folha (8,67)
 const s07 = (t: number): Sprite[] => {
   const d = doze(t), P = seq(d, { f: olha(F("shock", [-6, -4], "dash", { ro: 1.05 }), -0.5, -0.4), vira: -0.4, q: [-4, -40], cb: 5, mE: [-60, 210], hat: [0, -30, 0] }, [[7.8, 8.0, { q: [0, -18], cb: -3 }, "b"], [8.5, 8.68, { cb: 6, f: olha(K.aiai, -0.3, -0.2) }], [8.95, 9.1, { q: [-16, -12], f: olha(K.caiu, -0.3, 0), cb: 9 }]]);
-  return [deFrente("ze", R_ZE, P, {}, { pos: [-0.755, 0.75, -1.08], un: UN * 0.65, larg: 900 }, t)];
+  return [deFrente("ze", R_ZE, P, {}, { pos: [-0.755, 0.722, -1.08], un: UN * 0.65, larg: 900 }, t)];
 };
 // ---------------- s08: o doutor chega empurrando o barril; em 10,8 põe de pé; o Zé coça a cabeça
 const s08 = (t: number): Sprite[] => {
