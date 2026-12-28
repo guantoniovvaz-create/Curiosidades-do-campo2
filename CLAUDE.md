@@ -42,10 +42,12 @@ ganha do resto do arquivo.
   - **YouTube**: 1 por dia, semana da carpa (molde curto).
   - **TikTok**: vídeo próprio, **sempre com mais de 1 minuto: 62 a 75 s no arquivo final** (nunca 60 s cravados), história completa, sem fim em loop, conteúdo
     original e sem propaganda. **Folclore fora** (dono, 28/12: "os vídeos do
-    folclore estão flopando"). PROPOSTA, esperando o ok do dono: formato "PARECE LOUCURA", fila T1–T7 em `automacao/tiktok_1min.md`. Sem o ok, não produza.
+    folclore estão flopando"). **APROVADO** (dono, 28/12: "Vamos seguir esses modelos um para cada dia"):
+    1 por dia a partir de 02/01, roteiros T1–T7 em `automacao/tiktok_1min.md`, entregue junto com o do YouTube. YouTube e TikTok nunca com o mesmo vídeo.
   - **Instagram (Bergvann)**: volta em 01/01, depois da renovação.
-  - PROPOSTA de ritmo, esperando o ok: 2 vídeos por dia, YouTube todo dia + TikTok num dia e Bergvann no outro (3 por dia não cabem no limite).
-    Enquanto ele não responder, siga este ritmo. Até 01/01 só sai vídeo do canal (milho em 29/12 e o que couber no limite).
+  - **Ritmo a partir de 02/01**: 22h37 faz o do TikTok de amanhã; 3h37 faz o do YouTube de hoje; 12h37 entrega os dois juntos. Reel da Bergvann (volta
+    em 01/01) e vídeo longo só depois dos dois, se o limite deixar: 3 por dia não cabem no gasto medido até hoje. Até 01/01 só sai vídeo do canal
+    (milho em 29/12, TikTok + YouTube, e o que couber no limite). Se este item bater com outra linha deste arquivo, vale este.
   - Situação do TikTok em 28/12: 82 seguidores e 16,4 mil views em 30 dias. O programa de recompensas pede, segundo sites de fora, 10 mil seguidores
     e 100 mil views em 30 dias. Regra sobre vídeo feito com IA: as fontes se contradizem; conferir no TikTok Studio.
 - **2 VÍDEOS CURTOS POR DIA, A PARTIR DE 01/01/2027:** 1 do canal às **20h45** (TikTok + YouTube) e 1 reel da Bergvann às **18h30** (Instagram). O post das
