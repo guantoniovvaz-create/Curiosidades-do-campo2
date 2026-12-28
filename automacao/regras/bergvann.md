@@ -1,5 +1,7 @@
 # Reels da Bergvann (quando a tarefa pedir "faça o reel da Bergvann")
 
+> **PARADO até 01/01/2027, 11h (pedido do dono, 28/12/2026).** Volta quando o limite da semana renovar.
+
 O dono autorizou (03/12): **1 reel por dia, público, só no Instagram @bergvann_**, às **18h30** de Brasília (19h00 se já houver post da
 Bergvann às 18h30 naquele dia). A rotina das 22h37 faz o do dia seguinte e **entrega ao dono, que posta à mão** entre 12h30 e 17h do dia do post (desde 27/12/2026; nada de agendar). Nunca TikTok/YouTube nem outra conta. **Só reels**,
 nada de foto/carrossel (08/12/2026).

@@ -1,5 +1,7 @@
 # Reels da Bergvann (@bergvann_) — fila de temas (novo foco do dono, 08/12/2026)
 
+> **PARADO até 01/01/2027, 11h (pedido do dono, 28/12/2026).** Volta quando o limite da semana renovar.
+
 Pedido do dono: **só reels** (nada de post de foto/carrossel no feed), **1 por dia**, com o Seu Zé e o Doutor
 Gustavo explicando: **doenças da lavoura por cultura, tipos de aplicação, tipos de bico, manejo e cuidados com a
 cultura, e os produtos do catálogo que podem ajudar** (`catalogo.md`). A fila gira entre 4 pilares:

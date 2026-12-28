@@ -13,6 +13,7 @@ Este arquivo tem só o que vale em todo vídeo. O detalhe fica em arquivos à pa
 | "Nesse mundo" (20h45): receita e fila | `automacao/nesse_mundo.md` |
 | **Posts de 24 e 25/12/2026 (Natal)** | `automacao/natal_2026.md` |
 | **Vídeo longo do YouTube (deitado, 8–10 min)** | `automacao/video_longo.md` |
+| **Roteiros aprovados da semana (molde da carpa)** | `automacao/semana_2027-01-02.md` + `automacao/molde_curto_12h10.md` |
 | Comédia da roça (piloto C1 em 29/12, 20h45; C2 e C3 guardadas) | `automacao/comedia_roca.md` |
 | Escolher tema do "você sabia" | `automacao/ideias.md` (REGRA DE ESCOLHA DE TEMA e fila MITOS DE MASSA) |
 | **Conversa nova: o que estava em andamento** | `automacao/passagem_conversa.md` |
@@ -35,25 +36,28 @@ ganha do resto do arquivo.
   "ROÇA CLIPS". Primeiro comentário termina com "Siga o Roça Clips para mais curiosidades do campo.".
 - **"CAUSOS DO ZÉ" / "CONTOS ANTIGOS DO SEU ZÉ" FORA DO AR (22/12/2026: "Vamos tirar o tema causos do seu Zé do ar").** Não faça mais
   vídeo desse tema nem use a fila `automacao/causos.md`, a tag #causosdoze ou o "Siga… para mais Causos do Zé". Os já publicados ficam.
-- **SÓ 2 VÍDEOS POR DIA (dono, 28/12/2026: "Vamos mudar e deixar só 2 vídeos mesmo"):** 1 do canal às **20h45** ("Nesse mundo", TikTok +
-  YouTube) e 1 reel da Bergvann às **18h30** (Instagram). **O post das 12h10 acabou**, e com ele o "você sabia", a série "A Fazenda do Zé" e o
-  teste do MOLDE CURTO ficam guardados (filas e receitas continuam nos arquivos, para se o dono pedir). Esta linha ganha de qualquer texto que
-  ainda fale em 12h10. Motivo: o limite de uso da conta acabava todo dia. Pela mesma razão: pedido curto para os agentes, menos rodada de
-  teste e conserto pequeno feito sem chamar agente; a revisão final não diminui.
-- **20h45 = "NESSE MUNDO", FORMATO FIXO (aprovado pelo dono em 23/12/2026).** Todo dia, no TikTok e no YouTube: o vídeo começa com "Nesse
+- **2 VÍDEOS CURTOS POR DIA, A PARTIR DE 01/01/2027:** 1 do canal às **20h45** (TikTok + YouTube) e 1 reel da Bergvann às **18h30** (Instagram). O post das
+  12h10 acabou (dono, 28/12: "deixar só 2 vídeos mesmo"). **Até a renovação do limite (01/01, 11h) não tem reel da Bergvann**, só o do canal (dono, 28/12:
+  "Vamos tirar o vídeos programando para o insta e deixamos o do short só" e, logo depois, "O vídeo do insta volta no dia 1 quando renovar o limite
+  semanal"). Em 01/01 o reel (P09, Nuello Azo) começa às 11h07; não ficou pronto até as 17h: avise o dono e ele fica para 02/01, 18h30.
+- **SEMANA DA CARPA, 7 VÍDEOS (dono, 28/12/2026: "os roteiros para o próximos dias está okey"):** o vídeo do canal sai de `automacao/semana_2027-01-02.md`,
+  na ordem de lá, no **MOLDE CURTO** (35 a 42 s, fim que emenda no começo; ganha das REGRAS VIRAIS 1, 6 e 7 e do teste de duração). Roteiro já
+  aprovado: só ajuste o que a conferência de fato ou a voz exigir. O "Nesse mundo" fica guardado e volta (N03) quando os 7 acabarem.
+  Se o milho deixar a semana em 90% ou menos, o "Peixe no arroz" é adiantado para 30/12 e a fila anda.
+- **20h45 = "NESSE MUNDO", FORMATO FIXO (aprovado pelo dono em 23/12/2026; guardado durante a semana da carpa).** Todo dia, no TikTok e no YouTube: o vídeo começa com "Nesse
   mundo…" e conta, como mistério, uma lenda que existe de verdade na boca do povo, **sem dizer de quem é**; só a última fala revela: "E aí?
   Você conhecia a história do Saci-Pererê?". Título, capa, hashtags, descrição, tags e primeiro comentário também não entregam o nome.
   Receita e fila em `automacao/nesse_mundo.md`; modelo `src/videos/mundoSaci` + `audio_saci/`. A rotina das 3h37 faz um por dia.
 - **ENTREGA ENTRE 12h30 E 17h, TODO DIA (dono, 28/12/2026: "vale para todos os dias, quero que você me entregue entre 12:30 e 17h o prazo de
-  entrega dos vídeos, e são 2 vídeos"):** os 2 vídeos do dia chegam ao dono nessa janela. A hora do post não muda (18h30 e 20h45). Ficou pronto
-  antes das 12h30 (o da Bergvann, feito de madrugada): guarde e entregue às 12h30. Vai passar das 17h: avise antes, dizendo o que falta.
+  entrega dos vídeos, e são 2 vídeos"):** os vídeos do dia chegam ao dono nessa janela. A hora do post não muda (18h30 e 20h45). Ficou pronto
+  antes das 12h30: guarde e entregue às 12h30. Vai passar das 17h: avise antes, dizendo o que falta.
 - **SHORTS PRIMEIRO, VÍDEO LONGO DEPOIS (dono, 28/12/2026: "cria os shorts na primeiras horas já deixa os dois prontos, aí o tempo restante
   trabalha no vídeo mais longo"):** os 2 vídeos do dia são feitos na madrugada; das 12h37 às 20h, uma etapa do vídeo longo. O longo nunca atrasa os
   Shorts. Divisão e etapas em `automacao/video_longo.md`.
 - **29/12/2026, 20h45 = PILOTO DA COMÉDIA, C1 "QUEM COMEU O MILHO?!" (dono, 28/12: "Vamos com o milho"),** no lugar do "Nesse mundo" só nesse
-  dia. Receita e exceções em `automacao/comedia_roca.md`. Depois da pausa, o "Nesse mundo" volta em 02/01 (N03).
+  dia. Receita e exceções em `automacao/comedia_roca.md`. Depois vem a semana da carpa.
 - **PAUSA ATÉ 01/01/2027 (dono, 28/12: "vamos arrumar para os short e o vídeo longo a partir do dia primeiro"):** o limite da semana estava em 83% e
-  renova em 01/01 às 11h. Até lá sai só o piloto do milho (29/12), que também testa a equipe de 3. Primeiros vídeos da volta: os de 02/01.
+  renova em 01/01 às 11h. Até lá sai só o piloto do milho (29/12), que também testa a equipe de 3 (e o arroz, se couber no limite). Volta: reel da Bergvann em 01/01; vídeo do canal em 02/01.
 - **SEM DESFOQUE DE FUNDO nos vídeos novos (dono, 28/12/2026):** metade do tempo de render. Já está no código (`src/videos/pisa/desfoque.ts`).
 - **27/12/2026: os posts das 12h10 (carpas) e das 18h30 (drone, Bergvann) já foram entregues ao dono.** Não faça outro para esses horários.
 - **NATAL, 24 e 25/12/2026 (dono, 23/12: "para o conteúdo de amanhã 24 e do dia 25, busque por história de natal, para todos os canais"):**
