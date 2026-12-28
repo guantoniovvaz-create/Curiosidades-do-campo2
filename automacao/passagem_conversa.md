@@ -5,7 +5,7 @@ gasta mais do limite. Regras, receitas, filas e código já estão no repositór
 
 ## 1. Tarefas agendadas: FEITO em 28/12/2026, 11h52 (não repita)
 As três já disparam na conversa nova; as antigas estão desligadas, não apagadas.
-- `trig_014oA7VYM6pixKPTXhuivZWh`: vídeos do dia, 7h37 e 22h37 (Brasília).
+- `trig_014oA7VYM6pixKPTXhuivZWh`: vídeos do dia, 22h37 (Bergvann), 3h37 (canal) e 12h37 (entrega + etapa do vídeo longo).
 - `trig_01VKACJ4g4Vh4ynib2VGnAdV`: pesquisa semanal, segunda 9h43 (10 créditos do vidIQ). Próxima: 04/01/2027.
 - `trig_013ESAvfkShd1Tf2DRZGUY43`: resultado dos testes, uma vez, 06/01/2027 10h13.
 

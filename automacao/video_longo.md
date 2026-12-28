@@ -1,0 +1,28 @@
+# Vídeo longo do YouTube (deitado, 8 a 10 min) — como dividir sem atrapalhar os Shorts
+
+Pedido do dono em 28/12/2026: "divirdir para não bater o limite e atrapalhar os shorts, ent você cria os shorts na primeiras horas já deixa os dois
+prontos, aí o tempo restante trabalha no vídeo mais longo". Objetivo dele: monetizar no YouTube.
+
+## Regras
+1. **Os 2 vídeos do dia vêm sempre primeiro.** Só trabalhe no longo depois que os dois estiverem prontos e entregues (12h30–17h).
+2. **Uma etapa por dia**, das 12h37 até no máximo 20h00. Depois disso, pare: o limite da noite é do reel da Bergvann (22h37).
+3. Aviso de limite, ou Short atrasado: pare a etapa, salve o que tem e continue no dia seguinte. O longo não tem prazo fixo.
+4. Fim de cada etapa: commit e push do código, marque `[x]` aqui e conte ao dono em 2 linhas. `out/` e `.wav` não vão para o Git e podem sumir
+   com a máquina: o render de cada parte é refeito pelo código, se precisar.
+5. Nada de voz nem animação antes do ok do dono no roteiro. O 1º vídeo é teste: a parte 1 pronta vai para ele ver antes de animar o resto.
+6. Equipe de 5 agentes, revisor e capa valem igual, com pedidos curtos. Não monte o vídeo com Shorts prontos: o YouTube não paga conteúdo repetido.
+
+## Em produção: 01 "Por que dormir na roça antigamente…" (`episodios/longo-01-dormir-na-roca/ROTEIRO.md`)
+- [x] 0. Roteiro escrito (28/12/2026)
+- [ ] 0b. **Ok do dono no roteiro** ← parado aqui
+- [ ] 1. Conferir as fontes que faltam; voz, legenda e tempo de cada fala
+- [ ] 2. Lista de planos e contrato; cenários (quarto, cozinha, terreiro, varanda)
+- [ ] 3. Personagens, objetos e acabamento
+- [ ] 4. Parte 1: animar, renderizar e **mostrar ao dono**
+- [ ] 5. Partes 2 e 3
+- [ ] 6. Partes 4 e 5
+- [ ] 7. Partes 6 e 7
+- [ ] 8. Som, junção, revisor e consertos
+- [ ] 9. Capa, texto do post e entrega (o arquivo passa do tamanho dos Shorts: combinar com o dono como mandar)
+
+São umas 9 etapas, ou seja, perto de 9 a 12 dias por vídeo. Medir no primeiro antes de prometer data.

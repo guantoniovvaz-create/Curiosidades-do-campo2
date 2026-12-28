@@ -12,6 +12,7 @@ Este arquivo tem só o que vale em todo vídeo. O detalhe fica em arquivos à pa
 | Série "A Fazenda do Zé" | `automacao/serie_fazenda.md` |
 | "Nesse mundo" (20h45): receita e fila | `automacao/nesse_mundo.md` |
 | **Posts de 24 e 25/12/2026 (Natal)** | `automacao/natal_2026.md` |
+| **Vídeo longo do YouTube (deitado, 8–10 min)** | `automacao/video_longo.md` |
 | Comédia da roça (piloto C1 em 29/12, 20h45; C2 e C3 guardadas) | `automacao/comedia_roca.md` |
 | Escolher tema do "você sabia" | `automacao/ideias.md` (REGRA DE ESCOLHA DE TEMA e fila MITOS DE MASSA) |
 | **Conversa nova: o que estava em andamento** | `automacao/passagem_conversa.md` |
@@ -42,10 +43,13 @@ ganha do resto do arquivo.
 - **20h45 = "NESSE MUNDO", FORMATO FIXO (aprovado pelo dono em 23/12/2026).** Todo dia, no TikTok e no YouTube: o vídeo começa com "Nesse
   mundo…" e conta, como mistério, uma lenda que existe de verdade na boca do povo, **sem dizer de quem é**; só a última fala revela: "E aí?
   Você conhecia a história do Saci-Pererê?". Título, capa, hashtags, descrição, tags e primeiro comentário também não entregam o nome.
-  Receita e fila em `automacao/nesse_mundo.md`; modelo `src/videos/mundoSaci` + `audio_saci/`. A rotina das 7h37 faz um por dia.
+  Receita e fila em `automacao/nesse_mundo.md`; modelo `src/videos/mundoSaci` + `audio_saci/`. A rotina das 3h37 faz um por dia.
 - **ENTREGA ENTRE 12h30 E 17h, TODO DIA (dono, 28/12/2026: "vale para todos os dias, quero que você me entregue entre 12:30 e 17h o prazo de
   entrega dos vídeos, e são 2 vídeos"):** os 2 vídeos do dia chegam ao dono nessa janela. A hora do post não muda (18h30 e 20h45). Ficou pronto
   antes das 12h30 (o da Bergvann, feito de madrugada): guarde e entregue às 12h30. Vai passar das 17h: avise antes, dizendo o que falta.
+- **SHORTS PRIMEIRO, VÍDEO LONGO DEPOIS (dono, 28/12/2026: "cria os shorts na primeiras horas já deixa os dois prontos, aí o tempo restante
+  trabalha no vídeo mais longo"):** os 2 vídeos do dia são feitos na madrugada; das 12h37 às 20h, uma etapa do vídeo longo. O longo nunca atrasa os
+  Shorts. Divisão e etapas em `automacao/video_longo.md`.
 - **29/12/2026, 20h45 = PILOTO DA COMÉDIA, C1 "QUEM COMEU O MILHO?!" (dono, 28/12: "Vamos com o milho"),** no lugar do "Nesse mundo" só nesse
   dia. Receita e exceções em `automacao/comedia_roca.md`. Em 30/12 volta o "Nesse mundo" (N03).
 - **27/12/2026: os posts das 12h10 (carpas) e das 18h30 (drone, Bergvann) já foram entregues ao dono.** Não faça outro para esses horários.
@@ -128,8 +132,9 @@ dono posta à mão.** Horários de Brasília (a hora do post é a que o dono usa
 
 | Rotina (começa a produzir) | Post | Onde |
 |---|---|---|
-| 7h37 | 20h45 do mesmo dia: "Nesse mundo" | TikTok + YouTube |
 | 22h37 | 18h30 do dia seguinte: seção **Reels da Bergvann** | só Instagram @bergvann_ |
+| 3h37 | 20h45 do mesmo dia: "Nesse mundo" | TikTok + YouTube |
+| 12h37 | entrega os dois; depois, uma etapa do vídeo longo (até 20h) | YouTube |
 
 Os dois são entregues ao dono entre 12h30 e 17h do dia do post. Nunca publique nem agende. Antes de começar, veja `automacao/publicados.md`, `automacao/bergvann/publicados.md` e `get_history` (só leitura): horário já
 entregue ou reservado = registre "dia já ocupado" e encerre. Depois siga `automacao/regras/producao.md` e, na hora de entregar,

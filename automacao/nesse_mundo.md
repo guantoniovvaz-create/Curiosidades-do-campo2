@@ -1,6 +1,6 @@
 # "NESSE MUNDO" — formato fixo das 20h45 (TikTok + YouTube)
 
-Aprovado pelo dono em 23/12/2026 ("Sim pode fazer"). Um por dia, feito pela rotina das 7h37. Modelo: piloto do Saci
+Aprovado pelo dono em 23/12/2026 ("Sim pode fazer"). Um por dia, feito pela rotina das 3h37. Modelo: piloto do Saci
 (`episodios/piloto-nesse-mundo-saci/ROTEIRO.md`, `src/videos/mundoSaci`, composição `MundoSaci`, `audio_saci/`).
 Estilo, voz, equipe de agentes, render e revisão são os do `CLAUDE.md`. Aqui está só o que é deste formato.
 
