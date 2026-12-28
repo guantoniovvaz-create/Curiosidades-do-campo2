@@ -34,11 +34,11 @@ const s22 = (t: number): Sprite[] => {
 const tonto = (t: number, k = 1): Partial<Pose> => ({ tr: 11 * k * onda(t, 0.95), cb: 9 * k * onda(t, 0.95, 0.2), q: [22 * k * onda(t, 0.95, 0.06), 10 + 8 * Math.abs(onda(t, 0.95))], pe: [[-14 - 18 * k * Math.max(0, onda(t, 0.95)), -14 * k * Math.max(0, onda(t, 1.9))], [14 + 18 * k * Math.max(0, -onda(t, 0.95)), -14 * k * Math.max(0, -onda(t, 1.9))]] });
 const TT: V3 = [-1.15, 0, 0.15];
 const s23 = (t: number): Sprite[] => {
-  const TT: V3 = [-0.93, 0, 0.15];
+  const TT: V3 = [-0.03, 0, 0.15]; // à direita do machado, onde ele estava sentado no s22
   const d = doze(t), giro = Math.round((d * 300) / 30) * 30, P = pose({ f: K.tonto, vira: 0.2, ...tonto(d), mE: [-150 - 20 * onda(d, 1.9), 60 + 50 * onda(d, 0.95)], mD: [150 + 20 * onda(d, 1.9), 60 - 50 * onda(d, 0.95)] });
-  const x = mix(1.55, 0.2, eo((t - 26.1) / 0.75)), { P: W } = passada(1.55 - x, GENTE, 86, 40), an = 1 - ss((t - 26.62) / 0.2), Z0 = seq(d, { f: K.alerta, tr: 8, cb: 2, mE: [30, 180] }, [[26.6, 26.8, { f: olha(CARA.sobrancelha, 0.8, 0), tr: -4, cb: -3, q: [0, -4] }, "b"], [27.0, 27.2, { f: olha(K.seco, 0.7, 0), tr: 6, cb: 5, mE: [-60, 120] }]]);
+  const x = mix(1.75, 0.68, eo((t - 26.1) / 0.75)), { P: W } = passada(1.75 - x, GENTE, 86, 40), an = 1 - ss((t - 26.62) / 0.2), Z0 = seq(d, { f: K.alerta, tr: 8, cb: 2, mE: [30, 180] }, [[26.6, 26.8, { f: olha(CARA.sobrancelha, 0.8, 0), tr: -4, cb: -3, q: [0, -4] }, "b"], [27.0, 27.2, { f: olha(K.seco, 0.7, 0), tr: 6, cb: 5, mE: [-60, 120] }]]);
   const Z: Pose = { ...Z0, pe: [[mix(-20, W.pe![0][0], an), W.pe![0][1] * an], [mix(20, W.pe![1][0], an), W.pe![1][1] * an]], pg: [W.pg![0] * an, W.pg![1] * an] };
-  return [cravado("s23", t), deFrente("tonho", R_TONHO, P, { hE: "aberta", hD: "aberta" }, { pos: TT, larg: 900, topo: 90, tag: `e${giro % 360}`, g: { rosto: (p, u) => { espiral(giro, 1.12, 0.2)(p, u); folhasT(p, u); } } }, t), ...comLamp("s23", deLado, "ze", R_ZE, Z, { hE: "punho" }, { pos: [x, 0, 0.1], esp: true, topo: 90 }, t, [178, 606], 1, 8 * onda(t, 1.7) * Math.exp(-Math.max(0, t - 26.7) * 3))];
+  return [cravado("s23", t), deFrente("tonho", R_TONHO, P, { hE: "aberta", hD: "aberta" }, { pos: TT, larg: 900, topo: 90, tag: `e${giro % 360}`, g: { rosto: (p, u) => { espiral(giro, 1.12, 0.2)(p, u); folhasT(p, u); } } }, t), ...comLamp("s23", deLado, "ze", R_ZE, Z, { hE: "punho" }, { pos: [x, 0, 0.1], esp: true, topo: 90 }, t, [178, 606], 1, 8 * onda(t, 1.7) * Math.exp(-Math.max(0, t - 26.7) * 3)), ...chaoLamp(camera("s23", t), [0.3, 0, 0.42], 0.7)];
 };
 // s24: "Compadre, essa mata está rodando!"
 const s24 = (t: number): Sprite[] => {
@@ -58,7 +58,7 @@ const s26 = (t: number): Sprite[] => {
 // s27: do alto: o Zé aponta o chão; o Tonho olha o próprio rastro, sem graça
 const s27 = (t: number): Sprite[] => {
   const d = doze(t), P = seq(d, { f: K.semGraca, vira: 0, tr: 4 * onda(d, 0.8), cb: 10, mE: [-96, 180], mD: [96, 180], q: [0, 6] }, [[31.4, 31.55, { f: { ...K.semGraca, olhar: [0.7, 0.9] }, vira: 0.5 }], [31.62, 31.8, { mD: [76, -150], cb: 14, tr: -4 }, "b"]]), Z = seq(d, { f: olha(K.seco, -0.6, 0.5), vira: -0.5, tr: -3, mD: [116, 160], fE: true, fD: true }, [[31.2, 31.4, { mD: [-60, 210], tr: -11, cb: -4 }, "b"], [31.55, 31.7, { mD: [-30, 232] }], [31.72, 31.85, { mD: [-72, 204] }]]);
-  return [cravado("s27", t), deFrente("tonho", R_TONHO, P, { hD: t > 31.7 ? "palma" : "punho", gD: 0 }, { pos: [-0.72, 0, 0.6], larg: 900, topo: 90, tag: "f", g: { rosto: folhasT } }, t), ...lampFrente("s27", t, Z, { pos: [0.3, 0, 0.1], hE: "aponta" }, [-196, 452])];
+  return [cravado("s27", t), deFrente("tonho", R_TONHO, P, { hD: t > 31.7 ? "palma" : "punho", gD: 0 }, { pos: [-0.72, 0, 0.6], larg: 900, topo: 90, tag: "f", g: { rosto: folhasT } }, t), ...chaoLamp(camera("s27", t), [0.62, 0, 0.35], 0.6), ...lampFrente("s27", t, Z, { pos: [0.3, 0, 0.1], hE: "aponta" }, [-196, 452])];
 };
 // s28: o assobio chega: o Tonho pula para trás do Zé e se agarra (32,6); o Zé pede silêncio (33,1)
 const s28 = (t: number): Sprite[] => {
@@ -79,7 +79,7 @@ const s29 = (t: number): Sprite[] => {
   const d = doze(t), pos: V3 = [0.15, 0, -0.1], cam = camera("s29", t), alvo = noCartao(cam, CIPO, pos, GENTE), pux = t >= T.puxao, z = t - T.puxao;
   const P = seq(d, { f: K.planeja, vira: 0.3, tr: 2, mE: [-108, 172], mD: [100, 120], fE: true, fD: true, cb: -4 }, [[33.98, 34.08, { f: olha(K.achou, 0.8, -0.8), cb: -7, tr: -2 }, "b"], [34.1, 34.28, { q: [10, -14], tr: 6, mE: [30, -40] }, "b"], [34.32, 34.5, { q: [4, 26], f: K.puxa, tr: 9, cb: 5 }], [34.55, 34.68, { q: [-16, 40], tr: -9, cb: -8, f: K.puxa, mD: [70, 96], mE: [-70, 104], pe: [[-30, 0], [26, 0]] }, "o"], [34.72, 34.88, { q: [0, 6], tr: 0, cb: 4, f: olha(C.orgulho, 0, 0), mD: [84, 96], mE: [-84, 100], hat: [0, 0, 0] }, "b"]]);
   const vai = ss((d - 34.1) / 0.18), desce = ss((d - 34.32) / 0.2); if (!pux) { const m0 = P.mD, a: P2 = maoEm(R_ZE, P.q, [alvo[0], alvo[1] - 26 * desce]); P.mD = [mix(m0[0], a[0], vai), mix(m0[1], a[1], vai)]; if (vai > 0.9 && d > 34.24) P.mE = maoEm(R_ZE, P.q, [alvo[0] - 8, alvo[1] - 74 - 26 * desce]); }
-  const cai = cl(z / 0.24), bal = Math.round(2 * onda(d, 2.2)) / 2, out: Sprite[] = [cravado("s29", t), deFrente("ze", R_ZE, P, { hE: t > 34.24 ? "segura" : "punho", hD: t > 34.26 ? "segura" : "aberta", gD: t < 34.26 ? -20 : 0 }, { pos, larg: 1000, topo: 260, tag: pux ? `c${Math.round(cai * 6)}|${bal}` : "", g: { frente: pux ? (p, m) => { const q = Math.round(cai * 6) / 6, X = (m.E[0] + m.D[0]) / 2, Y = (m.E[1] + m.D[1]) / 2 - 10; p.g.save(); p.g.translate(X, Y - 420 * (1 - q)); p.g.scale(mix(0.5, 1, q), mix(2.4, 1, q)); roloCipo(p, 0, 0, bal); p.g.restore(); for (const M of [m.E, m.D]) { p.dot(M[0], M[1] + 6, 24); p.dot(M[0], M[1] + 6, 18, PZE); for (const j of [-1, 0, 1]) p.stroke([[M[0] + j * 10, M[1] - 2], [M[0] + j * 10, M[1] + 13]], 4); } } : undefined } }, t)];
+  const cai = cl(z / 0.24), bal = Math.round(2 * onda(d, 2.2)) / 2, out: Sprite[] = [cravado("s29", t), deFrente("ze", R_ZE, P, { hE: t > 34.24 ? "segura" : "punho", hD: t > 34.26 ? "segura" : "aberta", gD: t < 34.26 ? -20 : 0 }, { pos, larg: 1000, topo: 260, tag: pux ? `c${Math.round(cai * 6)}|${bal}` : "", g: { frente: pux ? (p, m) => { const q = Math.round(cai * 6) / 6, X = (m.E[0] + m.D[0]) / 2, Y = (m.E[1] + m.D[1]) / 2 - 10; p.g.save(); p.g.translate(X, Y - 420 * (1 - q)); p.g.scale(mix(0.5, 1, q), mix(2.4, 1, q)); roloCipo(p, 0, 0, bal); p.g.restore(); for (const M of [m.E, m.D]) { p.dot(M[0], M[1] + 6, 24); p.dot(M[0], M[1] + 6, 18, PZE); for (const j of [-1, 0, 1]) p.stroke([[M[0] + j * 10, M[1] - 2], [M[0] + j * 10, M[1] + 13]], 4); } } : undefined } }, t), ...chaoLamp(cam, [-0.36, 0, 0.24], 0.7)];
   return out;
 };
 
@@ -189,7 +189,7 @@ const s38 = (t: number): Sprite[] => {
 const s39 = (t: number): Sprite[] => {
   const d = doze(t), ri = Math.abs(onda(t, 3.4)), P = seq(d, { f: K.preso, vira: 0.35, tr: 4, cb: -3, mE: [-40, 26], mD: [36, 20], fE: true, fD: true }, [[45.62, 45.74, { f: K.preso2, cb: 6 }, "b"], [45.86, 46.0, { f: olha(K.fininho, -0.7, 0), vira: -0.5, cb: 0 }, "b"]]), Z = seq(d, { f: olha(K.vamos, 0.9, 0), vira: 0.5, tr: 3, mE: [-96, 150], mD: [104, 140], fE: true, fD: true }, [[45.55, 45.68, { f: olha(K.vamos, 0.4, 0), cb: 5 }], [45.74, 45.88, { mE: [-134, -4], vira: -0.2, tr: -5, cb: -5 }, "b"], [45.92, 46.0, { mE: [-156, -16] }], [46.0, 46.08, { mE: [-132, -4] }]]);
   P.q = [0, 34 + 10 * ri]; Z.q = [0, 74]; P.mD[1] -= 0; for (const A of [P, Z]) A.pe = [[-44, 0], [44, 0]];
-  return [cravado("s39", t), deFrente("tonho", R_TONHO, P, { hE: "palma", hD: "palma", gE: 20, gD: -20 }, { pos: [-1.1, 0, 0.06], larg: 900, tag: "f", g: { rosto: folhasT } }, t), deFrente("ze", R_ZEL, Z, { hE: t > 45.7 ? "aponta" : "punho", hD: "punho", gE: t > 45.7 ? 10 : 0 }, { pos: [-1.6, 0, 0.12], larg: 900 }, t)];
+  return [deFrente("tonho", R_TONHO, P, { hE: "palma", hD: "palma", gE: 20, gD: -20 }, { pos: [-1.1, 0, 0.06], larg: 900, tag: "f", g: { rosto: folhasT } }, t), deFrente("ze", R_ZEL, Z, { hE: t > 45.7 ? "aponta" : "punho", hD: "punho", gE: t > 45.7 ? 10 : 0 }, { pos: [-1.6, 0, 0.12], larg: 900 }, t)];
 };
 // s41: de fininho, na ponta do pé, para a esquerda
 const s41 = (t: number): Sprite[] => {

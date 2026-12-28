@@ -19,6 +19,7 @@ import { PLANOS, planoFim, planoIdx } from "./planos";
 import { Trilha } from "./trilha";
 import { Clareira } from "./clareira";
 import { Beira } from "./beira";
+import { borrachaMat } from "./cen_mata";
 import { cena } from "./elenco";
 import CAPTIONS from "./captions.json";
 
@@ -34,13 +35,16 @@ const DIPS: { t: number; col: string; w: number }[] = [{ t: 3.95, col: "#fff0d8"
 const COM_VENTO = new Set(["s12", "s48"]);
 const RENTE = new Set<string>([]);
 
+/** as mãozinhas e o novelo no luar (s34, s35) */
+const MAOS_LUAR = new Set(["s34", "s35"]);
 const PLANE = new THREE.PlaneGeometry(1, 1);
 class Cartao {
-  g = new THREE.Group(); luz: THREE.Mesh; liso: THREE.Mesh; sombra: THREE.Mesh; req?: { tex?: THREE.Texture };
+  g = new THREE.Group(); luz: THREE.Mesh; liso: THREE.Mesh; apaga: THREE.Mesh; sombra: THREE.Mesh; req?: { tex?: THREE.Texture };
   constructor(parent: THREE.Object3D) {
     const m = cardShade(new THREE.MeshLambertMaterial({ alphaTest: 0.5, side: THREE.DoubleSide }));
     this.luz = new THREE.Mesh(PLANE, m); this.luz.receiveShadow = this.luz.castShadow = true;
     this.liso = new THREE.Mesh(PLANE, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    this.apaga = new THREE.Mesh(PLANE, borrachaMat(new THREE.Texture())); this.apaga.layers.set(NOINK); this.apaga.renderOrder = 9; this.apaga.visible = false; this.g.add(this.apaga); // tira o contorno do cenário de cima do cartão liso
     for (const x of [this.luz, this.liso]) { x.layers.set(NOINK); x.renderOrder = x === this.luz ? 1 : 3; this.g.add(x); }
     this.sombra = new THREE.Mesh(new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#140f24", transparent: true, opacity: 0.45, depthWrite: false }));
     this.sombra.layers.set(NOINK); this.sombra.visible = false; parent.add(this.g, this.sombra);
@@ -120,12 +124,14 @@ const Inner: React.FC = () => {
     c.g.rotation.set(0, s.rotY ?? Math.atan2(camLocal.position.x - pos.x, camLocal.position.z - pos.z), 0); if (s.rotZ) c.g.rotateZ(s.rotZ);
     m.scale.set(s.w * s.un * sx, s.h * s.un * sy, 1); m.position.set((s.w / 2 - s.pe[0]) * s.un * sx, (s.pe[1] - s.h / 2) * s.un * sy, 0);
     const mt = m.material as THREE.MeshBasicMaterial;
-    if (plain) mt.opacity = s.opac ?? 1;
-    if (s.aceso) mt.color.set("#ffffff"); else mt.color.copy(tintAt(pos.clone().setY(pos.y + (s.pe[1] - s.h * 0.5) * s.un)));
+    const mao = plain && MAOS_LUAR.has(S.id) && /^(novelo|mz_)/.test(s.id); // entra no buraco escurecendo, nunca transparente
+    c.apaga.visible = mao; if (mao) { c.apaga.scale.copy(m.scale); c.apaga.position.copy(m.position); (c.apaga.material as THREE.ShaderMaterial).uniforms.k.value = 1; }
+    if (plain) { mt.opacity = mao ? 1 : s.opac ?? 1; mt.depthTest = !s.id.endsWith("_br"); } // o clarão do lampião não é cortado pelo boneco do lado
+    if (s.aceso || mao) mt.color.setScalar(mao ? s.opac ?? 1 : 1); else mt.color.copy(tintAt(pos.clone().setY(pos.y + (s.pe[1] - s.h * 0.5) * s.un)));
     if (s.sombra) { c.sombra.visible = true; c.sombra.position.copy(pos).setY(0.014).add(off); c.sombra.scale.set(s.sombra, 1, s.sombra * 0.5); }
   }
   pool.flush();
-  for (const s of sprites) { const c = cartoes.get(s.id)!; for (const m of [c.luz, c.liso]) { const mt = m.material as THREE.MeshBasicMaterial; if (c.req?.tex && mt.map !== c.req.tex) { mt.map = c.req.tex; mt.needsUpdate = true; } } }
+  for (const s of sprites) { const c = cartoes.get(s.id)!; for (const m of [c.luz, c.liso]) { const mt = m.material as THREE.MeshBasicMaterial; if (c.req?.tex && mt.map !== c.req.tex) { mt.map = c.req.tex; mt.needsUpdate = true; } } if (c.req?.tex) (c.apaga.material as THREE.ShaderMaterial).uniforms.map.value = c.req.tex; }
 
   cam.getWorldDirection(fwd);
   fx.lens.focus = Math.max(0.05, new THREE.Vector3(...S.foco).add(off).sub(cam.position).dot(fwd)); fx.lens.cInf = S.blur;

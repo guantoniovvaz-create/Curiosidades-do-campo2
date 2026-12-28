@@ -29,7 +29,7 @@ export const PLANOS: Plano[] = [
   { id: "s20", a: 22.72, set: "trilha", cam: lado(16.0, 16.7), foco: [16.4, 1.0, 0], blur: 3, linear: true }, // andou (noite)
   { id: "s21", a: 23.4, set: "clareira", cam: [c([-2.35, 1.35, 3.3], [-1.6, 1.12, -1.0], 48), c([-2.15, 1.3, 2.7], [-1.45, 1.12, -1.1], 47)], foco: [-1.4, 1.15, -1.0], blur: 3, crash: { at: 24.2, k: 0.8 } }, // a MESMA árvore, com os três cortes
   { id: "s22", a: 25.0, set: "clareira", cam: [c([0.4, 1.5, 7.2], [0, 3.6, -2.4], 58), c([0.3, 1.4, 6.5], [0, 3.1, -2.4], 57)], foco: [0, 2.2, -1.5], blur: 2 }, // escureceu
-  { id: "s23", a: 26.1, set: "clareira", cam: [c([-0.45, 1.25, 4.1], [-0.4, 1.05, 0.1], 48), c([-0.5, 1.25, 3.8], [-0.45, 1.05, 0.1], 47)], foco: [-0.5, 1.1, 0.1], blur: 4 }, // o Zé acha o Tonho tonto
+  { id: "s23", a: 26.1, set: "clareira", cam: [c([-0.17, 1.25, 4.1], [-0.17, 1.05, 0.1], 54), c([-0.17, 1.25, 3.85], [-0.17, 1.05, 0.1], 54)], foco: [0, 1.1, 0.1], blur: 4 }, // o Zé acha o Tonho tonto
   { id: "s24", a: 27.5, set: "clareira", cam: [c([-1.05, 1.38, 2.5], [-1.15, 1.32, 0.15], 42, 0.08), c([-1.1, 1.38, 2.25], [-1.15, 1.33, 0.15], 41, -0.08)], foco: [-1.15, 1.4, 0.15], blur: 5, linear: true }, // "Compadre, essa mata…"
   { id: "s25", a: 28.85, set: "clareira", cam: [c([0.2, 0.9, 1.6], [0.25, 12, 0.9], 72, 0), c([0.2, 0.9, 1.6], [0.25, 12, 0.9], 70, 1.7)], foco: [0.2, 8, 1.2], blur: 1, linear: true }, // "…está rodando!": as copas giram
   { id: "s26", a: 29.95, set: "clareira", cam: [c([0.3, 1.42, 2.5], [0.35, 1.36, 0.1], 42), c([0.3, 1.42, 2.25], [0.35, 1.38, 0.1], 41)], foco: [0.35, 1.4, 0.1], blur: 5 }, // "Quem está rodando é você, Tonho."

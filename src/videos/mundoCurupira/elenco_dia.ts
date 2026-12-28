@@ -49,7 +49,7 @@ const s04 = (t: number): Sprite[] => {
   const x = mix(-0.55, -1.3, cl((t - 3.95) / 1.55)), { P: W } = passada(-0.55 - x, GENTE, 84, 40), P = pose({ ...W, f: C.calmo, tr: 5, mE: [40 * Math.sin(t * 9), 196], mD: [38, 128] });
   // o Zé já vai longe, na estrada; na boca escura da trilha abrem dois olhos (4,6), acompanham e piscam (5,1)
   const ab = mola((t - 4.56) / 0.18) * (t > 5.08 && t < 5.18 ? 0.1 : 1);
-  return [deLado("ze", R_ZE, P, { hD: "segura" }, { pos: [x, 0, 0.3], esp: true, larg: 1000, g: { naD: (p, m) => FEIXE(p, m.D[0] - 60, m.D[1] - 6, -0.12, 300) } }, t), ...(t > 4.57 ? [olhos("olhos", [1.5, 0.95, -0.8], { ab: cl(ab), olhar: [-0.75, 0.25] }, { un: 0.002 })] : [])];
+  return [deLado("ze", R_ZE, P, { hD: "segura" }, { pos: [x, 0, 0.3], esp: true, larg: 1000, g: { naD: (p, m) => FEIXE(p, m.D[0] - 60, m.D[1] - 6, -0.12, 300) } }, t), ...(t > 4.57 ? [olhos("olhos", [1.27, 0.95, -0.8], { ab: cl(ab), olhar: [-0.75, 0.25] }, { un: 0.002 })] : [])];
 };
 const s05 = (t: number): Sprite[] => {
   const d = doze(t), k = cl((t - 5.5) / 1.95), x = mix(-1.82, 1.18, k), { P: W } = passada(x, GENTE, 118, 52), z = 0.5, alvo: P2 = [-120, 426 + 6 * onda(d, 2.1)], P = pose({ ...W, f: d > 6.55 ? olha(K.ganancia2, 0.4, 0) : K.assobiaFeliz, tr: 13, cb: 3 + 4 * onda(d, 2.1), mE: [116 - 30 * onda(d, 2.1), 116], cE: 1 }); P.mD = maoEm(R_TONHO, P.q, alvo);
@@ -169,7 +169,7 @@ const anda = (plano: string, t: number, o: { f: Pose["f"]; tr: number; cb: numbe
 const s17 = (t: number): Sprite[] => anda("s17", t, { f: K.animado, tr: 7, cb: -3, L: 112, alt: 58, bal: 9 });
 const s18 = (t: number): Sprite[] => anda("s18", t, { f: K.suando, tr: 13, cb: 5, L: 108, alt: 46, cai: 12, bal: 11, tag: `s${Math.round(((t * 2.4) % 1) * 8)}`, rosto: suor(Math.round(((t * 2.4) % 1) * 8) / 8) });
 const s19 = (t: number): Sprite[] => {
-  const x = tonhoX(t), k = (x - 9.0) / 0.42, no = Math.max(0, 1 - k * k), y = 0.4 * no, d = Math.round(t * 30) / 30, sobe = k < 0, { P: W } = passada(x, GENTE, 100, 46), ar = cl(no * 3), q = Math.round(((t * 2.6) % 1) * 8) / 8;
+  const x = tonhoX(t), k = (x - 9.0) / 0.52, no = Math.max(0, 1 - Math.abs(k * k * k)), y = 0.45 * no, d = Math.round(t * 30) / 30, sobe = k < 0, { P: W } = passada(x, GENTE, 100, 46), ar = cl(no * 3), q = Math.round(((t * 2.6) % 1) * 8) / 8;
   const P = pose({ f: K.lingua, tr: 16 + (sobe ? -10 : 8) * ar, cb: 4 - 8 * ar, mE: [mix(40, -120, ar), mix(150, -20, ar)] }); P.pe = [[mix(W.pe![0][0], -120, ar), mix(W.pe![0][1], -150, ar)], [mix(W.pe![1][0], 110, ar), mix(W.pe![1][1], -118, ar)]]; P.pg = [mix(W.pg![0], 60, ar), mix(W.pg![1], -20, ar)]; P.q = [0, 16 - 4 * ar]; void d;
   return comLamp("s19", deLado, "tonho", R_TONHO, P, { hE: "aberta" }, { pos: [x, y, 0], topo: 90, sombra: 0, tag: `l${q}`, g: { rosto: (p, u) => { p.poly(suave([[300 + 30 * u, 300 + 27 * u], [300 + 42 * u, 300 + 26 * u], [300 + 45 * u, 300 + 36 * u], [300 + 38 * u, 300 + 42 * u], [300 + 31 * u, 300 + 37 * u]]), "#e86e78", 6); suor(q)(p, u); folhaBone(1)(p, u); } } }, t, [226, 486 - 30 * ar], 0.7, 16 * (sobe ? -1 : 1) * ar);
 };
