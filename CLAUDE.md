@@ -7,7 +7,7 @@ Este arquivo tem só o que vale em todo vídeo. O detalhe fica em arquivos à pa
 | Quando | Leia |
 |---|---|
 | Produzir um vídeo (preparo, voz, animação, som, render, QA, registro) | `automacao/regras/producao.md` (passos 1–7, 9 e 10) |
-| Fazer capa, texto do post, agendar | `automacao/regras/publicar.md` (é o "passo 8", com a CAPA 3D POR IA) |
+| Fazer capa, texto do post e entregar ao dono | `automacao/regras/publicar.md` (é o "passo 8", com a CAPA 3D POR IA) |
 | Reel da Bergvann | `automacao/regras/bergvann.md` + `automacao/bergvann/roteiros.md` |
 | **Post das 12h10 de 26/12/2026 a 04/01/2027 (MOLDE CURTO)** | `automacao/molde_curto_12h10.md` |
 | Série "A Fazenda do Zé" | `automacao/serie_fazenda.md` |
@@ -24,8 +24,9 @@ Este arquivo tem só o que vale em todo vídeo. O detalhe fica em arquivos à pa
 ganha do resto do arquivo.
 
 ## Decisões do dono em vigor
-- **O DONO POSTA À MÃO (27/12/2026: "Começa a me enviar aqui os vídeos e eu vou postar manualmente").** Vale para as 3 contas até ele dizer o
-  contrário e ganha de tudo que falar em agendar ou publicar. **Não chame `upload_video` nem agende nada.** Vídeo pronto = mandar na conversa
+- **NADA DE POST AUTOMÁTICO: O DONO POSTA À MÃO NAS 3 CONTAS (27/12/2026, dito duas vezes: "Começa a me enviar aqui os vídeos e eu vou postar
+  manualmente" e "você vai tirar os post automático do agendamento, você vai criar o vídeo e eu vou postar manual! Nas 3 contas você tem que mandar o
+  conteúdo aqui").** Vale até ele dizer o contrário e ganha de tudo que falar em agendar ou publicar, em qualquer arquivo ou tarefa. **Não chame `upload_video` nem agende nada.** Vídeo pronto = mandar na conversa
   com ele: vídeo 1080p, capa e texto do post (`automacao/regras/publicar.md`, "Entregar ao dono"). Vídeo postado à mão não aparece no
   `get_history`: a lista de temas já usados passa a ser `get_history` **mais** `automacao/publicados.md` e `automacao/bergvann/publicados.md`.
 - **NOME DO CANAL (15/12/2026): "ROÇA CLIPS"** (YouTube + TikTok). A Bergvann (Instagram) não muda. Marca no rodapé das capas:
@@ -50,7 +51,7 @@ ganha do resto do arquivo.
   contas e da rotina: conferência do roteiro antes de gravar, render com `scripts/render_paralelo.sh`, junção com
   `scripts/junta_trechos.py`, os 4 exames (com `movimento_qa.py`) e agente da capa no modelo mais barato. Se o texto da tarefa agendada
   citar o jeito antigo (render de ~2 h, contos antigos, "passo 8"), vale o que está aqui e em `automacao/regras/`.
-- **Testes, pilotos e formatos novos vão para o dono antes de agendar**, sempre. Aprovação do revisor não substitui o ok do dono.
+- **Testes, pilotos e formatos novos vão para o dono como teste**, sempre, antes de virar vídeo de verdade. Aprovação do revisor não substitui o ok do dono.
 - **Mudança que o dono pedir num vídeo**: faça e PERGUNTE se é para salvar como regra. Só grave o que ele disser que é para salvar.
 
 ## EQUIPE DE 5 AGENTES EM TODO CONTEÚDO (dono, 22/12/2026: "essa equipe eu quero para todos os próximos vídeos")
@@ -65,9 +66,9 @@ tipos não aparecerem na sessão, use `general-purpose`. Ordem de trabalho:
 4. Quem conduz junta tudo (câmera, planos, som), tira os quadros de teste e chama o **Revisor**, sempre um agente novo que não
    participou da produção: **rodada 1 antes do render** (roteiro, fatos, tema repetido, quadros de teste com o 1º quadro de cada cena);
    **rodada 2 com tudo pronto** (vídeo inteiro, legenda, som, capa e texto do post).
-- **Nada é agendado sem "APROVADO" na rodada 2.** REPROVADO: confira você mesmo o que ele apontou, conserte e chame um revisor novo.
-  Reprovou 3 vezes: **não agende**, deixe o horário vazio, registre o motivo e avise o dono.
-- **Prazo**: nunca corte o revisor. Se apertar, encolha o acabamento; se ainda não der, atrase o post.
+- **Nada é entregue sem "APROVADO" na rodada 2.** REPROVADO: confira você mesmo o que ele apontou, conserte e chame um revisor novo.
+  Reprovou 3 vezes: conte os defeitos ao dono e pergunte se ele quer o vídeo assim mesmo.
+- **Prazo**: nunca corte o revisor. Se apertar, encolha o acabamento; se ainda não der, entregue mais tarde e avise.
 - Os agentes nunca publicam, agendam, cancelam nem apagam nada. Conte ao dono o que o revisor achou e o que foi consertado.
 - Post sem animação: só capa/arte e revisor. Sem a ferramenta `Agent`: faça você o papel de cada um, um por vez, e avise no resumo.
 
@@ -126,8 +127,8 @@ dono posta à mão.** Horários de Brasília (a hora do post é a que o dono usa
 | 13h37 | 20h45: "Nesse mundo" | TikTok + YouTube |
 | 22h37 | 18h30 do dia seguinte: seção **Reels da Bergvann** | só Instagram @bergvann_ |
 
-Nunca poste em outra conta, plataforma ou horário. Antes de começar, veja `list_scheduled` e `get_history`: horário já ocupado ou
-reservado = registre "dia já ocupado" e encerre. Depois siga `automacao/regras/producao.md` e, na hora de entregar,
+Nunca publique nem agende. Antes de começar, veja `automacao/publicados.md`, `automacao/bergvann/publicados.md` e `get_history` (só leitura): horário já
+entregue ou reservado = registre "dia já ocupado" e encerre. Depois siga `automacao/regras/producao.md` e, na hora de entregar,
 `automacao/regras/publicar.md`. Render: `scripts/render_paralelo.sh` (~42 min; o antigo levava ~2 h).
 **Travou de vez** (crédito da voz, Upload-Post fora, render quebrando): não invente. Registre `falhou: motivo` em
 `automacao/publicados.md`, faça push e avise o dono.

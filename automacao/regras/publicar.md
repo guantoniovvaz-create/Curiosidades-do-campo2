@@ -1,7 +1,7 @@
-# Capa, texto do post e agendamento (é o antigo "passo 8" do `CLAUDE.md`)
+# Capa, texto do post e entrega ao dono (é o antigo "passo 8" do `CLAUDE.md`)
 
-Leia quando for fazer a capa, escrever o texto do post ou agendar. Perfil do Upload-Post: `default`.
-**Só agende com "APROVADO" do revisor na rodada 2.** Piloto, teste e formato novo: só com o ok do dono.
+Leia quando for fazer a capa, escrever o texto do post ou entregar o vídeo. **Não se publica nem se agenda nada: o dono posta à mão nas 3 contas.**
+**Só entregue com "APROVADO" do revisor na rodada 2.** Piloto, teste e formato novo: vão como teste, para ele dar o ok.
 
 ## CAPA 3D POR IA (vale para as 3 contas; pedido do dono, 13/12/2026; modelo: capa do piloto "CAPIM NO MILHO?!")
 1. `vidiq_image_generate` (1 imagem, retrato 9:16; 12 créditos cada, no máximo 2 por capa) com um prompt em inglês neste padrão:

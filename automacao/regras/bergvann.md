@@ -4,7 +4,7 @@ O dono autorizou (03/12): **1 reel por dia, público, só no Instagram @bergvann
 Bergvann às 18h30 naquele dia). A rotina das 22h37 faz o do dia seguinte e **entrega ao dono, que posta à mão** (desde 27/12/2026; nada de agendar). Nunca TikTok/YouTube nem outra conta. **Só reels**,
 nada de foto/carrossel (08/12/2026).
 
-- **Antes de começar**: `list_scheduled` e `automacao/bergvann/publicados.md`. Dia já com reel agendado ou reservado: registre "dia já ocupado" e encerre.
+- **Antes de começar**: `automacao/bergvann/publicados.md`. Dia já com reel entregue ou reservado: registre "dia já ocupado" e encerre.
 - **Tema**: primeiro `[ ]` de `automacao/bergvann/ideias.md` que não tenha saído. **Rodízio (09/12/2026)**: um dia produto (seção
   PRIORIDADE, P…), um dia tema da fila programada (B…: doença, aplicação/bico, manejo, plantio, defensivo). Pule os marcados RESERVADO.
 - **Estilo**: o do `CLAUDE.md` (MODELO ATUAL DOS 3 CANAIS), 45 a 60 s, só o narrador "Voz 1". A "loucura" do Zé é a prática agronômica certa, ou o
