@@ -91,12 +91,22 @@ const ondaD = (p: Pen, k: number, cai: number, fase: number, B: P2) => {
   const costa: P2[] = [[x0, yb]], crista: P2[] = []; for (let i = 1; i <= 7; i++) { const s = i / 7; costa.push([mix(x0 - 34 * k, x1 - 120, Math.pow(s, 1.25)) + tb(i, 7), yb - h * Math.pow(Math.sin(s * 1.5708), 0.8) + tb(i + 3, 7 + 14 * cai)]); }
   if (cai < 0.4) crista.push([x1 - 30, topo + h * 0.0], [x1 + 60, topo + h * 0.1], [x1 + 104, topo + h * 0.26], [x1 + 78, topo + h * 0.38], [x1 + 40, topo + h * 0.34], [x1 + 24, topo + h * 0.5], [x1 + 50, topo + h * 0.76], [x1 + 110 * k, yb]);
   else crista.push([x1 - 20, topo + h * 0.08], [x1 + 70, topo + h * 0.4], [x1 + 130, topo + h * 0.72], [x1 + 190, yb]);
-  const F = suave([...costa, ...crista]); p.poly(F, AGUA.base, 12);
-  p.clip(F, () => { for (let j = 0; j < 6; j++) { const o = 0.1 + j * 0.15, q: P2[] = []; for (let i = 0; i <= 9; i++) { const s = i / 9; q.push([mix(x0 + 40 + 300 * o, x1 + 60 - 60 * o, s) + tb(i, 3), yb - h * (1 - o * 0.75) * Math.pow(Math.sin(s * 1.5708), 0.7) + tb(i + j * 2, 5)]); } p.stroke(q, j % 2 ? 30 : 17, j % 2 ? AGUA.esc : AGUA.luz); } for (let j = 0; j < 12; j++) p.poly(elipse(mix(x0, x1, rnd(j)), yb - h * (0.08 + 0.75 * rnd(j + 20)), 8 + 10 * rnd(j + 7), 7 + 8 * rnd(j + 9)), "rgba(255,255,255,0.85)", 0); });
-  p.poly(F, null, 12);
-  // espuma na crista
-  const es: P2[] = cai < 0.4 ? [[x1 - 190, topo + h * 0.05], [x1 - 110, topo - h * 0.01], [x1 - 30, topo - h * 0.02], [x1 + 46, topo + h * 0.07], [x1 + 92, topo + h * 0.2], [x1 + 78, topo + h * 0.34]] : [[x1 - 130, topo + h * 0.02], [x1 - 30, topo + h * 0.12], [x1 + 60, topo + h * 0.42], [x1 + 130, topo + h * 0.74]], r = 0.55 + 0.45 * k;
-  es.forEach(([x, y], i) => p.poly(elipse(x, y + tb(i, 8), (46 + 12 * rnd(i)) * r, (38 + 10 * rnd(i + 5)) * r), "#ffffff", 9)); es.forEach(([x, y], i) => p.poly(elipse(x, y + 4 + tb(i, 8), (38 + 10 * rnd(i)) * r, (30 + 8 * rnd(i + 5)) * r), "#ffffff", 0));
+  // mesma água do acabamento (aca_agua.ts): fundo azul que clareia no alto e no pé, veios finos que correm, traço azul-escuro, espuma na crista e no chão
+  const F = suave([...costa, ...crista]), gr = p.g.createLinearGradient(0, topo, 0, yb); gr.addColorStop(0, "#b4e2f7"); gr.addColorStop(0.3, "#74bfe6"); gr.addColorStop(0.7, "#62b2df"); gr.addColorStop(1, "#d2eefb"); p.poly(F, gr as unknown as string, 0);
+  /** veio da onda: o = 0 na beirada das costas, 1 no miolo; v = 0 no chão, 1 na crista */
+  const veio = (o: number, v: number, n: number): P2 => [mix(mix(x0 - 34 * k, x1 - 90, Math.pow(v, 1.25)), mix(x0 + 420, x1 + 40, v), o) + 5 * Math.sin(v * 5 + n * 1.7 + fase * 6.283), yb - h * (1 - o * 0.88) * Math.pow(Math.sin(v * 1.5708), mix(0.8, 0.7, o))];
+  p.clip(F, () => {
+    for (const [o, l, c] of [[0.13, 70, "rgba(18,115,184,0.34)"], [0.02, 46, "rgba(224,246,255,0.75)"], [0.36, 92, "rgba(18,115,184,0.40)"], [0.25, 40, "rgba(190,234,252,0.75)"], [0.62, 90, "rgba(18,115,184,0.42)"], [0.5, 44, "rgba(214,242,254,0.7)"], [0.8, 50, "rgba(214,242,254,0.7)"]] as [number, number, string][]) { const q: P2[] = []; for (let i = 0; i <= 14; i++) q.push(veio(o, i / 14, o * 9)); p.stroke(q, l * (0.4 + 0.6 * k), c); }
+    for (let n = 0; n < 60; n++) { const o = 0.02 + 0.95 * rnd(n + 3), L = 0.16 + 0.34 * rnd(n + 11), a = ((rnd(n + 23) + fase) % 1) * 1.2 - 0.18, q: P2[] = []; for (let i = 0; i <= 8; i++) q.push(veio(o, cl(a + (L * i) / 8), n));
+      const T = n % 6; if (a + L > 0.04 && a < 0.96) p.stroke(q, [11, 8, 5, 10, 4, 6][T] * (0.6 + 0.8 * rnd(n + 31)), ["rgba(18,115,184,0.5)", "rgba(226,246,255,0.95)", "#ffffff", "rgba(190,234,252,0.95)", "rgba(12,74,124,0.5)", "#ffffff"][T]); }
+    for (let n = 0; n < 16; n++) p.poly(elipse(mix(x0, x1 + 60, rnd(n)), yb - h * (0.06 + 0.8 * rnd(n + 20)), 5 + 8 * rnd(n + 7), 4 + 7 * rnd(n + 9)), "rgba(255,255,255,0.85)", 0);
+  });
+  const TR = "#0c4a7c"; p.stroke([...F, F[0]], 8, TR);
+  // espuma: bolhas de tamanhos diferentes na crista e fervendo no chão; o traço fica só por fora do monte
+  const es: P2[] = cai < 0.4 ? [[x1 - 190, topo + h * 0.05], [x1 - 110, topo - h * 0.01], [x1 - 30, topo - h * 0.02], [x1 + 46, topo + h * 0.07], [x1 + 92, topo + h * 0.2], [x1 + 78, topo + h * 0.34]] : [[x1 - 130, topo + h * 0.02], [x1 - 30, topo + h * 0.12], [x1 + 60, topo + h * 0.42], [x1 + 130, topo + h * 0.74]], r = 0.55 + 0.45 * k, bo: [number, number, number][] = [];
+  es.forEach(([x, y], n) => { for (let m = 0; m < 5; m++) bo.push([x + 74 * (rnd(n * 5 + m) - 0.5), y + 60 * (rnd(n * 7 + m + 2) - 0.45) + tb(n + m, 7), (15 + 25 * rnd(n * 3 + m + 4)) * r]); });
+  if (k > 0.7) for (let n = 0; n < 22; n++) bo.push([mix(x0 - 40, x1 + 150, (n + rnd(n + 70)) / 22), yb - 4 - 26 * rnd(n + 80) + tb(n, 5), 13 + 20 * rnd(n + 90)]);
+  for (const [x, y, q] of bo) p.poly(elipse(x, y, q + 5, q + 4), TR, 0); for (const [x, y, q] of bo) p.poly(elipse(x, y, q, q * 0.94), "#f4fcff", 0); bo.forEach(([x, y, q], n) => { if (n % 2) p.poly(elipse(x + q * 0.2, y + q * 0.3, q * 0.55, q * 0.42), "rgba(143,214,248,0.6)", 0); });
   for (let j = 0; j < 12; j++) { const a = rad(-130 + 15 * j), d = (120 + 150 * rnd(j + 40)) * (0.5 + k), gx = x1 - 20 + Math.cos(a) * d, gy = topo + 40 + Math.sin(a) * d * 0.8 + 260 * cai * rnd(j + 60); if (gy < chao && gy > 20) gota(p, gx, gy, 13 + 13 * rnd(j + 50), Math.cos(a) * 60, 7); }
 };
 const s37 = (t: number): Sprite[] => {
@@ -112,7 +122,7 @@ const s37 = (t: number): Sprite[] => {
     deFrente("tonho", R, P, { hE: t < 54.5 ? (d > 54.3 ? "segura" : "aberta") : boneMao ? "segura" : "aberta", hD: molh || d > 54.76 ? "aberta" : "punho", so: undefined }, { ...c, tag: `${boneMao ? "b" : ""}${molh ? Math.round(((t * 1.7) % 1) * 8) : ""}`, g: { frente: (p, m) => { if (boneMao) { boneNaMao(p, [m.E[0] + 4, m.E[1] - 4]); mao(p, m.E, m.aE, "segura", R.o.skin!, -1); } if (molh) pinga(p, 300 + P.q[0], 440 + P.q[1], (t * 1.7) % 1); } } }, t), ...B];
   // onda e gotas grossas na frente dele
   const k = ramp(t, 55.03, 55.37), cai = ss((t - 55.4) / 0.34); if (t > 55.03 && cai < 0.97) { const kk = Math.round(k * 14) / 14, cc = Math.round(cai * 10) / 10, f = Math.round(t * 15) % 6, o = naLinha(cam, [0.95, 0, -0.1], UN, 0.95), bo = bocaTomba(Math.min(t, 55.37)), Bo: P2 = [Math.round(760 + (bo[0] - 0.95) / UN), Math.round(1190 - bo[1] / UN)]; L.push({ id: "onda", key: `od${kk}|${cc}|${f}|${Bo[0]}`, w: 1300, h: 1300, pe: [760, 1190], un: o.un, pos: o.pos, sombra: 0, draw: (p) => ondaD(p, kk, cc, f / 6, Bo) }); }
-  L.push(...respingo("og1", naLinha(cam, [1.3, 1.5, -0.1], UN, 1.0).pos, UN * 1.2, t < 55.46 ? 0 : (t - 55.34) / 0.5, { n: 14, sem: 31, forca: 1.5, r: 19, abre: 150 }), ...respingo("og2", naLinha(cam, [0.85, 0.12, -0.1], UN, 1.0).pos, UN * 1.0, t < 55.54 ? 0 : (t - 55.42) / 0.6, { n: 14, sem: 47, forca: 1.2, r: 20, abre: 120 }));
+  L.push(...respingo("og1", naLinha(cam, [1.3, 1.5, -0.1], UN, 1.0).pos, UN * 1.2, t < 55.46 ? 0 : (t - 55.34) / 0.5, { n: 14, sem: 31, forca: 1.5, r: 19, abre: 150 }), ...respingo("og2", naLinha(cam, [0.85, 0.12, -0.1], UN, 1.0).pos, UN * 1.0, t < 55.54 ? 0 : (t - 55.42) / 0.6, { n: 14, sem: 47, forca: 1.2, r: 20, abre: 120, chao: 0.1 / UN }));
   return L;
 };
 /** boné vermelho na mão, de copa para cima */
