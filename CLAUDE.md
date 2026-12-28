@@ -41,7 +41,8 @@ ganha do resto do arquivo.
   o limite"):** ganha do que vier abaixo dizendo "TikTok + YouTube" para o mesmo vídeo.
   - **YouTube**: 1 por dia, semana da carpa (molde curto).
   - **TikTok**: vídeo próprio, **sempre com mais de 1 minuto: 62 a 75 s no arquivo final** (nunca 60 s cravados), história completa, sem fim em loop, conteúdo
-    original e sem propaganda. PROPOSTA, esperando o ok do dono: usar o "Nesse mundo" (N03 Mula sem Cabeça em diante).
+    original e sem propaganda. **Folclore fora** (dono, 28/12: "os vídeos do
+    folclore estão flopando"). PROPOSTA, esperando o ok do dono: formato "PARECE LOUCURA", fila T1–T7 em `automacao/tiktok_1min.md`. Sem o ok, não produza.
   - **Instagram (Bergvann)**: volta em 01/01, depois da renovação.
   - PROPOSTA de ritmo, esperando o ok: 2 vídeos por dia, YouTube todo dia + TikTok num dia e Bergvann no outro (3 por dia não cabem no limite).
     Enquanto ele não responder, siga este ritmo. Até 01/01 só sai vídeo do canal (milho em 29/12 e o que couber no limite).
@@ -53,10 +54,10 @@ ganha do resto do arquivo.
   semanal"). Em 01/01 o reel (P09, Nuello Azo) começa às 11h07; não ficou pronto até as 17h: avise o dono e ele fica para 02/01, 18h30.
 - **SEMANA DA CARPA, 7 VÍDEOS (dono, 28/12/2026: "os roteiros para o próximos dias está okey"):** o vídeo do canal sai de `automacao/semana_2027-01-02.md`,
   na ordem de lá, no **MOLDE CURTO** (35 a 42 s, fim que emenda no começo; ganha das REGRAS VIRAIS 1, 6 e 7 e do teste de duração). Roteiro já
-  aprovado: só ajuste o que a conferência de fato ou a voz exigir. O "Nesse mundo" fica guardado e volta (N03) quando os 7 acabarem.
+  aprovado: só ajuste o que a conferência de fato ou a voz exigir. O "Nesse mundo" está PARADO (dono, 28/12: folclore flopando) e não volta sem ordem dele.
   **Sobrou limite, adianta a agenda** (dono, 28/12: "Se sobrar os limite a gente adianta a a agenda"): depois de cada vídeo entregue até 01/01, com a
   semana em 90% ou menos, faça o próximo roteiro da fila para o dia seguinte (30/12 arroz, 31/12 ímã…), e a fila anda.
-- **20h45 = "NESSE MUNDO", FORMATO FIXO (aprovado pelo dono em 23/12/2026; guardado durante a semana da carpa).** Todo dia, no TikTok e no YouTube: o vídeo começa com "Nesse
+- **[PARADO em 28/12/2026: folclore flopando; não produzir sem ordem do dono] 20h45 = "NESSE MUNDO" (aprovado em 23/12/2026).** Era todo dia, no TikTok e no YouTube: o vídeo começa com "Nesse
   mundo…" e conta, como mistério, uma lenda que existe de verdade na boca do povo, **sem dizer de quem é**; só a última fala revela: "E aí?
   Você conhecia a história do Saci-Pererê?". Título, capa, hashtags, descrição, tags e primeiro comentário também não entregam o nome.
   Receita e fila em `automacao/nesse_mundo.md`; modelo `src/videos/mundoSaci` + `audio_saci/`. A rotina das 3h37 faz um por dia.

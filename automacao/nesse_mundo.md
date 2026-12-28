@@ -1,3 +1,5 @@
+> **PARADO (dono, 28/12/2026: "os vídeos do folclore estão flopando"). Não faça mais vídeo desta fila sem ordem dele. Veja `tiktok_1min.md`.**
+
 # "NESSE MUNDO" — formato fixo das 20h45 (TikTok + YouTube)
 
 Aprovado pelo dono em 23/12/2026 ("Sim pode fazer"). Um por dia, feito pela rotina das 3h37. Modelo: piloto do Saci
