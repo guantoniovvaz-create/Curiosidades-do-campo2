@@ -16,7 +16,7 @@ Este arquivo tem só o que vale em todo vídeo. O detalhe fica em arquivos à pa
 | Comédia da roça (piloto C1 em 29/12, 20h45; C2 e C3 guardadas) | `automacao/comedia_roca.md` |
 | Escolher tema do "você sabia" | `automacao/ideias.md` (REGRA DE ESCOLHA DE TEMA e fila MITOS DE MASSA) |
 | **Conversa nova: o que estava em andamento** | `automacao/passagem_conversa.md` |
-| Papel de cada agente | `automacao/agentes/{cenario,personagens,acabamento,capa,revisor}.md` |
+| Papel de cada agente | `automacao/agentes/{produtor,capa,revisor}.md` (os outros três viraram consulta do produtor) |
 | Pose de ação, medidas do traço | `ESTILO_2D.md` (os formatos antigos dele não valem mais) |
 | Estudo por trás do modelo | `automacao/estudo_metodo_viral.md` |
 | Instalar ou copiar skill/plugin de fora | `scripts/examina_skill.sh <pasta>` antes, e `automacao/pesquisa_skills_2026-12-23.md` (o que já foi olhado) |
@@ -51,7 +51,10 @@ ganha do resto do arquivo.
   trabalha no vídeo mais longo"):** os 2 vídeos do dia são feitos na madrugada; das 12h37 às 20h, uma etapa do vídeo longo. O longo nunca atrasa os
   Shorts. Divisão e etapas em `automacao/video_longo.md`.
 - **29/12/2026, 20h45 = PILOTO DA COMÉDIA, C1 "QUEM COMEU O MILHO?!" (dono, 28/12: "Vamos com o milho"),** no lugar do "Nesse mundo" só nesse
-  dia. Receita e exceções em `automacao/comedia_roca.md`. Em 30/12 volta o "Nesse mundo" (N03).
+  dia. Receita e exceções em `automacao/comedia_roca.md`. Depois da pausa, o "Nesse mundo" volta em 02/01 (N03).
+- **PAUSA ATÉ 01/01/2027 (dono, 28/12: "vamos arrumar para os short e o vídeo longo a partir do dia primeiro"):** o limite da semana estava em 83% e
+  renova em 01/01 às 11h. Até lá sai só o piloto do milho (29/12), que também testa a equipe de 3. Primeiros vídeos da volta: os de 02/01.
+- **SEM DESFOQUE DE FUNDO nos vídeos novos (dono, 28/12/2026):** metade do tempo de render. Já está no código (`src/videos/pisa/desfoque.ts`).
 - **27/12/2026: os posts das 12h10 (carpas) e das 18h30 (drone, Bergvann) já foram entregues ao dono.** Não faça outro para esses horários.
 - **NATAL, 24 e 25/12/2026 (dono, 23/12: "para o conteúdo de amanhã 24 e do dia 25, busque por história de natal, para todos os canais"):**
   os posts das 12h10, 18h30 (Bergvann) e 20h45 desses dois dias saem de `automacao/natal_2026.md`, que tem a história, o rascunho e as fontes
@@ -63,23 +66,24 @@ ganha do resto do arquivo.
 - **Testes, pilotos e formatos novos vão para o dono como teste**, sempre, antes de virar vídeo de verdade. Aprovação do revisor não substitui o ok do dono.
 - **Mudança que o dono pedir num vídeo**: faça e PERGUNTE se é para salvar como regra. Só grave o que ele disser que é para salvar.
 
-## EQUIPE DE 5 AGENTES EM TODO CONTEÚDO (dono, 22/12/2026: "essa equipe eu quero para todos os próximos vídeos")
-Vale para as 3 contas, a rotina automática e todo pedido avulso. O dono pediu os agentes: use a ferramenta `Agent` e mande cada um ler e
-cumprir o seu arquivo. Os cinco também estão em `.claude/agents/` (`cenario`, `personagens`, `acabamento`, `capa`, `revisor`); se esses
-tipos não aparecerem na sessão, use `general-purpose`. Ordem de trabalho:
-0. **Quem conduz** fecha roteiro, fatos, voz e legenda, e escreve no `ROTEIRO.md` a lista de planos (segundo, o que a voz diz, o que
-   aparece) e o **contrato**: que arquivo é de quem, nomes, medidas e posições. Dois agentes nunca mexem no mesmo arquivo.
-1. **Cenário** e **Personagens**, ao mesmo tempo.
-2. **Acabamento**, depois que o cenário entregar.
-3. **Capa**, com o roteiro fechado (pode ser junto com o passo 1).
-4. Quem conduz junta tudo (câmera, planos, som), tira os quadros de teste e chama o **Revisor**, sempre um agente novo que não
-   participou da produção: **rodada 1 antes do render** (roteiro, fatos, tema repetido, quadros de teste com o 1º quadro de cada cena);
-   **rodada 2 com tudo pronto** (vídeo inteiro, legenda, som, capa e texto do post).
-- **Nada é entregue sem "APROVADO" na rodada 2.** REPROVADO: confira você mesmo o que ele apontou, conserte e chame um revisor novo.
-  Reprovou 3 vezes: conte os defeitos ao dono e pergunte se ele quer o vídeo assim mesmo.
-- **Prazo**: nunca corte o revisor. Se apertar, encolha o acabamento; se ainda não der, entregue mais tarde e avise.
-- Os agentes nunca publicam, agendam, cancelam nem apagam nada. Conte ao dono o que o revisor achou e o que foi consertado.
-- Post sem animação: só capa/arte e revisor. Sem a ferramenta `Agent`: faça você o papel de cada um, um por vez, e avise no resumo.
+## EQUIPE DE 3 AGENTES (dono, 28/12/2026: "valso tirar o desfoque e ver quais agentes da para tirar"; antes eram 5)
+Vale para as 3 contas, a rotina e todo pedido avulso, e **ganha de qualquer texto que ainda fale em 5 agentes**. Os papéis estão em `.claude/agents/`; se
+o tipo não aparecer na sessão, use `general-purpose` e mande ler o arquivo de `automacao/agentes/`.
+1. **Produtor** (`produtor.md`): um agente novo por vídeo curto, ou por etapa do vídeo longo. Faz do roteiro ao render. Cenário, personagens e
+   acabamento **saíram como agentes**: viraram conferência dele.
+2. **Capa** (`capa.md`), com `model: "sonnet"`, quando o roteiro estiver fechado.
+3. **Revisor** (`revisor.md`), agente novo, **uma vez, com tudo pronto** (vídeo inteiro, legenda, som, capa, texto). A rodada 1, antes do render,
+   é feita pelo produtor.
+- **Nada é entregue sem "APROVADO".** REPROVADO: o mesmo produtor conserta só o que foi apontado e o **mesmo revisor** (`SendMessage`) confere só os
+  trechos mexidos. Reprovou 3 vezes: conte os defeitos ao dono e pergunte se ele quer o vídeo assim mesmo.
+- **Quem conduz quase não trabalha na conversa principal**: ela é comprida e é relida inteira a cada passo. Chame o agente, espere, entregue.
+- Os agentes nunca publicam, agendam, cancelam nem apagam nada. Post sem animação: só capa/arte e revisor.
+
+## LIMITE DE USO DA CONTA (medido em 28/12/2026)
+- Do jeito antigo, cada vídeo gastava perto de 16% da semana. Para caberem 14 curtos e o longo, a meta é **até 5% por curto**.
+- Para ver o uso: `list_events` desta própria sessão, `kinds: ["rate_limit_event"]`, limite 100; o valor é `seven_day.utilization`. Se não vier nenhum,
+  escreva "uso não medido"; não invente. Anote antes e depois de cada vídeo em `automacao/uso_limite.md`.
+- **Semana em 70% ou mais: o vídeo longo espera a renovação. Em 90% ou mais: faça só o vídeo do canal e avise o dono.**
 
 ## REGRAS VIRAIS (dono, 15/12/2026; alteradas em 21 e 22/12)
 1. **Duração 40–62 s** (alvo ~60 s; episódio da série até ~65 s se for denso). Nossos vídeos de 38–63 s seguram 88–97%; os de 84–105 s caem

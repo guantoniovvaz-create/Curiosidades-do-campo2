@@ -10,14 +10,14 @@ prontos, aí o tempo restante trabalha no vídeo mais longo". Objetivo dele: mon
 4. Fim de cada etapa: commit e push do código, marque `[x]` aqui e conte ao dono em 2 linhas. `out/` e `.wav` não vão para o Git e podem sumir
    com a máquina: o render de cada parte é refeito pelo código, se precisar.
 5. Nada de voz nem animação antes do ok do dono no roteiro. O 1º vídeo é teste: a parte 1 pronta vai para ele ver antes de animar o resto.
-6. Equipe de 5 agentes, revisor e capa valem igual, com pedidos curtos. Não monte o vídeo com Shorts prontos: o YouTube não paga conteúdo repetido.
+6. Um produtor novo por etapa; revisor uma vez por bloco (etapas 4, 5, 6 e 7) e no fim; capa no fim. Não monte o vídeo com Shorts prontos: o YouTube não paga conteúdo repetido.
 
 ## Em produção: 01 "Por que dormir na roça antigamente…" (`episodios/longo-01-dormir-na-roca/ROTEIRO.md`)
 - [x] 0. Roteiro escrito (28/12/2026)
 - [x] 0b. Ok do dono no roteiro (28/12/2026: "Vamos seguir a sua ordem")
 - [ ] 1. Conferir as fontes que faltam; voz, legenda e tempo de cada fala
   (28/12: fontes conferidas; 82 falas geradas em `audio_dormir/lines/`, que não vai ao Git: `python3 gen.py` refaz. Falta conferir a voz,
-  alinhar, juntar e fazer a legenda. PAUSADO: o dono escreveu "Mas antes de tudo" e vai dizer o que quer antes.)
+  alinhar, juntar e fazer a legenda. PAUSADO até 01/01/2027, 11h, quando o limite da semana renova.)
 - [ ] 2. Lista de planos e contrato; cenários (quarto, cozinha, terreiro, varanda)
 - [ ] 3. Personagens, objetos e acabamento
 - [ ] 4. Parte 1: animar, renderizar e **mostrar ao dono**
@@ -38,7 +38,7 @@ São umas 9 etapas, ou seja, perto de 9 a 12 dias por vídeo. Medir no primeiro 
 - Conferido no vidIQ em 28/12: não apareceram os vídeos brasileiros de "galinha humilhada" com 400 mil a 1,2 milhão que o texto cita; os parecidos com
   muita view são infantis, da Índia ou em inglês. Risco: vídeo classificado como infantil perde comentário e anúncio personalizado.
 
-## Pesquisa de 28/12/2026: como gastar menos (PROPOSTA, esperando o ok do dono)
+## Pesquisa de 28/12/2026: como gastar menos (aprovada pelo dono em 28/12; começa em 01/01/2027)
 - Medido no `MundoSaci`, 12 quadros, 4 navegadores ao mesmo tempo (inclui a abertura do navegador): completo 37–43 s; sem desfoque de lente
   18–21 s; sem desfoque, contorno e suavização 12–14 s (feio: some o contorno). `SCALE` 0,75 ou 0,5 NÃO acelera (o 3D continua no tamanho cheio).
 - Fundo pronto (imagem do cenário já renderizada) + figura por cima: 240 quadros em 31 s em um navegador. É teste simples, sem boneco de verdade.

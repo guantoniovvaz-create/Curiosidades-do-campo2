@@ -41,7 +41,7 @@ Leia quando for produzir um vídeo. As regras de história e estilo estão no `C
   `src/videos/pisa/toon.ts`. Bicho principal: 2D no mesmo traço (ver `src/videos/vaca2d/cow.ts`).
 - Regras do dono que valem em todo vídeo:
   - quem mexe em objeto usa a pose da ação, com pés e mãos no objeto e câmera de lado (`ESTILO_2D.md` → "Personagem mexendo em objeto");
-  - close de bicho pequeno: foco cravado nele (`antSubject`/`focusAt`) e desfoque baixo (`blurAt` 2–6);
+  - vídeo novo não tem desfoque de lente (28/12/2026): close de bicho pequeno se destaca pela luz e por um fundo calmo;
   - rosto nunca recebe sombra do chapéu (`head.receiveShadow = false`); chapéu assentado, sem fresta entre cabelo e chapéu;
   - ao falar, alterne a expressão com a de fala que tem os MESMOS olhos (`smile`/`smile_talk`…), senão parece que pisca;
   - a cada quadro copie near/far da câmera para os `EffectPass` (`Formigas.tsx`), senão o plano macro sai todo desfocado;
@@ -88,7 +88,7 @@ Leia quando for produzir um vídeo. As regras de história e estilo estão no `C
 
 ## Gastar menos do limite de uso
 - Caro é agente relendo muita coisa. Dê a cada um só os arquivos dele e o trecho do roteiro que interessa.
-- Agente da capa: chame com `model: "sonnet"` (fixo desde 23/12/2026; se a capa piorar, avise o dono e volte ao modelo da sessão). Os outros quatro
+- Agente da capa: chame com `model: "sonnet"` (fixo desde 23/12/2026; se a capa piorar, avise o dono e volte ao modelo da sessão). O produtor e o revisor
   ficam no modelo da sessão.
 - Revisor chamado de novo depois de conserto pequeno: diga o que mudou e o que já foi conferido, para ele não reabrir tudo.
 - Erro achado no quadro de teste custa minutos; depois do render, custa horas e mais uma revisão.

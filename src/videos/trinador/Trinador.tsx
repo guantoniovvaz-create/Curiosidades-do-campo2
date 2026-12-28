@@ -2,12 +2,13 @@
 // Motor (direção): lê planos.ts (câmera), trajetos.ts (caminhos), os 4 cenários e o elenco (cartões 2D). Quadro de teste: COMP=Trinador scripts/bridge-stills.mjs
 import React, { useEffect, useMemo } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, Img, continueRender, delayRender, getInputProps, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, continueRender, delayRender, getInputProps, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { BlendFunction, BloomEffect, EffectComposer, EffectPass, RenderPass, ToneMappingEffect, ToneMappingMode } from "postprocessing";
 import { InkPass, noInkFallback, NOINK, VEU } from "../pisa/ink";
 import { LensBlur } from "../pisa/lensblur";
+import { comDesfoque } from "../pisa/desfoque";
 import { GradeEffect, GRADES, gradeFor } from "../pisa/grade";
 import { Pool } from "../pisa/cast";
 import { cardShade, CARD_K } from "../pisa/cardshade";
@@ -73,13 +74,14 @@ const Inner: React.FC = () => {
   }), [camera, scene]);
   useEffect(() => () => fx.ink.dispose(), [fx]);
   const gl = useThree((st) => st.gl), size = useThree((st) => st.size);
+  const desfoque = comDesfoque(useVideoConfig().id);
   const composer = useMemo(() => {
     const c = new EffectComposer(gl, { multisampling: 4, frameBufferType: THREE.HalfFloatType });
     c.addPass(new RenderPass(scene, camera)); c.addPass(fx.ink);
-    c.addPass(new EffectPass(camera, fx.lens.pre)); c.addPass(new EffectPass(camera, fx.lens.main));
+    if (desfoque) { c.addPass(new EffectPass(camera, fx.lens.pre)); c.addPass(new EffectPass(camera, fx.lens.main)); }
     c.addPass(new EffectPass(camera, fx.bloom, fx.tone, fx.grade));
     return c;
-  }, [gl, scene, camera, fx]);
+  }, [gl, scene, camera, fx, desfoque]);
   useEffect(() => { composer.setSize(size.width, size.height); }, [composer, size]);
   useEffect(() => () => { composer.removeAllPasses(); }, [composer]);
   useFrame((_, dt) => { composer.render(dt); }, 1);

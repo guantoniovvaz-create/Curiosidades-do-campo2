@@ -5,7 +5,7 @@ Situação (28/12/2026, "Vamos com o milho"): **C1 é o piloto de 29/12, 20h45, 
 guardadas até ele dizer o que achou. O formato não vira regra sem o ok dele.
 
 **Exceções que valem só no piloto C1, porque estão no roteiro que o dono mandou e escolheu:** 20–35 s (o teste de duração do 20h45 não se aplica),
-texto na tela no começo e no fim, e as falas dos personagens. O revisor não reprova por isso. Pergunte ao dono depois se vira regra. Fazendeiro = Seu Zé. Equipe de 5 agentes, capa 3D por IA e revisor final valem igual.
+texto na tela no começo e no fim, e as falas dos personagens. O revisor não reprova por isso. Pergunte ao dono depois se vira regra. Fazendeiro = Seu Zé. Equipe de 3 agentes, capa 3D por IA e revisor final valem igual.
 
 ## Fila
 - [ ] **C1 QUEM COMEU O MILHO?!** (#milho #roça #animação #shorts)
