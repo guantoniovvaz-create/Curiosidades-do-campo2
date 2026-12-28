@@ -40,13 +40,13 @@ const s30 = (t: number): Sprite[] => {
 };
 // ---------------- s31: de luva e óculos, o Zé solta a névoa na copa da laranjeira (45,1 a 46,9)
 const s31 = (t: number): Sprite[] => {
-  const d = doze(t), cam = camera("s31", t), pos: V3 = [0.1, 0, -0.85], liga = cl(ramp(t, 45.1, 45.1 + 0.22) - ramp(t, 46.9 - 0.12, 46.9 + 0.08)), v = onda(t, 0.55), P = seq(d, { f: K.foco, lid: 0, tr: 2, q: [0, 0], cb: 2 }, [[45.1, 45.24, { cb: -4, tr: -3 }, "b"], [45.95, 46.1, { cb: 3, tr: 1 }], [46.5, 46.66, { f: K.concorda, cb: -3 }]]);
-  const a = -24 + 12 * v, M: P2 = [118, 34 + 8 * v]; P.mD = M; P.mE = [48, 128 + 12 * onda(t, 1.6)]; P.vento = 0.2;
+  const d = doze(t), cam = camera("s31", t), pos: V3 = [0.12, 0, -0.8], liga = cl(ramp(t, 45.1, 45.1 + 0.22) - ramp(t, 46.9 - 0.12, 46.9 + 0.08)), v = onda(t, 0.55), P = seq(d, { f: K.foco, lid: 0, tr: 2, q: [0, 0], cb: 2 }, [[45.1, 45.24, { cb: -4, tr: -3 }, "b"], [45.95, 46.1, { cb: 3, tr: 1 }], [46.5, 46.66, { f: K.concorda, cb: -3 }]]);
+  const a = -28 + 9 * v, M: P2 = [118, 34 + 8 * v]; P.mD = M; P.mE = [48, 128 + 12 * onda(t, 1.6)]; P.vento = 0.2;
   const L = 120, c0: P2 = [300 + P.q[0] + M[0] + Math.cos(rad(a)) * (L + 22), 0]; void c0;
   const ombY = 975 - 529, tip = (m: { D: P2 }): P2 => [m.D[0] + Math.cos(rad(a)) * (L + 22), m.D[1] + Math.sin(rad(a)) * (L + 22)], al = Math.round(a);
   // ponta da lança no mundo (cartão espelhado: x para a esquerda)
   const m0 = { D: [300 + P.q[0] + M[0], ombY + P.q[1] + M[1]] as P2 }, Tq = tip(m0), y = Math.atan2(cam[0] - pos[0], cam[2] - pos[2]), dx = -(Tq[0] - 300) * UN, W: V3 = [pos[0] + Math.cos(y) * dx, (975 - Tq[1]) * UN, pos[2] - Math.sin(y) * dx], n0 = naLinha(cam, W, UN * 0.62, 0.03);
-  return [bone("bone", BONE), deLado("ze", R_ZE, P, { hE: "punho", hD: "segura" }, { pos, esp: true, larg: 1100, sy: 1, tag: `l${al}`, g: {
+  return [deLado("ze", R_ZE, P, { hE: "punho", hD: "segura" }, { pos, esp: true, larg: 1100, sy: 1, tag: `l${al}`, g: {
     tras: (p) => { p.stroke([[232, 600], [250, 690], [330, 660], [m0.D[0] - 60, m0.D[1] + 40]], 15); p.stroke([[232, 600], [250, 690], [330, 660], [m0.D[0] - 60, m0.D[1] + 40]], 7, "#4a5260"); tanque(p, 214, 560); },
     naD: (p, m) => { lanca(p, m.D, a, L); }, rosto: oculosLado,
     frente: (p, m) => { p.stroke([[262, 458], [318, 520], [306, 640]], 20); p.stroke([[262, 458], [318, 520], [306, 640]], 10, "#2f7fb8"); mao(p, m.D, m.aD, "segura", LUVA, 1); mao(p, m.E, m.aE, "punho", LUVA, 1); } } }, t),
@@ -67,14 +67,14 @@ const s34 = (t: number): Sprite[] => {
 };
 // ---------------- s35: marreta na tábua nova (51,56 e 51,97)
 const s35 = (t: number): Sprite[] => {
-  const cam = camera("s35", t), pos: V3 = [-0.42, 0, -0.62], h = (a: number) => pulso(t, a, 0.04, 9), topo = ALTO + (t < 51.56 ? 0.154 : t < 51.97 ? 0.066 : 0), golpe = (a: number, ini: number) => (t < a ? Math.pow(cl((t - ini) / (a - ini)), 2.4) : 1 - ss((t - a - 0.04) / 0.16));
+  const cam = camera("s35", t), pos: V3 = [-0.55, 0, -0.62], h = (a: number) => pulso(t, a, 0.04, 9), topo = ALTO + (t < 51.56 ? 0.154 : t < 51.97 ? 0.066 : 0), golpe = (a: number, ini: number) => (t < a ? Math.pow(cl((t - ini) / (a - ini)), 2.4) : 1 - ss((t - a - 0.04) / 0.16));
   const g = t < 51.66 ? golpe(51.56, 51.36) : golpe(51.97, 51.78), fim = ss((t - 52.06) / 0.18), ang = mix(mix(38, 90, g), 40, fim), P = seq(doze(t), { f: K.foco, vira: 0.3, cb: 4, tr: 2 }, [[52.04, 52.16, { f: olha(K.orgulho, 0.3, 0), cb: -6, vira: 0.1 }, "b"]]);
   if (g > 0.75 && fim < 0.1) P.f = K.forcaP; P.q = [6 * g, -14 * (1 - g) * (1 - fim) + 16 * g]; P.tr += 7 * g;
   // cabeça da marreta em cima da tábua nova; a mão fica L para a esquerda
   const L = 150, un = UN, topoAlvo: V3 = [0.34 - (Math.sin(rad(ang)) * L) * un * 0.72 + 0.1 * (1 - g), topo + 0.2 + 0.14 * (1 - g) - 0.1 * fim, 0.265], A = maoNo(R_ZE, cam, topoAlvo, pos, P.q); P.mD = A; const s = rad(ang + 180); P.mE = [A[0] + Math.sin(s) * -0 - Math.sin(rad(ang)) * 62, A[1] + Math.cos(rad(ang)) * 62];
   const an = Math.round(ang / 3) * 3, ed = emDois(deFrente, "ze", R_ZE, P, { hE: "segura", hD: "segura" }, { pos, larg: 1100, topo: 160, sy: 1, tag: `m${an}`, g: {} }, t, cam, 1.45), k = ed[1];
   const c = { larg: 1100, topo: 160, sy: 1, pos: k.pos, un: k.un, sombra: 0, tag: `mm${an}`, g: { naD: (p: Pen, m: { D: P2 }) => marreta(p, m.D, an, L) } };
-  return [bone("bone", [BONE[0], BONE[1], BONE[2]], { sy: 1 - 0.12 * (h(51.56) + h(51.97)) }), ed[0], deFrente("ze_b", R_ZE, P, { so: "bracos", hE: "segura", hD: "segura" }, c, t), ...estalo("e1", [0.34, topo + 0.03, 0.3], (t - 51.56) / 0.2, UN * 0.8), ...estalo("e2", [0.34, topo + 0.03, 0.3], (t - 51.97) / 0.2, UN * 0.9)];
+  return [bone("bone", [BONE[0], BONE[1], BONE[2]], { sy: 1 - 0.12 * (h(51.56) + h(51.97)) }), ed[0], deFrente("ze_b", R_ZE, P, { so: "bracos", hE: "segura", hD: "segura" }, c, t), ...estalo("e1", [0.36, topo + 0.02, 0.3], (t - 51.56) / 0.2, UN * 0.55), ...estalo("e2", [0.36, topo + 0.02, 0.3], (t - 51.97) / 0.2, UN * 0.6)];
 };
 // ---------------- s36: os dois debruçados olhando a água encostar na boca
 const s36 = (t: number): Sprite[] => {

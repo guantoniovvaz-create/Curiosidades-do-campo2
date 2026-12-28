@@ -107,9 +107,9 @@ export const lanca = (p: Pen, M: P2, ang: number, L = 260) => { const a = rad(an
 export const nevoa = (id: string, pos: V3, un: number, o: { L?: number; abre?: number; ang?: number; fase: number; I?: number; esp?: boolean }): Sprite => {
   const { L = 620, abre = 26, ang = -14, I = 1, esp } = o, f = (((Math.round(o.fase * 8) % 8) + 8) % 8) / 8, i1 = Math.round(I * 8) / 8, w = L + 80, h = 760;
   return { id, key: `nv${L}|${abre}|${ang}|${f}|${i1}|${esp ? 1 : 0}`, w, h, pe: [esp ? w - 40 : 40, 380], un, pos, sombra: 0, opac: 0.97, draw: (p) => {
-    const g = p.g; g.save(); if (esp) { g.translate(w, 0); g.scale(-1, 1); } g.translate(40, 380); g.rotate(rad(ang)); const ea = rad(abre), P = Math.max(0.05, i1) * L;
-    for (let c = 0; c < 26; c++) { const s = ((c / 26 + f * 1.0) % 1), r = s * P, a = ea * (2 * rnd(c + 3) - 1) * 0.85, x = Math.cos(a) * r, y = Math.sin(a) * r, R = 16 + 92 * s, al = 0.4 * (1 - s * 0.5) * Math.min(1, s * 6), gr = g.createRadialGradient(x, y, 0, x, y, R); gr.addColorStop(0, `rgba(255,255,255,${al})`); gr.addColorStop(1, "rgba(235,248,255,0)"); g.fillStyle = gr; g.beginPath(); g.arc(x, y, R, 0, 6.283); g.fill(); }
-    for (let c = 0; c < 170; c++) { const s = (rnd(c) + f * (1 + (c % 2))) % 1, r = (0.04 + 0.96 * s) * P, a = ea * (2 * rnd(c + 60) - 1), x = Math.cos(a) * r, y = Math.sin(a) * r + 18 * s * s; g.fillStyle = `rgba(255,255,255,${0.95 - 0.5 * s})`; g.beginPath(); g.arc(x, y, 3 + 3.4 * rnd(c + 5), 0, 6.283); g.fill(); }
+    const g = p.g; g.save(); if (esp) { g.translate(w, 0); g.scale(-1, 1); } g.translate(40, 380); g.rotate(rad(ang)); const ea = rad(abre), P = Math.max(0.05, i1) * L, vis = 0.2 + 0.8 * i1 * i1;
+    for (let c = 0; c < 26; c++) { const s = ((c / 26 + f * 1.0) % 1), r = s * P, a = ea * (2 * rnd(c + 3) - 1) * 0.85, x = Math.cos(a) * r, y = Math.sin(a) * r, R = 16 + 92 * s, al = 0.16 * vis * (1 - s * 0.5) * Math.min(1, s * 6), gr = g.createRadialGradient(x, y, 0, x, y, R); gr.addColorStop(0, `rgba(255,255,255,${al})`); gr.addColorStop(1, "rgba(235,248,255,0)"); g.fillStyle = gr; g.beginPath(); g.arc(x, y, R, 0, 6.283); g.fill(); }
+    for (let c = 0; c < 260; c++) { const s = (rnd(c) + f * (1 + (c % 2))) % 1, r = (0.04 + 0.96 * s) * P, a = ea * (2 * rnd(c + 60) - 1), x = Math.cos(a) * r, y = Math.sin(a) * r + 18 * s * s; g.fillStyle = `rgba(255,255,255,${vis * (0.95 - 0.4 * s)})`; g.beginPath(); g.arc(x, y, 1.7 + 2.3 * rnd(c + 5), 0, 6.283); g.fill(); }
     g.restore(); } };
 };
 /** óculos de proteção (de lado) e luva por cima da mão já desenhada */

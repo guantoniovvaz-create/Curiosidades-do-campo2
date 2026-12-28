@@ -1,6 +1,6 @@
 // ATUAÇÃO, parte 1 (s01–s14): o balde no barril quebrado, o adubo jogado, o barril que chega, a aposta do boné e o primeiro balde.
 import { BONE, balde, bone, estalo, folha, gota, pa, pegas, punhado, respingo } from "./elenco_coisas";
-import { C, CRUZA, F, K, P2, Pose, R_GUS, R_TONHO, R_ZE, deFrente, deLado, maoEm, mao as maoP, pose, rad, risada, seq, soma, suorFrente, viraBalde } from "./elenco_gente";
+import { C, CRUZA, F, K, P2, Pose, Rosto, R_GUS, R_TONHO, R_ZE, deFrente, deLado, maoEm, mao as maoP, pose, rad, risada, seq, soma, suorFrente, viraBalde } from "./elenco_gente";
 import type { Pen } from "../pisa/toon";
 import { maoGrande } from "../mundoCurupira/elenco_maos";
 import { falando } from "../mundoCurupira/elenco_corpo";
@@ -20,8 +20,8 @@ const s01 = (t: number): Sprite[] => {
 };
 // ---------------- s03: o doutor aponta o barril (2,7), sério
 const s03 = (t: number): Sprite[] => {
-  const d = doze(t), P = seq(d, { f: olha(K.calmo, 0, 0), vira: 0, mE: [-112, 176], mD: [96, 160], cb: 2 }, [[2.42, 2.52, { cb: -4, f: olha(K.serio, 0, 0) }], [2.56, 2.66, { mD: [70, 40], tr: -4, q: [-8, 4] }], [2.66, 2.8, { mD: [182, 34], tr: 5, q: [8, 0], vira: 0.7, cb: 3, f: olha(K.serio, 0.9, 0.7) }, "b"], [2.94, 3.04, { f: { ...K.serio, sob: [3, 0, -8, -7], olhar: [0, 0] }, cb: -3, vira: 0.25 }, "b"]]);
-  return [deFrente("gus", R_GUS, P, { hE: "punho", hD: t > 2.62 ? "aponta" : "punho", gD: 34 }, { pos: [-0.6, 0, -0.9], larg: 900, sy: 1 }, t)];
+  const d = doze(t), P = seq(d, { f: olha(K.calmo, 0, 0), vira: 0, mE: [-112, 176], mD: [96, 160], cb: 2 }, [[2.42, 2.52, { cb: -4, f: olha(K.serio, 0, 0) }], [2.56, 2.66, { mD: [70, 40], tr: -4, q: [-8, 4] }], [2.66, 2.8, { mD: [214, -22], tr: 5, q: [8, 0], vira: 0.7, cb: 3, f: olha(K.serio, 0.9, 0.7) }, "b"], [2.94, 3.04, { f: { ...K.serio, sob: [3, 0, -8, -7], olhar: [0, 0] }, cb: -3, vira: 0.25 }, "b"]]);
+  return [deFrente("gus", R_GUS, P, { hE: "punho", hD: t > 2.62 ? "aponta" : "punho", gD: 62 }, { pos: [-0.6, 0, -0.9], larg: 900, sy: 1 }, t)];
 };
 // ---------------- s04: o balde vira por cima; quando esguicha (3,73) o Tonho pula para trás
 const s04 = (t: number): Sprite[] => {
@@ -49,8 +49,8 @@ const s06 = (t: number): Sprite[] => {
 };
 // ---------------- s07: atrás da folha, o olhão do Zé; o dedo encosta na folha (8,67)
 const s07 = (t: number): Sprite[] => {
-  const d = doze(t), P = seq(d, { f: olha(F("shock", [-6, -4], "dash", { ro: 1.05 }), -0.5, -0.4), vira: -0.4, q: [70, 30], mE: [-60, 210] }, [[7.85, 8.1, { q: [0, 0], cb: -3 }, "b"], [8.5, 8.68, { cb: 6, f: olha(K.aiai, -0.3, -0.2) }], [8.95, 9.1, { q: [0, 14], f: olha(K.caiu, -0.3, 0), cb: 9 }]]);
-  return [deFrente("ze", R_ZE, P, {}, { pos: [-0.71, 0.17, -1.62], larg: 900 }, t)];
+  const d = doze(t), P = seq(d, { f: olha(F("shock", [-6, -4], "dash", { ro: 1.05 }), -0.5, -0.4), vira: -0.4, q: [-4, -40], cb: 5, mE: [-60, 210] }, [[7.8, 8.0, { q: [0, -18], cb: -3 }, "b"], [8.5, 8.68, { cb: 6, f: olha(K.aiai, -0.3, -0.2) }], [8.95, 9.1, { q: [-16, -12], f: olha(K.caiu, -0.3, 0), cb: 9 }]]);
+  return [deFrente("ze", R_ZE, P, {}, { pos: [-0.723, 0.404, -1.08], un: UN * 0.831, larg: 900 }, t)];
 };
 // ---------------- s08: o doutor chega empurrando o barril; em 10,8 põe de pé; o Zé coça a cabeça
 const s08 = (t: number): Sprite[] => {
@@ -60,7 +60,7 @@ const s08 = (t: number): Sprite[] => {
   const alto = cl((t - 10.62) / 0.2), bate = pulso(t, 10.93, 0.05, 9), M1: V3 = [mix(g + 0.07, -0.3, alto), mix(0.72, 1.16, alto) + 0.1 * Math.sin(Math.PI * cl((t - 10.82) / 0.13)), 0.1], M2: V3 = [mix(g + 0.02, -0.4, alto), mix(0.56, 0.94, alto), 0.1];
   base.mD = maoNo(R_GUS, cam, M1, pos, base.q); base.mE = maoNo(R_GUS, cam, M2, pos, base.q); if (t > 10.85) { base.f = olha(K.orgulho, 0.6, 0); base.cb = 4 * bate; }
   const Z = seq(d, { f: olha(K.coca, -1, 0.3), vira: -0.7, mE: [-116, 190], mD: [96, -118], cD: 1, fD: true, tr: -2 }, [[9.95, 10.1, { cb: 5, vira: -0.5 }, "b"], [10.8, 10.9, { q: [0, -14], f: olha(K.ue, -0.7, 0.6), cb: -4, vira: -0.6 }, "b"]]); Z.mD = [Z.mD[0] + 7 * onda(d, 3.4), Z.mD[1] + 5 * onda(d, 3.4, 0.25)]; Z.hat = [2, -6, 5 + 3 * onda(d, 3.4)];
-  return [deFrente("ze", R_ZE, Z, { hD: "aberta", gD: -30 }, { pos: [0.55, 0, -0.62], larg: 900, topo: 120 }, t), deLado("gus", R_GUS, base, { hD: "palma", hE: "palma" }, { pos, larg: 1000, sy: 1 }, t), ...estalo("poe", [-0.34, 0.06, 0.4], (t - 10.8) / 0.22, UN * 0.7)];
+  return [deFrente("ze", R_ZE, Z, { hD: "aberta", gD: -30 }, { pos: [0.44, 0, -0.66], larg: 900, topo: 120 }, t), deLado("gus", R_GUS, base, { hD: "palma", hE: "palma" }, { pos, larg: 1000, sy: 1 }, t), ...estalo("poe", [-0.34, 0.06, 0.4], (t - 10.8) / 0.22, UN * 0.7)];
 };
 // ---------------- s09: o dedo do doutor bate duas vezes na ponta quebrada (11,53 e 11,82)
 export const dedo = (id: string, W: V3, un: number, ang: number, o: { esp?: boolean; cot?: number; sy?: number; rotY?: number; larg?: number; alt?: number } = {}): Sprite => { const w = o.larg ?? 1500, h = o.alt ?? 1300; return { id, key: `dd${ang}|${o.esp ? 1 : 0}|${o.cot ?? 24}`, w, h, pe: [w / 2, h / 2], un, pos: W, sombra: 0, sy: o.sy, rotY: o.rotY, draw: (p) => { const a = rad(ang), s = o.esp ? -1 : 1, tx = -168, ty = -66, X = (tx * Math.cos(a) - ty * Math.sin(a) * 1), Y = tx * Math.sin(a) + ty * Math.cos(a); void s; maoGrande(p, [w / 2 - X, h / 2 - Y], 1, ang, false, { tipo: "aponta", pele: R_GUS.o.skin!, braco: 900, cot: o.cot ?? 20 }); } }; };
@@ -101,10 +101,12 @@ const s12 = (t: number): Sprite[] => {
   return out;
 };
 // ---------------- s13: careca, convencido, um dedo para cima: "Isso eu encho num minuto!"
+/** fala de convencido: sorriso de canto nas pausas, dente aparecendo no meio, bocão nas sílabas fortes */
+const gaba = (f: Rosto, v: number): Rosto => (v < 0.12 ? { ...f, b: "smirk", bk: 1.45 } : v < 0.5 ? { ...f, b: "grin", bk: 1.15 + 0.3 * v, ba: 0.6 + 0.7 * v } : { ...f, b: "riso", bk: 0.78 + 0.14 * v, ba: 0.35 + 0.65 * Math.min(1, v) });
 const s13 = (t: number): Sprite[] => {
   const d = doze(t), v = fala(3, t, 15.6, 16.86), P = seq(d, { f: K.convence, vira: -0.3, mD: [126, 150], mE: [-120, 190], fD: true, fE: true, cb: 3 }, [[15.62, 15.74, { cb: -4, vira: 0 }], [15.72, 15.86, { q: [0, 8] }], [16.24, 16.36, { q: [0, 12], cb: 4, mD: [140, 110] }], [16.38, 16.52, { q: [0, -10], cb: -5, mD: [156, -102], tr: -3, vira: 0.15 }, "b"], [16.86, 17.0, { cb: 3, q: [0, 0] }, "b"]]);
-  const f0 = t < 16.36 ? K.convence2 : F(["happy", "lid"], [-9, -7, -5, -7], "grin"); P.f = v > 0 ? falando(f0, v) : t < 15.63 ? K.convence : K.plateia; P.careca = true; P.cb += 1.5 * onda(d, 2.2);
-  return [deFrente("tonho", R_TONHO, P, { hD: d > 16.36 ? "aponta" : "punho", gD: d > 16.36 ? -10 : 0, hE: "punho" }, { pos: [0.665, 0, -0.3], larg: 900, topo: 120 }, t)];
+  const f0 = t < 16.36 ? K.convence2 : F(["happy", "lid"], [-9, -7, -5, -7], "grin"); P.f = v > 0 ? gaba(f0, v) : t < 15.63 ? K.convence : K.plateia; P.careca = true; P.cb += 1.5 * onda(d, 2.2); P.q = [P.q[0], P.q[1] - 16];
+  return [deFrente("tonho", R_TONHO, P, { hD: d > 16.36 ? "aponta" : "punho", gD: d > 16.36 ? -10 : 0, hE: "punho" }, { pos: [0.665, 0, -0.36], larg: 900, topo: 120 }, t)];
 };
 // ---------------- s14: vira o primeiro balde (17,4) sorrindo para a plateia
 export const plateiaBarril = (t: number, z: Pose, g: Pose, xz: V3, xg: V3, hz: Parameters<typeof deFrente>[3] = {}, hg: Parameters<typeof deFrente>[3] = {}): Sprite[] => [deFrente("gus", R_GUS, g, hg, { pos: xg }, t), deFrente("ze", R_ZE, z, hz, { pos: xz }, t)];

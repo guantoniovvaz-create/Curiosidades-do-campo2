@@ -3,8 +3,8 @@
 //   rola(t): vem deitado, boca virada para a câmera, e fica de pé entre 10,56 e 10,80 · tomba(t): cai para a direita e 30° para trás (assim o Tonho, em x 0,95 z -0,1, fica NA FRENTE dele)
 //   s38: vai para LUGAR38, atrás das pessoas, cheio até a boca e transbordando.
 import * as THREE from "three";
-import { CARVALHO, N_RIPA, PINHO, TAU, box, cylG, ferroTex, lamb, mergeGeometries, mesh, ripaTex, rnd } from "./cen_base";
-import { Agua, Escorre, Jorro, Pingos, Poca } from "./cen_jorro";
+import { CARVALHO, N_RIPA, PINHO, TAU, ao, box, cylG, ferroTex, lamb, mergeGeometries, mesh, ripaTex, rnd } from "./cen_base";
+import { Agua, Escorre, Espuma, Jorro, Pingos, Poca } from "./cen_jorro";
 import { V3, cl, mix, ramp, ss } from "./contrato";
 import { ALTO, ANG, CURTA, R_BARRIGA, R_BOCA, conserto, jato, nivel, poca, rola, temBarril, tomba, vaza } from "./trajetos";
 
@@ -35,7 +35,7 @@ export const ferroMat = () => new THREE.MeshPhongMaterial({ map: ferroTex(), spe
 export class Barril {
   /** barril (gira, rola e tomba) e o que fica no mundo (jorro, gotas, poça) */
   corpo = new THREE.Group(); mundo = new THREE.Group();
-  private curta = new THREE.Group(); private arcoC = new THREE.Group(); private nova = new THREE.Group(); private molhada: THREE.MeshLambertMaterial; private ag = new Agua(); private jorro = new Jorro(); private onda = new Jorro(); private pingos = new Pingos(190); private pingosB = new Pingos(170, 50); private poca = new Poca(); private poca2 = new Poca(3); private esc: Escorre; private lip = new THREE.Vector3(); private corda: THREE.Object3D;
+  private curta = new THREE.Group(); private arcoC = new THREE.Group(); private nova = new THREE.Group(); private molhada: THREE.MeshLambertMaterial; private ag = new Agua(); private jorro = new Jorro(); private onda = new Jorro(); private pingos = new Pingos(230); private pingosB = new Pingos(190, 50); private esp = new Espuma(84); private espB = new Espuma(70, 40); private som = ao(0.60, 0.56); private poca = new Poca(); private poca2 = new Poca(3); private esc: Escorre; private lip = new THREE.Vector3(); private corda: THREE.Object3D;
   constructor() {
     const tM = ripaTex("carv", CARVALHO), mad = lamb({ map: tM, vertexColors: true }), clara = lamb({ map: tM, vertexColors: true, color: "#ffe9c4" }), G = this.corpo, cs: THREE.BufferGeometry[] = [], ct: THREE.BufferGeometry[] = [];
     for (let k = 1; k < N; k++) { const r = ripa({ a: ANG + k * 2 * MEIA, meia: MEIA * 0.985, y0: 0, topo: () => ALTO, r: raio, esp: ESP, col: (k * 5 + 1) % 6, vEsc: 1.12 }); cs.push(r.casca); ct.push(r.corte); }
@@ -51,7 +51,7 @@ export class Barril {
     for (const y of [0.2, 0.9]) { const AR = new THREE.Group(); G.add(AR); if (y > 0.5) this.arcoC = AR; AR.add(mesh(arcoG(y, 0.062, raio, 0.004), ferroMat())); for (const a of [ANG - 1.05, ANG - 0.95, ANG + 2.4]) AR.add(mesh(new THREE.SphereGeometry(0.0125, 9, 7), ferroMat(), Math.sin(a) * (raio(y) + 0.017), y, Math.cos(a) * (raio(y) + 0.017), false)); }
     G.add(mesh(cylG(raio(0.05) - ESP, raio(0.05) - ESP, 0.03, 30), lamb({ color: "#5a3a22" }), 0, 0.045, 0)); void box; void rnd;
     this.esc = new Escorre((y) => raio(y) + 0.021, 0.015, ALTO + 0.004); G.add(this.ag.m, this.esc.m);
-    this.mundo.add(this.poca.g, this.poca2.g, this.jorro.g, this.onda.g, this.pingos.im, this.pingosB.im); this.corda = this.mundo;
+    this.mundo.add(this.poca.g, this.poca2.g, this.jorro.g, this.onda.g, this.pingos.im, this.pingosB.im, this.esp.g, this.espB.g, this.som); this.corda = this.mundo;
   }
   mata(cor: string) { this.poca.mata(cor); this.poca2.mata(cor); }
   update(t: number, plano: string) {
@@ -64,7 +64,7 @@ export class Barril {
     else if (an > 0) { const f = new THREE.Vector3(Math.cos(Math.PI / 6), 0, -Math.sin(Math.PI / 6)), p = f.clone().multiplyScalar(R_BOCA); G.quaternion.setFromAxisAngle(new THREE.Vector3(f.z, 0, -f.x), an); G.position.copy(p).sub(p.clone().applyQuaternion(G.quaternion)); }
     else if (J > 0) { G.rotation.set(0.012 * J * Math.sin(t * 71), 0, 0.014 * J * Math.sin(t * 59 + 1)); G.position.set(0.006 * J * Math.sin(t * 83), 0.004 * J * Math.abs(Math.sin(t * 65)), 0); }
     else for (const a of [51.56, 51.97]) { const d = t - a; if (d > 0 && d < 0.4) { G.rotation.z = 0.022 * Math.exp(-d * 11) * Math.sin(d * 60); G.scale.y = 1; } }
-    G.updateMatrixWorld();
+    G.updateMatrixWorld(); this.som.visible = V && an < 0.05; this.som.position.set(G.position.x, 0.013, G.position.z + (t >= 9.3 && t < 10.7 ? 0.45 : 0)); // sombra de contato
     // ---- tábua nova
     const c = conserto(t); this.nova.visible = c > 0; if (c > 0) { let y = (1 - c) * 0.55; for (const [a, de] of [[51.56, 0.72], [51.97, 0.88]]) { const d = t - a; if (d >= 0 && d < 0.05) y = mix((1 - de) * 0.55, y, d / 0.05); } if (t < 51.45) y += 0.10 * (1 - ss(cl((t - 51.25) / 0.14))); this.nova.position.y = y; } { const f = c > 0 && c < 1 ? 1 + 0.11 * Math.min(0.62, this.nova.position.y * 5.2) : 1; this.arcoC.scale.set(f, 1, f); } // o arco afrouxa para a tábua nova entrar
     const mol = (t < 4.38 ? 1 : t < 18.45 ? 0 : t < 51 ? ramp(t, 18.5, 18.8) : 0.5); this.molhada.color.setRGB(mix(1, 0.62, mol), mix(1, 0.56, mol), mix(1, 0.55, mol));
@@ -75,20 +75,22 @@ export class Barril {
     // ---- transborda
     const tr = no38 ? 0.3 : t < 53.55 ? 0 : 0.9 * ramp(t, 53.55, 54.2) * (an > 0.5 ? 0 : 1); this.esc.update(t, tr, no38 ? 1.2 : (t - 53.5) / 0.55);
     // ---- jorro pela tábua curta
+    const alaga = ss(cl((t - 24.2) / 1.6)) * (t < 27 ? 1 : 1 - ramp(t, 27, 29)), agY = 0.012 + 0.075 * alaga; this.esp.g.visible = this.espB.g.visible = false;
     const lev = []; const vivo = K > 0.015 && c === 0 && !no38; this.jorro.g.visible = vivo; let onde: V3 = [Math.sin(ANG) * 0.8, 0, Math.cos(ANG) * 0.8];
     if (vivo) {
       const fraco = cl(K / 0.2), w = fraco < 1 ? 0.35 + 0.65 * fraco : 1, ini = t < 18 ? 1 : cl((t - 18.42) / 0.3), pul = 1 + 0.05 * Math.sin(t * 27) + 0.04 * Math.sin(t * 43);
       const rs = raio(CURTA) + 0.012, lip: V3 = [Math.sin(ANG) * rs, CURTA + 0.012 + 0.03 * K, Math.cos(ANG) * rs];
-      this.jorro.update(t, { o: lip, dir: ANG, v: (fraco < 1 ? 0.12 + 0.75 * fraco : mix(0.87, 2.15, (K - 0.2) / 0.8)) * pul, vy: 0.1 + 0.55 * K, w0: (0.165 + 0.055 * K) * w, w1: (0.15 + 0.40 * K * K) * w, e0: (0.045 + 0.055 * K) * w, e1: (0.05 + 0.13 * K) * w, dentro: 0.1, ate: ini }); onde = this.jorro.cai;
-      if (ini >= 1 || t < 18) { const n = Math.round(10 + 62 * K); lev.push({ p: lip, r: 0.07, dir: ANG, abre: 0.9, v: [0.5, 1.2 + 1.7 * K] as [number, number], vy: [0.2, 0.7 + 1.5 * K] as [number, number], n: Math.round(n * 0.8), tam: 0.009 + 0.008 * K, dura: 0.55 }, { p: [onde[0], 0.03, onde[2]] as V3, r: 0.05 + 0.14 * K, dir: ANG, abre: 5.4, v: [0.2, 0.9 + 1.1 * K] as [number, number], vy: [0.7, 1.4 + 2.0 * K] as [number, number], n, tam: 0.009 + 0.009 * K, dura: 0.5 }); }
+      this.jorro.update(t, { o: lip, dir: ANG, v: (fraco < 1 ? 0.12 + 0.75 * fraco : mix(0.87, 2.15, (K - 0.2) / 0.8)) * pul, vy: 0.1 + 0.55 * K, w0: (0.165 + 0.055 * K) * w, w1: (0.27 + 0.42 * K) * w, e0: (0.045 + 0.055 * K) * w, e1: (0.05 + 0.13 * K) * w, dentro: 0.1, ate: ini, chao: agY, rasga: mix(0.95, 0.60, K), fios: Math.round(6 + 5 * K), fio: 0.0075 + 0.007 * K }); onde = this.jorro.cai;
+      this.esp.update(t, [onde[0], agY, onde[2]], 0.07 + 0.13 * K, ini > 0.85 || t < 18 ? cl(0.62 + 0.5 * K) * cl(K / 0.1) : 0, 0.027 + 0.026 * K, ANG, (0.12 + 0.20 * K) * w);
+      if (ini >= 0.9 || t < 18) { const n = Math.round(16 + 78 * K); lev.push({ p: lip, r: 0.07, dir: ANG, abre: 0.9, v: [0.5, 1.2 + 1.7 * K] as [number, number], vy: [0.2, 0.7 + 1.5 * K] as [number, number], n: Math.round(n * 0.8), tam: 0.009 + 0.008 * K, dura: 0.55 }, { p: [onde[0], 0.03, onde[2]] as V3, r: 0.05 + 0.14 * K, dir: ANG, abre: 5.4, v: [0.2, 0.9 + 1.1 * K] as [number, number], vy: [0.7, 1.4 + 2.0 * K] as [number, number], n, tam: 0.009 + 0.009 * K, dura: 0.5 }); }
     }
     this.pingos.update(t, lev);
     // ---- poça
-    const R = no38 ? 0.75 : poca(t), alaga = ss(cl((t - 24.2) / 1.6)) * (t < 27 ? 1 : 1 - ramp(t, 27, 29)); const ce: [number, number] = no38 ? [0.75, 0.05] : t < 4.38 || t > 51 ? [0.62, 0.42] : [mix(0.72, 0.42, ramp(t, 20, 25)), mix(0.52, 0.32, ramp(t, 20, 25))]; this.poca.update(t, ce, R * (no38 ? 1.05 : t > 18.4 && t < 19.4 ? ramp(t, 18.62, 19.05) : 1), 0.004 + 0.085 * alaga, onde, vivo ? Math.min(1.2, 0.35 + 1.1 * K) : 0);
+    const R = no38 ? 0.75 : poca(t); const ce: [number, number] = no38 ? [0.75, 0.05] : t < 4.38 || t > 51 ? [0.62, 0.42] : [mix(0.72, 0.42, ramp(t, 20, 25)), mix(0.52, 0.32, ramp(t, 20, 25))]; this.poca.update(t, ce, R * (no38 ? 1.05 : t > 18.4 && t < 19.4 ? ramp(t, 18.62, 19.05) : 1), 0.004 + 0.085 * alaga, onde, vivo ? Math.min(1.2, 0.35 + 1.1 * K) : 0);
     // ---- respingo na boca (balde, mangueira, transbordo) e a onda do banho
     const lb: Parameters<Pingos["update"]>[1] = []; if (J > 0.1) lb.push({ p: [0.02, ALTO + 0.01, 0], r: 0.16, dir: 0.4, abre: 6.28, v: [0.3, 1.5], vy: [0.9, 2.9], n: 80, tam: 0.015, dura: 0.7 }); else if (forca > 0.6) lb.push({ p: [cai[0], Math.max(y, 0.3) + 0.02, cai[1]], r: 0.08, dir: 0, abre: 6.28, v: [0.05, 0.35], vy: [0.8, y > 0.4 ? 3.4 : 3.9], n: 22, tam: 0.014, dura: 0.6 });
     if (tr > 0.1 && !no38) lb.push({ p: [0, ALTO, 0], r: 0.4, dir: 0.4, abre: 6.28, v: [0.1, 0.6], vy: [0.1, 0.9], n: 34, tam: 0.013, dura: 0.65 }); this.onda.g.visible = false; this.poca2.g.visible = false;
-    if (an > 0.12) { this.lip.set(Math.cos(Math.PI / 6) * R_BOCA * 0.8, ALTO, -Math.sin(Math.PI / 6) * R_BOCA * 0.8).applyMatrix4(G.matrix); const d = t - 54.98, L = this.lip; this.onda.g.visible = true; this.onda.update(t, { o: [L.x, Math.max(0.2, L.y), L.z], dir: (82 * Math.PI) / 180, v: 1.5, vy: 0.55, w0: 0.5, w1: 1.25, e0: 0.26, e1: 0.4, dentro: 0.22, ate: cl(d / 0.2) }); const c2 = this.onda.cai; if (d > 0.12) { lb.push({ p: [c2[0], 0.05, c2[2]], r: 0.35, dir: 0.6, abre: 6.28, v: [0.6, 2.6], vy: [1.4, 4.6], n: 90, tam: 0.034, dura: 0.75 }, { p: [L.x, L.y, L.z], r: 0.22, dir: 1.4, abre: 1.8, v: [0.6, 2.2], vy: [0.6, 2.2], n: 40, tam: 0.026, dura: 0.6 }); this.poca2.update(t, [1.0, 0.15], 0.4 + 1.8 * ss(cl((d - 0.12) / 0.7)), 0.05, c2, 1.1); } }
+    if (an > 0.12) { this.lip.set(Math.cos(Math.PI / 6) * R_BOCA * 0.8, ALTO, -Math.sin(Math.PI / 6) * R_BOCA * 0.8).applyMatrix4(G.matrix); const d = t - 54.98, L = this.lip; this.onda.g.visible = true; this.onda.update(t, { o: [L.x, Math.max(0.2, L.y), L.z], dir: (82 * Math.PI) / 180, v: 1.5, vy: 0.55, w0: 0.5, w1: 1.25, e0: 0.26, e1: 0.4, dentro: 0.22, ate: cl(d / 0.2), rasga: 0.85, fios: 12, fio: 0.022, esc: 1.6 }); const c2 = this.onda.cai; if (d > 0.12) { this.espB.update(t, [c2[0], 0.03, c2[2]], 0.45, 1, 0.085, 1.43, 0.5); lb.push({ p: [c2[0], 0.05, c2[2]], r: 0.35, dir: 0.6, abre: 6.28, v: [0.6, 2.6], vy: [1.4, 4.6], n: 90, tam: 0.034, dura: 0.75 }, { p: [L.x, L.y, L.z], r: 0.22, dir: 1.4, abre: 1.8, v: [0.6, 2.2], vy: [0.6, 2.2], n: 40, tam: 0.026, dura: 0.6 }); this.poca2.update(t, [1.0, 0.15], 0.4 + 1.8 * ss(cl((d - 0.12) / 0.7)), 0.05, c2, 1.1); } }
     this.pingosB.update(t, lb);
   }
 }

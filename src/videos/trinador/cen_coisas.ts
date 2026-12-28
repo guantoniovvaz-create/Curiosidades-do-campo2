@@ -73,6 +73,6 @@ export class Pipa {
 /** jato da mangueira: sai do BICO e cai dentro da boca */
 export class JatoMang {
   private j = new Jorro(); g = this.j.g;
-  update(t: number) { const k = jato(t); this.g.visible = k > 0.02; if (k <= 0.02) return; const dx = 0.02 - BICO[0], dz = -0.02 - BICO[2], D = Math.hypot(dx, dz), v = 3.4, tq = D / v, vy = (ALTO - 0.06 - BICO[1]) / tq + 4.9 * tq, b = 0.02 * Math.sin(t * 31); this.j.update(t, { o: [BICO[0], BICO[1] + b, BICO[2]], dir: Math.atan2(dx, dz), v, vy: vy + b * 6, w0: 0.075 * k, w1: 0.17 * k, e0: 0.075 * k, e1: 0.15 * k, dentro: 0.02, chao: ALTO - 0.08, ate: cl((t - 23.88) / 0.14) }); }
+  update(t: number) { const k = jato(t); this.g.visible = k > 0.02; if (k <= 0.02) return; const dx = 0.02 - BICO[0], dz = -0.02 - BICO[2], D = Math.hypot(dx, dz), v = 3.4, tq = D / v, vy = (ALTO - 0.06 - BICO[1]) / tq + 4.9 * tq, b = 0.02 * Math.sin(t * 31); this.j.update(t, { o: [BICO[0], BICO[1] + b, BICO[2]], dir: Math.atan2(dx, dz), v, vy: vy + b * 6, w0: 0.075 * k, w1: 0.17 * k, e0: 0.075 * k, e1: 0.15 * k, dentro: 0.02, chao: ALTO - 0.08, ate: cl((t - 23.88) / 0.14), rasga: 0.35, fios: 6, fio: 0.009 }); }
 }
 export { ramp };
