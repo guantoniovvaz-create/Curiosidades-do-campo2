@@ -8,7 +8,7 @@ guardadas até ele dizer o que achou. O formato não vira regra sem o ok dele.
 texto na tela no começo e no fim, e as falas dos personagens. O revisor não reprova por isso. Pergunte ao dono depois se vira regra. Fazendeiro = Seu Zé. Equipe de 3 agentes, capa 3D por IA e revisor final valem igual.
 
 ## Fila
-- [ ] **C1 QUEM COMEU O MILHO?!** (#milho #roça #animação #shorts)
+- [x] (entregue 29/12/2026) **C1 QUEM COMEU O MILHO?!** (#milho #roça #animação #shorts)
   1. 0–3 s: o fazendeiro abre a porta do paiol e congela: sacos de milho rasgados, grão no chão. Texto: "QUEM COMEU O MILHO?!"
   2. 3–8 s: aponta para a galinha, que balança a cabeça ("não fui eu!"). Aponta para o porco, de barriga enorme; ele arrota e cospe capim.
   3. 8–15 s: as pegadas levam até o curral. O boi, de costas, mastiga devagar, fingindo que nada aconteceu.

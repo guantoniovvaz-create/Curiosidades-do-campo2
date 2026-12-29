@@ -16,7 +16,7 @@ TikTok segue cada um o seu"). Um por dia, só no TikTok, na ordem T1 a T7, a par
 6. Última fala: pergunta para comentário. Zé, Tonho e bichos do canal; história e cenas nossas, nunca cópia da referência.
 
 ## Fila (fatos conferidos por busca em 28/12; o que falta está no 'Cuidado' de cada roteiro)
-- [ ] T1 **O velho e a chuva** — "O celular dizia zero de chuva. O velho mandou tirar o gado." (3 mi / 1 mi / 592 mil). Só sinal com base; dizer que não é garantia.
+- [x] (entregue 29/12/2026) T1 **O velho e a chuva** — "O celular dizia zero de chuva. O velho mandou tirar o gado." (3 mi / 1 mi / 592 mil). Só sinal com base; dizer que não é garantia.
 - [ ] T2 **Telefone na vaca** — "Ele pintou o número do telefone em cada vaca. E abriu a porteira." (2,7 mi). Achar o caso real e a fonte.
 - [ ] T3 **Porco x cobra** — "Por que a cobra devia ter medo do porco?" (1,6 mi, em português). Porco NÃO é imune: conferir e dizer.
 - [ ] T4 **A toca da coelha** — "Ela tranca os filhotes debaixo da terra e vai embora." (5,5 mi).
