@@ -150,7 +150,7 @@ export class Lab implements Mundo {
     const verde = lamb({ color: "#6dbb42" }), metal = lamb({ color: "#7c8894" }), leafG = new THREE.CircleGeometry(1, 12, 0, Math.PI * 1.2).rotateX(-Math.PI / 2);
     for (const [i, x] of [[0, -0.5], [1, 0.5]] as [number, number][]) {
       const g = new THREE.Group(), W = 0.88, H = 0.5, D = 0.6; g.position.set(x, 0.9, 0); g.add(mesh(box(W, 0.05, D), lamb({ map: rep(terraTex(), 0.5, 0.4), color: "#e8c8a0" }), 0, 0.025, 0)); for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(mesh(box(0.03, H, 0.03), metal, sx * W / 2, H / 2, sz * D / 2)); for (const y of [0.01, H]) { for (const sz of [-1, 1]) g.add(mesh(box(W + 0.03, 0.03, 0.03), metal, 0, y, sz * D / 2)); for (const sx of [-1, 1]) g.add(mesh(box(0.03, 0.03, D), metal, sx * W / 2, y, 0)); }
-      const vd = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), new THREE.MeshBasicMaterial({ color: "#d8f6ff", transparent: true, opacity: 0.13, depthWrite: false })); vd.position.y = H / 2; sem(vd, 3); g.add(vd); for (const [dx, w] of [[-0.24, 0.05], [-0.15, 0.02]]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(w, H * 1.0), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.35, depthWrite: false })); s.position.set(dx, H / 2, D / 2 + 0.004); s.rotation.z = -0.35; sem(s, 4); g.add(s); }
+      const vd = new THREE.Mesh(new THREE.BoxGeometry(W + 0.01, H, D + 0.01), new THREE.MeshBasicMaterial({ color: "#d8f6ff", transparent: true, opacity: 0.13, depthWrite: false })); vd.position.y = H / 2; sem(vd, 3); g.add(vd); for (const [dx, w] of [[-0.24, 0.05], [-0.15, 0.02]]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(w, H * 1.0), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.35, depthWrite: false })); s.position.set(dx, H / 2, D / 2 + 0.004); s.rotation.z = -0.35; sem(s, 4); g.add(s); }
       this.rel[i].g.position.set(0, H + 0.24, 0.1); g.add(this.rel[i].g, mesh(cylG(0.03, 0.04, 0.12, 10), metal, 0, H + 0.05, 0.08));
       const pq = mesh(box(0.76, 0.16, 0.03), lamb({ map: letreiro("chuvaTag" + i, 768, 163, i ? "#2f62b8" : "#e8902c", "#ffffff", [[i ? "PRESSÃO BAIXA" : "PRESSÃO NORMAL", i ? 74 : 66, 84]]) }), 0, -0.13, 0.47); g.add(pq);
       // galho com folhas para cortar, no fundo da câmara
@@ -163,7 +163,9 @@ export class Lab implements Mundo {
   update(t: number) {
     this.rel[0].k(0.86, t); this.rel[1].k(0.86 - 0.74 * ss(cl((t - 44.35) / 1.5)), t + 3);
     const k = eo(cl((t - 46.4) / 2.3)); this.pilha.forEach((m, i) => { m.count = Math.max(6, Math.round(this.pl[i].length * (0.1 + 0.9 * k))); });
-    this.f.forEach((l, i) => l.forEach((a, j) => { const v = i ? 0.17 : 0.07, q = (t * v / 0.5 + j / l.length * 2) % 2, vai = q < 1, u = vai ? q : 2 - q, x = mix(-0.34 + 0.07 * (j % 3), 0.0, u), z = mix(-0.1, 0.12, u) + 0.05 * (j % 3) + (vai ? 0.02 : -0.02); a.root.position.set(x, 0.05, z); a.root.rotation.y = vai ? 1.05 : -2.1; a.pose({ t, walk: x / 0.06, carry: vai }); }));
+    const perto = t >= 46.4 && t < 47.65, dt = t - 46.5; // close da câmara: três formigas, cada uma no seu caminho, sem virar nem sumir
+    this.f.forEach((l, i) => l.forEach((a, j) => { a.root.visible = !(perto && i && j > 2); if (perto && i && j < 3) { const [x, z, ry] = [[-0.17 + 0.05 * dt, 0.17, 1.57], [-0.19 + 0.06 * dt, -0.08, 1.57], [0.37, -0.12 + 0.08 * dt, 0]][j]; a.root.position.set(x, 0.05, z); a.root.rotation.y = ry; a.pose({ t, walk: (j > 1 ? z : x) / 0.06, carry: j > 0, mand: j ? 0 : 0.5 + 0.5 * Math.sin(t * 24), nod: j ? 0 : 0.12 * Math.sin(t * 12) }); return; }
+      const v = i ? 0.17 : 0.07, q = (t * v / 0.5 + j / l.length * 2) % 2, vai = q < 1, u = vai ? q : 2 - q, x = mix(-0.34 + 0.07 * (j % 3), 0.0, u), z = mix(-0.1, 0.12, u) + 0.05 * (j % 3) + (vai ? 0.02 : -0.02); a.root.position.set(x, 0.05, z); a.root.rotation.y = vai ? 1.05 : -2.1; a.pose({ t, walk: x / 0.06, carry: vai }); }));
   }
 }
 void mix; void matoTex; void Math.max;
