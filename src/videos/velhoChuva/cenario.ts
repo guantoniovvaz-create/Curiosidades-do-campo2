@@ -77,7 +77,8 @@ export class Campo implements Mundo {
     this.espuma = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: haloTex(), color: "#f4ecdc", transparent: true, opacity: 0.6, depthWrite: false })); this.espuma.scale.set(7, 1, 5.6); this.espuma.position.set(HOUSE[0], 0, HOUSE[2]); sem(this.espuma, 2); R.add(this.espuma);
     for (const [o, x, z] of [[barrel(), -1.7, -3.0], [crate(0.55), -7.6, -2.6], [bucket(), -3.1, -1.9], [hayBale(), 0.9, -6.4], [barrel(), -8.8, -7.6]] as [THREE.Object3D, number, number][]) { o.position.set(x, 0, z); o.userData.p = [x, z]; this.boia.push(o); R.add(o); }
     this.raio = new THREE.Mesh(new THREE.PlaneGeometry(26, 52), new THREE.MeshBasicMaterial({ map: raioTex(), transparent: true, opacity: 0, depthWrite: false, fog: false })); sem(this.raio, -4); R.add(this.raio, this.chuva.p, this.chuva.a);
-    this.lamp = lantern(); this.lamp.scale.setScalar(1.2); this.lamp.position.set(10.1, alto(10.1, -2.5), -2.5); this.halo = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ map: haloTex(), color: "#ffb040", transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); this.halo.position.copy(this.lamp.position).add(new THREE.Vector3(0, 0.35, 0.15)); sem(this.halo, 3); R.add(this.lamp, this.halo);
+    this.lamp = lantern(); this.lamp.scale.setScalar(1.2); this.lamp.position.set(10.1, alto(10.1, -2.5), -2.5); { const g = new THREE.PlaneGeometry(5.4, 5.4, 48, 48).rotateX(-Math.PI / 2), q = g.attributes.position, cor: number[] = []; for (let i = 0; i < q.count; i++) { q.setY(i, alto(10.1 + q.getX(i), -2.5 + q.getZ(i)) - alto(10.1, -2.5) + 0.05); const f = 1 - ss(cl(Math.hypot(q.getX(i), q.getZ(i)) / 2.5)); cor.push(f, f, f); } g.setAttribute("color", new THREE.Float32BufferAttribute(cor, 3)); // poça de luz deitada no chão: nunca passa na frente de ninguém
+      this.halo = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, color: "#ffb040", transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 })); this.halo.position.copy(this.lamp.position); sem(this.halo, 3); } R.add(this.lamp, this.halo);
   }
   update(t: number, cam: THREE.Camera, plano: string) {
     const n = t >= NOITE, f = n ? raio(t) : 0, P = this.pais, L = this.luz, pl = PLANOS[planoIdx(t)], lk = pl.cam[0].look;
@@ -91,7 +92,7 @@ export class Campo implements Mundo {
     this.chuva.p.visible = this.chuva.a.visible = t >= 50.9; if (t >= 50.9) { this.chuva.update(t, cam, Math.max(y, 0.02)); this.chuva.a.visible = y > 0.02 && pl.id !== "s35" && pl.id !== "s41"; }
     const d = new THREE.Vector3(); cam.getWorldDirection(d); const lado = ((Math.floor(t * 1.3) * 37) % 5 - 2) * 0.05, az = Math.atan2(d.x, -d.z) + lado; this.raio.position.set(cam.position.x + Math.sin(az) * 80, cam.position.y + 24, cam.position.z - Math.cos(az) * 80); this.raio.rotation.set(0, -az, 0); (this.raio.material as THREE.MeshBasicMaterial).opacity = f > 0.3 ? f : 0;
     const ac = n && y < 0.7; for (const j of this.jan) { j.emissiveIntensity = ac ? 0.75 : 0; j.color.set(ac ? "#8a6a30" : n ? "#2c4468" : "#6fa8c8"); } for (const l of this.luzJ) (l.material as THREE.MeshBasicMaterial).opacity = ac ? 0.32 : 0;
-    this.lamp.visible = this.halo.visible = n; (this.halo.material as THREE.MeshBasicMaterial).opacity = 0.42 + 0.05 * Math.sin(t * 9); this.halo.lookAt(cam.position);
+    this.lamp.visible = this.halo.visible = n; (this.halo.material as THREE.MeshBasicMaterial).opacity = 0.42 + 0.05 * Math.sin(t * 9);
     this.folha.rotation.y = pl.id === "s17" ? -1.5 * ss(cl((t - 27.25) / 0.75)) : (t < 26 && t > 4.9) || (t > 33.6 && t < 42) ? 0 : -1.5;
     this.bal.visible = pl.id === "s22" || pl.id === "s23"; const q = 0.3 * ss(cl((t - 36.9) / 1.3)) + 0.015 * Math.sin(t * 5); this.braco.rotation.z = -q; this.pratos.forEach((p, i) => { const s = i ? 1 : -1; p.position.set(s * 0.44 * Math.cos(q), 1.52 - s * 0.44 * Math.sin(q), 0.02); });
     this.poste.visible = pl.id === "s24"; this.bar.k(1 - 0.92 * ss(cl((t - 38.85) / 0.75)), t);
@@ -124,12 +125,12 @@ export class Chao implements Mundo {
     this.so.root.visible = sente; if (sente) { const k = ss(cl((t - 41.25) / 0.35)); this.so.root.position.set(0, 0, 0); this.so.root.rotation.y = 0.75; this.so.pose({ t: t * (1 + 1.6 * k), carry: false, nod: -0.45 * k, look: 0.15 * Math.sin(t * 6) * k, mand: 0.5 * k }); if (k > 0) this.so.ants.forEach((a, i) => { a.s.rotation.x = -2.3 + 1.15 * k + 0.16 * Math.sin(t * 22 + i); a.f.rotation.x = 1.5 - 1.0 * k; }); }
     this.fila.forEach((a, i) => {
       a.root.visible = !sente || i > 11; let x: number, v = 1.35, z: number, carga = true;
-      if (uma) { x = i === 0 ? -1.5 + 1.0 * (t - 13.3) : i === 1 ? -2.55 + 1.05 * (t - 13.3) : -99; z = 0; carga = false; if (i > 1) a.root.visible = false; }
-      else if (plano === "s11") { x = -6.6 + i * 0.74 + v * (t - 15.35); z = cz(x); carga = false; }
-      else if (mk) { x = i < 9 ? -2.6 + i * 0.58 + 0.7 * (t - 23.65) : -99; if (i >= 9) a.root.visible = false; z = -0.05 - 0.1 * (i % 2); if (i === 8) { x = 1.55 + 0.42 * (t - 23.65); z = 0.05; } const k = cl((x - 2.45) / 0.4); z -= 1.5 * k * k; if (x > 2.75) x = 2.75; if (z < -1.35) a.root.visible = false; }
+      if (uma) { x = i < 2 ? -1.1 - 1.5 * i + 1.25 * (t - 13.3) : -99; z = 0; carga = false; if (i > 1) a.root.visible = false; }
+      else if (plano === "s11") { x = -12 + i * 1.32 + v * (t - 15.35); z = cz(x); carga = false; }
+      else if (mk) { const dt = t - 23.65; if (i > 8) a.root.visible = false; x = i < 9 ? 1.55 - 1.36 * (8 - i) + 0.42 * dt : -99; z = 0.05; }
       else if (sente) { x = -7 + i * 0.8 + 0.2 * Math.sin(i); z = -2.2; }
-      else { v = 1.75; x = -7.4 + i * 0.78 + v * (t - 20.45); if (x > 5.2) x -= 14; z = plano === "s14" ? 0.05 + 0.06 * Math.sin(x * 2) : cz(x); }
-      const dz = plano === "s11" || plano === "s15" ? 0.275 * Math.cos(x * 0.55 + 0.4) : mk && x > 2.45 && x < 2.8 ? -2 : 0; a.root.position.set(x, 0, z); a.root.rotation.y = Math.atan2(1, dz); a.pose({ t, walk: sente ? undefined : x / 0.34, carry: carga && !(mk && i === 8), nod: 0.05 * Math.sin(t * 9 + i) });
+      else { v = 1.75; x = -16 + i * 1.36 + v * (t - 20.45); z = plano === "s14" ? 0.05 + 0.06 * Math.sin(x * 2) : cz(x); }
+      const dz = plano === "s11" || plano === "s15" ? 0.275 * Math.cos(x * 0.55 + 0.4) : 0; a.root.position.set(x, 0, z); a.root.rotation.y = Math.atan2(1, dz); a.pose({ t, walk: sente ? undefined : x / 0.34, carry: carga && !(mk && i === 8), nod: 0.05 * Math.sin(t * 9 + i) });
       if (mk && i === 8) { this.carro.position.set(x + 0.86, 0, z); }
     });
   }

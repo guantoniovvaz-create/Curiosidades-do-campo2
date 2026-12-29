@@ -108,7 +108,7 @@ const Inner: React.FC = () => {
     if (s.sombra) { c.sombra.visible = true; c.sombra.position.copy(pos).setY(pos.y + 0.014).add(off); c.sombra.scale.set(s.sombra, 1, s.sombra * 0.5); }
   }
   pool.flush();
-  for (const s of sprites) { const c = cartoes.get(s.id)!; for (const m of [c.luz, c.liso]) { const mt = m.material as THREE.MeshBasicMaterial; if (c.req?.tex && mt.map !== c.req.tex) { mt.map = c.req.tex; mt.needsUpdate = true; } if (s.id === "celular" && m === c.luz) { const e = m.material as THREE.MeshLambertMaterial; if (e.emissiveMap !== mt.map) { e.emissiveMap = mt.map; e.needsUpdate = true; } e.emissive.set("#ffffff"); e.emissiveIntensity = t >= NOITE ? 1.15 : 0.55; e.color.setScalar(t >= NOITE ? 0.5 : 0.75); } } }
+  for (const s of sprites) { const c = cartoes.get(s.id)!; for (const m of [c.luz, c.liso]) { const mt = m.material as THREE.MeshBasicMaterial; if (c.req?.tex && mt.map !== c.req.tex) { mt.map = c.req.tex; mt.needsUpdate = true; } if (s.id === "celular" && m === c.luz) { const e = m.material as THREE.MeshLambertMaterial; if (e.emissiveMap !== mt.map) { e.emissiveMap = mt.map; e.needsUpdate = true; } e.emissive.set("#ffffff"); e.emissiveIntensity = t >= NOITE ? 1.15 : 0.55; e.color.setScalar(t >= NOITE ? 0.85 : 0.75); } } }
 
   gradeFor(fx.grade, "day");
   return <primitive object={world} dispose={null} />;

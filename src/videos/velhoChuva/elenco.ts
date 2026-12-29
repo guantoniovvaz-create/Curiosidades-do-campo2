@@ -19,7 +19,7 @@ const ze = pes(40, "ze", R_ZE), tonho = pes(17, "tonho", R_TONHO), pijama = pes(
 const chao = (x: number, z: number, y = 0): V3 => [x, alto(x, z) + y, z];
 
 // ---------------- boi: pelagem muda por filtro (o contorno preto continua preto)
-const TOM = ["none", "saturate(0.22) brightness(1.75)", "saturate(0.75) brightness(0.62)", "saturate(0.85) brightness(1.4)"];
+const TOM = ["none", "saturate(0.22) brightness(1.75)", "saturate(0.75) brightness(0.62)", "saturate(0.85) brightness(1.4)", "saturate(0.2) brightness(1.15)"];
 const tinge = (s: Sprite, tom: number): Sprite => !tom ? s : { ...s, key: `${s.key}|tom${tom}`, draw: (p) => { s.draw(p); const g = p.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "copy"; g.filter = TOM[tom]; g.drawImage(g.canvas, 0, 0); g.restore(); } };
 /** v = velocidade (m/s) para a direita; anda subindo o relevo */
 const boi = (id: string, x0: number, z: number, t: number, tom: number, o: { v?: number; t0?: number; b?: Partial<Bicho>; esp?: boolean; un?: number } = {}): Sprite => {
@@ -34,7 +34,7 @@ const tela = (p: Pen, x: number, y: number, w: number, h: number, q: Tela, t: nu
     const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, q === "sol" ? "#2f9cf0" : "#26345e"); gr.addColorStop(1, q === "sol" ? "#bfe8ff" : "#5a74a8"); g.fillStyle = gr; g.fillRect(x, y, w, h);
     g.textAlign = "center"; g.textBaseline = "middle"; const T = (s: string, px: number, yy: number, c = "#ffffff") => { g.font = `900 ${px * w}px NunitoBlack, DejaVu Sans, sans-serif`; g.fillStyle = c; g.fillText(s, x + w / 2, y + yy * h); };
     if (q === "sol") { const cx = x + w / 2, cy = y + h * 0.27, R = w * 0.19; for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.283 + t * 0.6; p.stroke([[cx + Math.cos(a) * R * 1.3, cy + Math.sin(a) * R * 1.3], [cx + Math.cos(a) * R * 1.72, cy + Math.sin(a) * R * 1.72]], w * 0.05, "#ffd21e"); } p.poly(elipse(cx, cy, R, R), "#ffd21e", 0); T("0%", 0.34, 0.6); T("DE CHUVA", 0.15, 0.74); }
-    else { const cx = x + w / 2, cy = y + h * 0.22; for (let i = 0; i < 9; i++) { const f = (rn(i) + t * 1.1) % 1, xx = cx - w * 0.28 + (i % 5) * w * 0.14, yy = cy + w * 0.12 + f * w * 0.34; p.stroke([[xx, yy], [xx - w * 0.02, yy + w * 0.08]], w * 0.028, "#8fd0ff"); } for (const [dx, dy, R] of [[-0.2, 0.04, 0.14], [0, -0.05, 0.19], [0.2, 0.03, 0.15]]) p.poly(elipse(cx + dx * w, cy + dy * w, R * w, R * w), "#eef4ff", 0); g.fillStyle = "#eef4ff"; g.fillRect(cx - 0.2 * w, cy, 0.4 * w, 0.18 * w); T("POSSIBILIDADE", 0.108, 0.58); T("DE CHUVA", 0.19, 0.7); }
+    else { const cx = x + w / 2, cy = y + h * 0.22; for (let i = 0; i < 9; i++) { const f = (rn(i) + t * 1.1) % 1, xx = cx - w * 0.28 + (i % 5) * w * 0.14, yy = cy + w * 0.12 + f * w * 0.34; p.stroke([[xx, yy], [xx - w * 0.02, yy + w * 0.08]], w * 0.028, "#8fd0ff"); } for (const [dx, dy, R] of [[-0.2, 0.04, 0.14], [0, -0.05, 0.19], [0.2, 0.03, 0.15]]) p.poly(elipse(cx + dx * w, cy + dy * w, R * w, R * w), "#eef4ff", 0); g.fillStyle = "#eef4ff"; g.fillRect(cx - 0.2 * w, cy, 0.4 * w, 0.18 * w); T("POSSIBILIDADE", 0.108, 0.58); T("DE CHUVA", 0.15, 0.69); }
   }); };
 const rn = (i: number) => { const v = Math.sin(i * 91.7 + 17.3) * 43758.5453; return v - Math.floor(v); };
 /** celular na mão, visto por quem segura (700 x 1100, meio do aparelho em 350, 470) */
@@ -54,8 +54,8 @@ const bolinhas = (p: Pen, L: Lugar) => { const x = L.cab[0], y = L.queixo; for (
 // ---------------- lugares fixos
 const CE: V3 = [-1.1, 0.42, -1.12]; // Tonho trepado na ripa de baixo, atrás da cerca
 const TE: V3 = [HOUSE[0], 3.06, HOUSE[2] + 0.34]; // no telhado
-const noTelhado = (t: number, f: Rosto, d: Partial<Pose>, x: Partial<Mais> = {}, g: Cfg["g"] = {}) => pijama(t, pose({ f, q: [0, 74], pe: [[-34, 0], [34, 0]], mE: [44, 78], mD: [-40, 104], fE: true, fD: true, ...d }), { hE: "punho", hD: "punho", ...x }, { pos: TE, larg: 900, sombra: 0, tag: "pij", g: { meio: bolinhas, ...g } });
-const manada = (t: number): Sprite[] => [boi("b1", 12.5, -4.2, t, 0, { esp: true }), boi("b2", 9.4, -4.4, t, 3), boi("b3", 13.6, -5.4, t, 3, { esp: true })];
+const noTelhado = (t: number, f: Rosto, d: Partial<Pose>, x: Partial<Mais> = {}, g: Cfg["g"] = {}, sobe = 0) => pijama(t, pose({ f, q: [0, 74], pe: [[-34, 0], [34, 0]], mE: [44, 78], mD: [-40, 104], fE: true, fD: true, ...d }), { hE: "punho", hD: "punho", ...x }, { pos: [TE[0], TE[1] + sobe, TE[2]], larg: 900, sombra: 0, tag: "pij", g: { meio: bolinhas, ...g } });
+const manada = (t: number): Sprite[] => [boi("b1", 12.5, -4.2, t, 0, { esp: true }), boi("b2", 9.4, -4.4, t, t < NOITE ? 3 : 4), boi("b3", 13.6, -5.4, t, 3, { esp: true })];
 const zeAlto = (t: number, f: Rosto, d: Partial<Pose> = {}, x: Partial<Mais> = {}) => t < NOITE ? ze(t, pose({ f, ...d }), x, { pos: chao(10.95, -3), larg: 860 }) : ze(t, pose({ f, mD: [150, 60], fD: true, ...d }), { hD: "segura", ...x }, { pos: chao(10.95, -3), larg: 1180, topo: 420, tag: "guarda", g: { naD: guarda } });
 const tocando = (t: number, x: number, z = -2.5): Sprite => { const a = onda(t, 1.5); return ze(t, pose({ ...passo(x / 0.8), f: olha(C.sabe, 0.8, 0), vira: 0.7, tr: 7, mE: [-112 - 30 * a, 180], mD: [176 + 14 * a, -30 - 40 * a], fD: true }), { hD: "aberta" }, { pos: chao(x, z), larg: 860, rotZ: 0.12 }); };
 
@@ -88,9 +88,9 @@ export const cena = (pl: string, t: number): Sprite[] => {
     case "s37": return [noTelhado(t, olha(C.gelou, 0.7 * Math.sign(onda(d, 0.6)), 0.6), { cb: 4 * onda(d, 5), tr: 2 * onda(d, 6) }, {}, { meio: (p, L) => { bolinhas(p, L); celMao("sol", 0, -30, 0.2)("meio")(p, L); } })];
     case "s38": { const a = onda(d, 0.9); return [noTelhado(t, olha(C.desespero, -0.2 * a, -0.4), { cb: 9 + 4 * a, tr: 4 * a, mE: [54, 66], mD: [-50, 96] }, {}, { meio: (p, L) => { bolinhas(p, L); celMao("sol", 0, -34, 0.15)("meio")(p, L); } })]; }
     case "s39": { const k = k01(d, 60.75, 0.35); return [noTelhado(t, olha(k > 0.5 ? C.queixoCaido : C.ue, 0.35 * k, 0.75 * k), { cb: 6 * k, mE: [-120, 170], mD: [mix(-40, 52, k), mix(104, 62, k)], fE: false }, { hD: "segura" }, { naD: celMao("chuva", 4, -44, -0.1)("D") })]; }
-    case "s40": { const k = ss(cl((t - 61.7) / 0.3)); return [{ ...noTelhado(t, olha(d < 62.7 ? C.ue : C.murcha2, 0, 0.9), { cb: 3, mE: [-130, 170], mD: [130, 170], q: [0, 24], pe: [[-12, 0], [12, 0]], fE: false, fD: false }), pos: [TE[0] + 0.2, TE[1], TE[2]] as V3 }, celular("chuva", t, PIJ.jacket, { pos: [-4.71 + 0.01 * onda(t, 1.2), 4.25 - 0.25 * (1 - k), -3.5], rotZ: -0.05 + 0.02 * onda(t, 0.9), un: 0.00043 })]; }
-    case "s41": { const k = k01(d, 64.75, 0.3); return [zeAlto(t, olha(k > 0.5 ? C.pisca : C.sabe, 0, 0), { cb: -4 + 9 * k, mE: [mix(-130, -150, k), mix(180, 60, k)] }, { hE: "aberta" }), boi("b1", 12.15, -5.0, t, 0, { esp: true })]; }
-    case "s42": { const a = onda(d, 1.8); return [noTelhado(t, olha(C.berro, 0.8, 0), { cb: 4 * a, vira: 0.5, mE: [54, 70], mD: [170, -90 + 50 * a], fE: true, fD: true }, { hD: "aberta" }, { frente: undefined }), { ...zeAlto(t, C.contente, { mE: [-150, -60 + 30 * onda(d, 1.4)], fE: true }, { hE: "aberta" }), }, ...manada(t)]; }
+    case "s40": { const k = ss(cl((t - 61.7) / 0.3)); return [celular("chuva", t, PIJ.jacket, { pos: [-4.71 + 0.01 * onda(t, 1.2), 4.25 - 0.25 * (1 - k), -3.5], rotZ: -0.05 + 0.02 * onda(t, 0.9), un: 0.00043 })]; }
+    case "s41": { const k = k01(d, 64.75, 0.3); return [zeAlto(t, olha(k > 0.5 ? C.pisca : C.sabe, 0, 0), { cb: -4 + 9 * k, mE: [mix(-130, -150, k), mix(180, 60, k)] }, { hE: "aberta" }), boi("b1", 12.1, -3.45, t, 4, { esp: true })]; }
+    case "s42": { const a = onda(d, 1.8); return [noTelhado(t, olha(C.berro, 0.8, 0), { cb: 4 * a, vira: 0.5, mE: [54, 70], mD: [170, -90 + 50 * a], fE: true, fD: true }, { hD: "aberta" }, { frente: undefined }, 0.1), { ...zeAlto(t, C.contente, { mE: [-150, -60 + 30 * onda(d, 1.4)], fE: true }, { hE: "aberta" }), }, ...manada(t)]; }
     default: return [];
   }
 };
