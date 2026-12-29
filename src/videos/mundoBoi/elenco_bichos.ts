@@ -230,3 +230,5 @@ export const bicho = (id: string, q: "boi" | "burro", b0: Bicho, c: Cfg): Sprite
     g.save(); g.translate((frente ? 780 : E.cab[0]) + b.cab[0], E.cab[1] + b.cab[1]); g.rotate(rad(b.roll)); g.scale(E.hs, E.hs); cabecaBicho(p, E, b); g.restore(); g.restore();
   } };
 };
+/** só a cabeça do boi (ou do burro), com o meio do crânio em (0, 0): usada pela comédia do milho, que tem corpo próprio (boi de costas) */
+export const cabecaDe = (p: Pen, q: "boi" | "burro", b: Bicho) => cabecaBicho(p, ESP[q], b);
