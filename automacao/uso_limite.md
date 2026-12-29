@@ -5,3 +5,5 @@ Meta: até 5% por vídeo curto. Anote o valor de `seven_day.utilization` antes d
 | Data | Vídeo | Equipe | Antes | Depois | Gasto |
 |---|---|---|---|---|---|
 | 25 a 28/12/2026 | 5 vídeos e conversas | 5 agentes | 0% | ~81% | ~16% por vídeo (estimativa) |
+| 29/12/2026 | QUEM COMEU O MILHO?! (29 s) | 3 agentes | 87% | ~89% | ~2% (estimativa: o do TikTok começou antes do fim) |
+| 29/12/2026 | O VELHO E A CHUVA (67 s) | 3 agentes | ~89% | 92% | ~3% (estimativa) |
