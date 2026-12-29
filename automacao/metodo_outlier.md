@@ -25,3 +25,11 @@ Quantidade não salva ideia fraca. Ache o vídeo que passa muito do normal do ca
 - Não pegar assunto do momento que fuja do formato: no canal dele esse fez 9 mil, contra 71 mil do outro do mesmo dia.
 - Comparar vídeos com a mesma idade (48 h depois do post).
 - Ao aumentar os Shorts, anotar as views dos 3 últimos longos e comparar com os 3 seguintes.
+
+## Carpa por dentro (print do YouTube Studio mandado pelo dono, 29/12/2026, 14h38)
+- Vista em média 88,9% (0:33 de 0:38). Feed dos Shorts 74,5 mil de 76.576 views em 48 h; pesquisa 1,8 mil. Quase tudo veio nas primeiras horas.
+- Curva (lida no gráfico, aproximada): abre perto de 150%, sinal de gente vendo de novo; cruza 100% aos ~7 s; cai devagar até ~66% aos 35 s;
+  nos 3 s finais cai mais rápido, até ~57%.
+- Minhoca, manga e ovo marrom foram vistos 96 a 98% e tiveram um terço das views: a retenção boa é necessária, mas não explica sozinha o estouro.
+- A testar no arroz: manter o fim que emenda e encurtar o fecho (última informação até ~2 s do fim, sem frase de despedida).
+- Falta: a taxa de quem escolheu assistir em vez de deslizar.
