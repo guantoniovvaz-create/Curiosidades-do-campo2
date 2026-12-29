@@ -61,7 +61,7 @@ ganha do resto do arquivo.
   "Vamos tirar o vídeos programando para o insta e deixamos o do short só" e, logo depois, "O vídeo do insta volta no dia 1 quando renovar o limite
   semanal"). Em 01/01 o reel (P09, Nuello Azo) começa às 11h07; não ficou pronto até as 17h: avise o dono e ele fica para 02/01, 18h30.
 - **SEMANA DA CARPA, 7 VÍDEOS (dono, 28/12/2026: "os roteiros para o próximos dias está okey"):** o vídeo do canal sai de `automacao/semana_2027-01-02.md`,
-  na ordem de lá, no **MOLDE CURTO** (35 a 42 s, fim que emenda no começo; ganha das REGRAS VIRAIS 1, 6 e 7 e do teste de duração). Roteiro já
+  na "ORDEM NOVA" do fim daquele arquivo, no **MOLDE CURTO** (35 a 42 s, fim que emenda no começo; ganha das REGRAS VIRAIS 1, 6 e 7 e do teste de duração). Roteiro já
   aprovado: só ajuste o que a conferência de fato ou a voz exigir. O "Nesse mundo" está PARADO (dono, 28/12: folclore flopando) e não volta sem ordem dele.
   **Sobrou limite, adianta a agenda** (dono, 28/12: "Se sobrar os limite a gente adianta a a agenda"): depois de cada vídeo entregue até 01/01, com a
   semana em 90% ou menos, faça o próximo roteiro da fila para o dia seguinte (30/12 arroz, 31/12 ímã…), e a fila anda.

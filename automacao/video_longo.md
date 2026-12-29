@@ -12,6 +12,10 @@ prontos, aí o tempo restante trabalha no vídeo mais longo". Objetivo dele: mon
 5. Nada de voz nem animação antes do ok do dono no roteiro. O 1º vídeo é teste: a parte 1 pronta vai para ele ver antes de animar o resto.
 6. Um produtor novo por etapa; revisor uma vez por bloco (etapas 4, 5, 6 e 7) e no fim; capa no fim. Não monte o vídeo com Shorts prontos: o YouTube não paga conteúdo repetido.
 
+## Decisão que espera o arroz (dono, 29/12/2026)
+A troca do vídeo longo 01 ("dormir na roça") por um tema de peixe, nascido do campeão (`automacao/metodo_outlier.md`), fica para depois do
+resultado do "Peixe no arroz" (48 h após o post). **Até ele decidir, não faça nenhuma etapa do vídeo longo.** Roteiro e vozes do 01 ficam guardados.
+
 ## Em produção: 01 "Por que dormir na roça antigamente…" (`episodios/longo-01-dormir-na-roca/ROTEIRO.md`)
 - [x] 0. Roteiro escrito (28/12/2026)
 - [x] 0b. Ok do dono no roteiro (28/12/2026: "Vamos seguir a sua ordem")
