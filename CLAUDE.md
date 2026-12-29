@@ -15,6 +15,7 @@ Este arquivo tem só o que vale em todo vídeo. O detalhe fica em arquivos à pa
 | **Vídeo longo do YouTube (deitado, 8–10 min)** | `automacao/video_longo.md` |
 | **Roteiros aprovados da semana (molde da carpa)** | `automacao/semana_2027-01-02.md` + `automacao/molde_curto_12h10.md` |
 | Comédia da roça (piloto C1 em 29/12, 20h45; C2 e C3 guardadas) | `automacao/comedia_roca.md` |
+| **Escolher tema e fazer variações do vídeo campeão** | `automacao/metodo_outlier.md` |
 | Escolher tema do "você sabia" | `automacao/ideias.md` (REGRA DE ESCOLHA DE TEMA e fila MITOS DE MASSA) |
 | **Conversa nova: o que estava em andamento** | `automacao/passagem_conversa.md` |
 | Papel de cada agente | `automacao/agentes/{produtor,capa,revisor}.md` (os outros três viraram consulta do produtor) |
