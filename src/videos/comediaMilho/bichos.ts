@@ -79,7 +79,7 @@ export const sacoRasgado = (id: string, lado: 1 | -1, e: Ex): Sprite => ({ id, k
 } });
 
 // ---------------- BOI de costas (unidades do boi do mundoBoi, cascos em 1250). `yaw` 180 = olhando para o cocho; menos de 100 = cara por cima do ombro
-export type BoiC = { yaw: number; hx: number; hy: number; masca: number; ore: number; rabo: number; cara: Partial<Bicho>; milho: number; fala: number; sobra: boolean };
+export type BoiC = { yaw: number; hx: number; hy: number; masca: number; ore: number; rabo: number; cara: Partial<Bicho>; milho: number; fala: number; sobra: boolean; /** 0..1 a bola de milho desce pela garganta (boca fechada); -1 = não */ gole?: number };
 const HS = 1.3;
 const nuca = (p: Pen, b: BoiC) => { // cabeça vista de trás, em unidades da cabeça
   const s0 = Math.sin(rad(b.yaw)), m = b.masca; const PELO = "#a84f28", ESC = "#7a3319";
@@ -97,14 +97,14 @@ const bocaCheia = (p: Pen, b: BoiC) => { // milho entre o focinho e o queixo, e 
   for (let i = 0; i < 9; i++) grao(p, cx + (i - 4) * 19 * k, y + 34 + 12 * Math.cos((i - 4) * 0.5) + 3 * b.masca * (i % 2 ? 1 : -1), 17, i + 60);
 };
 export const boiCostas = (b0: BoiC, e: Ex): Sprite => {
-  const b: BoiC = { ...b0, yaw: r(b0.yaw, 2), hx: r(b0.hx, 2), hy: r(b0.hy, 2), masca: r(b0.masca, 0.25), ore: r(b0.ore, 4), rabo: r(b0.rabo, 0.1), milho: r(b0.milho, 0.25), fala: r(b0.fala, 0.2) };
+  const b: BoiC = { ...b0, yaw: r(b0.yaw, 2), hx: r(b0.hx, 2), hy: r(b0.hy, 2), masca: r(b0.masca, 0.25), ore: r(b0.ore, 4), rabo: r(b0.rabo, 0.1), milho: r(b0.milho, 0.25), fala: r(b0.fala, 0.2), gole: r(b0.gole ?? -1, 0.1) };
   return { id: "boi", key: JSON.stringify(b), w: 1100, h: 1560, pe: [550, 1510], un: 0.0016, sombra: 0.72, ...e, draw: (p) => {
     const g = p.g, X = 550, PELO = "#a84f28", ESC = "#7a3319"; g.save(); g.translate(X, 260);
     // pescoço e cabeça ficam ALÉM do lombo
-    const N = casco([...elipse(0, 640, 176, 120), ...elipse(b.hx * 0.75, b.hy + 70, 118, 120)]); p.poly(N, PELO, 11); sombraBaixo(p, N, 360, 700, 0.4);
+    const N = casco([...elipse(0, 640, 176, 120), ...elipse(b.hx * 0.75, b.hy + 70, 118, 120)]); p.poly(N, PELO, 11); sombraBaixo(p, N, 360, 700, 0.4); const go = b.gole ?? -1; if (go >= 0) { const G = elipse(0, 440 + 120 * go, 104, 62); p.poly(elipse(0, 440 + 120 * go, 148, 58), PELO, 11); p.poly(G, "#c4683a", 0); p.arc(0, 440 + 120 * go, 104, 58, 20, 160, 9); }
     g.save(); g.translate(b.hx, b.hy); g.scale(HS, HS);
     if (b.yaw > 95) nuca(p, b);
-    else { const m = b.milho; if (m > 0) for (const s of [-1, 1]) p.poly(elipse(Math.sin(rad(b.yaw)) * 100 + s * 96, 134, 30 + 34 * m, 32 + 26 * m), "#dd9a82", 10); cabecaDe(p, "boi", { ...CALMO, capa: 0, yaw: b.yaw, masca: b.masca, ab: m > 0 ? 0.6 : b.fala, ...b.cara }); if (m > 0) bocaCheia(p, b); if (b.sobra) { grao(p, Math.sin(rad(b.yaw)) * 170 - 64, 128, 18, 3); grao(p, Math.sin(rad(b.yaw)) * 170 + 74, 152, 16, 6); } }
+    else { const m = Math.max(b.milho, (b.gole ?? -1) >= 0 ? 1 - (b.gole ?? 0) : 0); if (m > 0) for (const s of [-1, 1]) p.poly(elipse(Math.sin(rad(b.yaw)) * 100 + s * 96, 134, 30 + 34 * m, 32 + 26 * m), "#dd9a82", 10); cabecaDe(p, "boi", { ...CALMO, capa: 0, yaw: b.yaw, masca: b.masca, ab: b.milho > 0 ? 0.6 * b.milho : b.fala, ...b.cara }); if (b.milho > 0) { g.save(); g.translate(0, 160); g.scale(0.4 + 0.6 * b.milho, b.milho); g.translate(0, -160); bocaCheia(p, b); g.restore(); } if (b.sobra) { grao(p, Math.sin(rad(b.yaw)) * 170 - 64, 128, 18, 3); grao(p, Math.sin(rad(b.yaw)) * 170 + 74, 152, 16, 6); } }
     g.restore();
     // pernas, garupa, rabo
     for (const s of [-1, 1]) { const c = curva([s * 132, 860], [s * 176, 1010], [s * 136, 1196], 12), P = tubo(c, (k) => 186 - 108 * Math.min(1, k * 1.5) + (k > 0.85 ? 12 : 0)); p.poly(P, PELO, 11); sombraBaixo(p, P, 880, 1250, 0.25); p.poly([[s * 136 - 44, 1190], [s * 136 + 44, 1190], [s * 136 + 54, 1250], [s * 136 - 54, 1250]], "#3c2a2a", 10); p.stroke([[s * 136, 1204], [s * 136, 1246]], 7, "#8a6a60"); }

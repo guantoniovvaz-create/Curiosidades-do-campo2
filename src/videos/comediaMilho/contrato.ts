@@ -13,7 +13,7 @@ export type Plano = { id: string; a: number; set: SetId; cam: [Cam, Cam?]; linea
 const c = (pos: V3, look: V3, fov: number, roll = 0): Cam => ({ pos, look, fov, roll });
 export const PLANOS: Plano[] = [
   { id: "s01", a: 0, set: "paiol", linear: true, cam: [c([0.5, 0.95, 3.3], [0.02, 1.02, -1.5], 50, 0.02), c([0.15, 1.05, 2.3], [0, 1.1, -1.5], 48)] }, // a porta bate, o Zé congela; sacos rasgados na frente
-  { id: "s02", a: 1.5, set: "paiol", linear: true, cam: [c([0.25, 1.45, 0.75], [0, 1.4, -1.5], 44, -0.02), c([-0.1, 1.45, 0.2], [0, 1.42, -1.5], 42, 0.02)], crash: { at: 2.6, k: 0.78 } }, // a cara dele
+  { id: "s02", a: 1.5, set: "paiol", linear: true, cam: [c([0.25, 1.45, 0.85], [0, 1.27, -1.5], 44, -0.02), c([-0.1, 1.45, 0.45], [0, 1.26, -1.5], 43, 0.02)], crash: { at: 2.6, k: 0.9 } }, // a cara dele
   { id: "s03", a: 3.55, set: "paiol", linear: true, cam: [c([-1.15, 0.42, 1.35], [-0.75, 0.42, -0.5], 46), c([0.35, 0.42, 1.3], [0.6, 0.38, -0.4], 46)] }, // câmera rente passando pelos sacos
   { id: "s04", a: 4.7, set: "paiol", linear: true, cam: [c([0.75, 1.5, 1.9], [0, 0.75, -0.9], 48, 0.03), c([-0.45, 1.35, 1.6], [0, 0.85, -0.9], 48)] }, // grão para todo lado; ele abre os braços
   { id: "s05", a: 6.0, set: "terreiro", linear: true, cam: [c([0.3, 1.25, 4.0], [0.5, 1.0, -0.9], 46), c([0.6, 1.2, 3.6], [0.56, 1.0, -0.9], 46)] }, // aponta para a galinha
