@@ -33,3 +33,5 @@ Quantidade não salva ideia fraca. Ache o vídeo que passa muito do normal do ca
 - Minhoca, manga e ovo marrom foram vistos 96 a 98% e tiveram um terço das views: a retenção boa é necessária, mas não explica sozinha o estouro.
 - A testar no arroz: manter o fim que emenda e encurtar o fecho (última informação até ~2 s do fim, sem frase de despedida).
 - Falta: a taxa de quem escolheu assistir em vez de deslizar.
+- Arroz (30/12): fecho encurtado (última informação 2,1 s antes do fim) e emenda da imagem casada. Próximo vídeo com arroz ou capim na água: não
+  deixar o topo da planta serrilhado na superfície.
