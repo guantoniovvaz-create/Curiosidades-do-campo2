@@ -85,7 +85,7 @@ const Inner: React.FC = () => {
   cam.fov = (c0.fov + (B.fov - c0.fov) * k) * (S.crash ? 1 - (1 - S.crash.k) * eo((t - S.crash.at) / 0.16) : 1); cam.near = 0.05; cam.far = 700; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); cam.layers.enable(NOINK);
   for (const p of composer.passes) if (p instanceof EffectPass) (p.fullscreenMaterial as unknown as { copyCameraSettings: (c: THREE.Camera) => void }).copyCameraSettings(cam);
   const camLocal = cam.clone(); camLocal.position.sub(off); camLocal.updateMatrixWorld(); const camSet = cam.clone(); camSet.position.sub(offS); camSet.updateMatrixWorld();
-  if (M instanceof Arrozal) M.update(t, camSet, S, sy0); else M.c.update(t, camSet, "s24"); scene.fog = (M.root.userData.fog as THREE.FogExp2 | null | undefined) ?? null; // também no 1º quadro de cada navegador
+  if (M instanceof Arrozal) M.update(S.id === "s23" ? t - DUR : t, camSet, S, sy0); else M.c.update(t, camSet, "s24"); scene.fog = (M.root.userData.fog as THREE.FogExp2 | null | undefined) ?? null; // também no 1º quadro de cada navegador
 
   // ---- elenco: cartões 2D pintados com a luz que chega neles
   CHAR.uCharTint.value.set(1, 1, 1); CHAR.uCharShade.value = 1; CHAR.uGrad.value = 0.06; CHAR.uBodyGrad.value = 0.12; CHAR.uSideTint.value.set(0.9, 0.88, 1.0); CARD_K.uGain.value = 1.0;
@@ -135,7 +135,7 @@ const Caption: React.FC<{ t: number }> = ({ t }) => {
   if (i < 0) return null;
   const c = BLOCKS[i], k = Math.min(1, (t - (c.s - 0.02)) / 0.1), s = 1.12 - 0.12 * ss(k);
   return (
-    <div style={{ position: "absolute", left: 40, right: 40, top: `${PLANOS[planoIdx(c.s)].leg ?? 68}%`, textAlign: "center", transform: `scale(${s})` }}>
+    <div style={{ position: "absolute", left: 40, right: 40, top: `${PLANOS[planoIdx(c.s + 0.015)].leg ?? 68}%`, textAlign: "center", transform: `scale(${s})` }}>
       <span style={{ fontFamily: "NunitoBlack, DejaVu Sans, sans-serif", fontWeight: 900, fontSize: 92, color: "#ffffff", letterSpacing: 1, textShadow: CONTORNO }}>
         {c.words.map((w) => w.w.replace(/["“”]/g, "").replace(/[.,:…]+$/, "")).join(" ")}</span>
     </div>

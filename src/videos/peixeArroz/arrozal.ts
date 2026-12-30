@@ -71,9 +71,10 @@ export class Arrozal {
   update(t: number, cam: THREE.Camera, P: Plano, y: number) {
     AG.agT.value = t; AG.agR.value = 99; AG.agKA.value = AG.agKB.value = corDe(0, CA) * 0.85; corDe(0, CB);
     this.terra.position.y = y; this.frenteA.visible = !!P.perto; { const e = P.id === "s18" ? 1.32 : 1; this.frenteA.scale.set(1, e, 1); this.frenteA.position.y = FUN * (1 - e); } const o = P.id === "s21" || P.id === "s22"; this.verde.visible = !o; this.ouro.visible = o;
-    const sub = cam.position.y < 0 || P.perto; (this.sup.m.material as THREE.Material).depthWrite = cam.position.y < 0;
+    const sub = cam.position.y < 0 || P.perto, sol = y === 0 && P.id !== "s11" && P.id !== "s14"; // água descendo: sem raios nem no 1º quadro
+    (this.sup.m.material as THREE.Material).depthWrite = cam.position.y < 0;
     this.beira.fora(true); (this.beira as unknown as { deque: THREE.Group }).deque.visible = false; this.beira.update(t, cam, P.id === "s09" ? "x" : `r${P.id}`);
-    this.frente.update(cam, 0.05); this.frente.g.visible = cam.position.z > 0.03; this.rF.m.visible = this.frente.g.visible && y === 0; this.rT.m.visible = !!sub && y === 0; this.bolhas.update(t); this.po.update(t, 0.4); this.po.p.visible = !!sub && y === 0;
+    this.frente.update(cam, 0.05); this.frente.g.visible = cam.position.z > 0.03; this.rF.m.visible = this.frente.g.visible && sol; this.rT.m.visible = !!sub && sol; this.bolhas.update(t); this.po.update(t, 0.4); this.po.p.visible = !!sub && sol;
     const a: number[][] = []; for (const [q, x, z] of [[13.6, 0.0, -0.55], [13.98, 0.0, -0.55], [14.08, 0.0, -0.55], [13.72, 0.0, -0.55], [4.5, -0.1, -0.6], [5.1, 0.62, -0.6]]) { const e = anel(t, q, x, z, 1, 0.9, 1.1); if (e) a.push(e); } if (P.id === "s11") for (let k = 0; k < 4; k++) { const e = anel(t, 17.1 + k * 0.33, -0.2 + 0.2 * k, -0.6, 0.5, 0.7, 1.0); if (e) a.push(e); } this.sup.aneis(a);
   }
   luzes(): Luz[] { return []; }
