@@ -33,7 +33,7 @@ export const barroTex = () => ctex("carpaBarro", 1024, 1024, (g, r) => {
   g.lineCap = "round"; for (let i = 0; i < 40; i++) { let x = r() * S, y = r() * S; const l = r() > 0.4 ? "#6a4228" : "#c8a070"; let w = U(r, 3, 8); for (let k = 0; k < 9; k++) { const nx = x + U(r, -26, 26), ny = y + U(r, 14, 40); g.strokeStyle = l; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + U(r, -10, 10), (y + ny) / 2, nx, ny); g.stroke(); x = nx; y = ny; w *= 0.84; } }
 });
 /** terra cortada (corte de frente): lama escura, barro, areia com pedra, raiz, minhoca e uma latinha velha */
-const corteTex = () => ctex("carpaCorte", 2048, 512, (g, r) => {
+export const corteTex = () => ctex("carpaCorte", 2048, 512, (g, r) => {
   const W = 2048, H = 512, on = (y: number, x: number, k: number) => y + 9 * Math.sin(x * 0.008 + k) + 5 * Math.sin(x * 0.023 + k * 2); const faixa = (y0: number, cor: string, k: number) => { g.fillStyle = cor; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 16) g.lineTo(x, k ? on(y0, x, k) : y0); g.lineTo(W, H); g.fill(); g.strokeStyle = "rgba(36,20,14,0.55)"; g.lineWidth = 5; if (k) { g.beginPath(); for (let x = 0; x <= W; x += 16) g.lineTo(x, on(y0, x, k)); g.stroke(); } };
   faixa(0, "#4e3a2c", 0); faixa(44, "#8a5c38", 1); faixa(210, "#b8824c", 3); faixa(360, "#d0a266", 5);
   for (let i = 0; i < 420; i++) mancha(g, r() * W, r() * H, U(r, 14, 60), r() > 0.5 ? "240,200,150" : "50,28,18", U(r, 0.08, 0.2));
