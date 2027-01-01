@@ -35,3 +35,7 @@ Quantidade não salva ideia fraca. Ache o vídeo que passa muito do normal do ca
 - Falta: a taxa de quem escolheu assistir em vez de deslizar.
 - Arroz (30/12): fecho encurtado (última informação 2,1 s antes do fim) e emenda da imagem casada. Próximo vídeo com arroz ou capim na água: não
   deixar o topo da planta serrilhado na superfície.
+
+## Aviso técnico para o produtor (01/01/2027)
+O `align.py` pode dividir errado uma fala com citação ou pausa no meio (no Nuello Azo a fala do Tonho saiu 1,45 s adiantada). Antes do render,
+comparar cada fala com o volume da voz: as pausas têm de cair na pontuação.
