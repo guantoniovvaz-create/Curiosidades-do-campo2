@@ -187,7 +187,7 @@ def sininhos(t0, n=5, vel=0.12, m0=86, passo=0.07):
 
 
 # ---------------- cortes (contrato.ts)
-SETS = [4.11, 8.81, 30.11, 36.58, 39.87, 42.5, 48.28]; CUTS = [1.88, 2.86, 5.95, 7.7, 10.2, 11.0, 12.95, 14.75, 15.77, 17.0, 18.21, 19.15, 20.42, 22.8, 26.98, 28.12, 31.55, 34.1, 38.65, 41.15, 43.45, 46.2, 49.5, 52.3, 53.45, 55.12]
+SETS = [4.11, 8.81, 30.11, 36.58, 39.87, 42.5, 48.28]; CUTS = [1.88, 2.86, 5.95, 7.7, 10.2, 11.0, 12.95, 14.75, 15.77, 17.0, 18.21, 19.15, 20.42, 22.8, 26.98, 28.12, 31.55, 34.1, 38.65, 41.15, 43.45, 44.68, 46.2, 49.5, 52.3, 53.45, 55.12]
 SUB = [(4.11, 8.81), (30.11, 36.58), (39.87, 42.5)]; GALP = [(36.58, 39.87), (42.5, 48.28)]
 fx = {k: np.zeros((2, N)) for k in ["amb", "amb2", "foley", "bug", "hit", "trans"]}
 def arranca(t0, v=0.6, p=0.15):  # raiz saindo da terra: estalo, baque e folha
@@ -239,7 +239,7 @@ for i in range(7): place(fx["hit"], pan(plop(0.22, 640 + 80 * i), -0.4 + 0.13 * 
 place(fx["hit"], pan(ding(88, 0.28), 0), 39.2)
 place(fx["foley"], pan(crackle(1.0, 0.2), 0.3), 40.2); place(fx["foley"], pan(slurp(0.3), 0.2), 41.45); place(fx["foley"], pan(slurp(0.24), 0.2), 41.95)
 place(fx["hit"], pan(thud(0.7), 0), 42.62); place(fx["hit"], pan(ding(83, 0.3), 0), 42.72)
-for i, t0 in enumerate([44.72, 45.2, 45.7, 46.25, 46.8, 47.35, 47.72]): place(fx["hit"], pan(pop(0.34, 620 + 55 * i), 0), t0); place(fx["hit"], pan(ding(79 + [0, 2, 4, 5, 7, 9, 11][i], 0.2), 0), t0 + 0.03)
+for i, t0 in enumerate([44.66, 45.2, 45.7, 46.25, 46.8, 47.35, 47.72]): place(fx["hit"], pan(pop(0.34, 620 + 55 * i), 0), t0); place(fx["hit"], pan(ding(79 + [0, 2, 4, 5, 7, 9, 11][i], 0.2), 0), t0 + 0.03)
 for t0 in [49.85, 50.2, 50.55, 50.9]: place(fx["foley"], pan(creak(0.34, 0.3), 0.1), t0); place(fx["foley"], pan(rustle_(0.25, 0.25), 0.1), t0)
 place(fx["hit"], st(riser(1.5, R, 0.16, 160, 950)), 49.7); arranca(51.25, 1.4); place(fx["hit"], st(boom(0.45, 52, 0.8)), 51.66); place(fx["hit"], pan(thud(0.8), 0), 51.66)
 place(fx["trans"], pan(whoosh(0.5, R, 0.5), 0), 52.15); place(fx["hit"], pan(boing(0.45), 0), 52.69); place(fx["foley"], pan(rustle_(0.5, 0.35), 0), 52.69)
