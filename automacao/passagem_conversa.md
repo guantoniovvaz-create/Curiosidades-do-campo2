@@ -8,7 +8,6 @@ Leia o texto de cada uma com `get_trigger`, crie uma igual que dispare nesta con
 Crie primeiro a que dispara antes. Se alguma já tiver disparado na conversa antiga, não repita.
 | Antiga | O que faz | Quando |
 |---|---|---|
-| `trig_01QCsYmr9N9p6rXrxuVxuERH` | resultado do "Peixe no arroz" (48 h) e pergunta do vídeo longo | uma vez, 01/01 20h47 |
 | `trig_014oA7VYM6pixKPTXhuivZWh` | vídeos do dia: 22h37 TikTok de amanhã, 3h37 YouTube de hoje, 12h37 entrega | todo dia |
 | `trig_01VKACJ4g4Vh4ynib2VGnAdV` | pesquisa semanal (10 créditos vidIQ) + campeões do `metodo_outlier.md` | segunda 9h43 |
 | `trig_013ESAvfkShd1Tf2DRZGUY43` | resultado dos testes | uma vez, 06/01 10h13 |
@@ -24,7 +23,7 @@ Na cópia dos vídeos do dia, troque "UMA etapa do vídeo longo" por "nenhuma et
   faça um de cada vez.
 
 ## 3. Perguntas em aberto (não vire regra sem o dono dizer)
-- Vídeo longo: manter "Dormir na roça" ou trocar por um tema de peixe? Perguntar com o resultado do arroz. Até lá, parado.
+- Vídeo longo: manter "Dormir na roça" ou trocar por um tema de peixe? Arroz: 24,1 mil em 48 h (`metodo_outlier.md`); pergunta feita ao dono em 01/01, 20h50, espera resposta. Até lá, parado.
 - Bergvann: depois de 01/01, só quando sobrar limite (o que vale hoje) ou dias fixos?
 - Comédia do milho: vira formato? C2 e C3 estão guardadas em `comedia_roca.md`.
 - Folclore segue parado, mas "Rastro de quem?!" fez 9,6 mil no YouTube em ~26 h: mostrar ao dono quando falar de temas.
