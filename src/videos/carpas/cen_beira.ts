@@ -26,7 +26,7 @@ const tabuaVelha = () => ctex("carpaTabua", 1024, 256, (g, r) => {
   for (let i = 0; i < 26; i++) { const x = r() * 1024, y = r() * 256, R = U(r, 14, 60), q = g.createRadialGradient(x, y, 0, x, y, R); q.addColorStop(0, r() > 0.5 ? "rgba(120,140,70,0.3)" : "rgba(226,214,196,0.35)"); q.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = q; g.fillRect(x - R, y - R, 2 * R, 2 * R); }
 });
 /** pasto pintado: capim curto, touceira clara, florzinha miúda */
-const pastoTex = () => ctex("carpaPasto", 1024, 1024, (g, r) => {
+export const pastoTex = () => ctex("carpaPasto", 1024, 1024, (g, r) => {
   const S = 1024, V = (R: number, f: (x: number, y: number) => void) => { const x = r() * S, y = r() * S; for (const a of [0, S, -S]) for (const b of [0, S, -S]) if (x + a > -R && x + a < S + R && y + b > -R && y + b < S + R) f(x + a, y + b); };
   g.fillStyle = "#74b53c"; g.fillRect(0, 0, S, S); for (let i = 0; i < 260; i++) { const R = U(r, 40, 150), c = r() > 0.5 ? "154,208,74" : r() > 0.45 ? "70,142,48" : "196,214,96", a = U(r, 0.16, 0.36); V(R, (x, y) => { const q = g.createRadialGradient(x, y, 0, x, y, R); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(x - R, y - R, 2 * R, 2 * R); }); }
   g.lineCap = "round"; for (let i = 0; i < 3400; i++) { const L = U(r, 9, 24), d = U(r, -8, 8), c = ["#4f9630", "#8fcb4a", "#66ab38", "#a9da5c", "#3f822c"][Math.floor(r() * 5)], w = U(r, 2, 4.4); V(26, (x, y) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + d * 0.3, y - L * 0.6, x + d, y - L); g.stroke(); }); }
