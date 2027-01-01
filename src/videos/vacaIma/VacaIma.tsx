@@ -97,7 +97,8 @@ const Inner: React.FC = () => {
     const pos = new THREE.Vector3(...s.pos), d = Math.max(0.2, camLocal.position.distanceTo(pos.clone().setY(pos.y + (s.pe[1] - s.h / 2) * s.un)));
     const need = (px / d) * s.un, cap = Math.min(2400 / s.w, 3200 / s.h), kk = Math.min(cap, need < 0.9 ? 1 : need < 1.7 ? 1.8 : 3);
     c.req = pool.req(`${s.id}|${s.key}`, Math.round(s.w * kk), Math.round(s.h * kk), kk, s.draw);
-    const plain = !!s.aceso || (s.opac ?? 1) < 1; c.luz.visible = !plain; c.liso.visible = plain;
+    const plain = !!s.aceso || (s.opac ?? 1) < 1; c.luz.visible = !plain; c.luz.castShadow = !(t > 24 && S.set === "dentro" && /^(arame|prego)/.test(s.id)); // a sombra deles na borda rosa parecia machucado
+    c.liso.visible = plain;
     const m = plain ? c.liso : c.luz, sx = s.sx ?? 1, sy = s.sy ?? 1;
     c.g.visible = true; c.g.position.copy(pos).add(off);
     c.g.rotation.set(0, s.rotY ?? Math.atan2(camLocal.position.x - pos.x, camLocal.position.z - pos.z), 0); if (s.rotZ) c.g.rotateZ(s.rotZ);

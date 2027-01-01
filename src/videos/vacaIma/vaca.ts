@@ -5,7 +5,7 @@ import { Bicho, CALMO, casco, luzCima, sombraBaixo, suave, tubo } from "../mundo
 import { P2, afina, curva, elipse, gira, rad } from "../mundoSaci/elenco_corpo";
 import { Sprite, V3, cl } from "./contrato";
 const LINGUA = "#e8707c", BOCA = "#4a1620";
-export type BV = Bicho & { pregoBoca?: boolean };
+export type BV = Bicho & { /** 1 = a cabeça do prego para fora da boca; 0 = todo lá dentro */ pregoBoca?: number };
 const VACA = {
   pelo: "#fbf6ec", esc: "#d3c8c4", foc: "#f6b4b0", focEsc: "#d98a8e", casco: "#3c2a2a",
   cr: [112, 114, 108], f: { y: 104, d: 104, rx: 98, ry: 68, rd: 64 }, olho: { x: 58, y: -20, d: 90, rx: 34, ry: 43 }, nar: { x: 44, y: -14, rx: 13, ry: 17 }, qx: { y: 156, d: 84, rx: 62, ry: 36 },
@@ -49,7 +49,7 @@ const cabecaVaca = (p: Pen, E: typeof VACA, b: BV) => {
   const qy = E.qx.y + 50 * b.ab + 6 * b.masca, q0 = pj(b.masca * 16, qy, E.qx.d), qrx = E.qx.rx * (0.8 + 0.2 * cy), Q = elipse(q0[0], q0[1], qrx, Math.hypot(E.qx.ry * cf, 40 * sf));
   p.poly(Q, boi ? E.focEsc : E.focEsc, 9);
   if (b.ab > 0.12) { const m0 = pj(0, E.f.y + E.f.ry * 0.5, E.f.d + 20), m1 = pj(b.masca * 16, qy - 14, E.qx.d + 20), M = suave([[m0[0] - qrx * 0.92, m0[1]], [m0[0], m0[1] - 10], [m0[0] + qrx * 0.92, m0[1]], [m1[0] + qrx * 0.66, m1[1] + 6], [m1[0], m1[1] + 16], [m1[0] - qrx * 0.66, m1[1] + 6]]); p.poly(M, BOCA, 7); p.clip(M, () => { p.poly(elipse(m1[0], m1[1] + 14, qrx * 0.6, 24), LINGUA, 4); if (!boi || b.ab > 0.5) p.poly([[m0[0] - 26, m0[1] - 10], [m0[0] + 26, m0[1] - 10], [m0[0] + 24, m0[1] + 18 + fry * 0.42], [m0[0] - 24, m0[1] + 18 + fry * 0.42]], "#fffaf0", 4); }); }
-  if (b.pregoBoca) { const o = pj(20, E.f.y + E.f.ry * 0.62, E.f.d + 40); p.g.save(); p.g.translate(o[0] + 74, o[1] + 34); p.g.rotate(0.35); desPrego(p, 0.95); p.g.restore(); }
+  if (b.pregoBoca) { const o = pj(20, E.f.y + E.f.ry * 0.62, E.f.d + 40); p.g.save(); const r = 95 - 150 * (1 - b.pregoBoca); p.g.translate(o[0] + r * Math.cos(0.35), o[1] + r * Math.sin(0.35)); p.g.rotate(Math.PI + 0.35); desPrego(p, 0.52); p.g.restore(); }
   if (b.feno) for (const [i, k] of [-1.1, -0.5, 0.15, 0.7, 1.2].entries()) { const o = pj(b.masca * 14, E.f.y + E.f.ry * 0.6, E.f.d + 40), z: P2[] = curva([o[0] + k * 8, o[1]], [o[0] + k * 62, o[1] + 26 + 10 * b.masca * (i % 2 ? 1 : -1)], [o[0] + k * 116, o[1] + 58 - 22 * Math.abs(k) + 14 * b.masca], 8); p.stroke(z, 15); p.stroke(z, 7.5, i % 2 ? "#8fd04a" : "#5fa835"); }
   // crânio + ponte do focinho (casco convexo dos dois volumes)
   const S = casco([...elipse(0, 0, E.cr[0], E.cr[1]), ...elipse(fc[0], fc[1], frx * 0.94, fry * 0.9)]);
@@ -111,7 +111,9 @@ const desVaca = (p: Pen, o: Vaca) => {
   p.poly(suave([[rt[0] - 16, rt[1] - 26], [rt[0] - 34 - 10 * s, rt[1] + 34], [rt[0] - 14 * s, rt[1] + 92], [rt[0] + 28, rt[1] + 36], [rt[0] + 14, rt[1] - 26]]), "#2b2530", 8); p.stroke(R, 30); p.stroke(R, 13, E.pelo);
   for (const L of PERNAS) if (L.longe) perna(p, L);
   const T = suave([[176, 700], [206, 600], [300, 566], [470, 584], [640, 572], [790, 536], [910, 590], [976, 716], [960, 860], [870, 944], [680, 976], [470, 976], [300, 936], [204, 850]]);
-  const N = casco([...elipse(824, 726, 168, 168), ...elipse(hx - 44, hy + 46, 112, 112)]);
+  const onda: P2[] = []; if ((o.bojo ?? -1) >= 0) { // o gole: só o contorno da frente do pescoço ondula, de cima para baixo
+    const u = o.bojo!, x = hx - 44 + (868 - hx) * u, y = hy + 46 + (680 - hy) * u, dx = 868 - hx, dy = 680 - hy, n = Math.hypot(dx, dy), r = 112 + 56 * u - 46 + 24 * Math.sin(Math.PI * u); onda.push(...elipse(x + (dy / n) * r, y - (dx / n) * r, 46, 46)); }
+  const N = casco([...elipse(824, 726, 168, 168), ...elipse(hx - 44, hy + 46, 112, 112), ...onda]);
   // úbere
   { const U = elipse(430, 974, 104, 58); p.poly(U, "#f6b4b0", 9); for (const x of [376, 430, 484]) p.poly(suave([[x - 13, 1012], [x + 13, 1012], [x + 9, 1052], [x - 9, 1052]], true, 4), "#f09aa0", 7); }
   p.stroke([...T, T[0]], 20); p.stroke([...N, N[0]], 20); p.poly(T, E.pelo, 0); p.poly(N, E.pelo, 0);
@@ -134,7 +136,6 @@ const desVaca = (p: Pen, o: Vaca) => {
       p.stroke(ESOP, 74); p.stroke(ESOP, 56, "#f4a3ac"); p.stroke(ESOP, 34, "#c8586c");
     });
   }
-  if ((o.bojo ?? -1) >= 0) { const q = eso(o.bojo!).q; juntos(p, [T, N], () => { const B = elipse(q[0] + 6, q[1] + 6, 92, 74), gb = g.createRadialGradient(q[0] - 14, q[1] - 16, 8, q[0] + 6, q[1] + 6, 92); gb.addColorStop(0, "rgba(255,255,255,0.5)"); gb.addColorStop(0.5, "rgba(215,205,212,0.35)"); gb.addColorStop(0.78, "rgba(120,100,120,0.34)"); gb.addColorStop(1, "rgba(120,100,120,0)"); g.fillStyle = gb; p.path(B, true); g.fill(); }); }
   g.save(); g.translate(hx, hy); g.rotate(rad(b.roll)); g.scale(HS, HS); cabecaVaca(p, E, b); g.restore();
 };
 const q = (v: number, d: number) => Math.round(v / d) * d;
@@ -142,7 +143,7 @@ export const UV = 0.0017;
 /** a vaca inteira; `pos` = chão debaixo da pata da frente */
 export const vaca = (o0: Vaca, e: Partial<Sprite> & { pos: V3; larg?: number }): Sprite => {
   const o: Vaca = { ...o0 }, r = (k: "yaw" | "pitch" | "roll" | "oE" | "oD", d: number) => { if (o[k] !== undefined) o[k] = q(o[k]!, d); }; r("yaw", 1); r("pitch", 1); r("roll", 1); r("oE", 3); r("oD", 3);
-  for (const k of ["lid", "sob", "pena", "sorri", "ab", "masca", "pupila"] as const) if (o[k] !== undefined) o[k] = q(o[k]!, 0.125); if (o.cab) o.cab = [q(o.cab[0], 2), q(o.cab[1], 2)]; if (o.olhar) o.olhar = [q(o.olhar[0], 0.125), q(o.olhar[1], 0.125)]; if (o.bar !== undefined) o.bar = q(o.bar, 0.02); if (o.bojo !== undefined && o.bojo >= 0) o.bojo = q(o.bojo, 0.04); if (o.rabo !== undefined) o.rabo = ((Math.round(o.rabo) % 12) + 12) % 12;
+  for (const k of ["lid", "sob", "pena", "sorri", "ab", "masca", "pupila", "pregoBoca"] as const) if (o[k] !== undefined) o[k] = q(o[k]!, 0.125); if (o.cab) o.cab = [q(o.cab[0], 2), q(o.cab[1], 2)]; if (o.olhar) o.olhar = [q(o.olhar[0], 0.125), q(o.olhar[1], 0.125)]; if (o.bar !== undefined) o.bar = q(o.bar, 0.02); if (o.bojo !== undefined && o.bojo >= 0) o.bojo = q(o.bojo, 0.04); if (o.rabo !== undefined) o.rabo = ((Math.round(o.rabo) % 12) + 12) % 12;
   return { id: "vaca", key: JSON.stringify(o), w: 1560, h: 1290, pe: [ANC, 1250], un: UV, rotY: 0, sombra: 0.8, ...e, draw: (p) => desVaca(p, o) };
 };
 /** ponto do desenho da vaca no mundo (dz na frente do cartão) */
