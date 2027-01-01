@@ -77,8 +77,8 @@ ganha do resto do arquivo.
   Shorts. Divisão e etapas em `automacao/video_longo.md`.
 - **29/12/2026, 20h45 = PILOTO DA COMÉDIA, C1 "QUEM COMEU O MILHO?!" (dono, 28/12: "Vamos com o milho"),** no lugar do "Nesse mundo" só nesse
   dia. Receita e exceções em `automacao/comedia_roca.md`. Depois vem a semana da carpa.
-- **PAUSA ATÉ 01/01/2027 (dono, 28/12: "vamos arrumar para os short e o vídeo longo a partir do dia primeiro"):** o limite da semana estava em 83% e
-  renova em 01/01 às 11h. Até lá sai só o piloto do milho (29/12), que também testa a equipe de 3 (e o arroz, se couber no limite). Volta: reel da Bergvann em 01/01; vídeo do canal em 02/01.
+- **PAUSA ENCERRADA em 01/01/2027, 11h07:** o limite da semana renovou (0%). Voltam os vídeos do dia (TikTok + YouTube, a partir de 02/01) e o reel da
+  Bergvann (01/01). O vídeo longo segue parado até o dono decidir (ver `automacao/video_longo.md`).
 - **SEM DESFOQUE DE FUNDO nos vídeos novos (dono, 28/12/2026):** metade do tempo de render. Já está no código (`src/videos/pisa/desfoque.ts`).
 - **27/12/2026: os posts das 12h10 (carpas) e das 18h30 (drone, Bergvann) já foram entregues ao dono.** Não faça outro para esses horários.
 - **NATAL, 24 e 25/12/2026 (dono, 23/12: "para o conteúdo de amanhã 24 e do dia 25, busque por história de natal, para todos os canais"):**
