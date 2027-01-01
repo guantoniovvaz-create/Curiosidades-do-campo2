@@ -1,28 +1,47 @@
-# Passagem para a conversa nova (escrita em 28/12/2026)
+# Passagem para a conversa nova (escrita em 01/01/2027, 13h)
 
-O dono pediu para continuar em outra conversa ("depois que termina o vídeo vamos fazer em outro"), porque a antiga ficou muito comprida e
-gasta mais do limite. Regras, receitas, filas e código já estão no repositório: comece pelo `CLAUDE.md`. Aqui só o que estava em andamento.
+O dono pediu: "Sim, prepara a passagem depois da entrega". A conversa antiga ficou comprida e cada mensagem nela gasta mais do limite.
+Regras, receitas, filas e código estão no repositório: comece pelo `CLAUDE.md`. Aqui só o que está em andamento.
 
-## 1. Tarefas agendadas: FEITO em 28/12/2026, 11h52 (não repita)
-As três já disparam na conversa nova; as antigas estão desligadas, não apagadas.
-- `trig_014oA7VYM6pixKPTXhuivZWh`: vídeos do dia, 22h37 (Bergvann), 3h37 (canal) e 12h37 (entrega + etapa do vídeo longo).
-- `trig_01VKACJ4g4Vh4ynib2VGnAdV`: pesquisa semanal, segunda 9h43 (10 créditos do vidIQ). Próxima: 04/01/2027.
-- `trig_013ESAvfkShd1Tf2DRZGUY43`: resultado dos testes, uma vez, 06/01/2027 10h13.
+## 1. Tarefas agendadas a trazer (criar aqui, conferir, e só então desligar a antiga; desligar, não apagar)
+Leia o texto de cada uma com `get_trigger`, crie uma igual que dispare nesta conversa e desligue a antiga com `update_trigger` enabled=false.
+Crie primeiro a que dispara antes. Se alguma já tiver disparado na conversa antiga, não repita.
+| Antiga | O que faz | Quando |
+|---|---|---|
+| `trig_01QCsYmr9N9p6rXrxuVxuERH` | resultado do "Peixe no arroz" (48 h) e pergunta do vídeo longo | uma vez, 01/01 20h47 |
+| `trig_014oA7VYM6pixKPTXhuivZWh` | vídeos do dia: 22h37 TikTok de amanhã, 3h37 YouTube de hoje, 12h37 entrega | todo dia |
+| `trig_01VKACJ4g4Vh4ynib2VGnAdV` | pesquisa semanal (10 créditos vidIQ) + campeões do `metodo_outlier.md` | segunda 9h43 |
+| `trig_013ESAvfkShd1Tf2DRZGUY43` | resultado dos testes | uma vez, 06/01 10h13 |
 
-## 2. Próximos vídeos
-Os dois de 28/12 já foram entregues ao dono (barril 18h30 e Curupira 20h45). Não refaça.
-- **29/12, 18h30, Bergvann:** o próximo da fila é o P09 NUELLO AZO (`automacao/bergvann/ideias.md`).
-- **29/12, 20h45:** piloto do milho (C1, `automacao/comedia_roca.md`), ok do dono em 28/12. Em 30/12 segue o N03 Mula sem Cabeça.
-- Entrega dos dois entre 12h30 e 17h, todo dia.
+Na cópia dos vídeos do dia, troque "UMA etapa do vídeo longo" por "nenhuma etapa do vídeo longo até o dono decidir o tema" e, no tema do YouTube,
+"o próximo não feito da ORDEM NOVA, no fim de automacao/semana_2027-01-02.md".
+
+## 2. Situação em 01/01/2027
+- Entregues hoje: Bergvann "Cadê o nódulo?!" (18h30) e YouTube "Vaca come ímã?!" (20h45). TikTok sem vídeo hoje. Não refaça.
+- **02/01, 20h45:** TikTok T2 "Telefone na vaca" (produzir 01/01, 22h37) e YouTube "Tilápia que come os filhotes" (roteiro 5; produzir 02/01, 3h37).
+- Próximo reel da Bergvann: P10 OPIFOL, só depois dos dois do dia e se o limite deixar.
+- Limite da semana: 7% às 13h de 01/01 (renova 08/01, 11h). Cada vídeo gasta de 2 a 3,5%. Dois vídeos ao mesmo tempo levaram o limite de 5 horas a 67%:
+  faça um de cada vez.
 
 ## 3. Perguntas em aberto (não vire regra sem o dono dizer)
-- Comédia da roça: depois do piloto, perguntar se o formato (com texto na tela e fala de personagem) continua.
-- Carpas, drone, Curupira e barril: o dono disse em 28/12 que já postou; faltam os links.
-- A assinatura do Upload-Post não foi paga: o envio por lá para em 02/01/2027. Não atrapalha, porque o dono posta à mão.
+- Vídeo longo: manter "Dormir na roça" ou trocar por um tema de peixe? Perguntar com o resultado do arroz. Até lá, parado.
+- Bergvann: depois de 01/01, só quando sobrar limite (o que vale hoje) ou dias fixos?
+- Comédia do milho: vira formato? C2 e C3 estão guardadas em `comedia_roca.md`.
+- Folclore segue parado, mas "Rastro de quem?!" fez 9,6 mil no YouTube em ~26 h: mostrar ao dono quando falar de temas.
+- Falta o print do dono com "escolheram assistir x deslizaram" da carpa.
 
-## 4. Atalhos aprendidos
+## 4. Jeito de conduzir
+- Equipe de 3 por vídeo: produtor, capa (sonnet), revisor novo. Use o tipo `general-purpose` mandando ler `automacao/agentes/`. Conserto: o mesmo
+  produtor e o mesmo revisor, por `SendMessage`. Vale a regra do `revisor.md`: 3 LEVES reprovam.
+- Defeitos que mais voltaram: legenda em rosto ou mão; coisa na frente do rosto; objeto cortado na borda; mão longe do objeto; emenda com piscada ou
+  nuvem pulando; `align.py` dividindo errado fala com citação (comparar com o volume da voz).
+- A voz nunca é conferida de ouvido (a transcrição não funciona aqui): sempre peça ao dono para ouvir antes de postar.
+- Sites de fonte costumam não abrir aqui: diga ao dono quando o fato foi visto só em trecho de busca.
+- Entrega: `SendUserFile` com vídeo e capa, e o texto em blocos de copiar. Nunca publicar nem agendar post.
+- Fale com o dono em português simples e curto.
+
+## 5. Atalhos
 - Quadros de teste: `scripts/quadros_teste.sh`. Onde um ponto cai na tela: `scripts/onde_cai.py`.
-- Consertar um pedaço do vídeo pronto: tire de `out/<slug>/final` só os `seg_*.mp4` mexidos, rode de novo a mesma linha do
-  `scripts/render_paralelo.sh` e junte com `scripts/junta_trechos.py`.
+- Consertar um pedaço: tire de `out/<slug>/final` só os `seg_*.mp4` mexidos, rode de novo o `scripts/render_paralelo.sh` e junte com
+  `scripts/junta_trechos.py`.
 - `out/` e os `.wav` não vão para o Git: numa máquina nova, vídeo antigo só refazendo o render.
-- Pico de som acima de -1 dBFS: `alimiter` com `limit=0.72` em 192 kHz resolve sem mudar o volume geral.
