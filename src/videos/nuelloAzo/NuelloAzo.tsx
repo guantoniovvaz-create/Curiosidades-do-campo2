@@ -136,7 +136,7 @@ const Caption: React.FC<{ t: number }> = ({ t }) => {
   if (i < 0) return null;
   const c = BLOCKS[i], k = Math.min(1, (t - (c.s - 0.02)) / 0.1), s = 1.12 - 0.12 * ss(k);
   return (
-    <div style={{ position: "absolute", left: 40, right: 40, top: `${PLANOS[planoIdx(c.s + 0.015)].leg ?? 68}%`, textAlign: "center", transform: `scale(${s})` }}>
+    <div style={{ position: "absolute", left: 40, right: 40, top: `${PLANOS[planoIdx(c.s + 0.015)].leg ?? 68}%`, textAlign: "center", transform: `translateX(${PLANOS[planoIdx(c.s + 0.015)].legX ?? 0}px) scale(${s})` }}>
       <span style={{ fontFamily: "NunitoBlack, DejaVu Sans, sans-serif", fontWeight: 900, fontSize: 92, color: "#ffffff", letterSpacing: 1, textShadow: CONTORNO }}>
         {c.words.map((w) => w.w.replace(/["“”]/g, "").replace(/[.,:…]+$/, "")).join(" ")}</span>
     </div>

@@ -20,6 +20,11 @@ for L in d["lines"]:
             i = j1
         i += 1
     for w, (s, e) in zip(S, t): out.append({"w": w.strip('"'), "s": s, "e": e, "who": L["who"], "line": L["id"]})
+# fala 04 acertada à mão pelo volume da voz: o align.py casou as pausas com as vírgulas erradas e adiantava a citação em ~1,45 s
+MAO = {"04": [(12.07, 12.16), (12.25, 12.52), (12.52, 12.73), (12.96, 13.06), (13.06, 13.44), (13.44, 13.51), (13.51, 13.76), (14.40, 14.68), (14.68, 14.84), (14.84, 14.94), (14.94, 15.2), (15.2, 15.5)]}
+for l, v in MAO.items():
+    q = [o for o in out if o["line"] == l]; assert len(q) == len(v)
+    for o, (a, b) in zip(q, v): o["s"], o["e"] = a, b
 json.dump(out, open("captions.json", "w"), ensure_ascii=False, indent=0)
 miss = sum(1 for x in out if x["s"] is None)
 print(len(out), "palavras"); print(" ".join(f"{o['w']}@{o['s']}" for o in out))
