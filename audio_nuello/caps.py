@@ -25,6 +25,8 @@ MAO = {"04": [(12.07, 12.16), (12.25, 12.52), (12.52, 12.73), (12.96, 13.06), (1
 for l, v in MAO.items():
     q = [o for o in out if o["line"] == l]; assert len(q) == len(v)
     for o, (a, b) in zip(q, v): o["s"], o["e"] = a, b
+    for o, (a, b) in zip([w for w in d["words"] if w["line"] == l], v): o["s"], o["e"] = a, b
+json.dump(d, open("words.json", "w"), ensure_ascii=False, indent=1)  # o build.py abaixa a música por estes tempos
 json.dump(out, open("captions.json", "w"), ensure_ascii=False, indent=0)
 miss = sum(1 for x in out if x["s"] is None)
 print(len(out), "palavras"); print(" ".join(f"{o['w']}@{o['s']}" for o in out))

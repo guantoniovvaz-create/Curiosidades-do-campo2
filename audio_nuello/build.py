@@ -209,15 +209,17 @@ sub = np.clip(sum(env(a, b, 0.05, 0.05) for a, b in SUB), 0, 1); gal = np.clip(s
 fx["amb"] += fit(bird_chirps(DUR + 0.1, R, 0.35)) * (0.17 * fora)[None, :]; fx["amb"] += fit(breeze(DUR + 0.1, R, 1.0)) * 0.12 * fora[None, :]
 fx["amb2"] += fit(water_bed(DUR + 0.1, R)) * (0.10 * sub)[None, :]
 for tw in SETS: place(fx["trans"], st(whoosh(0.4, R, 0.2)), max(0, tw - 0.24))   # o sopro chega antes da imagem
-for tw in CUTS: place(fx["trans"], st(whoosh(0.28, R, 0.08)), tw - 0.14)
+for tw in CUTS:
+    w = st(whoosh(0.28, R, 0.08))  # 14,75 não é mais corte: o sopro é sorteado e jogado fora, para os outros efeitos saírem iguais
+    if tw != 14.75: place(fx["trans"], w, tw - 0.14)
 # ---------------- efeitos
-for i, t0 in enumerate([0.12, 0.72, 1.32, 2.92, 3.52]): arranca(t0, 0.75); place(fx["trans"], pan(whoosh(0.35, R, 0.16), (-0.5, 0.5)[i % 2]), t0 + 0.16); place(fx["hit"], pan(thud(0.3), (-0.6, 0.6)[i % 2]), t0 + 0.95)
+for i, t0 in enumerate([0.12, 0.72, 1.32, 2.92, 3.52]): arranca(t0, 0.75); place(fx["trans"], pan(whoosh(0.35, R, 0.16), 0.5 if i > 2 else (-0.5, 0.5)[i % 2]), t0 + 0.16); place(fx["hit"], pan(thud(0.3), 0.6 if i > 2 else (-0.6, 0.6)[i % 2]), t0 + 0.95)
 place(fx["hit"], pan(boing(0.2), 0), 1.98)
 for i in range(14): place(fx["hit"], pan(plop(0.24, 620 + 55 * i), -0.4 + 0.06 * i), 6.2 + i * 0.075)
 place(fx["hit"], pan(boing(0.25), 0), 7.75); place(fx["hit"], pan(ding(86, 0.24), 0), 8.2)
 place(fx["foley"], pan(creak(0.3, 0.35), 0.1), 9.15); arranca(9.5, 1.0); place(fx["bug"], pan(cuica(0.35, 0.24, 520, 280), 0), 11.1)
-place(fx["bug"], pan(laugh(0.5, 150, 5), 0), 12.1); place(fx["foley"], pan(flap(0.5), 0.2), 12.44); place(fx["hit"], pan(pop(0.3, 700), 0), 13.5); place(fx["bug"], pan(laugh(0.3, 150, 4), 0), 14.62)
-for t0 in [15.0, 15.37]: place(fx["foley"], pan(rustle_(0.35, 0.2), 0), t0)
+place(fx["bug"], pan(laugh(0.5, 150, 5), 0), 12.1); place(fx["foley"], pan(flap(0.5), 0.2), 13.25); place(fx["hit"], pan(pop(0.3, 700), 0), 13.5); place(fx["bug"], pan(laugh(0.3, 150, 4), 0), 13.8)
+for _ in range(2): rustle_(0.35, 0.2)  # eram da manga do Zé (plano que saiu); só mantém o sorteio
 for i in range(7): arranca(15.9 + i * 0.17, 0.5, -0.4 + 0.12 * i)
 for i in range(6): place(fx["hit"], pan(thud(0.35), -0.3 + 0.1 * i), 16.95 + i * 0.13)
 place(fx["hit"], pan(ding(91, 0.26), 0.2), 18.48)
