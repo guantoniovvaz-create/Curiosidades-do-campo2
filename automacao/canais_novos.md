@@ -33,6 +33,9 @@ Ideias nossas para o piloto: (a) todo mundo nasce com bateria nas costas, a minh
 tenho sombra; (d) toda noite a cidade embaralha as casas.
 
 ## CANAL NOVO: "PLANETA SEM NOÇÃO" (nome escolhido pelo dono em 02/01/2027)
+- **ESTILO PADRÃO DO CANAL (dono, 02/01/2027: "Sim, salva como padrão do canal"):** o mesmo desenho dos vídeos da roça. Bonecos 2D chapados, desenhados, com
+  contorno preto, dentro de um mundo 3D cheio de detalhe, com horizonte sempre cheio. **Nada de boneco 3D liso com cara de plástico nem de cenário vazio.** O mundo é o do
+  planeta, sem Zé, Tonho ou roça. Modelo: `src/videos/psnBateria2d` + `audio_psn_bateria2d/`. Vale para todo vídeo do canal; a capa segue o mesmo visual.
 - Histórias animadas em mundo inventado, uma regra absurda por vídeo, TikTok + YouTube. Na busca do vidIQ não apareceu canal com esse nome nem o @planetasemnocao no TikTok.
 - Nomes descartados por já existirem: Mundo Torto, Menos Eu, Mundo Bugado, Planeta Absurdo, Mundo Absurdo, Absurdópolis.
 - Logo **APROVADA pelo dono em 02/01**: planeta roxo de olhos tortos, anel laranja como aba de chapéu, casa e árvore de lado, fundo amarelo. Arte em
