@@ -35,6 +35,6 @@ tenho sombra; (d) toda noite a cidade embaralha as casas.
 ## CANAL NOVO: "PLANETA SEM NOÇÃO" (nome escolhido pelo dono em 02/01/2027)
 - Histórias animadas em mundo inventado, uma regra absurda por vídeo, TikTok + YouTube. Na busca do vidIQ não apareceu canal com esse nome nem o @planetasemnocao no TikTok.
 - Nomes descartados por já existirem: Mundo Torto, Menos Eu, Mundo Bugado, Planeta Absurdo, Mundo Absurdo, Absurdópolis.
-- Logo (1ª versão, esperando o ok do dono): planeta roxo de olhos tortos, anel laranja como aba de chapéu, casa e árvore de lado, fundo amarelo. Arte em
+- Logo **APROVADA pelo dono em 02/01**: planeta roxo de olhos tortos, anel laranja como aba de chapéu, casa e árvore de lado, fundo amarelo. Arte em
   `automacao/planeta_sem_nocao/`. Letra: Lilita One (grátis). Cores: amarelo #ffe715, laranja #ff8a12, contorno #17071f.
-- Falta: ok da logo; o dono criar as contas; roteiro do piloto (sugestão: bateria em 1%), que vai para ele antes de produzir.
+- Banner do YouTube feito e entregue em 02/01 (`banner-youtube.jpg`; `planeta.png` = mascote com fundo transparente). Falta: o dono criar as contas; roteiro do piloto (sugestão: bateria em 1%), que vai para ele antes de produzir.
