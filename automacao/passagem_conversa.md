@@ -26,6 +26,7 @@ da ORDEM NOVA, no fim de automacao/semana_2027-01-02.md".
 ## 3. Perguntas em aberto (não vire regra sem o dono dizer)
 - Vídeo longo: DECIDIDO em 01/01, começa pelo de peixe. Próxima etapa: a 0 (roteiro para o ok do dono), em 02/01 depois da entrega. Ver `video_longo.md`.
 - Bergvann: depois de 01/01, só quando sobrar limite (o que vale hoje) ou dias fixos?
+- Canais novos sem rosto: em estudo, ver `canais_novos.md`; falta ele escolher o tema.
 - Comédia do milho: vira formato? C2 e C3 estão guardadas em `comedia_roca.md`.
 - Folclore segue parado, mas "Rastro de quem?!" fez 9,6 mil no YouTube em ~26 h: mostrar ao dono quando falar de temas.
 - Falta o print do dono com "escolheram assistir x deslizaram" da carpa.
