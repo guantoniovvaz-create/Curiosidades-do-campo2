@@ -16,8 +16,9 @@ Na cópia dos vídeos do dia, troque "UMA etapa do vídeo longo" por "nenhuma et
 "o próximo não feito da ORDEM NOVA, no fim de automacao/semana_2027-01-02.md".
 
 ## 2. Situação em 01/01/2027
-- Entregues hoje: Bergvann "Cadê o nódulo?!" (18h30) e YouTube "Vaca come ímã?!" (20h45). TikTok sem vídeo hoje. Não refaça.
-- **02/01, 20h45:** TikTok T2 "Telefone na vaca" (produzir 01/01, 22h37) e YouTube "Tilápia que come os filhotes" (roteiro 5; produzir 02/01, 3h37).
+- Entregues em 01/01, mas **o dono deixou para postar em 02/01**: Bergvann "Cadê o nódulo?!" e YouTube "Vaca come ímã?!". Não refaça.
+- **02/01:** TikTok T2 "Telefone na vaca" (em produção desde 01/01, 22h40), entrega 12h30 a 17h, post 20h45. YouTube do dia é o do ímã, já entregue.
+- **03/01:** YouTube "Tilápia que come os filhotes" (roteiro 5; produzir 02/01, 3h37, um dia adiantado) e TikTok T3 "Porco x cobra".
 - Próximo reel da Bergvann: P10 OPIFOL, só depois dos dois do dia e se o limite deixar.
 - Limite da semana: 7% às 13h de 01/01 (renova 08/01, 11h). Cada vídeo gasta de 2 a 3,5%. Dois vídeos ao mesmo tempo levaram o limite de 5 horas a 67%:
   faça um de cada vez.
