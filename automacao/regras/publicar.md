@@ -52,7 +52,9 @@ e `python3 scripts/thumb.py --img out/capa_art.png --art --text "LINHA 1|LINHA 2
      primeiro comentário; o que marcar (TikTok: gerado por IA; YouTube: não é para crianças, conteúdo alterado ou sintético = sim).
 3. Mande os três com `SendUserFile` (`display: "attach"`), **entre 12h30 e 17h do dia do post** (dono, 28/12/2026; todo dia), e diga a hora e a
    conta. Pronto antes das 12h30: guarde a pasta, a rotina das 12h37 entrega. Se os arquivos sumirem, refaça o render pelo código salvo.
-4. Registre em `publicados.md` como "entregue ao dono"; troque por "publicado" + link quando ele disser que postou. Commit e push.
+4. **AVISO NO CELULAR (dono, 01/01/2027: "quero notificação para quando você termina os vídeos"):** vídeo aprovado pelo revisor = uma notificação curta
+   (`PushNotification`, status proactive) com o nome do vídeo e a conta; e o `SendUserFile` da entrega vai com `status: "proactive"`.
+5. Registre em `publicados.md` como "entregue ao dono"; troque por "publicado" + link quando ele disser que postou. Commit e push.
 
 ## Agendar (SUSPENSO desde 27/12/2026; só volta se o dono pedir)
 1. `list_scheduled` (o horário está livre?) e `get_history` (o tema já saiu?).
