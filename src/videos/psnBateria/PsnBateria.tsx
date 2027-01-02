@@ -35,7 +35,7 @@ const Inner: React.FC = () => {
   softShadows(gl);
   H.cena(P.id, t, u, dur);
   const anc = typeof P.anc === "function" ? P.anc(t) : P.anc, [a, b0] = P.c, b = b0 ?? a, x = u / dur, k = P.lin ? x : 1 - (1 - Math.min(1, x)) ** 2.2, L = a.map((v, j) => v + (b[j] - v) * k);
-  const cam = camera as THREE.PerspectiveCamera; cam.up.copy(V(0, 1, 0).transformDirection(anc)); cam.position.copy(V(L[0], L[1], L[2]).applyMatrix4(anc)); cam.lookAt(V(L[3], L[4], L[5]).applyMatrix4(anc)); cam.rotateZ(kick(t)); cam.fov = L[6]; cam.near = 0.06; cam.far = 900; cam.setViewOffset(1080, 1920, 0, P.sobe ?? 120, 1080, 1920); cam.updateMatrixWorld(); cam.layers.enable(NOINK);
+  const cam = camera as THREE.PerspectiveCamera; cam.up.copy(V(0, 1, 0).transformDirection(anc)); cam.position.copy(V(L[0], L[1], L[2]).applyMatrix4(anc)); cam.lookAt(V(L[3], L[4], L[5]).applyMatrix4(anc)); cam.rotateZ(kick(t)); cam.fov = L[6]; cam.near = 0.06; cam.far = 900; cam.setViewOffset(1080, 1920, 0, P.sobe ?? 120, 1080, 1920); cam.updateMatrixWorld(); H.perfil(cam.position); cam.layers.enable(NOINK);
   for (const p of composer.passes) if (p instanceof EffectPass) (p.fullscreenMaterial as unknown as { copyCameraSettings: (c: THREE.Camera) => void }).copyCameraSettings(cam);
   const eOutro = P.onde === "outro" || P.id === "olhaceu" || P.id === "rostoceu";
   M.ambiente(t, luzDe(t, P.id), anc, P.onde === "outro" ? "outro" : P.onde ?? "rua", cam); M.outro.visible = eOutro;

@@ -128,7 +128,7 @@ export const formaEstrela = estrela;
 export const plugue = (star: boolean) => {
   const g = new THREE.Group();
   const c = add(g, new THREE.CapsuleGeometry(0.052, 0.08, 6, 16).rotateX(Math.PI / 2), mat(star ? "#ff7a1a" : "#5b6b86"), 0, 0, -0.02); c.name = "cabo";
-  if (star) { const e = add(g, estrela(0.085, 0.1), new THREE.MeshPhongMaterial({ color: "#ffd21f", emissive: "#a86a00", emissiveIntensity: 0.6, specular: "#ffffff", shininess: 60 }), 0, 0, 0.055); e.name = "ponta"; }
+  if (star) { const e = add(g, estrela(0.085, 0.1), new THREE.MeshPhongMaterial({ color: "#ffd21f", emissive: "#a86a00", emissiveIntensity: 0.6, specular: "#5a4510", shininess: 60 }), 0, 0, 0.055); e.name = "ponta"; }
   else { add(g, new THREE.CylinderGeometry(0.075, 0.06, 0.045, 18).rotateX(Math.PI / 2), mat("#6f819f"), 0, 0, 0.05); for (const s of [-1, 1]) add(g, rbox(0.022, 0.05, 0.1, 0.008), mat("#e8edf5", 0.8), s * 0.035, 0, 0.11); }
   return g;
 };
@@ -238,6 +238,7 @@ export class Boneco {
     this.fenda.visible = false; this.tampa.scale.setScalar(1 + (p.abreCaixa ?? 0) * 0.12); this.tampa.position.z = -0.1 - (p.abreCaixa ?? 0) * 0.03;
     R.updateWorldMatrix(true, true);
   }
+  perfil(cam: THREE.Vector3) { const q = this.cab.worldToLocal(cam.clone()), az = Math.atan2(q.x, q.z); this.sob.forEach((s, i) => { const l = i ? az : -az; s.visible = l > -0.85 && l < 1.75; }); }
   mundo(v: THREE.Vector3, o: "bat" | "cab" | "me" | "md" | "raiz" | "visor" = "bat") { const g = { bat: this.bat, cab: this.cab, me: this.be.fim, md: this.bd.fim, raiz: this.raiz, visor: this.tampa }[o]; return v.clone().applyMatrix4(g.matrixWorld); }
 }
 /** cabo mole entre pontos do mundo (refeito a cada quadro) */
