@@ -31,3 +31,10 @@ Cuidados: bonecos e mundos NOSSOS, sem nome, logo ou boneco de jogo (Roblox, Min
 muito jovem: se o YouTube tratar o canal como "feito para crianças", o anúncio paga menos e os comentários fecham; escrever para 13 anos ou mais.
 Ideias nossas para o piloto: (a) todo mundo nasce com bateria nas costas, a minha veio em 1%; (b) quem mente fica menor; (c) a sombra de cada um mostra o que ele vai ser, e eu não
 tenho sombra; (d) toda noite a cidade embaralha as casas.
+
+## CANAL NOVO: "PLANETA SEM NOÇÃO" (nome escolhido pelo dono em 02/01/2027)
+- Histórias animadas em mundo inventado, uma regra absurda por vídeo, TikTok + YouTube. Na busca do vidIQ não apareceu canal com esse nome nem o @planetasemnocao no TikTok.
+- Nomes descartados por já existirem: Mundo Torto, Menos Eu, Mundo Bugado, Planeta Absurdo, Mundo Absurdo, Absurdópolis.
+- Logo (1ª versão, esperando o ok do dono): planeta roxo de olhos tortos, anel laranja como aba de chapéu, casa e árvore de lado, fundo amarelo. Arte em
+  `automacao/planeta_sem_nocao/`. Letra: Lilita One (grátis). Cores: amarelo #ffe715, laranja #ff8a12, contorno #17071f.
+- Falta: ok da logo; o dono criar as contas; roteiro do piloto (sugestão: bateria em 1%), que vai para ele antes de produzir.
