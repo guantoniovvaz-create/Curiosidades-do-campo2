@@ -37,4 +37,7 @@ tenho sombra; (d) toda noite a cidade embaralha as casas.
 - Nomes descartados por já existirem: Mundo Torto, Menos Eu, Mundo Bugado, Planeta Absurdo, Mundo Absurdo, Absurdópolis.
 - Logo **APROVADA pelo dono em 02/01**: planeta roxo de olhos tortos, anel laranja como aba de chapéu, casa e árvore de lado, fundo amarelo. Arte em
   `automacao/planeta_sem_nocao/`. Letra: Lilita One (grátis). Cores: amarelo #ffe715, laranja #ff8a12, contorno #17071f.
-- Banner do YouTube feito e entregue em 02/01 (`banner-youtube.jpg`; `planeta.png` = mascote com fundo transparente). Falta: o dono criar as contas; roteiro do piloto (sugestão: bateria em 1%), que vai para ele antes de produzir.
+- Banner do YouTube feito e entregue em 02/01 (`banner-youtube.jpg`; `planeta.png` = mascote com fundo transparente). Falta: o dono criar as contas.
+- **PILOTO "NASCI COM 1%?!" (91,5 s): aprovado pelo revisor e mandado ao dono como TESTE em 02/01, 2h44.** Esperando o ok dele; nada foi publicado.
+  Roteiro `episodios/psn-bateria/ROTEIRO.md`, código `src/videos/psnBateria` + `audio_psn_bateria/`. Gancho para a parte 2: outro planeta apagado, com uma luz de 1%.
+  Restou (leve): sobrancelha de perfil e mão misturada com o plugue aos 67 s. Voz não ouvida por nós. A parte 2 só com ordem do dono.
