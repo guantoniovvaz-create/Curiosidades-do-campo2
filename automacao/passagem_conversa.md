@@ -12,8 +12,8 @@ Crie primeiro a que dispara antes. Se alguma já tiver disparado na conversa ant
 | `trig_01VKACJ4g4Vh4ynib2VGnAdV` | pesquisa semanal (10 créditos vidIQ) + campeões do `metodo_outlier.md` | segunda 9h43 |
 | `trig_013ESAvfkShd1Tf2DRZGUY43` | resultado dos testes | uma vez, 06/01 10h13 |
 
-Na cópia dos vídeos do dia, troque "UMA etapa do vídeo longo" por "nenhuma etapa do vídeo longo até o dono decidir o tema" e, no tema do YouTube,
-"o próximo não feito da ORDEM NOVA, no fim de automacao/semana_2027-01-02.md".
+Na cópia dos vídeos do dia, diga que o vídeo longo é o de peixe, uma etapa por dia depois da entrega, e que o tema do YouTube é "o próximo não feito
+da ORDEM NOVA, no fim de automacao/semana_2027-01-02.md".
 
 ## 2. Situação em 01/01/2027
 - Entregues em 01/01, mas **o dono deixou para postar em 02/01**: Bergvann "Cadê o nódulo?!" e YouTube "Vaca come ímã?!". Não refaça.
@@ -24,7 +24,7 @@ Na cópia dos vídeos do dia, troque "UMA etapa do vídeo longo" por "nenhuma et
   faça um de cada vez.
 
 ## 3. Perguntas em aberto (não vire regra sem o dono dizer)
-- Vídeo longo: manter "Dormir na roça" ou trocar por um tema de peixe? Arroz: 24,1 mil em 48 h (`metodo_outlier.md`); pergunta feita ao dono em 01/01, 20h50, espera resposta. Até lá, parado.
+- Vídeo longo: DECIDIDO em 01/01, começa pelo de peixe. Próxima etapa: a 0 (roteiro para o ok do dono), em 02/01 depois da entrega. Ver `video_longo.md`.
 - Bergvann: depois de 01/01, só quando sobrar limite (o que vale hoje) ou dias fixos?
 - Comédia do milho: vira formato? C2 e C3 estão guardadas em `comedia_roca.md`.
 - Folclore segue parado, mas "Rastro de quem?!" fez 9,6 mil no YouTube em ~26 h: mostrar ao dono quando falar de temas.

@@ -12,11 +12,22 @@ prontos, aí o tempo restante trabalha no vídeo mais longo". Objetivo dele: mon
 5. Nada de voz nem animação antes do ok do dono no roteiro. O 1º vídeo é teste: a parte 1 pronta vai para ele ver antes de animar o resto.
 6. Um produtor novo por etapa; revisor uma vez por bloco (etapas 4, 5, 6 e 7) e no fim; capa no fim. Não monte o vídeo com Shorts prontos: o YouTube não paga conteúdo repetido.
 
-## Decisão que espera o arroz (dono, 29/12/2026)
-A troca do vídeo longo 01 ("dormir na roça") por um tema de peixe, nascido do campeão (`automacao/metodo_outlier.md`), fica para depois do
-resultado do "Peixe no arroz" (48 h após o post). **Até ele decidir, não faça nenhuma etapa do vídeo longo.** Roteiro e vozes do 01 ficam guardados.
+## DECIDIDO (dono, 01/01/2027, 23h40: "Vamos começar com o de peixe")
+O 1º vídeo longo é o de PEIXE; "Dormir na roça" fica guardado (roteiro e vozes). Começa em 02/01, depois da entrega dos vídeos do dia, uma etapa por dia.
 
-## Em produção: 01 "Por que dormir na roça antigamente…" (`episodios/longo-01-dormir-na-roca/ROTEIRO.md`)
+## Em produção: L1 PEIXE NA ROÇA (8 a 10 min, deitado)
+Ideia combinada: por que tem gente que cria peixe no meio do arroz e bota carpa para comer capim. Base: `episodios/peixe-arroz`, `episodios/voce-sabia-carpas`,
+`src/videos/peixeArroz` e `src/videos/carpas` (cenário pronto; cena e texto novos, sem montar com Short pronto).
+- [ ] 0. Roteiro escrito, com fontes, e **mandado ao dono para o ok** (nada de voz antes disso)
+- [ ] 1. Voz, legenda e tempo de cada fala
+- [ ] 2. Lista de planos e contrato; cenários
+- [ ] 3. Personagens, objetos e acabamento
+- [ ] 4. Parte 1: animar, renderizar e **mostrar ao dono**
+- [ ] 5 a 7. As outras partes
+- [ ] 8. Som, junção, revisor e consertos
+- [ ] 9. Capa, texto do post e entrega (arquivo grande: combinar com o dono como mandar)
+
+## GUARDADO: 01 "Por que dormir na roça antigamente…" (`episodios/longo-01-dormir-na-roca/ROTEIRO.md`)
 - [x] 0. Roteiro escrito (28/12/2026)
 - [x] 0b. Ok do dono no roteiro (28/12/2026: "Vamos seguir a sua ordem")
 - [ ] 1. Conferir as fontes que faltam; voz, legenda e tempo de cada fala
