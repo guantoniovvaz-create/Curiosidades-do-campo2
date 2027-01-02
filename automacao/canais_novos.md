@@ -15,3 +15,19 @@ Cuidados: crime real usa gente de verdade (evitar); recorte de filme e podcast �
 não monetiza e personagem de IA em assunto sensível também não: no corpo humano, nada de médico falso nem conselho de remédio.
 Sugestão feita ao dono: um tema só para começar (corpo humano), o mesmo vídeo de 62 a 75 s nas duas contas, 3 por semana. Um vídeo por dia em cada conta nova
 passaria do limite semanal. **Esperar a escolha dele; antes de produzir, um piloto para ele ver.**
+
+## 2ª pesquisa (dono, 01/01: "histórias em mundo de jogo ou de outra coisa que não existe") — 20 créditos. PASSOU A SER A SUGESTÃO Nº 1
+Formato que se repete: **"Nesse mundo…" / "Nessa cidade, todo mundo…, menos eu"**: uma regra absurda na 1ª frase, alguém que não se encaixa, a regra vira problema,
+virada, gancho para a parte 2. Boneco de bloco ou 3D simples, narrado.
+- YouTube longo (20 a 35 min), Breu Quadrado (94 mil inscritos): PAPEL 2,8 mi em 6 dias; PODER/poeira 2,7 mi; VIDRO 1,6 mi; 3 VIDAS 1,3 mi; BARRA DE VIDA 706 mil; PEDRA 223 mil;
+  DOCE 178 mil (os dois últimos têm 11 a 12 min).
+- YouTube Shorts (1:30 a 2:40): bicho que vier correndo é seu 832 mil (164 mil); bebê com a profissão na testa 872 mil (105 mil); todo mundo tem um monstro 496 mil (20 mil);
+  olho gigante no chão 440 mil (13 mil).
+- TikTok (1:40 a 2:45): andar para trás é proibido 3,1 mi (191 mil); rank F 914 mil (81 mil); cidade sem ar 788 mil (136 mil); pegada que brilha 677 mil (22 mil); apelido
+  vira verdade 589 mil (97 mil); sorteio a cada 4 anos 532 mil (4,5 mil).
+- Segundo formato: "o que você faria?" (último homem na Terra, 491 mil, conta de 20 mil; zumbi na escola, 502 mil).
+
+Cuidados: bonecos e mundos NOSSOS, sem nome, logo ou boneco de jogo (Roblox, Minecraft), de desenho ou de pessoa famosa. História própria, nunca cópia da referência. Público
+muito jovem: se o YouTube tratar o canal como "feito para crianças", o anúncio paga menos e os comentários fecham; escrever para 13 anos ou mais.
+Ideias nossas para o piloto: (a) todo mundo nasce com bateria nas costas, a minha veio em 1%; (b) quem mente fica menor; (c) a sombra de cada um mostra o que ele vai ser, e eu não
+tenho sombra; (d) toda noite a cidade embaralha as casas.
