@@ -41,5 +41,5 @@ tenho sombra; (d) toda noite a cidade embaralha as casas.
 - **PILOTO "NASCI COM 1%?!" (91,5 s): aprovado pelo revisor e mandado ao dono como TESTE em 02/01, 2h44.** Esperando o ok dele; nada foi publicado.
   Roteiro `episodios/psn-bateria/ROTEIRO.md`, código `src/videos/psnBateria` + `audio_psn_bateria/`. Gancho para a parte 2: outro planeta apagado, com uma luz de 1%.
   **Retorno do dono (02/01): gostou do conteúdo, não da animação 3D; pediu para tentar "no estilo igual dos outros vídeos".** Teste 2D do começo (falas 1 a 5,
-  24,9 s, `src/videos/psnBateria2d` + `audio_psn_bateria2d/`) mandado a ele em 02/01, 11h30. Esperando o ok para fazer o vídeo inteiro. A versão 3D não deve ser postada.
+  24,9 s, `src/videos/psnBateria2d` + `audio_psn_bateria2d/`) mandado a ele em 02/01, 11h30. **Aprovado pelo dono em 02/01 ("Ficou bom agora, pode fazer vídeo inteiro"):** o vídeo inteiro está sendo feito em 2D. A versão 3D não deve ser postada e a capa 3D tem de ser refeita com o Nico novo.
   Restou na versão 3D (leve): sobrancelha de perfil e mão misturada com o plugue aos 67 s. Voz não ouvida por nós. A parte 2 só com ordem do dono.
