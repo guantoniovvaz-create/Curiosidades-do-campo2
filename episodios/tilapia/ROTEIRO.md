@@ -1,6 +1,6 @@
 # COMEU OS FILHOTES?! (MOLDE CURTO) — YouTube, 03/01/2027, 20h45
 
-37,5 s · narrador único "Voz 1" · composição `Tilapia` (`src/videos/tilapia`) · voz em `audio_tilapia/`
+37,4 s · narrador único "Voz 1" · composição `Tilapia` (`src/videos/tilapia`) · voz em `audio_tilapia/`
 
 ## Roteiro final (gravado)
 1. Se você acha que esse peixe está comendo os próprios filhotes, olha só de novo.
