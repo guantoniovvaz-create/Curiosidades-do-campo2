@@ -221,13 +221,16 @@ const bocaP = (p: Pen, M: Molde, ex: ExtraP): Focinho => {
   if (ab > 0.05) {
     const u = corta(U), d = corta(D), R0 = [...u, ...[...d].reverse()]; p.poly(R0, BOCA, 0);
     p.clip(R0, () => { const gr = g.createRadialGradient(c[0] - ff[0] * 60, c[1] - ff[1] * 60, 6, c[0] - ff[0] * 60, c[1] - ff[1] * 60, 40 + 120 * ab); gr.addColorStop(0, "rgba(30,4,20,0.85)"); gr.addColorStop(1, "rgba(30,4,20,0)"); g.fillStyle = gr; g.fillRect(-600, -500, 1000, 1000); if (ab > 0.25) { const t: P2 = [mD[0] - ff[0] * 34 + fu[0] * 4, mD[1] - ff[1] * 34 + fu[1] * 4]; p.poly(elipse(t[0], t[1], 34 + foc.larg * 0.22, 14 + 20 * ab, 0, 360, (Math.atan2(ff[1], ff[0]) * 180) / Math.PI), LINGUA, 0); } });
-    if (ex.naBoca) { // filhote só aparece dentro da boca ou à frente dos beiços
+    if (ex.naBoca) { // filhote só aparece dentro da boca (e só com ela aberta de verdade) ou à frente dos beiços, nunca sobre a cara
       const a = U[12], b = D[12], lon = (q: P2, s: number): P2 => [q[0] + ff[0] * 1500 + fu[0] * 9000 * s, q[1] + ff[1] * 1500 + fu[1] * 9000 * s], fr: P2[] = [a, lon(a, 1), lon(b, -1), b], area = (q: P2[]) => q.reduce((n, [x, y], i) => { const [X, Y] = q[(i + 1) % q.length]; return n + x * Y - X * y; }, 0);
-      if (area(fr) * area(R0) < 0) fr.reverse(); g.save(); g.beginPath(); for (const q of [R0, fr]) { q.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); } g.clip(); ex.naBoca(p, foc); g.restore(); }
+      if (area(fr) * area(R0) < 0) fr.reverse(); g.save(); g.beginPath(); for (const q of S.ab < 0.2 ? [fr] : [R0, fr]) { q.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); } g.clip(); ex.naBoca(p, foc); g.restore(); }
     if (E.dentes) for (const [q, s] of [[u, -1], [d, 1]] as [P2[], number][]) for (let i = 1; i < q.length - 1; i += 1) { const [x, y] = q[i], L = (i % 3 === 1 ? 34 : 22) * Math.min(1, ab * 1.6), e: P2 = [fu[0] * L * s, fu[1] * L * s]; p.poly([[x - 9, y], [x + 9, y], [x + e[0], y + e[1]]], "#fffbe8", 4); }
     for (const q of [u, d]) { p.stroke(q, B.lw + 2 * tinta); p.stroke(q, B.lw, lab); p.stroke(q.map(([x, y]) => [x + fu[0] * 3, y + fu[1] * 3] as P2), B.lw * 0.3, mix(lab, "#ffffff", 0.45)); }
   } else {
-    const u = corta(U), d = corta(D); ex.naBoca?.(p, foc);
+    const u = corta(U), d = corta(D);
+    if (ex.naBoca) { // de boca fechada só desenha o que já está à frente dos beiços
+      const q = (k: number, s: number): P2 => [c[0] + ff[0] * 1500 * k + fu[0] * (k ? 9000 : 1) * s, c[1] + ff[1] * 1500 * k + fu[1] * (k ? 9000 : 1) * s];
+      p.clip([q(0, 1), q(1, 1), q(1, -1), q(0, -1)], () => ex.naBoca!(p, foc)); }
     // boca fechada: beiço claro por baixo, risco de tinta por cima
     p.stroke(d.map(([x, y]) => [x - fu[0] * B.lw * 0.5, y - fu[1] * B.lw * 0.5] as P2), B.lw * 1.1, mix(lab, "#ffffff", 0.12)); p.stroke(u, 9.5); const k = vN ? u[0] : null; if (k) { const f: P2 = [ff[0], ff[1]], s = S.sorri >= 0 ? 1 : -1; p.stroke(curva([k[0] - f[0] * 2 + fu[0] * 13 * s, k[1] - f[1] * 2 + fu[1] * 13 * s], [k[0] - f[0] * 11, k[1] - f[1] * 11], [k[0] - f[0] * 3 - fu[0] * 9 * s, k[1] - f[1] * 3 - fu[1] * 9 * s]), 6.5); }
   }

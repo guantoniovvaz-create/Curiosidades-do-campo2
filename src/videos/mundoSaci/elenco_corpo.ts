@@ -36,8 +36,8 @@ const SEED: Record<string, number> = { ze: 3, tonho: 7 };
 // ---------------- rosto
 export type Olho = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf";
 export type Boca = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick" | "riso" | "queixo" | "torta" | "ronco" | "lingua" | "aperta";
-/** o = olhos [esq, dir da tela]; sob = sobrancelhas [dentro, fora] da esquerda e da direita (+ = desce); b = boca; bk = largura; ba = abertura 0..1; olhar = [x, y] -1..1; ro = tamanho do olho arregalado */
-export type Rosto = { o: [Olho, Olho]; sob: [number, number, number, number]; b: Boca; bk?: number; ba?: number; olhar?: P2; ro?: number };
+/** o = olhos [esq, dir da tela]; sob = sobrancelhas [dentro, fora] da esquerda e da direita (+ = desce); b = boca; bk = largura; ba = abertura 0..1; olhar = [x, y] -1..1; ro = tamanho do olho arregalado; desce = boca e bigode mais para baixo (para o olho grande não encostar) */
+export type Rosto = { o: [Olho, Olho]; sob: [number, number, number, number]; b: Boca; bk?: number; ba?: number; olhar?: P2; ro?: number; desce?: number };
 const R = (o: Olho | [Olho, Olho], sob: number[], b: Boca, x: Partial<Rosto> = {}): Rosto => ({ o: Array.isArray(o) ? o : [o, o], sob: (sob.length === 2 ? [sob[0], sob[1], sob[0], sob[1]] : sob) as Rosto["sob"], b, bk: 1, ba: 1, olhar: [0, 0], ro: 1, ...x });
 export const CARA = {
   neutro: R("lid", [0, -1], "dash"), serio: R("lid", [3, -2], "frown"), desconfiado: R(["slit", "lid"], [5, -1, -6, -5], "dash"), sobrancelha: R("lid", [4, 0, -12, -9], "dash"),
@@ -258,9 +258,9 @@ const rostoFrente = (p: Pen, cx: number, cy: number, u: number, P: Pose, skin: s
     if (k === "shock" || k === "shockHalf") p.arc(x, by - (6 + 7 * ((F.ro ?? 1) - 1)) * u - (o.hat === "cap" && !P.careca ? 5 * u : 0), 9 * u, 3 * u, 200, 340, 4 * u, tinta);
     else afina(p, [x - s * 8.5 * u, by + dI * u], [x + s * 8.5 * u, by + dO * u], 5 * u, 2.5 * u, tinta);
   }
-  const mx = cx + 8 * u * P.vira, my = cy + 20 * u;
+  const mx = cx + 8 * u * P.vira, my = cy + (20 + (F.desce ?? 0)) * u, by0 = cy + (F.desce ?? 0) * u;
   boca(p, F.b, mx, my, u, F.bk, F.ba);
-  if (o.moustache) for (const s of [-1, 1]) afina(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (P.fuligem ? 8 : stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, o.moustache);
+  if (o.moustache) for (const s of [-1, 1]) afina(p, [mx + s * 1.5 * u, by0 + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, by0 + (P.fuligem ? 8 : stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, o.moustache);
   if (F === CARA.medo || F.b === "wave") p.ell(cx + 40 * u * (P.vira < 0 ? -1 : 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
 };
 /** fuligem: manchas de carvão por cima do rosto, com a pele aparecendo em volta e nos riscos (sujeira, não cor de pele) */

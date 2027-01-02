@@ -8,7 +8,8 @@ from dsp import SR, TAU, ns, tt, rng, lp, hp, bp, fades, place, pan, st, widen, 
 from instruments import pluck, pad, musicbox, glock, triangle, brush, brass, whistle, snare_roll
 from sfx_gen import bird_chirps, breeze, whoosh, crickets, vox, vowel_track, babble, clink, rattle, stroll_step, bubbles, splash_big, water_bed
 from tension import drone, stinger, riser, heartbeat, boom, owl, snip
-W = json.load(open(f"{D}/words.json")); DUR = 37.5; N = ns(DUR); R = rng(301)
+W = json.load(open(f"{D}/words.json")); DUR = 1123 / 30; N = ns(DUR + 2.5)  # 2,5 s de sobra: a cauda das notas do fim volta para o começo (emenda sem buraco)
+R = rng(301)
 def m2f(m): return 440.0 * 2 ** ((m - 69) / 12)
 def env(a, b, fi=0.2, fo=0.3):
     e = np.zeros(N); i, j = ns(a), min(N, ns(b)); e[i:j] = 1
@@ -197,13 +198,15 @@ baiao(14.34, 20.9, ["C", "G", "D", "G"], 0.95)
 passinho(21.1, 23.3, ["Am", "E"], 0.9); mus["drone"] += fit(drone(DUR, R, 55.0, 0.6, 400)) * env(21.5, 27.5, 0.5, 0.1)[None, :]; pads(22.2, 27.4, [[45, 52, 57, 60], [44, 50, 56, 59], [45, 53, 57, 60]], 1.75, 0.28, 620)
 for i, t0 in enumerate(np.arange(23.5, 27.45, 0.27)): place(mus["bass"], pan(pluck(m2f([33, 33, 36, 35][i % 4]), 0.85, R, 0.22, 0.35, 0.22), 0), t0)
 baiao(27.75, 29.4, ["G"], 0.9); passinho(29.5, 31.5, ["Am", "E"], 0.9)
-baiao(31.65, DUR + 0.3, ["C", "D", "G"], 1.0)
+baiao(31.65, DUR - 0.02, ["C", "D", "G"], 1.0)
 for a, b in [(0.0, 6.0), (14.34, 20.9), (31.65, DUR - 0.1)]:
     for t0 in np.arange(a, b, BEAT * 1.5): place(mus["bass"], pan(zabumba(0.42), 0), t0)
+for i, m in enumerate((67, 71, 74)): place(mus["guitar"], pan(pluck(m2f(m), 0.6, R, 0.6, 0.6), 0.2 * (i - 1)), DUR - BEAT / 2 + 0.03 * i)  # viradinha que leva de volta ao começo
+place(mus["bass"], pan(zabumba(0.5), 0), DUR - BEAT / 2); place(mus["bass"], pan(pluck(m2f(43), 0.85, R, 0.5, 0.35, 0.22), 0), DUR - BEAT / 4)
 # ---------------- ambiente
 sub = sum(env(a, b, 0.05, 0.05) for a, b in SUB); fora = 1 - np.clip(sub, 0, 1)
-fx["amb"] += fit(bird_chirps(DUR + 0.1, R, 0.35)) * (0.17 * fora)[None, :]; fx["amb"] += fit(breeze(DUR + 0.1, R, 1.0)) * 0.12 * fora[None, :]
-fx["amb2"] += fit(water_bed(DUR + 0.1, R)) * (0.10 + 0.22 * np.clip(sub, 0, 1))[None, :]
+fx["amb"] += fit(bird_chirps(DUR, R, 0.35)) * (0.17 * fora)[None, :]; fx["amb"] += fit(breeze(DUR, R, 1.0)) * 0.12 * fora[None, :]
+fx["amb2"] += fit(water_bed(DUR, R)) * (0.10 + 0.22 * np.clip(sub, 0, 1))[None, :]
 for tw in SETS: place(fx["trans"], st(whoosh(0.4, R, 0.2)), max(0, tw - 0.2))
 for tw in CUTS: place(fx["trans"], st(whoosh(0.28, R, 0.08)), tw - 0.14)
 # ---------------- efeitos
@@ -240,17 +243,22 @@ for i in (0, 1, 2): place(fx["foley"], pan(plop(0.2), 0.1), 36.3 + i * 0.45)
 gap = 1 - np.maximum(env(6.05, 6.4, 0.1, 0.05), env(24.85, 25.15, 0.08, 0.05)) * 0.85
 
 # ---------------- mixagem (metas do canal)
+NL, N = N, ns(DUR)
+def volta(x): y = x[:, :N].copy(); y[:, :NL - N] += x[:, N:NL]; return y
+mus = {k: volta(x) for k, x in mus.items()}; fx = {k: volta(x) for k, x in fx.items()}; gap = gap[:N]
 def media(x, k):  # média móvel de k amostras (igual a np.convolve(..., "same"), mas em segundos)
-    c = np.cumsum(np.concatenate([[0.0], np.pad(x, (k // 2, k - 1 - k // 2))])); return (c[k:] - c[:-k]) / k
+    c = np.cumsum(np.concatenate([[0.0], np.pad(x, (k // 2, k - 1 - k // 2), mode="wrap")])); return (c[k:] - c[:-k]) / k
 v, sr = read_wav(f"{D}/voice.wav"); voice = st(v[0])[:, :N]; voice = np.pad(voice, ((0, 0), (0, N - voice.shape[1])))
 ir = make_ir(1.6, 5)
 mu = sum(mus[k] * g for k, g in {"bass": 0.7, "guitar": 0.75, "banjo": 0.55, "tri": 0.5, "brush": 0.5, "pad": 0.55, "box": 0.5, "drone": 0.7}.items())
-mu = 0.85 * mu + 0.22 * convolve_st(mu, ir)[:, :N]
+def eco(x): r = ns(2.0); return convolve_st(np.concatenate([x[:, -r:], x], 1), ir)[:, r:r + N]  # o eco do fim também entra no começo
+mu = 0.85 * mu + 0.22 * eco(mu)
 sfx = fx["amb"] * 0.7 + fx["amb2"] * 0.9 + fx["foley"] * 0.95 + fx["bug"] * 1.0 + fx["hit"] * 1.0 + fx["trans"] * 0.7
-sfx = 0.88 * sfx + 0.15 * convolve_st(sfx, ir)[:, :N]
+sfx = 0.88 * sfx + 0.15 * eco(sfx)
 g = np.zeros(N)
 for w in W["words"]: g[max(0, ns(w["s"] - 0.08)):min(N, ns(w["e"] + 0.15))] = 1
 k = ns(0.25); g = media(g, k)
+tq = np.arange(N) / SR; fv_ = W["words"][-1]["e"]; g *= 1 - np.clip(np.minimum((tq - fv_ + 0.04) / 0.07, 1), 0, 1) - np.clip(1 - tq / 0.09, 0, 1) * (tq < 0.09)  # na emenda a música volta ao volume cheio
 mu = mu * (dbg(-12.0) ** g)[None, :] * gap[None, :]; sfx = sfx * (dbg(-5.0) ** g)[None, :] * (1 - (1 - gap) * 0.45)[None, :]
 def to(x, L): return x * dbg(L - integrated(x))
 vz, resto = to(voice, -16), to(mu, -25) + to(sfx, -26)
@@ -264,5 +272,5 @@ mix = vz + resto
 a = np.abs(mix).max(0); gain = np.minimum(1.0, dbg(-1.2) / np.maximum(a, 1e-9)); win = ns(0.006)
 gain = media(np.minimum.reduce([np.roll(gain, s) for s in range(-win // 2, win // 2, 16)]), win)
 mix = mix * np.minimum(gain, 1.0)[None, :]; mix = mix * dbg(-14.5 - integrated(mix)); mix = np.clip(mix, -dbg(-1.0), dbg(-1.0))
-f = ns(0.003); mix[:, -f:] *= np.linspace(1, 0, f)[None, :]; mix[:, :f] *= np.linspace(0, 1, f)[None, :]  # sem fade: o fim emenda no começo
+# sem fade nenhum: a última amostra continua na primeira
 write_wav(f"{D}/mix.wav", mix); print(f"dur {N / SR:.2f}s  mix {integrated(mix):.1f} LUFS  pico {20 * np.log10(np.abs(mix).max()):.2f} dBFS")

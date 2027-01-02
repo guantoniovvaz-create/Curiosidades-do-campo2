@@ -123,6 +123,7 @@ const CONTORNO = [11, 6].flatMap((r) => Array.from({ length: 48 }, (_, i) => `${
 const Caption: React.FC<{ t: number }> = ({ t }) => {
   const i = BLOCKS.findIndex((b, j) => t >= b.s - 0.02 && t < (BLOCKS[j + 1] && BLOCKS[j + 1].s - b.e < 0.5 ? BLOCKS[j + 1].s - 0.02 : b.e + 0.2));
   if (i < 0) return null;
+  const corte = PLANOS.find((p) => p.a > BLOCKS[i].s + 0.015)?.a; if (corte !== undefined && t >= corte - 1e-3 && BLOCKS[i].e <= corte + 0.03) return null; // palavra já dita não passa para o plano seguinte
   const c = BLOCKS[i], k = Math.min(1, (t - (c.s - 0.02)) / 0.1), s = 1.12 - 0.12 * ss(k);
   return (
     <div style={{ position: "absolute", left: 40, right: 40, top: `${PLANOS[planoIdx(c.s + 0.015)].leg ?? 68}%`, textAlign: "center", transform: `scale(${s})` }}>

@@ -2,7 +2,7 @@
 import type { V3 } from "../mundoBoi/contrato";
 export type { Sprite, V3, Luz } from "../mundoBoi/contrato";
 export { GENTE, FPS, cl, ss, eo, ramp, mix } from "../mundoBoi/contrato";
-export const DUR = 37.5;
+export const DUR = 1123 / 30;
 /** água em y 0; lama em FUN; grama em CHAO; gente em pé em GZ, na frente da cerca; peixe na rua RUA; ninho de barro em NINHO; galinha em GAL */
 export const FUN = -2.5, CHAO = 0.3, GZ = -2.5, RUA = -0.6, NINHO: V3 = [0, FUN, -0.72], GAL: V3 = [-3.25, CHAO, -2.52];
 type Cam = { pos: V3; look: V3; fov: number; roll?: number };
