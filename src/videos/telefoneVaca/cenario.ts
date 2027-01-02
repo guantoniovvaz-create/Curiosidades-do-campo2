@@ -4,7 +4,7 @@ import { Ceu, NOINK, Paisagem, chaoG, chaoMat, gramaTex, sois, tabuaX, terraTex 
 import { Pt, TAU, U, ao, bolota, box, capim, ctex, cylG, haloTex, lamb, mesh, moitas, rep, rnd, tabuaTex } from "../mundoBoi/pedra";
 import { barrel, bucket, crate, hayBale, picketFence, telhaRoof } from "../formigas/props";
 import { detailedTree, groundDetail, kale } from "../formigas/detail";
-import { abreK, CASA, CD, CF, CH, CURRAL, CW, GL, GX, GZ, Mundo, PLANOS, V3, alto, cl, frenteZ, mix, nivel, planoIdx, raio, ss, tempo } from "./contrato";
+import { abreK, CASA, CD, CF, CH, CURRAL, CW, GL, GX, GZ, Mundo, PLANOS, V3, alto, cl, frenteZ, mix, nivel, planoIdx, raio, rasa, ss, tempo } from "./contrato";
 
 const FT = "NunitoBlack, DejaVu Sans, sans-serif";
 const letreiro = (key: string, w: number, h: number, fundo: string, cor: string, l: [string, number, number][]) => ctex(key, w, h, (g) => { g.fillStyle = fundo; g.fillRect(0, 0, w, h); g.strokeStyle = cor; g.lineWidth = h * 0.035; g.strokeRect(h * 0.05, h * 0.05, w - h * 0.1, h * 0.9); g.fillStyle = cor; g.textAlign = "center"; g.textBaseline = "middle"; for (const [s, px, y] of l) { g.font = `900 ${px}px ${FT}`; g.fillText(s, w / 2, y); } });
@@ -34,10 +34,10 @@ const raioTex = () => ctex("chuvaRaio", 512, 1024, (g, r) => { g.clearRect(0, 0,
 
 const VD = ["#9ada52", "#74bd40", "#b4e464", "#5fa83a"], MOITA = ["#4c8a34", "#66a844", "#7cbc4e", "#569638", "#8ccc58"];
 /** quem está dentro d'água ganha um anel de espuma: [x, z, raio] */
-const naAgua = (t: number, pl: string): V3[] => pl === "s20" ? [[2.35 + 0.55 * (t - 26.6), -2.2, 1.15]] : pl === "s22" ? [[-1.9 - 0.85 * (t - 29.85), -2.5, 0.5]] : [];
+const naAgua = (t: number, pl: string): V3[] => pl === "s20" ? [[2.4 + 0.55 * (t - 26.6), -2.2, 1.15], [3.0 + 0.55 * (t - 26.6), -2.1, 0.42]] : pl === "s22" ? [[-1.9 - 0.85 * (t - 29.85), -2.5, 0.5]] : [];
 
 export class Campo implements Mundo {
-  root = new THREE.Group(); private pais = new Paisagem(0.8, 0.5); private luz; private chuva = new Chuva(); private agua: THREE.Mesh; private dia; private noite; private barro; private folha = new THREE.Group(); private port: THREE.Group[] = []; private cad = new THREE.Group(); private nos = new THREE.Group(); private boia: THREE.Object3D[] = []; private raio: THREE.Mesh; private aneis: THREE.Mesh[] = []; private chao; private frente = new THREE.Group(); private mato: THREE.Object3D;
+  root = new THREE.Group(); private pais = new Paisagem(0.8, 0.5); private luz; private chuva = new Chuva(); private agua: THREE.Mesh; private dia; private noite; private barro; private folha = new THREE.Group(); private port: THREE.Group[] = []; private cad = new THREE.Group(); private nos = new THREE.Group(); private volta!: THREE.BufferGeometry; private boia: THREE.Object3D[] = []; private raio: THREE.Mesh; private aneis: THREE.Mesh[] = []; private chao; private frente = new THREE.Group(); private mato: THREE.Object3D;
   constructor() {
     const R = this.root; R.add(this.pais.g); this.luz = sois(R, "#fff0cc", 3.0, "#dce8ff", "#8a9a58", 1.9); { const s = this.luz.sol.shadow.camera; s.left = s.bottom = -9; s.right = s.top = 9; s.far = 60; s.updateProjectionMatrix(); this.luz.sol.shadow.normalBias = 0.05; }
     const caminho = (x: number, z: number) => x > -0.6 && x < 9 && Math.abs(z + 2.6) < 0.85, casa = (x: number, z: number) => Math.abs(x - CASA[0]) < 3.1 && z > -7.6 && z < -0.9, cur = (x: number, z: number) => Math.abs(x - CURRAL[0]) < CW / 2 + 0.2 && z > CURRAL[2] - CD / 2 - 0.2 && z < CF + 0.5;
@@ -52,7 +52,7 @@ export class Campo implements Mundo {
     cerca(GX, [-8.6, -7.35, -6.1, -4.85, GZ - 0.05]); cerca(GX, [GZ + GL + 0.12, -0.3]);
     { const F = this.folha, w = GL - 0.06; for (const y of [0.3, 0.62, 0.94, 1.26]) F.add(mesh(box(w, 0.11, 0.05), reg, w / 2, y, 0)); for (const x of [0.06, w - 0.05]) F.add(mesh(box(0.11, 1.2, 0.07), mou, x, 0.76, 0)); const d = mesh(box(Math.hypot(w, 0.9), 0.09, 0.04), reg, w / 2, 0.78, 0.04); d.rotation.z = Math.atan2(0.9, w); F.add(d); F.position.set(GX + 0.08, 0, GZ); R.add(F); }
     R.add(mesh(cylG(0.085, 0.1, 1.5, 9), mou, GX + GL + 0.2, 0.7, GZ)); // estaca onde a porteira aberta é amarrada
-    for (const y of [0.9, 0.96, 1.02]) { const n = mesh(new THREE.TorusGeometry(0.155, 0.022, 8, 24).rotateX(Math.PI / 2), corda, GX + GL + 0.11, y, GZ); n.scale.set(1.25, 1, 0.8); this.nos.add(n); } this.nos.add(mesh(new THREE.SphereGeometry(0.05, 12, 10), corda, GX + GL + 0.11, 0.97, GZ + 0.14)); R.add(this.nos);
+    { const pts = Array.from({ length: 73 }, (_, i) => new THREE.Vector3(0.194 * Math.sin(2 + i / 24 * 2 * Math.PI), 0.9 + 0.06 * i / 24, 0.16 * Math.cos(2 + i / 24 * 2 * Math.PI))), n = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 144, 0.022, 8), corda, GX + GL + 0.11, 0, GZ); this.volta = n.geometry; this.nos.add(n); } this.nos.add(mesh(new THREE.SphereGeometry(0.05, 12, 10), corda, GX + GL + 0.11, 0.97, GZ + 0.14)); R.add(this.nos);
     // curral do Tonho: telha, parede de tábua e porteira de duas folhas
     { const H = new THREE.Group(), tb = lamb({ map: rep(tabuaTex(), 1.2, 1), color: "#e0a070" }), cla = lamb({ map: rep(tabuaTex(), 1, 1), color: "#c98a5c" }), br = lamb({ color: "#fff2dc" }), W = CW, D = CD, h = CH;
       H.add(mesh(box(W, h, 0.1), cla, 0, h / 2, -D / 2)); for (const s of [-1, 1]) { H.add(mesh(box(0.1, h, D), cla, s * W / 2, h / 2, 0), mesh(box(1.14, h - 0.35, 0.1), tb, s * (W / 2 - 0.57), (h - 0.35) / 2, D / 2)); for (const q of [1, -1]) H.add(mesh(box(0.17, h + 0.05, 0.34), br, s * W / 2, h / 2, q * D / 2)); H.add(mesh(box(0.15, h, 0.34), br, s * 1.23, h / 2, D / 2)); const x1 = mesh(box(1.5, 0.1, 0.06), br, s * (W / 2 - 0.57), 0.85, D / 2 + 0.08), x2 = x1.clone(); x1.rotation.z = 0.78; x2.rotation.z = -0.78; x1.scale.x = x2.scale.x = 0.95; H.add(x1, x2, mesh(box(1.14, 0.1, 0.06), br, s * (W / 2 - 0.57), 1.42, D / 2 + 0.085), mesh(box(1.14, 0.1, 0.06), br, s * (W / 2 - 0.57), 0.28, D / 2 + 0.085)); }
@@ -90,15 +90,15 @@ export class Campo implements Mundo {
     P.update(t); P.ceu.t(t); L.sol.color.set(q === 2 ? "#ffe6b4" : q === 0 ? "#fff0d8" : "#c4d2ff"); L.sol.intensity = q === 2 ? 3.1 : q === 0 ? 2.1 : 1.7 + 2.6 * f; L.hemi.color.set(q === 2 ? "#dce8ff" : q === 0 ? "#b4c0dc" : "#8c9ed4"); L.hemi.groundColor.set(q === 2 ? "#8a9a58" : q === 0 ? "#66704e" : "#46466a"); L.hemi.intensity = q === 2 ? 1.95 : q === 0 ? 1.75 : 1.6 + 1.2 * f;
     L.sol.target.position.set(lk[0], alto(lk[0], lk[2]) * 0.8, lk[2]); L.sol.position.copy(L.sol.target.position).add(new THREE.Vector3(-7, 15, 13)); L.sol.target.updateMatrixWorld();
     const y = nivel(t, plano), m = this.agua.material as THREE.MeshBasicMaterial, tx = q === 2 ? this.dia : this.noite; if (m.map !== tx) { m.map = tx; m.needsUpdate = true; } tx.offset.set(-t * (q === 2 ? 0.03 : 0.14), 0.02 * Math.sin(t)); m.color.set(q === 2 ? "#ffffff" : q === 0 ? "#c8c2c0" : "#cfc6cc").lerp(new THREE.Color("#ffffff"), 0.5 * f); this.agua.position.y = y;
-    const fr = plano === "s15"; this.frente.visible = fr; if (fr) { this.frente.position.set(0.4 * Math.sin(t * 2), 0.045, frenteZ(t)); ((this.frente.children[0] as THREE.Mesh).material as THREE.MeshBasicMaterial).color.copy(m.color); }
+    const fr = plano === "s15" || plano === "s16"; this.frente.visible = fr; if (fr) { const ra = rasa(t); if (plano === "s15") this.frente.position.set(0.4 * Math.sin(t * 2), 0.045, frenteZ(t)); else this.frente.position.set(0.15 * Math.sin(t * 2), ra.y, ra.z); this.frente.scale.z = plano === "s16" ? 0.4 : 1; this.frente.rotation.y = plano === "s16" ? Math.PI : 0; ((this.frente.children[0] as THREE.Mesh).material as THREE.MeshBasicMaterial).color.copy(m.color); }
     const na = naAgua(t, plano); this.aneis.forEach((e, i) => { const a = na[i]; e.visible = !!a; if (a) { e.position.set(a[0], y + 0.02, a[1] + 0.06); const s = a[2] * (2.3 + 0.12 * Math.sin(t * 5 + i)); e.scale.set(s, 1, s * 0.45); } });
     this.mato.visible = true;
     this.boia.forEach((o, i) => { const [x, z] = o.userData.p as number[], b = y > 0.25; o.visible = plano !== "s22" || i !== 2; o.position.set(x + (b && t < 34.7 ? 0.1 * (t - 23) : 0), b ? y - 0.3 + 0.05 * Math.sin(t * 2 + i) : 0, z); if (plano === "s06" && i === 0) { o.position.set(-3.9 + 0.7 * (t - 7.3), y - 0.3 + 0.05 * Math.sin(t * 3), -10.9); o.rotation.set(0.2 * Math.sin(t * 2), 1, 0.9); return; } o.rotation.set(b ? 0.25 * Math.sin(t * 1.4 + i) : 0, i, b ? 0.35 + 0.15 * Math.sin(t * 1.7 + i * 2) : 0); });
     const ch = q === 1 && plano !== "s16"; this.chuva.p.visible = ch; this.chuva.a.visible = ch && y > 0.02; if (ch) this.chuva.update(t, cam, Math.max(y, 0.02));
     const d = new THREE.Vector3(); cam.getWorldDirection(d); const lado = ((Math.floor(t * 1.3) * 37) % 5 - 2) * 0.05, az = Math.atan2(d.x, -d.z) + lado; this.raio.position.set(cam.position.x + Math.sin(az) * 80, cam.position.y + 24, cam.position.z - Math.cos(az) * 80); this.raio.rotation.set(0, -az, 0); (this.raio.material as THREE.MeshBasicMaterial).opacity = q < 2 && f > 0.3 ? f : 0;
-    this.folha.rotation.y = -Math.PI / 2 * (1 - abreK(t)); this.nos.visible = t > 15.9;
+    this.folha.rotation.y = -Math.PI / 2 * (1 - abreK(t)); { const k = cl((t - 15.55) / 0.45); this.nos.visible = k > 0; this.volta.setDrawRange(0, Math.round(144 * k) * 48); this.nos.children[1].visible = k >= 1; } // as voltas da corda entram uma por uma
     const ce = t < 10.4 ? 1.9 : t < 12 ? 0.85 * (1 - ss(cl((t - 10.5) / 0.75))) : t < 32.4 ? 0 : t < 59 ? 1.75 * ss(cl((t - 33.0) / 0.6)) : 0; this.port.forEach((g, i) => { g.rotation.y = (i ? 1 : -1) * ce; });
-    this.cad.visible = t > 11.5 && t < 32.9 && plano !== "s10" && plano !== "s21" && plano !== "s23";
+    this.cad.visible = t > 13.7 && t < 32.9 && plano !== "s21" && plano !== "s23";
   }
 }
 
