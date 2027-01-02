@@ -37,11 +37,13 @@ import { BergvannSignum, BERGVANN_SIGNUM_FRAMES } from "./videos/bergvannSignum/
 import { BergvannNeture, BERGVANN_NETURE_FRAMES } from "./videos/bergvannNeture/BergvannNeture";
 import { BergvannBicos, BERGVANN_BICOS_FRAMES } from "./videos/bergvannBicos/BergvannBicos";
 import { PsnBateria, PSN_BATERIA_FRAMES } from "./videos/psnBateria/PsnBateria";
+import { PsnBateria2d, PSN_BATERIA2D_FRAMES } from "./videos/psnBateria2d/PsnBateria2d";
 // Cada desenho novo: copie templates/pisa/ (2D) ou templates/dumont3d/ (3D) para src/videos/<nome>/, renomeie e registre aqui.
 export const Root: React.FC = () => (
   <>
     <Still id="Capa" component={Capa} width={1080} height={1920} defaultProps={{ subject: "larva", who: "ze" as const, expr: "shock" as const, bg: "amarelo" as const, subjectScale: 1, ring: true, flip: false }} />
     <Composition id="PsnBateria" component={PsnBateria} durationInFrames={PSN_BATERIA_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="PsnBateria2d" component={PsnBateria2d} durationInFrames={PSN_BATERIA2D_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Joaninha2D" component={Joaninha2D} durationInFrames={JOANINHA2D_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BergvannInoculacao" component={BergvannInoculacao} durationInFrames={BERGVANN_INOC_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BergvannSignum" component={BergvannSignum} durationInFrames={BERGVANN_SIGNUM_FRAMES} fps={30} width={1080} height={1920} />
