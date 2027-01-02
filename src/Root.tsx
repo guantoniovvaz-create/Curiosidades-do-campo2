@@ -24,6 +24,7 @@ import { Carpas, CARPAS_FRAMES } from "./videos/carpas/Carpas";
 import { VelhoChuva, VELHO_FRAMES } from "./videos/velhoChuva/VelhoChuva";
 import { VacaIma, VACA_IMA_FRAMES } from "./videos/vacaIma/VacaIma";
 import { TelefoneVaca, TELEFONE_FRAMES } from "./videos/telefoneVaca/TelefoneVaca";
+import { TILAPIA_FRAMES, Tilapia } from "./videos/tilapia/Tilapia";
 import { PeixeArroz, ARROZ_FRAMES } from "./videos/peixeArroz/PeixeArroz";
 import { ComediaMilho, MILHO_FRAMES } from "./videos/comediaMilho/ComediaMilho";
 import { MundoCurupira, MUNDO_CURUPIRA_FRAMES } from "./videos/mundoCurupira/MundoCurupira";
@@ -60,6 +61,7 @@ export const Root: React.FC = () => (
     <Composition id="VelhoChuva" component={VelhoChuva} durationInFrames={VELHO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="VacaIma" component={VacaIma} durationInFrames={VACA_IMA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="TelefoneVaca" component={TelefoneVaca} durationInFrames={TELEFONE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Tilapia" component={Tilapia} durationInFrames={TILAPIA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PeixeArroz" component={PeixeArroz} durationInFrames={ARROZ_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ComediaMilho" component={ComediaMilho} durationInFrames={MILHO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Carpas" component={Carpas} durationInFrames={CARPAS_FRAMES} fps={30} width={1080} height={1920} />
